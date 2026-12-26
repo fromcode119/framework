@@ -1,3 +1,4 @@
+import { CustomerConsole } from '@core/tenant/customer-console';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
@@ -10,10 +11,10 @@ import { WorkspaceSale } from '@core/tenant/workspace-sale';
  */
 export class SoldSiteConsole {
   /** That host, or '' for a tenant with a console host of its own, one nobody sold, or a seller with no such console. */
-  static async hostOf(db: unknown, tenants: { resolveById(id: string): Promise<TenantRecord | null> }, tenant: TenantRecord | null): Promise<string> {
+  static async hostOf(db: unknown, tenants: { resolveById(id: string): Promise<TenantRecord | null>; list(): Promise<TenantRecord[]> }, tenant: TenantRecord | null): Promise<string> {
     if (!tenant || tenant.adminHosts?.().length) return '';
     const sale = await WorkspaceSale.read(db, tenant.id);
     const seller = sale ? await tenants.resolveById(sale.sellerSiteId) : null;
-    return seller?.customerConsoleHosts()[0] ?? '';
+    return CustomerConsole.hostOf(tenants, seller);
   }
 }

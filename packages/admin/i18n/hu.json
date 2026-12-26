@@ -4295,6 +4295,8 @@
     "consolePath": "Konzol útvonala",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Nem kötelező. A webhely konzolját a webhely saját domainjén is megnyitja ezen az útvonalon — {{example}}. Kisbetűk, számjegyek és kötőjelek; ne válasszon olyan útvonalat, amelyet maga a konzol használ, például /settings. A platformkonzol továbbra is működik. Hagyja üresen, ha nincs rá szükség.",
+    "publicAddress": "Nyilvános cím",
+    "publicAddressHint": "Nem kötelező. Ezt a webhelyet egy másik webhely domainjének útvonalán jeleníti meg, például example.com/de, és oda küldi a(z) {{host}} látogatóit. Üresen a saját domainjén marad.",
     "noThemeTheSiteRenders": "Nincs téma — a webhely formázás nélkül jelenik meg, amíg nem aktivál egyet",
     "noPluginsAreInstalledOn": "Nincs telepített bővítmény a platformon.",
     "nowAnswers503": "A(z) {{host}} mostantól 503-mal válaszol.",

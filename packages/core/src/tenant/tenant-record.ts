@@ -5,6 +5,7 @@ import { TenantEnvironment } from '@core/enums/tenant-environment.enum';
 import { TenantKind } from '@core/tenant/tenant-kind';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantHostPlugins } from '@core/tenant/tenant-host-plugins';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 
 /**
  * One tenant.
@@ -43,13 +44,15 @@ export class TenantRecord {
    * `''` = none, the console lives only on its admin-role hosts. Set on the site's form.
    */
   readonly consolePath: string;
+  /** Where the site is shown when it lives under a path of another site; null = on its own hosts. */
+  readonly publicAddress: SitePublicAddress | null;
   /** The circle this site belongs to; `''` = the site is on its own. */
   readonly circleId: string;
 
   private constructor(input: {
     id: string; slug: string; primaryHost: string; hostAliases: string[]; state: string; kind: TenantKind;
     visibility: TenantVisibility; environment: TenantEnvironment; appearance: string;
-    hostRoles: Record<string, string>; hostPlugins: Record<string, string>; consolePath: string; circleId: string;
+    hostRoles: Record<string, string>; hostPlugins: Record<string, string>; consolePath: string; publicAddress: SitePublicAddress | null; circleId: string;
   }) {
     this.id = input.id;
     this.slug = input.slug;
@@ -63,6 +66,7 @@ export class TenantRecord {
     this.hostRoles = Object.freeze({ ...input.hostRoles });
     this.hostPlugins = Object.freeze({ ...input.hostPlugins });
     this.consolePath = input.consolePath;
+    this.publicAddress = input.publicAddress;
     this.circleId = input.circleId;
   }
 
@@ -180,6 +184,8 @@ export class TenantRecord {
       hostPlugins: TenantHostPlugins.parse(row?.host_plugins),
       // Migration 067 adds it nullable; NULL means no console path, exactly as before it existed.
       consolePath: CoercionUtils.toString(row?.console_path),
+      // Migration 096 adds it nullable; NULL means the site is shown on its own hosts.
+      publicAddress: SitePublicAddress.read(row?.public_address),
       // Migration 079 adds it nullable; NULL means the site is on its own.
       circleId: CoercionUtils.toString(row?.circle_id),
     });

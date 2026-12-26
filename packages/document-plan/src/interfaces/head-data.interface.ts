@@ -8,6 +8,8 @@ export interface IHeadData {
   description: string;
   canonical: string;
   robots: string;
+  /** The same page on other sites (`hreflang` code to absolute address), such as one site per country; absent when there are none. */
+  alternates?: Record<string, string>;
   siteName: string;
   siteUrl: string;
   ogTitle: string;

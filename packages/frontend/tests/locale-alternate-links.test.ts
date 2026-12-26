@@ -25,6 +25,20 @@ describe('LocaleAlternateLinks.links', () => {
   });
 });
 
+describe('LocaleAlternateLinks.merged', () => {
+  const own = { en: 'https://shop.example/', 'x-default': 'https://shop.example/' };
+
+  it('adds the page\'s addresses on other sites and keeps this site\'s own languages', () => {
+    expect(LocaleAlternateLinks.merged({ 'de-DE': 'https://shop.example/de', en: 'https://other.example/' }, own))
+      .toEqual({ 'de-DE': 'https://shop.example/de', ...own });
+  });
+
+  it('takes only real addresses, and changes nothing when there are none', () => {
+    expect(LocaleAlternateLinks.merged({ 'de-DE': '/de' }, own)).toBe(own);
+    expect(LocaleAlternateLinks.merged(undefined, undefined)).toBeUndefined();
+  });
+});
+
 describe('LocaleAlternateLinks.canonical', () => {
   afterEach(() => { vi.restoreAllMocks(); });
   const site = (strategy: LocaleUrlStrategy) => {
@@ -37,6 +51,12 @@ describe('LocaleAlternateLinks.canonical', () => {
     site(LocaleUrlStrategy.PATH);
     expect(await LocaleAlternateLinks.canonical('https://shop.example/', 'bg')).toBe('https://shop.example/bg');
     expect(await LocaleAlternateLinks.canonical('https://shop.example/terms', 'bg')).toBe('https://shop.example/bg/terms');
+  });
+
+  it('keeps the path a site is shown under in front of the language', async () => {
+    site(LocaleUrlStrategy.PATH);
+    expect(await LocaleAlternateLinks.canonical('https://shop.example/de/terms', 'bg', 'https://shop.example/de')).toBe('https://shop.example/de/bg/terms');
+    expect(await LocaleAlternateLinks.canonical('https://shop.example/details', 'bg', 'https://shop.example/de')).toBe('https://shop.example/bg/details');
   });
 
   it('leaves the default language and an address already naming a language alone', async () => {

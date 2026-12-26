@@ -29,15 +29,16 @@ export class GatewayChallenge {
 
   /**
    * True when this answered the request itself: the check page, a verification, or a refusal of a
-   * non-GET request without a pass. False lets the request through.
+   * non-GET request without a pass. False lets the request through. `own` is the address as the site
+   * itself knows it, which differs from the request's for a site shown under a path of another.
    */
-  handle(req: http.IncomingMessage, res: http.ServerResponse, protection: EdgeProtection, tenantId: string | null, force = false): boolean {
-    const url = new URL(req.url || '/', 'http://gateway.local');
+  handle(req: http.IncomingMessage, res: http.ServerResponse, protection: EdgeProtection, tenantId: string | null, force = false, own = req.url || '/'): boolean {
+    const url = GatewayChallenge.addressOf(req.url || '/');
     if (url.pathname === GatewayChallenge.VERIFY_PATH) {
       this.verify(req, res, url, protection);
       return true;
     }
-    if (this.lets(req, protection, tenantId, url.pathname, force)) return false;
+    if (this.lets(req, protection, tenantId, GatewayChallenge.addressOf(own).pathname, force)) return false;
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       GatewayChallenge.send(res, 403, 'application/json; charset=utf-8', JSON.stringify({ error: 'browser_check_required' }));
       return true;
@@ -47,8 +48,8 @@ export class GatewayChallenge {
   }
 
   /** Whether a WebSocket upgrade may pass: the same rule, but an upgrade cannot show a page. */
-  allowsUpgrade(req: http.IncomingMessage, protection: EdgeProtection, tenantId: string | null, force = false): boolean {
-    return this.lets(req, protection, tenantId, new URL(req.url || '/', 'http://gateway.local').pathname, force);
+  allowsUpgrade(req: http.IncomingMessage, protection: EdgeProtection, tenantId: string | null, force = false, own = req.url || '/'): boolean {
+    return this.lets(req, protection, tenantId, GatewayChallenge.addressOf(own).pathname, force);
   }
 
   /** `force`: check this visitor even though the site is not under attack (a country always checked). */
@@ -119,6 +120,11 @@ export class GatewayChallenge {
   private key(): Buffer {
     const secret = InternalServiceAuth.secret();
     return secret ? crypto.createHash('sha256').update(`edge-challenge|${secret}`).digest() : this.fallbackKey;
+  }
+
+  /** The request target as an address on this host. Read as a path always: `//` alone, or `//other.host`, is not another address. */
+  private static addressOf(target: string): URL {
+    return new URL(`http://gateway.local${target.startsWith('/') ? target : '/'}`);
   }
 
   static solves(token: string, answer: string): boolean {

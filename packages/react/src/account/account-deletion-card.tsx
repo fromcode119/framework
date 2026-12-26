@@ -1,6 +1,6 @@
 import { state, bound } from '@fromcode119/react-class-components';
 import { ChangeEvent, FormEvent, ReactNode } from 'react';
-import { RouteConstants, SdkClient } from '@fromcode119/core/client';
+import { RouteConstants, SdkClient, SitePathUtils } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountClass } from '@react/account/account-class';
@@ -73,7 +73,7 @@ export class AccountDeletionCard extends PluginComponent {
 
   @bound private leave(): void {
     new SdkClient(this.api).getSystemAuthSession().clearSession();
-    window.location.assign('/');
+    window.location.assign(SitePathUtils.href('/'));
   }
 
   private choice(everywhere: boolean, title: string, text: string): ReactNode {

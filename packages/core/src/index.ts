@@ -101,6 +101,7 @@ export { SignupPageMediaList } from '@core/constants/signup-page-media-list';
 export { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
 export { ClientRuntimeConstants } from '@core/constants/client-runtime.constants';
 export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
+export { SitePathConstants } from '@core/constants/site-path.constants';
 export { CookieConstants } from '@core/constants/cookie.constants';
 export { AdminScopeHeaderConstants } from '@core/constants/admin-scope-header.constants';
 export { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
@@ -112,6 +113,7 @@ export { PlatformHandoffReturnUtils } from '@core/utils/platform-handoff-return-
 export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-utils';
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+export { SitePathUtils } from '@core/utils/site-path-utils';
 export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { RuntimeConstants } from '@core/constants/runtime.constants';
 export { RuntimeRegistryAccess } from '@core/runtime-registry-access';
@@ -229,6 +231,7 @@ export { TenantKindPresets } from '@core/tenant/provisioning/tenant-kind-presets
 export { AppearanceWorkspaceDeclarationReader } from '@core/appearance/appearance-workspace-declaration-reader';
 export { GatewayTarget } from '@core/tenant/gateway-target';
 export { TenantRoute } from '@core/tenant/tenant-route';
+export { SitePublicAddress } from '@core/tenant/site-public-address';
 export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addresses';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
@@ -293,6 +296,7 @@ export { DatabaseRoleBootstrapService } from '@core/database/database-role-boots
 export { AppRoleGrantService } from '@core/database/app-role-grant-service';
 export { PlatformOwnershipService } from '@core/tenant/platform-ownership-service';
 export { PlatformOwnershipError } from '@core/tenant/platform-ownership-error';
+export { CustomerConsole } from '@core/tenant/customer-console';
 export { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 export { TenantEnvironmentGate } from '@core/tenant/tenant-environment-gate';
 export { StandaloneSitePolicy } from '@core/tenant/standalone-site-policy';

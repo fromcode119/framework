@@ -1,3 +1,4 @@
+import { SitePathUtils } from '@fromcode119/core/client';
 import { Platform } from '@fromcode119/react-class-components';
 
 /**
@@ -40,7 +41,7 @@ export class PluginNavigation {
     }
     // No host router: a full page load is slower, but it MOVES. Silence is not an option here.
     if (!Platform.hasWindow) return;
-    if (replace) window.location.replace(target);
-    else window.location.assign(target);
+    if (replace) window.location.replace(SitePathUtils.href(target));
+    else window.location.assign(SitePathUtils.href(target));
   }
 }

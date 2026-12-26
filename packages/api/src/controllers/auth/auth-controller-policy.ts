@@ -2,7 +2,7 @@ import { InspectorAccess } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
-import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants, CustomerConsole, TenantResolverService } from '@fromcode119/core';
 import { randomUUID } from 'crypto';
 import { AuthControllerTenantSelection } from '@api/controllers/auth/auth-controller-tenant-selection';
 import { LoginTenantChoice } from '@api/controllers/auth/login-tenant-choice';
@@ -60,19 +60,24 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
   }
 
   /**
-   * On the team of a workspace this site sold, and holding no membership row on the site in any state.
-   * A row of any state keeps the site's own rules: one the site suspended stays shut out.
+   * On the team of a workspace sold by this site, or by another site whose customers use the same console, and
+   * holding no membership row on this site in any state. A row of any state keeps the site's own rules: one the
+   * site suspended stays shut out.
    */
   private async onlyOnTeamOfSoldWorkspace(siteId: string, userId: string): Promise<boolean> {
     const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: siteId }));
-    return !row && (await new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId)).length > 0;
+    if (row) return false;
+    const tenants = TenantResolverService.shared(this.db);
+    const site = await tenants.resolveById(siteId);
+    const sellers = site ? await CustomerConsole.sellersOf(tenants, site) : [siteId];
+    return (await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, userId)).length > 0;
   }
 
   protected static storefrontSiteId(req: Request): string {
     return (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE ? String((req as any).tenant?.id ?? '') : '';
   }
 
-  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '', preferredTenantId = '') {
+  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '', preferredTenantId = '', openedBy = '') {
     // A circle's account is the same account on each of its sites: its first sign-in on one makes it a customer there.
     if (AccountScope.isCircle(user.account_scope)) {
       await this.joinStorefrontSite(req, user.id);
@@ -126,16 +131,18 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     if (workspace && !availableTenants.some((tenant) => tenant.id === workspace.id)) {
       throw new WorkspaceAccessDeniedError(workspace.slug);
     }
-    // On a site's CUSTOMERS' console the session enters one of the workspaces that site sold this
+    // On a CUSTOMERS' console the session enters one of the workspaces its sites sold this
     // person — the one the sign-in came for, else the first. Anyone it sold nothing is refused.
     const customerConsole = workspace ? null : WorkspaceHostService.customerConsoleOf(req);
     let soldWorkspaceId: string | undefined;
     if (customerConsole) {
-      let sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      const sellers = await CustomerConsole.sellersOf(TenantResolverService.shared(this.db), customerConsole);
+      let sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, String(user.id));
       // One of the site's own people with no workspace yet gets the one its sign-up would have given.
-      if (!sold.length && await memberships.hasAccess(String(user.id), customerConsole.id)
-        && await this.openOwedWorkspace(req, customerConsole.id, String(user.id))) {
-        sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      for (const seller of sold.length ? [] : sellers) {
+        if (!(await memberships.hasAccess(String(user.id), seller)) || !(await this.openOwedWorkspace(req, seller, String(user.id)))) continue;
+        sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, String(user.id));
+        break;
       }
       if (!sold.length) throw new WorkspaceAccessDeniedError(customerConsole.slug);
       soldWorkspaceId = sold.includes(preferredTenantId) ? preferredTenantId : sold[0];
@@ -180,6 +187,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
       tenantId: selectedTenantId,
       tokenId: jti,
       circleSessionId: circleSessionId || null,
+      openedBy: openedBy || null,
       expiresAt,
       userAgent: req.headers['user-agent'],
       ipAddress: NetworkAddressUtils.resolveClientIp(req)

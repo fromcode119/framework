@@ -46,6 +46,8 @@ export class SiteFormValues {
     readonly closedByPlan: boolean = false,
     /** Site only: the dates that do not count towards the promised day. */
     readonly signupDaysOff: string[] = [],
+    /** Site only: where it is shown under a path of another site (`example.com/de`), `''` for its own hosts. */
+    readonly publicAddress: string = '',
   ) {}
 
   static empty(): SiteFormValues {
@@ -58,7 +60,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan, site.signupWorkspace.daysOff);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan, site.signupWorkspace.daysOff, site.publicAddress);
   }
 
   get isWorkspace(): boolean {
@@ -95,6 +97,7 @@ export class SiteFormValues {
       patch.signupCloses ?? this.signupCloses,
       patch.closedByPlan ?? this.closedByPlan,
       patch.signupDaysOff ?? this.signupDaysOff,
+      patch.publicAddress ?? this.publicAddress,
     );
   }
 
@@ -133,6 +136,7 @@ export class SiteFormValues {
       adminEmail: this.adminEmail.trim() || undefined, theme: this.isWorkspace ? undefined : (this.theme || undefined), plugins: this.plugins,
       kind: this.kind, visibility: this.visibility, environment: this.environment, appearance: this.isWorkspace ? this.appearance : undefined, preset: this.isWorkspace && this.preset ? this.preset : undefined,
       consolePath: this.isWorkspace ? undefined : (this.consolePath.trim() || undefined),
+      publicAddress: this.isWorkspace ? undefined : (this.publicAddress.trim() || undefined),
     };
   }
 
@@ -164,6 +168,7 @@ export class SiteFormValues {
       ...(this.isWorkspace ? {} : {
         theme: this.theme,
         consolePath: this.consolePath.trim(),
+        publicAddress: this.publicAddress.trim(),
         // Both cleared turns it off; the server refuses one without the other.
         signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld, readyHours: this.signupReadyHours, closes: this.signupCloses, daysOff: this.signupDaysOff },
         holdingMessage: this.holdingMessage,

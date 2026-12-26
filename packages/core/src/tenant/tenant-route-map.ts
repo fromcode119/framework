@@ -5,6 +5,7 @@ import { EdgeControlEndpoint } from '@core/security/edge/identity/edge-control-e
 import { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantRoute } from '@core/tenant/tenant-route';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantRecord } from '@core/tenant/tenant-record';
 
 /**
@@ -17,6 +18,8 @@ import { TenantRecord } from '@core/tenant/tenant-record';
  */
 export class TenantRouteMap {
   private readonly byHost = new Map<string, TenantRoute>();
+  /** Sites shown under a path of another site's host: that host -> each address and the site's own host. */
+  private readonly shownUnder = new Map<string, Array<{ address: SitePublicAddress; siteHost: string }>>();
   /**
    * This deployment has never been set up, so the gateway must let SOMEBODY in to do it.
    *
@@ -44,7 +47,13 @@ export class TenantRouteMap {
   readonly shortPaths: Readonly<Record<string, string>>;
 
   constructor(routes: Iterable<TenantRoute>, setup = false, relays: readonly string[] = [], protection: EdgeProtection = EdgeProtection.NONE, stops: readonly EdgeStop[] = [], released: readonly EdgeStop[] = [], control: EdgeControlEndpoint | null = null, shortPaths: Readonly<Record<string, string>> = {}) {
-    for (const route of routes) this.byHost.set(route.host, route);
+    for (const route of routes) {
+      this.byHost.set(route.host, route);
+      const address = SitePublicAddress.read(route.publicAddress);
+      const here = address ? this.shownUnder.get(address.host) ?? [] : [];
+      // The site's first storefront host stands for it; its other hosts lead to the same address.
+      if (address && !here.some((entry) => entry.address.path === address.path)) this.shownUnder.set(address.host, [...here, { address, siteHost: route.host }]);
+    }
     this.setup = setup === true;
     this.relays = [...relays];
     this.protection = protection;
@@ -132,10 +141,16 @@ export class TenantRouteMap {
         const siteConsolePath = target === GatewayTarget.FRONTEND ? (tenant.consolePath || platformConsole) : '';
         // An api host may answer one extension at its root, where the operator bound one.
         const rootPlugin = target === GatewayTarget.API ? tenant.rootPluginFor(host) : '';
-        routes.push(new TenantRoute(host, target, tenant.id, siteConsolePath, '', rootPlugin));
+        routes.push(new TenantRoute(host, target, tenant.id, siteConsolePath, '', rootPlugin, false, target === GatewayTarget.FRONTEND && TenantRouteMap.mayShow(tenant, tenants) ? String(tenant.publicAddress) : ''));
       }
     }
     return new TenantRouteMap(routes, setup);
+  }
+
+  /** A site is shown under a host only while that host is a storefront of its own circle: whoever takes the domain over takes the path back. */
+  static mayShow(tenant: TenantRecord, tenants: readonly TenantRecord[]): boolean {
+    const host = tenant.publicAddress?.host;
+    return Boolean(host && tenant.circleId) && tenants.some((other) => other.id !== tenant.id && other.circleId === tenant.circleId && other.storefrontHosts().includes(host!));
   }
 
   /** One declared role, as the upstream the gateway proxies to. */
@@ -161,6 +176,19 @@ export class TenantRouteMap {
 
   resolve(host: string): TenantRoute | undefined {
     return this.byHost.get(String(host ?? '').trim().toLowerCase().replace(/:\d+$/, ''));
+  }
+
+  /** The site shown at this path of this host, or null when the path is the host's own. */
+  siteAt(host: string, url: string): { address: SitePublicAddress; siteHost: string } | null {
+    const name = String(host ?? '').trim().toLowerCase().replace(/:\d+$/, '');
+    const found = this.shownUnder.get(name)?.find((entry) => entry.address.inner(url) !== null);
+    // The console of the host itself always wins over a site shown under the same path.
+    return found && !found.address.covers(this.byHost.get(name)?.consolePath) ? found : null;
+  }
+
+  /** Whether any site is shown under a path of this host. */
+  hasSitesUnder(host: string): boolean {
+    return this.shownUnder.has(String(host ?? '').trim().toLowerCase().replace(/:\d+$/, ''));
   }
 
   get size(): number {

@@ -5,7 +5,10 @@ import { RequestContextUtils } from '@core/context/request-context';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
+import { TenantRecord } from '@core/tenant/tenant-record';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { CustomerConsole } from '@core/tenant/customer-console';
 import { SoldSiteConsole } from '@core/tenant/sold-site-console';
 import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
@@ -18,17 +21,13 @@ import { WorkspaceSale } from '@core/tenant/workspace-sale';
  * cannot resolve them, and the link 404s. That is one bug in every plugin that mails a link, not one
  * bug per plugin, so it is answered here rather than in any of them.
  *
- * WHERE THE SCHEME COMES FROM. A tenant record holds hosts, never a scheme, and inventing one breaks
- * a real deployment in one direction or the other: local development serves `http://*.framework.local`
- * and production serves `https://`. So the scheme is taken from the address this deployment already
+ * WHERE THE SCHEME COMES FROM. A tenant record holds hosts, never a scheme, and local development
+ * serves `http://` where production serves `https://`. So the scheme is taken from the address this deployment already
  * declares for that same app — if the operator configured `https://console.example.com`, this
- * installation speaks https, and its sites are reached the same way. Nothing is guessed.
+ * installation speaks https, and so do its sites.
  *
- * WHEN IT CANNOT ANSWER it returns the platform's configured URL, which is exactly what every caller
- * used before. No site bound (a boot, a timer, a background job), a single-site deployment, a tenant
- * that cannot be resolved, a tenant with no host, or no configured URL to take a scheme from — each
- * falls back rather than returning nothing, because a relative link in an email is worse than a link
- * to the platform.
+ * WHEN IT CANNOT ANSWER (no site bound, a single-site deployment, no host, no scheme) it returns the
+ * platform's configured URL: a relative link in an email is worse than a link to the platform.
  */
 export class SiteBaseUrl {
   private static readonly logger = new Logger({ namespace: 'site-base-url' });
@@ -39,7 +38,7 @@ export class SiteBaseUrl {
     SiteBaseUrl.database = db;
   }
 
-  /** Kept so tests can unwire between cases. */
+  /** For tests, between cases. */
   static reset(): void {
     SiteBaseUrl.database = null;
   }
@@ -47,9 +46,7 @@ export class SiteBaseUrl {
   /**
    * The base URL for `app` — `ApplicationUrlUtils.FRONTEND_APP` or `API_APP` — as the current site.
    *
-   * Always a clean base with no trailing slash, the same contract as
-   * {@link ApplicationUrlUtils.readAppBaseUrlFromEnvironment}, so `joinApiPath` appends to it exactly
-   * as it always did.
+   * A clean base with no trailing slash, like {@link ApplicationUrlUtils.readAppBaseUrlFromEnvironment}.
    */
   static async forCurrentSite(app: string): Promise<string> {
     const platform = ApplicationUrlUtils.readAppBaseUrlFromEnvironment(app);
@@ -60,16 +57,13 @@ export class SiteBaseUrl {
   /**
    * The base URL of the site `tenantId`, or '' when it cannot be answered.
    *
-   * Unlike {@link forCurrentSite} this does NOT fall back to the platform's URL. A caller that SHOWS
-   * the address — "this site is served at …" — must not print the platform's host as the site's, so
-   * it gets nothing and says nothing.
-   */
+   * Unlike {@link forCurrentSite} there is NO fallback: a caller that SHOWS the address must not print
+   * the platform's host as the site's. */
   static async forSite(tenantId: string, app: string): Promise<string> {
     const id = String(tenantId ?? '').trim();
     if (!TenantMode.isEnabled() || !id || !SiteBaseUrl.database) return '';
 
-    // No configured URL means no declared scheme, and a scheme is the one thing a tenant record
-    // cannot supply. Answering nothing keeps the caller's own fallback instead of inventing one.
+    // A scheme is the one thing a tenant record cannot supply: with none declared there is no answer.
     const scheme = SiteBaseUrl.declaredScheme(app);
     if (!scheme) return '';
 
@@ -77,8 +71,9 @@ export class SiteBaseUrl {
       const resolver = TenantResolverService.shared(SiteBaseUrl.database);
       const tenant = await resolver.resolveById(id);
       const shared = app === ApplicationUrlUtils.ADMIN_APP ? await SoldSiteConsole.hostOf(SiteBaseUrl.database, resolver, tenant) : '';
-      const host = shared || SiteBaseUrl.hostFor(tenant, app);
-      return host ? `${scheme}://${host}${SiteBaseUrl.declaredPort(app, host)}` : '';
+      const shown = SiteBaseUrl.shownAt(tenant, app);
+      const host = shared || shown?.host || SiteBaseUrl.hostFor(tenant, app);
+      return host ? `${scheme}://${host}${SiteBaseUrl.declaredPort(app, host)}${shown?.path ?? ''}` : '';
     } catch (error: unknown) {
       SiteBaseUrl.logger.warn(`Could not resolve the base URL for site "${id}". ${error instanceof Error ? error.message : String(error)}`);
       return '';
@@ -132,8 +127,10 @@ export class SiteBaseUrl {
   static async shortUrlForCurrentSite(path: string): Promise<string> {
     const sold = await SiteBaseUrl.soldWorkspaceShortUrl(path);
     if (sold !== null) return sold;
-    const origin = SiteBaseUrl.originOf(await SiteBaseUrl.apiUrlForCurrentSite('/'));
-    return origin ? ApplicationUrlUtils.joinApiPath(origin, path) : '';
+    const root = await SiteBaseUrl.apiUrlForCurrentSite('/');
+    const origin = SiteBaseUrl.originOf(root);
+    // A site shown under a path of another site has its short addresses under that path too.
+    return origin ? ApplicationUrlUtils.joinApiPath(`${origin}${new URL(root).pathname}`, path) : '';
   }
 
   /**
@@ -197,7 +194,7 @@ export class SiteBaseUrl {
       const resolver = TenantResolverService.shared(SiteBaseUrl.database);
       const owner = await resolver.resolveByHost(url.host) ?? await resolver.resolveByHost(url.hostname);
       if (owner && (owner.id === id || owner.isWorkspace)) return url.origin;
-      return owner?.roleFor(url.hostname) === TenantHostRole.CUSTOMER_CONSOLE && await WorkspaceSale.soldBy(SiteBaseUrl.database, id, owner.id) ? url.origin : '';
+      return owner?.roleFor(url.hostname) === TenantHostRole.CUSTOMER_CONSOLE && await WorkspaceSale.soldBy(SiteBaseUrl.database, id, await CustomerConsole.sellersOf(resolver, owner)) ? url.origin : '';
     } catch (error: unknown) {
       SiteBaseUrl.logger.warn(`Could not check the console origin for site "${id}". ${error instanceof Error ? error.message : String(error)}`);
       return '';
@@ -229,16 +226,19 @@ export class SiteBaseUrl {
     }
   }
 
+  /** The address of a site shown under a path of another site: its pages and its api are reached there. */
+  private static shownAt(tenant: TenantRecord | null, app: string): SitePublicAddress | null {
+    return app === ApplicationUrlUtils.ADMIN_APP || (app === ApplicationUrlUtils.API_APP && tenant?.apiHosts?.().length) ? null : tenant?.publicAddress ?? null;
+  }
+
   /**
    * The host to address this site by, for this app.
    *
    * Each app is reached on a host DECLARED to serve it. The api on a host whose role is `api`,
    * because that is the host the gateway sends to the api — a link to the site's own domain would
    * arrive at the FRONTEND. The storefront on a host whose role is `storefront`: a site may declare
-   * its primary host as its console, and a shop link built from the primary host then opened the
-   * console. The console on a host whose role is `admin`, for the same reason. With no host declared
-   * for the app the primary host is the answer, as it always was —
-   * single-host deployments serve everything under it, and a workspace has no storefront at all.
+   * its primary host as its console. The console on a host whose role is `admin`, for the same reason.
+   * With no host declared for the app the primary host is the answer.
    */
   private static hostFor(
     tenant: { primaryHost?: string; apiHosts?: () => string[]; adminHosts?: () => string[]; storefrontHosts?: () => string[] } | null,

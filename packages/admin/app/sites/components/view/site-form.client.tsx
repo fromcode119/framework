@@ -6,6 +6,7 @@ import { RuntimeLocationUtils, ThemeMode } from '@fromcode119/core/client';
 import { PureReactor, bound, prop, state } from '@fromcode119/react-class-components';
 import { SiteHostsFields } from '@/app/sites/components/view/site-hosts-fields.client';
 import { SiteHostRoles } from '@/app/sites/components/view/site-host-roles.client';
+import { SitePublicAddressField } from '@/app/sites/components/view/site-public-address-field.client';
 import { SiteConsolePathField } from '@/app/sites/components/view/site-console-path-field.client';
 import { SiteHoldingMessageField } from '@/app/sites/components/view/site-holding-message-field.client';
 import { Input } from '@/components/ui/view/input.client';
@@ -235,6 +236,7 @@ export class SiteForm extends PureReactor {
         </div>
         <SiteHostRoles values={values} inventory={inventory ?? this.installed ?? undefined} onChange={this.emit} />
         {values.isWorkspace ? null : <SiteConsolePathField values={values} onChange={this.emit} />}
+        {this.isNew || values.isWorkspace ? null : <SitePublicAddressField values={values} onChange={this.emit} />}
         {!this.isNew && !values.isWorkspace && values.visibility === 'private' ? <SiteHoldingMessageField theme={this.theme} values={values} onChange={this.emit} /> : null}
         {this.isNew ? null : (
           /* The id is the row-level-security discriminator stamped into every row this site owns, so it

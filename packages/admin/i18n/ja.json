@@ -4295,6 +4295,8 @@
     "consolePath": "コンソールのパス",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "任意。このサイト自身のドメインのこのパスでも、サイトのコンソールを開けるようにします — {{example}}。小文字の英字、数字、ダッシュが使えます。/settings など、コンソール自体が使うパスは選ばないでください。プラットフォームのコンソールも引き続き使えます。不要な場合は空欄のままにしてください。",
+    "publicAddress": "公開アドレス",
+    "publicAddressHint": "任意。このサイトを別のサイトのドメインのパス（例: example.com/de）で表示し、{{host}} の訪問者をそこへ転送します。空欄の場合は自身のドメインで表示します。",
     "noThemeTheSiteRenders": "テーマなし — テーマを有効化するまでサイトは装飾なしで表示されます",
     "noPluginsAreInstalledOn": "プラットフォームにプラグインがインストールされていません。",
     "nowAnswers503": "{{host}} は現在 503 を返します。",

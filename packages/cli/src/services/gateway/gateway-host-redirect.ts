@@ -1,10 +1,13 @@
 import http from 'http';
-import { TenantRouteMap } from '@fromcode119/core';
+import { RequestSurfaceUtils, TenantRouteMap } from '@fromcode119/core';
 
 /**
  * A host the operator set to "Redirect to primary host": answered at the edge, so pages, files and the
  * sitemap all move alike. 308 keeps the method and body, so a form or a callback sent to the old name
  * arrives as it was sent.
+ *
+ * A site shown under a path of another site (`example.com/de`) has its pages there only: its own host sends
+ * them on. Its api stays reachable on the host, for what was registered with that address.
  */
 export class GatewayHostRedirect {
   /** Answers the redirect when the request's host is set to it; false when the host serves requests itself. */
@@ -18,7 +21,9 @@ export class GatewayHostRedirect {
 
   /** The address to send this request to, or null when its host serves requests itself. */
   static locationFor(map: TenantRouteMap | null, host: string, req: http.IncomingMessage): string | null {
-    const to = map?.resolve(host)?.redirectHost;
+    const route = map?.resolve(host);
+    const shown = route?.publicAddress && !RequestSurfaceUtils.isApiPathOnAppHost(String(req.url || '/')) ? route.publicAddress : '';
+    const to = route?.redirectHost || shown;
     if (!to) return null;
     const forwarded = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase();
     const secure = forwarded ? forwarded === 'https' : (req.socket as { encrypted?: boolean }).encrypted === true;

@@ -1,9 +1,12 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { TenantThemeAccess } from '@core/theme/tenant-theme-access';
+import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 
 /**
@@ -46,6 +49,48 @@ export class TenantRegistryService {
       const owner = taken.get(host);
       if (owner) throw new Error(`Host "${host}" already routes to tenant "${owner}".`);
     }
+    const current = exceptId ? await this.get(exceptId) : null;
+    const circleId = current?.circleId ?? '';
+    TenantRegistryService.assertPublicAddress(identity, others, circleId);
+    TenantRegistryService.assertStillShown(identity, others, current);
+    const covered = others.find((tenant) => tenant.publicAddress?.covers(identity.consolePath) && identity.hosts.includes(tenant.publicAddress.host));
+    if (covered) throw new Error(`Console path "${identity.consolePath}" is where the site "${covered.slug}" is shown; choose another path.`);
+  }
+
+  /**
+   * A public address is a free path on a host ANOTHER site is shown on: anywhere else it would never be
+   * reached. The two share one origin in the browser, where neither can be kept from reading the other, so
+   * only sites of one circle may.
+   */
+  private static assertPublicAddress(identity: TenantIdentity, others: readonly TenantRecord[], circleId: string): void {
+    const address = SitePublicAddress.read(identity.publicAddress);
+    if (!address) return;
+    const parent = others.find((tenant) => tenant.storefrontHosts().includes(address.host));
+    if (!parent || parent.publicAddress) throw new Error(`Public address "${address}" needs another site that is shown on ${address.host}.`);
+    if (!circleId || parent.circleId !== circleId) throw new Error(`Public address "${address}" is on the domain of "${parent.slug}": put both sites in one circle first.`);
+    if (address.covers(parent.consolePath) || address.covers(TenantRegistryService.platformConsoleOn(address.host))) throw new Error(`Public address "${address}" is where a console opens on ${address.host}; choose another path.`);
+    const taken = others.find((tenant) => tenant.publicAddress?.toString() === address.toString());
+    if (taken) throw new Error(`Public address "${address}" already belongs to "${taken.slug}".`);
+  }
+
+  /** A host other sites are shown under stays a storefront of their circle: it is neither dropped nor taken over by a stranger. */
+  private static assertStillShown(identity: TenantIdentity, others: readonly TenantRecord[], current: TenantRecord | null): void {
+    const mine = new Set([...(current?.storefrontHosts() ?? []), ...identity.hosts]);
+    for (const site of others) {
+      const host = site.publicAddress?.host ?? '';
+      if (!mine.has(host)) continue;
+      const role = TenantHostRole.find(identity.hostRoles[host]);
+      const storefront = identity.hosts.includes(host) && (!role || role === TenantHostRole.STOREFRONT);
+      if (!storefront || !current?.circleId || current.circleId !== site.circleId) throw new Error(`"${site.slug}" is shown at ${site.publicAddress}: clear its public address first.`);
+    }
+  }
+
+  /** The path the platform's own console opens at on this host, '' when it is on another host. */
+  private static platformConsoleOn(host: string): string {
+    try {
+      const url = new URL(ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.ADMIN_APP));
+      return url.hostname.toLowerCase() === host ? url.pathname.replace(/\/+$/, '') : '';
+    } catch { return ''; }
   }
 
   async create(identity: TenantIdentity): Promise<TenantRecord> {
@@ -64,6 +109,7 @@ export class TenantRegistryService {
       environment: String(identity.environment.value),
       appearance: identity.appearance,
       console_path: identity.consolePath || null,
+      public_address: identity.publicAddress || null,
       created_at: new Date(),
       updated_at: new Date(),
     });
@@ -77,7 +123,7 @@ export class TenantRegistryService {
    * The identity a tenant would have after this patch, validated, without writing anything: what
    * `update` writes, and what a caller checks a rule against before any of its own writes.
    */
-  static identityAfter(current: TenantRecord, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): TenantIdentity {
+  static identityAfter(current: TenantRecord, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown; publicAddress?: unknown }): TenantIdentity {
     return TenantIdentity.from({
       id: current.id,
       slug: patch.slug ?? current.slug,
@@ -97,11 +143,13 @@ export class TenantRegistryService {
       hostPlugins: patch.hostPlugins ?? current.hostPlugins,
       // Unstated means UNCHANGED; an explicit '' clears it.
       consolePath: patch.consolePath ?? current.consolePath,
+      // Unstated means UNCHANGED; an explicit '' puts the site back on its own host.
+      publicAddress: patch.publicAddress ?? current.publicAddress?.toString(),
     });
   }
 
   /** The kind never changes after creation (it decides routing and login); the appearance of a workspace may. */
-  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
+  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown; publicAddress?: unknown }): Promise<TenantRecord> {
     const current = await this.get(id);
     if (!current) throw new Error(`Tenant "${id}" does not exist.`);
     const identity = TenantRegistryService.identityAfter(current, patch);
@@ -126,6 +174,7 @@ export class TenantRegistryService {
       environment: String(identity.environment.value),
       appearance: identity.appearance,
       console_path: identity.consolePath || null,
+      public_address: identity.publicAddress || null,
       updated_at: new Date(),
     });
     this.invalidate(current.id);
@@ -144,6 +193,9 @@ export class TenantRegistryService {
   async remove(id: string): Promise<void> {
     const tenantId = CoercionUtils.toString(id);
     if (!tenantId) return;
+    const hosts = (await this.get(tenantId))?.storefrontHosts() ?? [];
+    const shown = (await this.list()).find((site) => site.id !== tenantId && site.publicAddress && hosts.includes(site.publicAddress.host));
+    if (shown) throw new Error(`"${shown.slug}" is shown at ${shown.publicAddress}: clear its public address first.`);
     await this.db.delete(SystemConstants.TABLE.TENANT_PLUGINS, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_THEMES, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { tenant_id: tenantId });

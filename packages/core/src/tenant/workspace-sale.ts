@@ -36,8 +36,9 @@ export class WorkspaceSale {
   }
 
   /** Whether `siteId` is the site that sold this workspace. */
-  static async soldBy(db: any, workspaceId: string, siteId: string): Promise<boolean> {
-    return Boolean(siteId) && (await WorkspaceSale.read(db, workspaceId))?.sellerSiteId === siteId;
+  static async soldBy(db: any, workspaceId: string, siteIds: string | readonly string[]): Promise<boolean> {
+    const seller = [siteIds].flat().some(Boolean) ? (await WorkspaceSale.read(db, workspaceId))?.sellerSiteId : '';
+    return Boolean(seller) && [siteIds].flat().includes(seller!);
   }
 
   /** Whether this account bought a site that is still being built, and so may not look at it yet. */

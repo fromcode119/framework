@@ -5,7 +5,7 @@ import {
   AuditOutcome, BackupCatalogService, BackupService, CoercionUtils, PluginManager, PluginState, PluginTenantStateService, SystemConstants,
   TenantAdoptionService, TenantArchiveLayout, TenantColumnPreparer, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEnvironment, TenantEraser, TenantIdentity,
   TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantMembershipService, TenantMode, TenantRecord,
-  TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
+  CustomerConsole, TenantRegistryService, TenantResolverService, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess, TenantThemeStateService, ThemeManager,
   PluginTenantAccess, RequestContextUtils, AppearanceManager, Logger, TenantKind, TenantKindPreset, TenantKindPresets, StringUtils, StorefrontPagesCollection,
   AccountDirectory,
 } from '@fromcode119/core';
@@ -291,7 +291,7 @@ export class TenantAdminService extends TenantIdAdmin {
 
   private async assertStillOpenable(current: TenantRecord, row: Record<string, unknown>, signup: TenantSignupWorkspace | null | undefined): Promise<void> {
     const after = TenantRegistryService.identityAfter(current, row);
-    if (!current.isWorkspace) (signup ?? await TenantSignupWorkspace.read(this.db, current.id)).assertOpenableOn(after);
+    if (!current.isWorkspace) (signup ?? await TenantSignupWorkspace.read(this.db, current.id)).assertOpenableOn(after, current.customerConsoleHosts().length ? '' : await CustomerConsole.hostOf(this.registry, current));
     if (current.isWorkspace && !after.hosts.length && !(await TenantSummary.sellerConsoleOf(this.db, this.registry, current.id))) {
       throw new Error('This workspace would have no address and no console to be opened in: only one sold by a site with a console for its customers may go without one.');
     }

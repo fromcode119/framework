@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import jwt from 'jsonwebtoken';
-import { CookieConstants, SystemConstants, TenantMode, WorkspacePlanGrants } from '@fromcode119/core';
+import { CookieConstants, SystemConstants, TenantMode, WorkspacePlanGrants, TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { AuthControllerPolicy } from '@api/controllers/auth/auth-controller-policy';
 
 /**
@@ -132,7 +132,7 @@ describe('a customer signing in on a storefront', () => {
     const sold = vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockResolvedValue(['ws-anna']);
 
     expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBe(vera);
-    expect(sold).toHaveBeenCalledWith('shop', '9');
+    expect(sold).toHaveBeenCalledWith(['shop'], '9');
     sold.mockResolvedValue([]);
     expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
     expect(await probe(db).teamAccount({ ...storefrontRequest('shop'), tenantSurface: 'admin' }, 'vera@example.com')).toBeNull();
@@ -147,6 +147,19 @@ describe('a customer signing in on a storefront', () => {
     expect((jwt.verify(token, SECRET) as any).tenantId).toBeUndefined();
     db.findOne = async (table: string, where: any) => (table === SystemConstants.TABLE.USERS ? { id: 9 } : (where.tenant_id === 'shop' ? { state: 'suspended' } : null));
     expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
+    vi.restoreAllMocks();
+  });
+
+  it('knows the customers of the other sites of its circle', async () => {
+    const [shop, german] = ['shop', 'german'].map((id) => TenantRecord.from({
+      id, slug: id, primary_host: `${id}.example`, state: 'active', kind: 'site', circle_id: 'c1',
+      ...(id === 'shop' ? { host_aliases: '["app.example"]', host_roles: '{"app.example":"customer-console"}' } : {}),
+    }));
+    vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: async () => shop, list: async () => [shop, german] } as never);
+    vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockImplementation(async (sellers) => ([sellers].flat().includes('german') ? ['ws-anna'] : []));
+    const db = new DatabaseStub([]);
+    db.findOne = async (table: string) => (table === SystemConstants.TABLE.USERS ? { id: 9 } : null);
+    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toEqual({ id: 9 });
     vi.restoreAllMocks();
   });
 });

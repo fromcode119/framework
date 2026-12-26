@@ -47,7 +47,7 @@ export class ResolvedContentMetadata {
     });
     if (!head) return base;
     const bare = head.canonical || undefined;
-    const canonical = bare ? await LocaleAlternateLinks.canonical(bare, locale) : undefined;
+    const canonical = bare ? await LocaleAlternateLinks.canonical(bare, locale, head.siteUrl) : undefined;
     const images = head.ogImage ? [head.ogImage] : undefined;
     const ogTitle = head.ogTitle || head.title || undefined;
     const ogDescription = head.ogDescription || head.description || undefined;
@@ -55,7 +55,7 @@ export class ResolvedContentMetadata {
       ...base,
       title: head.title ? { absolute: head.title } : base.title,
       description: head.description || base.description,
-      alternates: bare ? { canonical, languages: await LocaleAlternateLinks.build(url, bare) } : base.alternates,
+      alternates: bare ? { canonical, languages: LocaleAlternateLinks.merged(head.alternates, await LocaleAlternateLinks.build(url, bare, head.siteUrl)) } : base.alternates,
       robots: ResolvedContentMetadata.parseRobots(head.robots),
       ...HeadSiteTags.fields(head, base.other),
       openGraph: {

@@ -49,6 +49,8 @@ export class SiteRecord {
     readonly holdingReadyAt: string = '',
     /** Closed because its buyer's plan ended. */
     readonly closedByPlan: boolean = false,
+    /** Where the site is shown under a path of another site (`example.com/de`); `''` for its own hosts. */
+    readonly publicAddress: string = '',
   ) {}
 
   /** A workspace opened only in its seller's console for customers, with no address of its own. */
@@ -133,6 +135,7 @@ export class SiteRecord {
       Array.isArray(input.holdingStages) ? input.holdingStages.map((entry: any) => ({ value: CoercionUtils.toString(entry?.value), label: CoercionUtils.toString(entry?.label) })) : [],
       CoercionUtils.toString(input.holdingReadyAt),
       input.closedByPlan === true,
+      CoercionUtils.toString(input.publicAddress),
     );
   }
 

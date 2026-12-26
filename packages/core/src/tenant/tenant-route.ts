@@ -12,11 +12,12 @@ export class TenantRoute {
    * @param shortPathsOnly this host answers only the short addresses extensions claim (`/r/<code>`) and
    *   nothing else. The own host of a workspace opened on its seller's customers' console: its console
    *   lives there, but links it already sent out on this host must keep working.
+   * @param publicAddress where the site on this host is shown instead (`example.com/de`), `''` for here.
    */
-  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '', readonly redirectHost = '', readonly rootPlugin = '', readonly shortPathsOnly = false) {}
+  constructor(readonly host: string, readonly target: GatewayTarget, readonly tenantId: string | null, readonly consolePath = '', readonly redirectHost = '', readonly rootPlugin = '', readonly shortPathsOnly = false, readonly publicAddress = '') {}
 
   toJSON(): Record<string, unknown> {
-    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath, redirectHost: this.redirectHost, rootPlugin: this.rootPlugin, shortPathsOnly: this.shortPathsOnly };
+    return { host: this.host, target: this.target.value, tenantId: this.tenantId, consolePath: this.consolePath, redirectHost: this.redirectHost, rootPlugin: this.rootPlugin, shortPathsOnly: this.shortPathsOnly, publicAddress: this.publicAddress };
   }
 
   static from(raw: unknown): TenantRoute | null {
@@ -27,7 +28,7 @@ export class TenantRoute {
     const consolePath = target === GatewayTarget.FRONTEND ? String(input.consolePath ?? '').trim() : '';
     const redirectHost = String(input.redirectHost ?? '').trim().toLowerCase();
     const rootPlugin = target === GatewayTarget.API && TenantHostPlugins.isSlug(input.rootPlugin) ? String(input.rootPlugin).trim() : '';
-    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath, redirectHost === host ? '' : redirectHost, rootPlugin, target === GatewayTarget.API && input.shortPathsOnly === true);
+    return new TenantRoute(host, target, input.tenantId ? String(input.tenantId) : null, consolePath, redirectHost === host ? '' : redirectHost, rootPlugin, target === GatewayTarget.API && input.shortPathsOnly === true, target === GatewayTarget.FRONTEND ? String(input.publicAddress ?? '').trim().toLowerCase() : '');
   }
 
   /**

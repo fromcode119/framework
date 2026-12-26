@@ -7,14 +7,14 @@ import { SystemConstants, TenantRecord, TenantResolverService, WorkspacePlanGran
  * the account it names; null takes the plan back; a malformed limit never lands in a workspace.
  */
 
-function fakeDb(memberships: Array<{ tenant_id: string; user_id: string }>) {
+function fakeDb(memberships: Array<{ tenant_id: string; user_id: string; state?: string }>) {
   const meta = new Map<string, string>();
   let scope = '';
   const db: any = {
     withPlatformAdmin: (fn: () => unknown) => fn(),
     withTenant: async (id: string, fn: () => Promise<unknown>) => { const prev = scope; scope = id; try { return await fn(); } finally { scope = prev; } },
     find: async (table: string, query: any) => {
-      if (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS) return memberships.filter((row) => row.user_id === query.where.user_id).map((row) => ({ ...row, roles: '["admin"]', state: 'active' }));
+      if (table === SystemConstants.TABLE.TENANT_MEMBERSHIPS) return memberships.filter((row) => row.user_id === query.where.user_id).map((row) => ({ state: 'active', ...row, roles: '["admin"]' }));
       if (table === SystemConstants.TABLE.TENANTS) return [...new Set([...meta.keys()].map((k) => k.split('/')[0]))].map((id) => ({ id }));
       return [];
     },
@@ -66,6 +66,16 @@ describe('WorkspacePlanGrants', () => {
     await new WorkspaceSale('seller', '9').write(db, 'theirs');
     expect(await new WorkspacePlanGrants(db).grant('seller', '7', PRO)).toBe(0);
     expect(await WorkspaceSale.readPlan(db, 'theirs')).toBeNull();
+  });
+
+  it('opens nothing a site sold to someone that site has shut out, and still sets the plan on it', async () => {
+    const { db } = fakeDb([{ tenant_id: 'mine', user_id: '7' }, { tenant_id: 'second', user_id: '7' }, { tenant_id: 'seller', user_id: '7', state: 'inactive' }]);
+    await new WorkspaceSale('seller', '7').write(db, 'mine');
+    await new WorkspaceSale('sister', '7').write(db, 'second');
+    const grants = new WorkspacePlanGrants(db);
+    expect(await grants.memberOfSoldBy('seller', '7')).toEqual([]);
+    expect(await grants.memberOfSoldBy(['seller', 'sister'], '7')).toEqual(['second']);
+    expect(await grants.grant('seller', '7', PRO)).toBe(1);
   });
 
   it('takes the plan back with null', async () => {

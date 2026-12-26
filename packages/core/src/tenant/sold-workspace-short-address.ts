@@ -1,4 +1,5 @@
 import { createHash } from 'crypto';
+import { CustomerConsole } from '@core/tenant/customer-console';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
@@ -35,12 +36,12 @@ export class SoldWorkspaceShortAddress {
    * The site that sold this workspace, when that site opens its customers on one console of its own —
    * the case where the workspace has no address of its own. Null for every other tenant.
    */
-  static async sellerOf(db: unknown, tenants: { resolveById(id: string): Promise<TenantRecord | null> }, workspace: TenantRecord | null): Promise<TenantRecord | null> {
+  static async sellerOf(db: unknown, tenants: { resolveById(id: string): Promise<TenantRecord | null>; list(): Promise<TenantRecord[]> }, workspace: TenantRecord | null): Promise<TenantRecord | null> {
     if (!workspace?.isWorkspace) return null;
     const sale = await WorkspaceSale.read(db, workspace.id);
     if (!sale) return null;
     const seller = await tenants.resolveById(sale.sellerSiteId);
-    return seller && !seller.isWorkspace && seller.customerConsoleHosts().length ? seller : null;
+    return seller && !seller.isWorkspace && (await CustomerConsole.hostOf(tenants, seller)) ? seller : null;
   }
 
   /**

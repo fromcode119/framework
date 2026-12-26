@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
-import { ApiPathUtils, LocalPathUtils, RuntimeBridge, SystemApiPaths } from '@fromcode119/core/client';
+import { ApiPathUtils, LocalPathUtils, RuntimeBridge, SystemApiPaths, SitePathUtils } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthSocialProvider } from '@react/auth/auth-social-provider';
 import { IAuthSocialSignInState } from '@react/auth/interfaces/auth-social-sign-in-state.interface';
@@ -46,7 +46,7 @@ export class AuthSocialSignIn extends AuthFormBase<IAuthSocialSignInProps, IAuth
     const params = new URLSearchParams(window.location.search);
     params.delete('ssoError');
     const search = params.toString();
-    return `${window.location.pathname}${search ? `?${search}` : ''}`;
+    return `${SitePathUtils.pathname()}${search ? `?${search}` : ''}`;
   }
 
   /** English defaults for each refusal code the server sends; a locale pack translates `auth.social.errors.<code>`. */

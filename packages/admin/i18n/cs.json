@@ -4295,6 +4295,8 @@
     "consolePath": "Cesta ke konzoli",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Volitelné. Konzole tohoto webu se otevře i na vlastní doméně webu pod touto cestou — {{example}}. Malá písmena, číslice a pomlčky; nevolte cestu, kterou používá samotná konzole, například /settings. Konzole platformy bude fungovat i nadále. Pokud ji nechcete, ponechte prázdné.",
+    "publicAddress": "Veřejná adresa",
+    "publicAddressHint": "Volitelné. Zobrazí tento web pod cestou na doméně jiného webu, například example.com/de, a návštěvníci {{host}} tam budou přesměrováni. Prázdné: web zůstane na vlastní doméně.",
     "noThemeTheSiteRenders": "Bez šablony — web se zobrazuje bez vzhledu, dokud nějakou neaktivujete",
     "noPluginsAreInstalledOn": "Na platformě nejsou nainstalovány žádné pluginy.",
     "nowAnswers503": "{{host}} nyní odpovídá kódem 503.",

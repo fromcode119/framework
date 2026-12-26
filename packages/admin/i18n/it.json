@@ -4295,6 +4295,8 @@
     "consolePath": "Percorso della console",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Facoltativo. Apre la console di questo sito anche sul dominio del sito stesso, a questo percorso — {{example}}. Lettere minuscole, cifre e trattini; non scegliere un percorso già usato dalla console, come /settings. Anche la console della piattaforma continua a funzionare. Lasciare vuoto per nessuno.",
+    "publicAddress": "Indirizzo pubblico",
+    "publicAddressHint": "Facoltativo. Mostra questo sito in un percorso del dominio di un altro sito, ad esempio example.com/de, e vi porta i visitatori di {{host}}. Vuoto: resta sul proprio dominio.",
     "noThemeTheSiteRenders": "Nessun tema — il sito viene mostrato senza stile finché non se ne attiva uno",
     "noPluginsAreInstalledOn": "Nessun plugin installato sulla piattaforma.",
     "nowAnswers503": "{{host}} ora risponde 503.",

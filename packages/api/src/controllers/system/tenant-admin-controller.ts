@@ -245,6 +245,7 @@ export class TenantAdminController extends BaseController {
       // The extension an api host answers at its root. Same reason: dropped here, the binding is lost on adopt and import.
       hostPlugins: tenant.hostPlugins,
       consolePath: tenant.consolePath,
+      publicAddress: String(tenant.publicAddress ?? ''),
       state: tenant.state,
       kind: tenant.kind,
       appearance: tenant.appearance,

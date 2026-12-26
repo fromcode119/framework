@@ -147,7 +147,7 @@ describe('workspaceConsole', () => {
   it('opens a workspace the person was invited into when they bought none', async () => {
     const run = answer('app.example.test', '', [], true, 'ws-invited');
     expect((await run.run()).url).toMatch(/workspace-console\/enter\?token=k$/);
-    expect(WorkspaceConsoleHandoff.prototype.issue).toHaveBeenCalledWith('9', 'ws-invited', 'site-1');
+    expect(WorkspaceConsoleHandoff.prototype.issue).toHaveBeenCalledWith('9', 'ws-invited', 'site-1', expect.any(Number), '');
   });
 
   it('goes straight into the console when the site link is followed', async () => {

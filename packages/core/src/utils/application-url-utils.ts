@@ -1,3 +1,4 @@
+import { SitePathUtils } from '@core/utils/site-path-utils';
 import { UrlUtils } from '@core/utils/url-utils';
 import { ApplicationUrlResolver } from '@core/application-url-resolver';
 import { EnvUtils } from '@core/utils/env-utils';
@@ -172,6 +173,9 @@ export class ApplicationUrlUtils {
       return '';
     }
 
+    // A site shown under a path of another site's address calls everything under that path.
+    const sitePath = SitePathUtils.current();
+    if (sitePath) return `${window.location.origin}${sitePath}`;
     const currentBaseUrl = ApplicationUrlUtils.normalizeBaseUrlCandidate(window.location?.origin || '');
     if (!currentBaseUrl || !targetApp) {
       return UrlUtils.trimTrailingSlash(currentBaseUrl);

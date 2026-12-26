@@ -1,4 +1,4 @@
-import { ISiteOpening, SiteOpening, CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
+import { ISiteOpening, SiteOpening, CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale, CustomerConsole } from '@fromcode119/core';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** One tenant as the Sites admin sees it: the registry row plus what is attached to it. */
@@ -44,7 +44,7 @@ export class TenantSummary {
   static async sellerConsoleOf(db: any, registry: TenantRegistryService, workspaceId: string): Promise<string> {
     const sale = await WorkspaceSale.read(db, workspaceId);
     const seller = sale ? await registry.get(sale.sellerSiteId) : null;
-    return seller?.customerConsoleHosts()[0] ?? '';
+    return CustomerConsole.hostOf(registry, seller);
   }
 
   /**
@@ -92,6 +92,8 @@ export class TenantSummary {
       hostPlugins: tenant.hostPlugins,
       // Where the site's storefront hosts also serve its console (`/admin`); '' for nowhere.
       consolePath: tenant.consolePath,
+      // Where the site is shown under a path of another site (`example.com/de`); '' for its own hosts.
+      publicAddress: String(tenant.publicAddress ?? ''),
       state: tenant.state, isActive: tenant.isActive, kind: tenant.kind.value,
       // Both the stored value and what it MEANS. The admin shows a badge and a banner from these, and
       // deriving "is this site hidden" from the string at three call sites is how they drift apart.

@@ -1,4 +1,5 @@
 import { EnvUtils } from '@core/utils/env-utils';
+import { SitePathUtils } from '@core/utils/site-path-utils';
 import { IRenderLocation } from '@core/utils/interfaces/render-location.interface';
 
 /**
@@ -30,7 +31,7 @@ export class RenderLocationUtils {
   }
 
   static pathname(): string {
-    if (!EnvUtils.isServer()) return window.location.pathname;
+    if (!EnvUtils.isServer()) return SitePathUtils.pathname();
     return RenderLocationUtils.current?.path || '';
   }
 

@@ -4295,6 +4295,8 @@
     "consolePath": "主控台路徑",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "選填。也會在網站本身的網域上，以此路徑開啟此網站的主控台 — {{example}}。僅限小寫字母、數字與連字號；請勿選用主控台本身已使用的路徑，例如 /settings。平台主控台仍可照常使用。留白表示不使用。",
+    "publicAddress": "公開網址",
+    "publicAddressHint": "選填。將此網站顯示在另一個網站網域的路徑下，例如 example.com/de，並將 {{host}} 的訪客轉往該處。留空則使用自己的網域。",
     "noThemeTheSiteRenders": "無佈景主題 — 在啟用佈景主題之前，網站將以無樣式方式呈現",
     "noPluginsAreInstalledOn": "平台上尚未安裝任何外掛。",
     "nowAnswers503": "{{host}} 現在回應 503。",
