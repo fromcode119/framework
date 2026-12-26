@@ -12,6 +12,9 @@
 //! drawn between two of its writes are out of use at once. They are drawn one at a time, each followed by a pause as
 //! long as it took, so visitors' own pages are not kept waiting; then the site rests four times as long as that took.
 //! A page the document cache had no room to keep is drawn again when its site is next looked at.
+//!
+//! The same answer says when a theme or a plugin was installed. A site whose next page needs a new program then has it made
+//! at once: a signed-in visitor's pages are never kept, so that visitor would wait for it.
 
 use crate::compression::Encoding;
 use crate::last_drawn::LastDrawn;
@@ -73,6 +76,8 @@ struct Site {
     restless: Option<Option<Instant>>,
     /// The content revision its pages were last found ready at (None: the api names none for it), and when.
     checked: Option<(Option<String>, Instant)>,
+    /// How many installs the api had counted when the site's program was last looked at.
+    installs: Option<u64>,
 }
 
 /// The api's answer to which sites changed.
@@ -86,12 +91,14 @@ impl Revisions {
         Revisions { url, headers }
     }
 
-    /// The content revision of each site by the name it is asked under; a name of no site has none.
-    async fn of(&self, names: &[&str]) -> Result<HashMap<String, String>, String> {
+    /// The content revision of each site by the name it is asked under, a name of no site having none; and how many times
+    /// a theme or a plugin was installed.
+    async fn of(&self, names: &[&str]) -> Result<(HashMap<String, String>, u64), String> {
         let (status, body) = warm::get(&self.address(names), &self.headers, REVISIONS_TIMEOUT).await?;
         let answer = warm::json_of(status, &body)?;
         let revisions = answer.get("revisions").and_then(Value::as_object).ok_or("the answer has no revisions")?;
-        Ok(revisions.iter().filter_map(|(name, revision)| Some((name.clone(), revision.as_str()?.to_string()))).collect())
+        let revisions = revisions.iter().filter_map(|(name, revision)| Some((name.clone(), revision.as_str()?.to_string()))).collect();
+        Ok((revisions, answer.get("installs").and_then(Value::as_u64).unwrap_or(0)))
     }
 
     /// A name is what a visitor's request said its host is: one that is no host is not asked about.
@@ -164,6 +171,18 @@ impl ReadyPages {
         checked.is_some_and(|(at, when)| at.as_ref() == revision && now.duration_since(*when) < FULL_CHECK)
     }
 
+    /// Whether something was installed since the site's program was last looked at; the first time there is nothing to
+    /// compare with. Its key is then asked again, whatever its content revision says.
+    fn installed_since(&self, name: &str, installs: u64) -> bool {
+        let mut sites = self.sites.lock().unwrap();
+        let Some(site) = sites.get_mut(name) else { return false };
+        let changed = site.installs.replace(installs).is_some_and(|before| before != installs);
+        if changed {
+            site.checked = None;
+        }
+        changed
+    }
+
     fn found_ready(&self, name: &str, revision: Option<&String>, now: Instant) {
         if let Some(site) = self.sites.lock().unwrap().get_mut(name) {
             site.checked = Some((revision.cloned(), now));
@@ -225,7 +244,13 @@ impl Native {
             return;
         }
         // The api not answering is no change; it is asked again on the next tick.
-        let Ok(revisions) = revisions.of(&due.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>()).await else { return };
+        let Ok((revisions, installs)) = revisions.of(&due.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>()).await else { return };
+        // What was installed first, for every site: a visitor who is signed in waits for the site's new program.
+        for (name, pages) in &due {
+            if self.ready.installed_since(name, installs) {
+                self.make_program(&pages[0].visit()).await;
+            }
+        }
         for (name, mut pages) in due {
             let revision = revisions.get(&name);
             if self.ready.stands(&name, revision, Instant::now()) {
@@ -350,6 +375,19 @@ mod tests {
         assert!(ready.stands("shop.x", Some(&one), now + Duration::from_secs(59)));
         assert!(!ready.stands("shop.x", Some(&two), now), "its content changed");
         assert!(!ready.stands("shop.x", Some(&one), now + FULL_CHECK), "a theme or a setting may have");
+    }
+
+    #[test]
+    fn a_site_is_looked_at_once_after_something_was_installed() {
+        let ready = ReadyPages::default();
+        asked(&ready, "/", false);
+        let (now, one) = (Instant::now(), "e.0.1".to_string());
+        ready.made_ready("shop.x", Some(("/".into(), "k1".into())), Duration::ZERO);
+        ready.found_ready("shop.x", Some(&one), now);
+        assert!(!ready.installed_since("shop.x", 3) && !ready.installed_since("shop.x", 3));
+        assert!(ready.stands("shop.x", Some(&one), now));
+        assert!(ready.installed_since("shop.x", 4) && !ready.installed_since("shop.x", 4));
+        assert!(!ready.stands("shop.x", Some(&one), now), "its key is asked again");
     }
 
     #[test]

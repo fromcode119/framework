@@ -25,6 +25,8 @@ export class PluginGuestIdleMemory {
   /** Starting up is work: the first quiet moment always releases. */
   private worked: number;
   private size = 0;
+  /** Checks since the last release; none yet, so the first one waits for nothing. */
+  private checks = Infinity;
 
   constructor(
     private readonly memory: Pick<PluginGuestFreeMemory, 'release'> = new PluginGuestFreeMemory(),
@@ -52,11 +54,13 @@ export class PluginGuestIdleMemory {
     const used = now - this.last;
     this.last = now;
     this.worked += used;
-    if (used >= this.limits.quietMs) return;
+    this.checks += 1;
+    if (used >= this.limits.quietMs || this.checks * PluginGuestIdleMemory.CHECK_MS < (this.limits.betweenMs ?? 0)) return;
     const grown = this.residentBytes() - this.size;
     if (this.worked < this.limits.workMs && grown < this.limits.grownBytes) return;
     this.memory.release();
     this.worked = 0;
+    this.checks = 0;
     // What is left is in use: only growth past it counts, so a plugin that keeps more is not asked again.
     this.size = this.residentBytes();
     // Releasing is not the plugin's work.

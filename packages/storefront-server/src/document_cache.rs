@@ -71,6 +71,12 @@ impl DocumentCache {
         Some(stored)
     }
 
+    /// The page of this key as it was last drawn, under whatever key: one the site has moved on from.
+    pub fn last(&self, key: &str, encoding: Encoding) -> Option<Stored> {
+        let inner = self.inner.lock().unwrap();
+        inner.pages.get(&page_of(key)).and_then(|key| inner.entries.get(key)).filter(|stored| stored.encoding == encoding).cloned()
+    }
+
     /// Whether a page is still kept under this key. Asking is no use of it.
     pub fn holds(&self, key: &str) -> bool {
         self.inner.lock().unwrap().entries.contains_key(key)
@@ -138,6 +144,18 @@ mod tests {
         assert!(cache.holds(&key("/a", "1")) && cache.holds(&markdown), "another page, and the same one as Markdown, stay");
         let inner = cache.inner.lock().unwrap();
         assert_eq!((inner.bytes, inner.entries.len(), inner.order.len(), inner.pages.len()), (27, 3, 3, 3));
+    }
+
+    #[test]
+    fn a_page_is_found_as_it_was_last_drawn_after_its_site_changed() {
+        let cache = DocumentCache::default();
+        cache.put("https://a.x|/|||br|r1|f1", Stored { encoding: Encoding::Brotli, ..doc(StatusCode::OK, 7) });
+        assert!(cache.get("https://a.x|/|||br|r2|f2", Encoding::Brotli).is_none());
+        assert_eq!(cache.last("https://a.x|/|||br|r2|f2", Encoding::Brotli).unwrap().body.len(), 7);
+        assert!(cache.last("https://a.x|/|||br|r2|f2", Encoding::Gzip).is_none());
+        for other in ["https://b.x|/|||br|r2|f2", "https://a.x|/a|||br|r2|f2", "https://a.x|/||bg|br|r2|f2"] {
+            assert!(cache.last(other, Encoding::Brotli).is_none(), "another site's, another address's and another language's page is not it: {other}");
+        }
     }
 
     #[test]

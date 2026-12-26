@@ -6,4 +6,6 @@ export interface IIdleMemoryLimits {
   workMs: number;
   /** Growth since the last release that is worth one whatever the work took. */
   grownBytes: number;
+  /** The least time between two releases; none when it is left out. */
+  betweenMs?: number;
 }
