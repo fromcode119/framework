@@ -61,7 +61,7 @@ export class DocumentHeadView {
    */
   private static layoutCss(theme: ThemeHeadModel | null, inlineCss: string, path = ''): ReactNode {
     if (path && theme && !theme.inlinedCss && theme.fallbackCssHrefs.length) return <link id="fc-framework-baseline" rel="stylesheet" href={path} />;
-    return inlineCss ? <style id="fc-framework-baseline" dangerouslySetInnerHTML={{ __html: inlineCss }} /> : null;
+    return inlineCss ? <style id="fc-framework-baseline" data-fc-sheets={path || undefined} dangerouslySetInnerHTML={{ __html: inlineCss }} /> : null;
   }
 
   private static themeHead(theme: ThemeHeadModel): ReactNode {
@@ -82,7 +82,7 @@ export class DocumentHeadView {
         {theme.elementLinks.map((link, i) => <link key={`hl-${i}`} {...link.elementProps} />)}
         {theme.cssVariables ? <style id="fc-theme-variables" dangerouslySetInnerHTML={{ __html: theme.cssVariables }} /> : null}
         {theme.fallbackCssHrefs.map((href) => <link key={href} data-theme={theme.slug} rel="stylesheet" href={href} />)}
-        {theme.inlinedCss ? <style data-theme={theme.slug} dangerouslySetInnerHTML={{ __html: theme.inlinedCss }} /> : null}
+        {theme.inlinedCss ? <style data-theme={theme.slug} data-fc-sheets={theme.inlinedCssHrefs.join(' ') || undefined} dangerouslySetInnerHTML={{ __html: theme.inlinedCss }} /> : null}
         {/* The theme's boot script, inlined so it runs at FIRST PAINT rather than behind the bundle
             chain — see `ThemeHeadLoader.loadBootScript`. */}
         {theme.inlinedBootScript ? <script dangerouslySetInnerHTML={{ __html: theme.inlinedBootScript }} /> : null}

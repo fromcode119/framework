@@ -32,7 +32,7 @@ export class ThemeHeadLoader {
       .filter((link: ThemeHeadLink | null): link is ThemeHeadLink => link !== null);
     const externalStylesheets = headLinks.filter((link: ThemeHeadLink) => link.isExternalStylesheet).map((link: ThemeHeadLink) => link.href);
 
-    const [{ inlinedCss, fallbackCssHrefs }, inlinedBootScript] = await Promise.all([
+    const [{ inlinedCss, inlinedCssHrefs, fallbackCssHrefs }, inlinedBootScript] = await Promise.all([
       ThemeHeadLoader.loadCss(theme, apiUrl, assetStamp),
       ThemeHeadLoader.loadBootScript(theme, apiUrl, assetStamp),
     ]);
@@ -50,14 +50,15 @@ export class ThemeHeadLoader {
 
     return new ThemeHeadModel(
       String(theme.slug), apiUrl, cssVariables, inlinedCss, fallbackCssHrefs, headLinks, inlinedBootScript, externalStylesheets,
-      versionedEntryUrl, modulePreloadUrls, prefetchData, lcpPreload,
+      versionedEntryUrl, modulePreloadUrls, prefetchData, lcpPreload, inlinedCssHrefs,
     );
   }
 
   /**
    * Theme CSS fetched server-side and inlined (no render-blocking external stylesheet); `<link>`
    * fallbacks when the fetch fails. Relative `url()` references resolve against the stylesheet, as
-   * they would when linked.
+   * they would when linked. The files are named beside the text: the storefront server leaves the rules a page cannot
+   * use to them (`page_css.rs`).
    */
   /**
    * The theme's own boot script, fetched server-side and INLINED in the head — the same treatment
@@ -96,14 +97,14 @@ export class ThemeHeadLoader {
     }
   }
 
-  private static async loadCss(theme: Record<string, any>, apiUrl: string, assetStamp: string): Promise<{ inlinedCss: string; fallbackCssHrefs: string[] }> {
+  private static async loadCss(theme: Record<string, any>, apiUrl: string, assetStamp: string): Promise<{ inlinedCss: string; inlinedCssHrefs: string[]; fallbackCssHrefs: string[] }> {
     const cssPaths: string[] = Array.isArray(theme.ui?.css) ? theme.ui.css : [];
-    if (!cssPaths.length) return { inlinedCss: '', fallbackCssHrefs: [] };
+    if (!cssPaths.length) return { inlinedCss: '', inlinedCssHrefs: [], fallbackCssHrefs: [] };
     const publicHrefs = cssPaths.map((cssPath) => (cssPath.startsWith('http') ? cssPath : ApiPathUtils.themeUiAssetUrl(apiUrl, theme.slug, cssPath)));
     const linked = publicHrefs.map((href) => FrontendAssetVersionUrlService.appendVersion(href, assetStamp));
     // A page for somebody signed in is drawn and sent anew on every visit, to somebody who opens several in a row: the
     // browser keeps the theme's stylesheets instead of receiving them inside each page.
-    if (await ImpersonalVisitor.isSomebody()) return { inlinedCss: '', fallbackCssHrefs: linked };
+    if (await ImpersonalVisitor.isSomebody()) return { inlinedCss: '', inlinedCssHrefs: [], fallbackCssHrefs: linked };
     try {
       const internalBase = ServerApiHost.transport().internalBase();
       const cssResults = await Promise.all(publicHrefs.map(async (publicHref) => {
@@ -112,9 +113,9 @@ export class ThemeHeadLoader {
         if (css === null) return '';
         return ThemeCssUrlRewriter.rewrite(css, publicHref);
       }));
-      return { inlinedCss: cssResults.join('\n'), fallbackCssHrefs: [] };
+      return { inlinedCss: cssResults.join(ThemeHeadModel.SHEET_END), inlinedCssHrefs: linked, fallbackCssHrefs: [] };
     } catch {
-      return { inlinedCss: '', fallbackCssHrefs: linked };
+      return { inlinedCss: '', inlinedCssHrefs: [], fallbackCssHrefs: linked };
     }
   }
 }

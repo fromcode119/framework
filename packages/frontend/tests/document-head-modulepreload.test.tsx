@@ -27,13 +27,14 @@ describe('DocumentHeadView', () => {
 
   it('puts plugin default sheets ahead of the theme stylesheet, so the theme wins a tie', () => {
     const theme = {
-      slug: 'demo', apiUrl: '', cssVariables: '', inlinedCss: '.card{color:red}', fallbackCssHrefs: [],
+      slug: 'demo', apiUrl: '', cssVariables: '', inlinedCss: '.card{color:red}', inlinedCssHrefs: ['/a.css?v=1', '/b.css?v=1'], fallbackCssHrefs: [],
       preloadLinks: [], elementLinks: [], inlinedBootScript: '', prefetchData: {}, lcpPreload: null, injectorScript: '', versionedEntryUrl: '',
     } as unknown as ThemeHeadModel;
     const markup = ThemeSsrMarkup.from('<main><style data-fc-plugin-default="beta-collection">.card{color:black}</style></main>');
     const html = renderToStaticMarkup(DocumentHeadView.render({
       page: {}, site: {}, theme, markup, injections: [], runtimeScriptPath: '', layoutInlineCss: '', inlineScripts: { colorScheme: '', session: '', earlyInteraction: '', runtimeBoot: '' },
     }) as any);
+    expect(html).toContain('<style data-theme="demo" data-fc-sheets="/a.css?v=1 /b.css?v=1">');
     expect(html.indexOf('data-fc-plugin-default="beta-collection"')).toBeGreaterThan(-1);
     expect(html.indexOf('data-fc-plugin-default="beta-collection"')).toBeLessThan(html.indexOf('data-theme="demo"'));
   });

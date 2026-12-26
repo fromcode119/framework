@@ -6,7 +6,7 @@ describe('a document plan is plain data', () => {
   it('a theme head model survives JSON and keeps its derived getters', () => {
     const link = ThemeHeadLink.from({ rel: 'preload', href: 'fonts/a.woff2', as: 'font', crossOrigin: 'anonymous' }, 'https://api.test', 'shop')!;
     const other = ThemeHeadLink.from({ rel: 'stylesheet', href: 'https://fonts.test/x.css' }, 'https://api.test')!;
-    const data = { slug: 'shop', apiUrl: 'https://api.test', cssVariables: ':root{}', inlinedCss: 'a{}', fallbackCssHrefs: [], headLinks: [link.toData(), other.toData()], inlinedBootScript: '', externalStylesheets: ['https://fonts.test/x.css'], versionedEntryUrl: '/e.js', modulePreloadUrls: ['/c.js'], prefetchData: { k: 1 }, lcpPreload: null };
+    const data = { slug: 'shop', apiUrl: 'https://api.test', cssVariables: ':root{}', inlinedCss: 'a{}', fallbackCssHrefs: [], headLinks: [link.toData(), other.toData()], inlinedBootScript: '', externalStylesheets: ['https://fonts.test/x.css'], versionedEntryUrl: '/e.js', modulePreloadUrls: ['/c.js'], prefetchData: { k: 1 }, lcpPreload: null, inlinedCssHrefs: ['/a.css'] };
     const model = ThemeHeadModel.fromData(JSON.parse(JSON.stringify(data)));
     expect(model.toData()).toEqual(data);
     expect(model.preloadLinks).toHaveLength(1);

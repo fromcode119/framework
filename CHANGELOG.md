@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.935] - 2026-12-26
+
+### Changed
+
+- A page for a guest carries only the styles it can use, about 40% less to download before anything shows. The theme's whole stylesheet loads right after, in the same place, so nothing looks different.
+
 ## [0.2.934] - 2026-12-26
 
 ### Changed
