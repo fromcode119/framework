@@ -1,19 +1,19 @@
 import fs from 'fs';
-import { Reader } from 'mmdb-lib';
 import { NetworkAddressUtils } from '@core/security/network-address-utils';
 import { GeoDatabaseKind } from '@core/geo/enums/geo-database-kind.enum';
 import { GeoDatabaseStore } from '@core/geo/geo-database-store';
+import { MmdbFile } from '@core/geo/mmdb/mmdb-file';
 
 /**
  * Reads one installed IP database.
  *
- * The file is read once per process and re-read when a newer edition replaces it (its modification
- * time changes; checked at most once a minute).
+ * The file is opened once per process and opened again when a newer edition replaces it (its modification
+ * time changes; checked at most once a minute). It stays on disk: see {@link MmdbFile}.
  */
 export class GeoDatabaseReader {
   private static readonly RECHECK_MS = 60_000;
 
-  private reader: Reader<any> | null = null;
+  private reader: MmdbFile | null = null;
   private loadedMtime = 0;
   private checkedAt = 0;
 
@@ -35,7 +35,7 @@ export class GeoDatabaseReader {
     return this.current() !== null;
   }
 
-  private current(): Reader<any> | null {
+  private current(): MmdbFile | null {
     const now = Date.now();
     if (this.reader && now - this.checkedAt < GeoDatabaseReader.RECHECK_MS) return this.reader;
     this.checkedAt = now;
@@ -43,9 +43,12 @@ export class GeoDatabaseReader {
       const file = this.store.pathOf(this.kind);
       const mtime = fs.statSync(file).mtimeMs;
       if (this.reader && mtime === this.loadedMtime) return this.reader;
-      this.reader = new Reader(fs.readFileSync(file));
+      const opened = new MmdbFile(file);
+      this.reader?.close();
+      this.reader = opened;
       this.loadedMtime = mtime;
     } catch {
+      this.reader?.close();
       this.reader = null;
       this.loadedMtime = 0;
     }

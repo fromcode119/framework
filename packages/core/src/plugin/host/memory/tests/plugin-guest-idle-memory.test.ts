@@ -65,6 +65,23 @@ describe('PluginGuestIdleMemory', () => {
     for (let i = 0; i < 10; i += 1) pass(0);
     expect(release).toHaveBeenCalledTimes(1);
   });
+
+  it('goes by limits of its own when given: only growth counts, and more work is still quiet', () => {
+    vi.clearAllTimers();
+    release.mockReset();
+    new PluginGuestIdleMemory({ release }, () => processor, () => resident, { quietMs: 2_000, workMs: Infinity, grownBytes: 64 * MB }).start();
+    pass(1_500);
+    expect(release).toHaveBeenCalledTimes(1);
+    for (let i = 0; i < 20; i += 1) pass(1_900);
+    resident += 60 * MB;
+    pass(1_900);
+    expect(release).toHaveBeenCalledTimes(1);
+    resident += 10 * MB;
+    pass(2_100);
+    expect(release).toHaveBeenCalledTimes(1);
+    pass(1_900);
+    expect(release).toHaveBeenCalledTimes(2);
+  });
 });
 
 describe('PluginGuestFreeMemory', () => {

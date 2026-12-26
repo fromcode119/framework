@@ -1,6 +1,7 @@
 import { SystemConstants } from '@fromcode119/core';
 import { PrivilegeDrop } from '@fromcode119/core/process';
 import { APIServer } from '@api/index';
+import { ApiIdleMemory } from '@api/server/api-idle-memory';
 import { ProcessSafetyNet } from '@api/process-safety-net';
 import { ApiWorkerSupervisor } from '@api/server/api-worker-supervisor';
 
@@ -32,6 +33,7 @@ export class ApiEntry {
     // with (development) → nothing changes.
     PrivilegeDrop.perform({ runAs: SystemConstants.PROCESS_ISOLATION.RUN_AS_USER, withSpawner: true })
       .then(() => APIServer.bootstrap())
+      .then(() => new ApiIdleMemory().start())
       .catch(ApiEntry.fail);
   }
 
