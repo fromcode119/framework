@@ -2,7 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import http from 'node:http';
 import net from 'node:net';
 import express from 'express';
-import { ApiPathUtils, InternalServiceAuth, RouteConstants, SiteContentRevision } from '@fromcode119/core';
+import { ApiPathUtils, InternalServiceAuth, RouteConstants, SiteContentRevision, StorefrontRendererRefreshService } from '@fromcode119/core';
 import { ContentRevisionsRouter } from '@api/routes/content-revisions-router';
 
 /** Which sites changed is the storefront's to ask, in one question, and nobody else's. */
@@ -37,6 +37,13 @@ describe('ContentRevisionsRouter', () => {
   it('answers one site, and none', async () => {
     expect(Object.keys((await (await get('host=a.example')).json()).revisions)).toEqual(['a.example']);
     expect((await (await get('')).json()).revisions).toEqual({});
+  });
+
+  it('says that something was installed, although no site changed', async () => {
+    const before = await (await get('host=a.example')).json();
+    await StorefrontRendererRefreshService.afterExtensionsChanged('a theme');
+    const after = await (await get('host=a.example')).json();
+    expect(after).toEqual({ revisions: before.revisions, installs: before.installs + 1 });
   });
 
   it('answers nobody else', async () => {

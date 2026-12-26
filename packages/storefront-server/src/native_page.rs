@@ -11,6 +11,9 @@
 //!
 //! The guest a page will most likely be drawn by is started while the api plans the page (`ahead`), not after.
 //!
+//! After a theme or a plugin was installed the site's program is made anew. Until it is, a public page is answered as it
+//! was last drawn if the site's content is the same (`meanwhile`), and any other is drawn by the program the site had until now (`stood_in`).
+//!
 //! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
 //! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
 //! may keep.
@@ -191,7 +194,33 @@ impl Native {
             ApiOutcome::Answer(answer) => return Ok(relay(answer)),
             ApiOutcome::Declined => return Ok(not_found(visit, rules)),
         };
+        if let Some(kept) = key.as_deref().and_then(|key| self.meanwhile(&planned, key, encoding, visit)) {
+            return Ok(answer(kept.status, kept.body, kept.encoding, Format::Html, &planned.headers, "stale", visit, rules));
+        }
         Ok(self.document(planned, key, encoding, visit, rules).await)
+    }
+
+    /// The page as it was last drawn, while the program that will draw it is being made: an installed theme or plugin
+    /// gives the site a new one, which takes seconds on a large site. The api has just said that the page is still there
+    /// and public. None when nothing needs waiting for, this page was not drawn before, or the site's content has changed.
+    fn meanwhile(&self, planned: &Planned, key: &str, encoding: Encoding, visit: &Visit<'_>) -> Option<Stored> {
+        let render = planned.render.as_ref().filter(|render| render.renderer == NATIVE)?;
+        if planned.markdown || document_status(&planned.plan) != StatusCode::OK || !self.programs.in_the_making(render) {
+            return None;
+        }
+        let kept = self.cache.last(key, encoding).filter(|kept| kept.status == StatusCode::OK)?;
+        self.ready.seen(visit, encoding, key);
+        self.prepare(render);
+        Some(kept)
+    }
+
+    /// The program this page would be drawn by, made now if a page would have to wait for it.
+    pub async fn make_program(&self, visit: &Visit<'_>) {
+        let encoding = Encoding::negotiate(visit.accept());
+        let Ok(ApiOutcome::Document(planned)) = self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await else { return };
+        if let Some(render) = planned.render.filter(|render| render.renderer == NATIVE && self.programs.in_the_making(render)) {
+            self.programs.prepare(&render, now()).await;
+        }
     }
 
     /// The key a public page would be kept under now; None when no copy may serve it. Err when the api could not say.
@@ -268,13 +297,17 @@ impl Native {
         let personal = uncached && visit.headers.contains_key("cookie");
         let Planned { mut plan, render, dictionary, headers, markdown } = planned;
         self.assets.overlay(&mut plan);
-        // A page with a theme whose markup no host could draw is served without it, and is not kept.
+        // A page with a theme whose markup no host could draw is served without it, and is not kept; nor is one another
+        // generation's program stood in for.
         let (drawn, whole) = match render {
-            Some(render) => (self.themed(render, &plan, dictionary.as_ref(), visit, personal).await, false),
+            Some(render) => match self.stood_in(&render, &plan, dictionary.as_ref(), visit, personal).await {
+                Some(html) => (Some((html, false)), false),
+                None => (self.themed(render, &plan, dictionary.as_ref(), visit, personal).await.map(|html| (html, true)), false),
+            },
             None => (None, true),
         };
         let (html, whole) = match drawn {
-            Some(html) => (html, true),
+            Some(drawn) => drawn,
             None => (self.bare(&plan, dictionary.as_ref()).await?, whole),
         };
         let status = document_status(&plan);
@@ -282,6 +315,23 @@ impl Native {
             self.openings.learn(&LastDrawn::name(visit.headers), visit.path_and_query, &html);
         }
         Ok(Drawn { status, html, whole, headers, markdown })
+    }
+
+    /// The page drawn by the program the site had until now, while its new one is being made; None when nothing needs
+    /// waiting for or no program can stand in. A page being made ready waits for the new one.
+    async fn stood_in(&self, render: &Render, plan: &Value, dictionary: Option<&Dictionary>, visit: &Visit<'_>, personal: bool) -> Option<String> {
+        if render.renderer != NATIVE || visit.refresh {
+            return None;
+        }
+        let before = self.programs.standing_in(render, &LastDrawn::name(visit.headers)).await?;
+        self.prepare(render);
+        draw(&self.programs, Kind::Program, &before, plan, dictionary, personal).await.ok().map(|(_, html)| html)
+    }
+
+    /// Makes the program of `render` ready beside what is being answered.
+    fn prepare(&self, render: &Render) {
+        let (programs, render) = (self.programs.clone(), render.clone());
+        tokio::spawn(async move { programs.prepare(&render, now()).await });
     }
 
     /// The page with the theme's markup in it; None when no host could draw it. `personal`: no copy may answer this

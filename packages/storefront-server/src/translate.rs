@@ -53,6 +53,15 @@ impl Translation {
         Ok(Translation { translator: Translator::new(&app.join(TRANSLATOR).to_string_lossy(), TIMEOUT), app: app.to_path_buf(), themes, plugins, failed_at: Mutex::new(HashMap::new()), report, running: tokio::sync::Mutex::new(()) })
     }
 
+    /// Whether `ensure` would translate this generation now, and the caller wait for it.
+    pub fn would_translate(&self, render: &Render, root: &Path) -> bool {
+        render.plugins.is_some() && render.program(root) == Program::Missing && !self.failed_lately(render)
+    }
+
+    fn failed_lately(&self, render: &Render) -> bool {
+        self.failed_at.lock().unwrap().get(&render.generation_token).is_some_and(|at| at.elapsed() < RETRY_AFTER)
+    }
+
     /// The generation's program under `root`, translated now if no translation left one. Missing when it cannot be:
     /// the plan does not name the plugins, a bundle is not here, or the translation failed (not tried again for a while).
     pub async fn ensure(self: &std::sync::Arc<Self>, render: &Render, root: &Path) -> Program {
@@ -60,7 +69,7 @@ impl Translation {
         if found != Program::Missing || render.plugins.is_none() {
             return found;
         }
-        if self.failed_at.lock().unwrap().get(&render.generation_token).is_some_and(|at| at.elapsed() < RETRY_AFTER) {
+        if self.failed_lately(render) {
             return Program::Missing;
         }
         let _one = self.running.lock().await;

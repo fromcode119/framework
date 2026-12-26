@@ -152,8 +152,31 @@ pub struct Programs {
     rested: Mutex<HashMap<String, u64>>,
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
     translation: Option<Arc<Translation>>,
+    /// Held while a host is started, before `hosts`: the pages other hosts draw do not wait for that.
+    starting: tokio::sync::Mutex<()>,
+    /// The generations being made ready by `prepare`.
+    preparing: Mutex<HashSet<String>>,
     /// Starts Node render hosts; None when this process cannot.
     node: Option<NodeHosts>,
+}
+
+/// A generation in the set of those being made ready, taken out however that ends.
+struct Preparing<'a> {
+    set: &'a Mutex<HashSet<String>>,
+    token: String,
+}
+
+impl<'a> Preparing<'a> {
+    /// None when it is being made ready already.
+    fn begin(set: &'a Mutex<HashSet<String>>, token: &str) -> Option<Preparing<'a>> {
+        set.lock().unwrap().insert(token.to_string()).then(|| Preparing { set, token: token.to_string() })
+    }
+}
+
+impl Drop for Preparing<'_> {
+    fn drop(&mut self) {
+        self.set.lock().unwrap().remove(&self.token);
+    }
 }
 
 pub struct Host {
@@ -202,6 +225,12 @@ fn own_kb(pid: u32) -> Option<u64> {
     status.lines().find_map(|line| line.strip_prefix("RssAnon:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse().ok())
 }
 
+/// Two generations of one theme with the same plugins.
+fn same_parts(one: &Render, other: &Render) -> bool {
+    let plugins = |render: &Render| render.plugins.as_ref().map(|list| list.iter().cloned().collect::<HashSet<String>>());
+    one.theme_slug == other.theme_slug && one.plugins.is_some() && plugins(one) == plugins(other)
+}
+
 /// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept. `visited`: how long ago it drew a
 /// page only its visitor may see.
 fn retirement(kind: Kind, unused: Duration, visited: Option<Duration>, superseded: bool, node_idle: Duration) -> Option<String> {
@@ -221,7 +250,7 @@ fn retirement(kind: Kind, unused: Duration, visited: Option<Duration>, supersede
 
 impl Programs {
     pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), last_drawn: LastDrawn::default(), rested: Mutex::default(), translation: translation.map(Arc::new), node }
+        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), starting: tokio::sync::Mutex::new(()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), last_drawn: LastDrawn::default(), rested: Mutex::default(), translation: translation.map(Arc::new), preparing: Mutex::default(), node }
     }
 
     /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
@@ -246,6 +275,7 @@ impl Programs {
     /// Stops every program guest no page has used for `PROGRAM_IDLE`, every Node render host unused for `idle`, and
     /// every host of a superseded generation unused for `SUPERSEDED_IDLE`; how many were stopped.
     pub async fn retire_idle(&self, idle: Duration) -> usize {
+        let _none_starting = self.starting.lock().await;
         let mut hosts = self.hosts.lock().await;
         let stale: Vec<((Kind, String), String)> = {
             let generations = self.generations.lock().unwrap();
@@ -276,7 +306,7 @@ impl Programs {
                 println!("[storefront-server] {what} for {} retired: {why}", key.1);
             }
         }
-        // The lock on the hosts is held: none is being started from a program deleted here.
+        // `starting` is held: none is being started from a program deleted here.
         let old = self.generations.lock().unwrap().take_superseded_for(SUPERSEDED_KEPT);
         for token in old.iter().filter(|token| !hosts.keys().any(|(_, held)| held == *token)) {
             match fs::remove_dir_all(self.root.join(token)) {
@@ -302,6 +332,25 @@ impl Programs {
         }
     }
 
+    /// Whether a page of this generation would wait for its program: not translated yet, or still being made ready.
+    /// Never for long: one that could not be translated is drawn another way (`Translation`).
+    pub fn in_the_making(&self, render: &Render) -> bool {
+        self.preparing.lock().unwrap().contains(&render.generation_token)
+            || self.translation.as_ref().is_some_and(|translation| translation.would_translate(render, &self.root))
+    }
+
+    /// Translates the generation's program, measures what its plugins provide and starts its guest, so the next page is
+    /// drawn at once. A generation already being made ready is left to that.
+    pub async fn prepare(self: &Arc<Self>, render: &Render, now: u64) {
+        let Some(_preparing) = Preparing::begin(&self.preparing, &render.generation_token) else { return };
+        if !matches!(self.program(render).await, Program::Ready(_)) {
+            return;
+        }
+        if let Ok(host) = self.host(render, Kind::Program).await {
+            let _ = host.boot(&render.request, now).await;
+        }
+    }
+
     /// The guest drawing this generation's pages of `kind`, started if there is none: its translated program, or a Node
     /// world. Err when it cannot be started (no program, no Node here) or would not answer.
     pub async fn host(self: &Arc<Self>, render: &Render, kind: Kind) -> Result<Arc<Host>, String> {
@@ -314,10 +363,13 @@ impl Programs {
             Kind::Node => None,
         };
         let key = (kind, render.generation_token.clone());
-        let mut hosts = self.hosts.lock().await;
-        if let Some(host) = hosts.get(&key) {
-            *host.used.lock().unwrap() = std::time::Instant::now();
-            return Ok(host.clone());
+        if let Some(host) = self.started(&key).await {
+            return Ok(host);
+        }
+        let _one = self.starting.lock().await;
+        // Another page may have started it meanwhile.
+        if let Some(host) = self.started(&key).await {
+            return Ok(host);
         }
         let kept = match &program {
             Some(program) => program.with_file_name(PROVISIONS),
@@ -334,8 +386,26 @@ impl Programs {
         if kind == Kind::Node {
             println!("[storefront-server] Node render host started for {}", render.generation_signature);
         }
-        hosts.insert(key, host.clone());
+        self.hosts.lock().await.insert(key, host.clone());
         Ok(host)
+    }
+
+    async fn started(&self, key: &(Kind, String)) -> Option<Arc<Host>> {
+        let host = self.hosts.lock().await.get(key).cloned()?;
+        *host.used.lock().unwrap() = std::time::Instant::now();
+        Some(host)
+    }
+
+    /// The generation that drew the last page asked under `name`, to draw this one of `render` as well while the program
+    /// of `render` is being made: its guest has its world built and draws whatever page it is given. Only for the same
+    /// theme with the same plugins, whatever their versions.
+    pub async fn standing_in(&self, render: &Render, name: &str) -> Option<Render> {
+        if !self.in_the_making(render) {
+            return None;
+        }
+        let last = self.last_drawn.get(name).filter(|last| same_parts(last, render))?;
+        let host = self.started(&(Kind::Program, last.generation_token.clone())).await?;
+        host.booted.load(std::sync::atomic::Ordering::SeqCst).then(|| Render { request: render.request.clone(), ..last })
     }
 
     /// Starts the program guest that drew the last page asked under `name` and builds its world, when none is running: a
@@ -656,6 +726,26 @@ impl Host {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_generation_is_made_ready_by_one_at_a_time_and_is_done_however_that_ends() {
+        let set = Mutex::new(HashSet::new());
+        let first = Preparing::begin(&set, "aaa");
+        assert!(first.is_some() && Preparing::begin(&set, "aaa").is_none());
+        assert!(Preparing::begin(&set, "bbb").is_some());
+        drop(first);
+        assert!(set.lock().unwrap().is_empty());
+    }
+
+    #[test]
+    fn only_the_same_theme_with_the_same_plugins_stands_in() {
+        let render = |theme: &str, plugins: Option<&[&str]>| Render { theme_slug: theme.into(), plugins: plugins.map(|list| list.iter().map(|slug| slug.to_string()).collect()), ..Render::document_only() };
+        let shop = render("shop", Some(&["cart", "forms"]));
+        assert!(same_parts(&shop, &render("shop", Some(&["forms", "cart"]))));
+        assert!(!same_parts(&shop, &render("other", Some(&["cart", "forms"]))));
+        assert!(!same_parts(&shop, &render("shop", Some(&["cart", "forms", "new"]))), "its blocks would be missing");
+        assert!(!same_parts(&render("shop", None), &render("shop", None)));
+    }
 
     #[test]
     fn clearing_a_directory_deletes_what_is_in_it_and_not_what_a_link_in_it_names() {

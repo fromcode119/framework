@@ -12,13 +12,15 @@ export class ApiIdleMemory {
   /** Of the ten seconds between two checks: a fifth of a core. */
   static readonly QUIET_MS = 2_000;
   static readonly GROWN_BYTES = 64 * 1024 * 1024;
+  /** Each holds up every request for about a quarter of a second, so never two close together. */
+  static readonly BETWEEN_MS = 120_000;
 
   private readonly logger = new Logger({ namespace: 'api-memory' });
 
   constructor(private readonly memory: Pick<PluginGuestFreeMemory, 'release'> = new PluginGuestFreeMemory()) {}
 
   start(): void {
-    new PluginGuestIdleMemory(this, undefined, undefined, { quietMs: ApiIdleMemory.QUIET_MS, workMs: Infinity, grownBytes: ApiIdleMemory.GROWN_BYTES }).start();
+    new PluginGuestIdleMemory(this, undefined, undefined, { quietMs: ApiIdleMemory.QUIET_MS, workMs: Infinity, grownBytes: ApiIdleMemory.GROWN_BYTES, betweenMs: ApiIdleMemory.BETWEEN_MS }).start();
   }
 
   release(): void {
