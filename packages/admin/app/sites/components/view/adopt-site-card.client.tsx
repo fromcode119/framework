@@ -9,6 +9,8 @@ import { SitesClient } from '@/lib/tenants/sites-client';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { SiteForm } from '@/app/sites/components/view/site-form.client';
 import { SitesTurningOnCard } from '@/app/sites/components/view/sites-turning-on-card.client';
+import { SiteLabelsDialog } from '@/app/sites/components/view/site-labels-dialog.client';
+import { SiteLabelsQuestion } from '@/lib/tenants/site-labels-question';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
@@ -24,17 +26,25 @@ export class AdoptSiteCard extends AdminComponent {
   @state busy = false;
   @state outcome: Record<string, any> | null = null;
 
+  @state labels: SiteLabelsQuestion | null = null;
+
+  @bound closeLabels(): void { this.labels = null; }
+  @bound start(): void { void this.adopt(); }
+
   @bound onChange(values: SiteFormValues): void {
     this.values = values;
   }
 
   @bound
-  async adopt(): Promise<void> {
+  async adopt(siteLabels?: string): Promise<void> {
     this.busy = true;
     try {
-      this.outcome = await SitesClient.adopt(this.values.toIdentity());
+      this.outcome = await SitesClient.adopt({ ...this.values.toIdentity(), siteLabels });
+      this.labels = null;
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.deploymentAdopted'), message: AdminI18n.t('sites.turningOn.explained'), type: NotificationType.INFO });
     } catch (err: any) {
+      this.labels = SiteLabelsQuestion.fromError(err);
+      if (this.labels) return;
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.adoptionFailed'), message: err?.message || AdminI18n.t('sites.nothingWasChanged'), type: NotificationType.ERROR });
     } finally {
       this.busy = false;
@@ -68,8 +78,9 @@ export class AdoptSiteCard extends AdminComponent {
         </p>
         <SiteForm theme={this.theme} values={this.values} onChange={this.onChange} isNew />
         <div className="fc-sites__actions">
-          <Button onClick={this.adopt} isLoading={this.busy} icon={<FrameworkIcons.Globe size={14} />}>{AdminI18n.t('sites.adoptAsTheFirstSite')}</Button>
+          <Button onClick={this.start} isLoading={this.busy} icon={<FrameworkIcons.Globe size={14} />}>{AdminI18n.t('sites.adoptAsTheFirstSite')}</Button>
         </div>
+        <SiteLabelsDialog question={this.labels} busy={this.busy} onAnswer={this.adopt} onClose={this.closeLabels} />
       </Card>
     );
   }

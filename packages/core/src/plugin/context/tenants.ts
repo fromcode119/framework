@@ -8,6 +8,7 @@ import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantMode } from '@core/tenant/tenant-mode';
+import { SiteKey } from '@core/tenant/site-key';
 import { OwnCopyContextProxy } from '@core/plugin/context/own-copy';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
@@ -55,6 +56,9 @@ export class TenantsContextProxy {
        * failed. One signature, both worlds.
        */
       current: async (): Promise<string | null> => RequestContextUtils.getTenantId() ?? null,
+
+      /** The site's permanent key, the one to STORE: the same before and after a second site is added. */
+      siteKey: async (): Promise<string | null> => SiteKey.current(manager.db),
 
       /**
        * The absolute base URLs of the SITE this code is running for.

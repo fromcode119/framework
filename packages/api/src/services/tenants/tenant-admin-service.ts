@@ -117,7 +117,7 @@ export class TenantAdminService extends TenantIdAdmin {
 
     // A single-site deployment becomes its own first site in the same click — otherwise its content,
     // owned by nobody, would vanish the moment sites turn on. See CurrentDeploymentSite.
-    const adopted = await this.adoptCurrentDeployment(identity, actor);
+    const adopted = await this.adoptCurrentDeployment(identity, actor, input.siteLabels);
 
     const tenant = await this.registry.create(identity);
     const pluginState = new PluginTenantStateService(this.db);
@@ -161,7 +161,7 @@ export class TenantAdminService extends TenantIdAdmin {
     return TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
   }
 
-  private async adoptCurrentDeployment(next: TenantIdentity, actor: Record<string, unknown>): Promise<{ slug: string; primaryHost: string } | null> {
+  private async adoptCurrentDeployment(next: TenantIdentity, actor: Record<string, unknown>, siteLabels?: unknown): Promise<{ slug: string; primaryHost: string } | null> {
     if (next.kind.isWorkspace) return null;
     const current = await this.currentDeployment(true);
     if (!current) return null;
@@ -172,7 +172,7 @@ export class TenantAdminService extends TenantIdAdmin {
     if (identity.slug === next.slug || identity.id === next.id) {
       throw new Error(`"${identity.slug}" is taken by this deployment's own storefront, which becomes its first site. Choose another name for the new site.`);
     }
-    await this.adopt(current, actor);
+    await this.adopt({ ...current, siteLabels }, actor);
     return { slug: identity.slug, primaryHost: identity.primaryHost };
   }
 

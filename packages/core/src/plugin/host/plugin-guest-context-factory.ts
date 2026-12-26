@@ -74,6 +74,7 @@ export class PluginGuestContextFactory {
           const store = PluginGuestRemote.invocation.getStore();
           return store ? Promise.resolve(store.tenantId ?? null) : remote.call('context', [{ name: 'tenants' }, { name: 'current', args: [] }]);
         },
+        siteKey: () => remote.call('context', [{ name: 'tenants' }, { name: 'siteKey', args: [] }]),
         isMultiSite: () => remote.call('context', [{ name: 'tenants' }, { name: 'isMultiSite', args: [] }]),
         // Forwarded like the two above, and it has to be: an isolated plugin has no tenant resolver
         // and no database connection of its own, so the HOST is the only side that can answer which

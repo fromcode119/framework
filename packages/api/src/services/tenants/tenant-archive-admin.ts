@@ -11,7 +11,7 @@ import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteSupport } from '@api/services/tenants/site-support';
 import { OwnCopyFolder } from '@api/services/own-copy/own-copy-folder';
 import { TenantSiteTables } from '@api/services/tenants/tenant-site-tables';
-import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
+import { AuditOutcome, BackupService, CoercionUtils, PluginState, PluginTenantStateService, SingleSiteLabelChoice, SystemConstants, TenantAdoptionService, TenantArchiveLayout, TenantArchiveManifest, TenantArchiveReader, TenantArchiveSource, TenantArchiveWriter, TenantEraser, TenantIdentity, TenantImportExecutor, TenantImportIdentity, TenantImportPlan, TenantImportPlanner, TenantImportResult, TenantRecord, TenantTableCatalog, TenantTableDescriptor, TenantThemeAccess } from '@fromcode119/core';
 
 /**
  * Moving a whole SITE: exporting it to an archive, previewing an import, executing one, adopting a
@@ -91,8 +91,8 @@ export abstract class TenantArchiveAdmin extends TenantAdminState {
     SiteSupport.assert();
     const identity = TenantIdentity.from(identityInput);
     const tables = await TenantSiteTables.byColumn(this.db, this.manager.systemCollectionTables(), this.tenantTableCatalog());
-    const outcome = await new TenantAdoptionService(this.db, this.registry, tables).adopt(identity);
-    await this.record('tenant.adopt', identity.slug, actor, { id: identity.id, stamped: outcome.stamped, members: outcome.members, unassigned: outcome.unassigned });
+    const outcome = await new TenantAdoptionService(this.db, this.registry, tables).adopt(identity, SingleSiteLabelChoice.find(identityInput.siteLabels));
+    await this.record('tenant.adopt', identity.slug, actor, { id: identity.id, stamped: outcome.stamped, members: outcome.members, unassigned: outcome.unassigned, renamed: outcome.renamed });
     await this.gateway.notify();
     return { ...outcome, tenant: TenantSummary.tenantJson(outcome.tenant) };
   }
