@@ -3,16 +3,16 @@
     "notFound": {
       "eyebrow": "Erro 404",
       "title": "Página não encontrada",
-      "body": "O endereço que você abriu não corresponde a nenhuma rota publicada.",
+      "body": "O endereço que abriu não corresponde a nenhuma página publicada.",
       "home": "Voltar ao início"
     },
     "recordsHub": {
-      "loading": "Carregando registros…",
-      "empty": "Ainda não há registros para esta pessoa.",
-      "loadFailed": "Falha ao carregar os registros",
-      "partial": "Algumas fontes não puderam ser carregadas: {{providers}}",
-      "download": "Baixar",
-      "downloadItem": "Baixar {{title}}",
+      "loading": "A carregar os registos…",
+      "empty": "Ainda não há registos para esta pessoa.",
+      "loadFailed": "Não foi possível carregar os registos",
+      "partial": "Não foi possível carregar algumas fontes: {{providers}}",
+      "download": "Transferir",
+      "downloadItem": "Transferir {{title}}",
       "open": "Abrir",
       "openItem": "Abrir {{title}}",
       "all": "Todos"

@@ -1,14 +1,14 @@
 {
   "files": {
     "share": {
-      "title": "Arquivos compartilhados com você",
-      "loading": "Carregando…",
-      "unavailable": "Este link não está mais disponível.",
-      "loadFailed": "Não foi possível abrir este link agora.",
-      "remaining": "{{count}} download(s) restante(s)",
-      "download": "Baixar",
+      "title": "Ficheiros partilhados consigo",
+      "loading": "A carregar…",
+      "unavailable": "Este link já não está disponível.",
+      "loadFailed": "Não foi possível abrir este link neste momento.",
+      "remaining": "{{count}} transferência(s) restante(s)",
+      "download": "Transferir",
       "expiresOn": "Disponível até {{date}}",
-      "privateNote": "Este link foi enviado só para você. Não o encaminhe."
+      "privateNote": "Este link foi enviado só para si. Não o reencaminhe."
     }
   }
 }
