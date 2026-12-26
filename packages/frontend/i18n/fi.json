@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Tilin asetukset",
+      "manageYourProfileSecurityAnd": "Hallitse profiiliasi, turvallisuutta ja istuntoja."
+    },
+    "profileCard": {
+      "profile": "Profiili",
+      "name": "Nimi:",
+      "email": "Sähköposti:"
+    },
+    "securityCard": {
+      "security": "Turvallisuus",
+      "manageYourPasswordAndAccount": "Hallitse salasanaasi ja tilisi turvallisuutta."
+    },
+    "sessionCard": {
+      "activeSessions": "Avoimet istunnot",
+      "unknownDevice": "Tuntematon laite",
+      "noActiveSessions": "Ei avoimia istuntoja."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Kaksivaiheinen kirjautuminen",
+      "enabled": "Käytössä",
+      "disabled": "Ei käytössä"
+    },
+    "dashboard": {
+      "myAccount": "Oma tili"
+    },
+    "dashboardHero": {
+      "myAccount": "Oma tili"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Huoltokatko",
+      "weAreCurrentlyPerformingScheduled": "Teemme parhaillaan suunniteltua huoltoa parantaaksemme palveluamme. Sivusto on pian taas verkossa."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "ei ole tielläsi",
+      "atlantisIsTheOpenSource": "Fromcode Framework on avoimen lähdekoodin full stack -alusta tiimeille, jotka haluavat rakentaa tuotantotason sovelluksia: nopeasti, osista koottuna ja omilla ehdoillaan.",
+      "openAdmin": "Avaa hallinta →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Kehys, joka",
+      "builtBy": "Tekijä",
+      "publishHomepageContent": "Korvaa tämä sivu julkaisemalla etusivun sisältö hallinnassa."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Full stack yhdessä repossa",
+      "adminPanelRestApiAnd": "Hallintapaneeli, REST API ja käyttöliittymä tulevat yhdessä. Ei liimakoodia, ei seremonioita, vain oma tuotteesi.",
+      "isolatedPluginSystem": "Eristetty lisäosajärjestelmä",
+      "everyPluginIsASealed": "Jokainen lisäosa on suljettu moduuli. Ne viestivät tyypitetyn tapahtumaväylän kautta koskematta toisiinsa.",
+      "themeSwappableUi": "Teemalla vaihtuva käyttöliittymä",
+      "replaceTheEntireVisualLayer": "Vaihda koko ulkoasu lennossa. Asettelut, tyylit ja komponentit kuuluvat kaikki teemalle."
+    },
+    "siteBanner": {
+      "previewTitle": "Ei julkaistu, vain sinä näet tämän.",
+      "previewNote": "Kävijöille näkyy odotussivu.",
+      "contentPreviewTitle": "Esikatselu: näet tämän sivun ylläpitäjänä.",
+      "contentPreviewNote": "Kävijät eivät välttämättä näe sitä tässä osoitteessa.",
+      "nonProductionTitle": "Testisivusto, mitään ei lähde ulos.",
+      "nonProductionNote": "Sähköposteja, maksuja, lähetyksiä tai ajastettuja töitä ei lähetetä."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Kirjaudu"
+      },
+      "register": {
+        "title": "Luo tili"
+      },
+      "forgotPassword": {
+        "title": "Unohtunut salasana"
+      },
+      "resetPassword": {
+        "title": "Uusi salasana"
+      },
+      "verifyEmail": {
+        "title": "Vahvista sähköposti"
+      },
+      "account": {
+        "title": "Oma tili"
+      },
+      "verifyEmailChange": {
+        "title": "Vahvista sähköpostin vaihto"
+      },
+      "emailPreferences": {
+        "title": "Sähköpostiasetukset"
+      },
+      "fileShare": {
+        "title": "Jaetut tiedostot"
+      }
+    }
+  }
+}

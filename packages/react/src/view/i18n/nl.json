@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Fout 404",
+      "title": "Pagina niet gevonden",
+      "body": "Het adres dat je opende, hoort bij geen enkele gepubliceerde pagina.",
+      "home": "Naar de homepage"
+    },
+    "recordsHub": {
+      "loading": "Gegevens laden…",
+      "empty": "Nog geen gegevens voor deze persoon.",
+      "loadFailed": "De gegevens konden niet worden geladen",
+      "partial": "Sommige bronnen konden niet worden geladen: {{providers}}",
+      "download": "Download",
+      "downloadItem": "Download {{title}}",
+      "open": "Open",
+      "openItem": "Open {{title}}",
+      "all": "Alle"
+    }
+  }
+}

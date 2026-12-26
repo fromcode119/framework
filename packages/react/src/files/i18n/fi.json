@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Sinulle jaetut tiedostot",
+      "loading": "Ladataan…",
+      "unavailable": "Tämä linkki ei ole enää käytössä.",
+      "loadFailed": "Linkkiä ei voitu juuri nyt avata.",
+      "remaining": "Latauksia jäljellä: {{count}}",
+      "download": "Lataa",
+      "expiresOn": "Saatavilla {{date}} asti",
+      "privateNote": "Tämä linkki lähetettiin sinulle henkilökohtaisesti. Älä välitä sitä eteenpäin."
+    }
+  }
+}

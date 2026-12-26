@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Fel 404",
+      "title": "Sidan hittades inte",
+      "body": "Adressen du öppnade leder inte till någon publicerad sida.",
+      "home": "Till startsidan"
+    },
+    "recordsHub": {
+      "loading": "Hämtar poster…",
+      "empty": "Inga poster för den här personen än.",
+      "loadFailed": "Posterna gick inte att hämta",
+      "partial": "Några källor gick inte att hämta: {{providers}}",
+      "download": "Ladda ner",
+      "downloadItem": "Ladda ner {{title}}",
+      "open": "Öppna",
+      "openItem": "Öppna {{title}}",
+      "all": "Alla"
+    }
+  }
+}

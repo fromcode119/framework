@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Kontoinnstillinger",
+      "manageYourProfileSecurityAnd": "Administrer profil, sikkerhet og økter."
+    },
+    "profileCard": {
+      "profile": "Profil",
+      "name": "Navn:",
+      "email": "E-post:"
+    },
+    "securityCard": {
+      "security": "Sikkerhet",
+      "manageYourPasswordAndAccount": "Administrer passordet og sikkerheten for kontoen din."
+    },
+    "sessionCard": {
+      "activeSessions": "Aktive økter",
+      "unknownDevice": "Ukjent enhet",
+      "noActiveSessions": "Ingen aktive økter."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Innlogging i to trinn",
+      "enabled": "På",
+      "disabled": "Av"
+    },
+    "dashboard": {
+      "myAccount": "Min konto"
+    },
+    "dashboardHero": {
+      "myAccount": "Min konto"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Vedlikehold",
+      "weAreCurrentlyPerformingScheduled": "Vi utfører planlagt vedlikehold for å gjøre tjenestene våre bedre. Portalen er snart tilbake."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "ikke står i veien for deg",
+      "atlantisIsTheOpenSource": "Fromcode Framework er en komplett plattform med åpen kildekode for team som vil bygge applikasjoner klare for produksjon: raskt, modulært og på egne premisser.",
+      "openAdmin": "Åpne administrasjonen →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Rammeverket som",
+      "builtBy": "Bygget av",
+      "publishHomepageContent": "Publiser innhold til forsiden fra administrasjonen for å erstatte denne siden."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Alt i ett repo",
+      "adminPanelRestApiAnd": "Administrasjon, REST API og frontend leveres sammen. Ingen limkode, ingen seremoni, bare produktet ditt.",
+      "isolatedPluginSystem": "Isolerte plugins",
+      "everyPluginIsASealed": "Hver plugin er en lukket modul. De snakker sammen gjennom en typet hendelsesbuss uten å røre hverandre.",
+      "themeSwappableUi": "Utseende som kan byttes med tema",
+      "replaceTheEntireVisualLayer": "Bytt ut hele det visuelle laget mens systemet kjører. Oppsett, stiler og komponenter styres alle av temaet."
+    },
+    "siteBanner": {
+      "previewTitle": "Ikke publisert, bare du kan se dette.",
+      "previewNote": "Besøkende ser en venteside.",
+      "contentPreviewTitle": "Forhåndsvisning: du ser denne siden som administrator.",
+      "contentPreviewNote": "Det kan hende besøkende ikke ser den på denne adressen.",
+      "nonProductionTitle": "Testside, ingenting sendes herfra.",
+      "nonProductionNote": "Ingen e-poster, betalinger, forsendelser eller planlagte jobber blir sendt."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Logg inn"
+      },
+      "register": {
+        "title": "Lag konto"
+      },
+      "forgotPassword": {
+        "title": "Glemt passord"
+      },
+      "resetPassword": {
+        "title": "Nytt passord"
+      },
+      "verifyEmail": {
+        "title": "Bekreft e-post"
+      },
+      "account": {
+        "title": "Min konto"
+      },
+      "verifyEmailChange": {
+        "title": "Bekreft ny e-post"
+      },
+      "emailPreferences": {
+        "title": "E-postvalg"
+      },
+      "fileShare": {
+        "title": "Delte filer"
+      }
+    }
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Błąd 404",
+      "title": "Nie ma takiej strony",
+      "body": "Pod tym adresem nie ma żadnej opublikowanej strony.",
+      "home": "Wróć na stronę główną"
+    },
+    "recordsHub": {
+      "loading": "Wczytuję dokumenty…",
+      "empty": "Nie ma jeszcze dokumentów tej osoby.",
+      "loadFailed": "Nie udało się wczytać dokumentów",
+      "partial": "Niektórych źródeł nie udało się wczytać: {{providers}}",
+      "download": "Pobierz",
+      "downloadItem": "Pobierz: {{title}}",
+      "open": "Otwórz",
+      "openItem": "Otwórz: {{title}}",
+      "all": "Wszystkie"
+    }
+  }
+}

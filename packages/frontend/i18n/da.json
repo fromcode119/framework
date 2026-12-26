@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Kontoindstillinger",
+      "manageYourProfileSecurityAnd": "Styr din profil, din sikkerhed og dine enheder."
+    },
+    "profileCard": {
+      "profile": "Profil",
+      "name": "Navn:",
+      "email": "E-mail:"
+    },
+    "securityCard": {
+      "security": "Sikkerhed",
+      "manageYourPasswordAndAccount": "Styr din adgangskode og din kontos sikkerhed."
+    },
+    "sessionCard": {
+      "activeSessions": "Aktive enheder",
+      "unknownDevice": "Ukendt enhed",
+      "noActiveSessions": "Ingen aktive enheder."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Totrinslogin",
+      "enabled": "Slået til",
+      "disabled": "Slået fra"
+    },
+    "dashboard": {
+      "myAccount": "Min konto"
+    },
+    "dashboardHero": {
+      "myAccount": "Min konto"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Vedligeholdelse",
+      "weAreCurrentlyPerformingScheduled": "Vi er i gang med planlagt vedligeholdelse for at gøre tjenesten bedre. Siden er snart online igen."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "ikke står i vejen for dig",
+      "atlantisIsTheOpenSource": "Fromcode Framework er en full-stack-platform med åben kildekode til teams, der vil bygge applikationer klar til drift: hurtigt, i moduler og på deres egne vilkår.",
+      "openAdmin": "Åbn admin →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Frameworket, der",
+      "builtBy": "Bygget af",
+      "publishHomepageContent": ": Udgiv indhold til forsiden fra admin for at erstatte denne side."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Full-stack i ét repo",
+      "adminPanelRestApiAnd": "Adminpanel, REST API og frontend leveres samlet. Ingen limkode, intet besvær, kun dit produkt.",
+      "isolatedPluginSystem": "Isolerede plugins",
+      "everyPluginIsASealed": "Hvert plugin er et lukket modul. De taler sammen gennem en typet eventbus uden at røre hinanden.",
+      "themeSwappableUi": "Udseende, der kan skiftes",
+      "replaceTheEntireVisualLayer": "Udskift hele det visuelle lag, mens det kører. Layout, stil og komponenter ejes alle af temaet."
+    },
+    "siteBanner": {
+      "previewTitle": "Ikke udgivet, kun du kan se det her.",
+      "previewNote": "Besøgende ser en venteside.",
+      "contentPreviewTitle": "Forhåndsvisning: Du ser siden som administrator.",
+      "contentPreviewNote": "Besøgende kan måske ikke se den på denne adresse.",
+      "nonProductionTitle": "Testside: Intet forlader den.",
+      "nonProductionNote": "Ingen e-mail, betaling, forsendelse eller planlagt opgave bliver sendt."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Log ind"
+      },
+      "register": {
+        "title": "Opret konto"
+      },
+      "forgotPassword": {
+        "title": "Glemt adgangskode"
+      },
+      "resetPassword": {
+        "title": "Ny adgangskode"
+      },
+      "verifyEmail": {
+        "title": "Bekræft e-mail"
+      },
+      "account": {
+        "title": "Min konto"
+      },
+      "verifyEmailChange": {
+        "title": "Bekræft ny e-mail"
+      },
+      "emailPreferences": {
+        "title": "E-mailvalg"
+      },
+      "fileShare": {
+        "title": "Delte filer"
+      }
+    }
+  }
+}

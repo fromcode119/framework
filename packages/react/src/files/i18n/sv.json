@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Filer som delats med dig",
+      "loading": "Hämtar…",
+      "unavailable": "Den här länken är inte längre tillgänglig.",
+      "loadFailed": "Länken gick inte att öppna just nu.",
+      "remaining": "{{count}} nedladdning(ar) kvar",
+      "download": "Ladda ner",
+      "expiresOn": "Tillgänglig till {{date}}",
+      "privateNote": "Den här länken har skickats till dig personligen. Skicka den inte vidare."
+    }
+  }
+}

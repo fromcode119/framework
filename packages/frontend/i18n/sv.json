@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Kontoinställningar",
+      "manageYourProfileSecurityAnd": "Hantera din profil, säkerhet och dina sessioner."
+    },
+    "profileCard": {
+      "profile": "Profil",
+      "name": "Namn:",
+      "email": "E-post:"
+    },
+    "securityCard": {
+      "security": "Säkerhet",
+      "manageYourPasswordAndAccount": "Hantera lösenord och säkerhet för kontot."
+    },
+    "sessionCard": {
+      "activeSessions": "Aktiva sessioner",
+      "unknownDevice": "Okänd enhet",
+      "noActiveSessions": "Inga aktiva sessioner."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Inloggning i två steg",
+      "enabled": "På",
+      "disabled": "Av"
+    },
+    "dashboard": {
+      "myAccount": "Mitt konto"
+    },
+    "dashboardHero": {
+      "myAccount": "Mitt konto"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Underhåll pågår",
+      "weAreCurrentlyPerformingScheduled": "Vi gör ett planerat underhåll för att förbättra våra tjänster. Webbplatsen är snart tillbaka."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "står inte i vägen för dig",
+      "atlantisIsTheOpenSource": "Fromcode Framework är fullstackplattformen med öppen källkod för team som vill bygga applikationer för skarp drift: snabbt, modulärt och på egna villkor.",
+      "openAdmin": "Öppna admin →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Ramverket som",
+      "builtBy": "Byggt av",
+      "publishHomepageContent": "Publicera innehåll till startsidan från admin för att ersätta den här sidan."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Fullstack i ett repo",
+      "adminPanelRestApiAnd": "Adminpanel, REST-API och frontend levereras tillsammans. Ingen limkod, inget krångel, bara din produkt.",
+      "isolatedPluginSystem": "Isolerat pluginsystem",
+      "everyPluginIsASealed": "Varje plugin är en sluten modul. De kommunicerar via en typad händelsebuss utan att röra varandra.",
+      "themeSwappableUi": "Utbytbart gränssnitt med teman",
+      "replaceTheEntireVisualLayer": "Byt ut hela det visuella lagret under drift. Layouter, stilar och komponenter ägs av temat."
+    },
+    "siteBanner": {
+      "previewTitle": "Inte publicerad. Bara du kan se den här.",
+      "previewNote": "Besökare ser en väntesida.",
+      "contentPreviewTitle": "Förhandsvisning. Du ser sidan som administratör.",
+      "contentPreviewNote": "Besökare kanske inte ser den på den här adressen.",
+      "nonProductionTitle": "Testwebbplats. Inget lämnar den.",
+      "nonProductionNote": "Inga mejl, betalningar, leveranser eller schemalagda jobb skickas."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Logga in"
+      },
+      "register": {
+        "title": "Skapa konto"
+      },
+      "forgotPassword": {
+        "title": "Glömt lösenordet"
+      },
+      "resetPassword": {
+        "title": "Nytt lösenord"
+      },
+      "verifyEmail": {
+        "title": "Bekräfta e-post"
+      },
+      "account": {
+        "title": "Mitt konto"
+      },
+      "verifyEmailChange": {
+        "title": "Bekräfta byte av e-post"
+      },
+      "emailPreferences": {
+        "title": "Mejlinställningar"
+      },
+      "fileShare": {
+        "title": "Delade filer"
+      }
+    }
+  }
+}
