@@ -2,7 +2,7 @@ import { InspectorAccess } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
-import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants, CustomerConsole, TenantResolverService } from '@fromcode119/core';
+import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembership, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants, CustomerConsole, TenantResolverService } from '@fromcode119/core';
 import { randomUUID } from 'crypto';
 import { AuthControllerTenantSelection } from '@api/controllers/auth/auth-controller-tenant-selection';
 import { LoginTenantChoice } from '@api/controllers/auth/login-tenant-choice';
@@ -60,12 +60,19 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
   }
 
   /**
-   * On the team of a workspace this site sold, and holding no membership row on the site in any state.
-   * A row of any state keeps the site's own rules: one the site suspended stays shut out.
+   * On the team of a workspace sold by this site, or by another site whose customers use the same console, and
+   * holding no membership row on this site in any state. A row of any state keeps the site's own rules: one the
+   * site suspended stays shut out, and a site that suspended the person opens nothing for them elsewhere.
    */
   private async onlyOnTeamOfSoldWorkspace(siteId: string, userId: string): Promise<boolean> {
-    const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: siteId }));
-    return !row && (await new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId)).length > 0;
+    const rows: any[] = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { where: { user_id: userId } }));
+    const held = (rows ?? []).map((row) => TenantMembership.from(row));
+    if (held.some((membership) => membership.tenantId === siteId)) return false;
+    const tenants = TenantResolverService.shared(this.db);
+    const site = await tenants.resolveById(siteId);
+    const shut = held.filter((membership) => !membership.isActive).map((membership) => membership.tenantId);
+    const sellers = (site ? await CustomerConsole.sellersOf(tenants, site) : [siteId]).filter((id) => !shut.includes(id));
+    return (await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, userId)).length > 0;
   }
 
   protected static storefrontSiteId(req: Request): string {
