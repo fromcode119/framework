@@ -10,7 +10,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Fixed
 
-- The console opens faster: what its own pages ask the server for is sent compressed, about five times smaller. A request from another site is still answered uncompressed.
+- The console opens faster: its words and its screens are sent compressed, about five times smaller. A signed-in request that carries anything but a language, or that another site made, is still answered uncompressed.
 - A status with several properties, saved by an extension that runs in its own process, is stored as its word. It was stored as a whole object, so no list, filter or total found the record.
 - On a phone, a row of named views above a list breaks onto more lines. The last views stood outside the screen and could not be reached.
 

@@ -32,6 +32,17 @@ describe('ResponseCompressionPolicy', () => {
     expect(from('none', 'document')).toBe(false);
   });
 
+  it('compresses no session request that carries input, which a link could have put there', () => {
+    const own = { cookie: `${CookieConstants.AUTH_TOKEN}=session-value`, 'sec-fetch-site': 'same-origin', 'sec-fetch-dest': 'empty' };
+    const at = (url: string) => ResponseCompressionPolicy.mayCompress(Object.assign(request(own), { url }));
+    expect(at('/words')).toBe(true);
+    expect(at('/words?locale=bg')).toBe(true);
+    expect(at('/words?locale=pt-PT')).toBe(true);
+    expect(at('/orders?search=guess')).toBe(false);
+    expect(at('/words?locale=bg&search=guess')).toBe(false);
+    expect(at('/words?locale=somebodys-guess')).toBe(false);
+  });
+
   it('treats a cleared session cookie as absent', () => {
     expect(ResponseCompressionPolicy.mayCompress(request({ cookie: `${CookieConstants.AUTH_TOKEN}=` }))).toBe(true);
   });
