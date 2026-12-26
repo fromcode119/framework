@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.928] - 2026-12-26
+
+### Fixed
+
+- The console opens faster: the description of its screens is sent compressed, about five times smaller. A signed-in request that carries anything but a language, or that another site made, is still answered uncompressed.
+- A status with several properties, saved by an extension that runs in its own process, is stored as its word. It was stored as a whole object, so no list, filter or total found the record.
+- On a phone, a row of named views above a list breaks onto more lines. The last views stood outside the screen and could not be reached.
+
 ## [0.2.927] - 2026-12-26
 
 ### Fixed

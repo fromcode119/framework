@@ -3280,6 +3280,9 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
   .fc-list-toolbar__tools { flex: 1 1 auto; }
   .fc-list-toolbar__tools .fc-search { flex: 1 1 auto; width: auto; min-width: 0; }
   .fc-list-toolbar:has(.fc-list-toolbar__chips) { flex-wrap: wrap; }
+  /* A row of named views is wider than a phone: it takes the line and breaks inside it. Left at its own
+     width it ran out under the card's edge, where nothing could reach the last ones. */
+  .fc-list-toolbar > .fc-list-toolbar__lead:has(.fc-tabs) { flex: 1 1 100%; }
   /* Named choices beside the search leave it no room: each stands on its own line, the search under them. */
   .fc-list-toolbar__tools:has(> .fc-field-stack ~ .fc-search) { flex-wrap: wrap; }
   .fc-list-toolbar__tools > .fc-field-stack ~ .fc-search { flex: 1 1 100%; }

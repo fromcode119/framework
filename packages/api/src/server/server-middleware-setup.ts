@@ -55,8 +55,8 @@ export class ServerMiddlewareSetup {
     this.app.use(InFlightRequests.middleware());
     new DatabasePoolWatch().start();
 
-    // Gzip for anonymous public JSON GETs (e.g. /system/frontend) — BREACH-scoped:
-    // requests carrying auth credentials are never compressed. See the middleware class.
+    // Gzip for JSON GETs — BREACH-scoped: with a session cookie only what this origin's own script asked for.
+    // The rule itself: ResponseCompressionPolicy.
     this.app.use(this.jsonCompression.middleware());
 
     // Dynamic pre-auth plugin middlewares
