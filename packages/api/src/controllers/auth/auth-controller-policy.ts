@@ -77,7 +77,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     return (req as any).tenantSurface === AuthControllerPolicy.STOREFRONT_SURFACE ? String((req as any).tenant?.id ?? '') : '';
   }
 
-  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '', preferredTenantId = '') {
+  protected async issueLoginSession(req: Request, res: Response, user: any, circleSessionId = '', preferredTenantId = '', openedBy = '') {
     // A circle's account is the same account on each of its sites: its first sign-in on one makes it a customer there.
     if (AccountScope.isCircle(user.account_scope)) {
       await this.joinStorefrontSite(req, user.id);
@@ -187,6 +187,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
       tenantId: selectedTenantId,
       tokenId: jti,
       circleSessionId: circleSessionId || null,
+      openedBy: openedBy || null,
       expiresAt,
       userAgent: req.headers['user-agent'],
       ipAddress: NetworkAddressUtils.resolveClientIp(req)

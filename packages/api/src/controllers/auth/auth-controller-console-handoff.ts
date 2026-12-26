@@ -106,7 +106,7 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const workspace = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(workspaceId));
     const host = consoleHost || CoercionUtils.toString(workspace?.primaryHost).trim().toLowerCase();
     if (!host) return { url: '', console: consoleAddress };
-    const token = await new WorkspaceConsoleHandoff(this.db).issue(person, workspaceId, site);
+    const token = await new WorkspaceConsoleHandoff(this.db).issue(person, workspaceId, site, Date.now(), CoercionUtils.toString((req as any).user?.jti));
     const enter = ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.WORKSPACE_CONSOLE_ENTER).replace(/^\/+/, '');
     return { url: `${SelfServeWorkspaceService.address(host, this.getRequestHostAndProto(req))}${enter}?token=${encodeURIComponent(token)}`, console: consoleAddress };
   }
@@ -194,7 +194,7 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (await this.requiresEmailVerification(user.id)) return res.redirect(302, login);
     let loginResult;
     try {
-      loginResult = await this.issueLoginSession(req, res, user, '', workspaceId);
+      loginResult = await this.issueLoginSession(req, res, user, '', workspaceId, key.openedBy);
     } catch (error) {
       if (error instanceof WorkspaceAccessDeniedError) return res.redirect(302, login);
       throw error;

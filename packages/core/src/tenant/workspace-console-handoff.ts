@@ -33,15 +33,16 @@ export class WorkspaceConsoleHandoff {
 
   /**
    * A key into `workspaceId` for `userId`, issued by the site `sellerSiteId`; the raw key is returned once
-   * and never stored. The issuing site is kept so the entry can insist the browser came from it.
+   * and never stored. The issuing site is kept so the entry can insist the browser came from it, and
+   * `openedBy` (the token id of the session there) so signing out of the console ends that one too.
    */
-  async issue(userId: string, workspaceId: string, sellerSiteId: string, now = Date.now()): Promise<string> {
+  async issue(userId: string, workspaceId: string, sellerSiteId: string, now = Date.now(), openedBy = ''): Promise<string> {
     const user = CoercionUtils.toString(userId).trim();
     const workspace = CoercionUtils.toString(workspaceId).trim();
     if (!user || !workspace) throw new Error('WorkspaceConsoleHandoff.issue: a key is always for one account and one workspace.');
     const token = randomBytes(32).toString('hex');
     const hash = WorkspaceConsoleHandoff.hash(token);
-    const payload = JSON.stringify({ userId: user, tenantId: workspace, sellerSiteId: CoercionUtils.toString(sellerSiteId).trim(), expiresAt: new Date(now + WorkspaceConsoleHandoff.TTL_MS).toISOString() });
+    const payload = JSON.stringify({ userId: user, tenantId: workspace, sellerSiteId: CoercionUtils.toString(sellerSiteId).trim(), openedBy, expiresAt: new Date(now + WorkspaceConsoleHandoff.TTL_MS).toISOString() });
     await this.db.withPlatformAdmin(async () => {
       const previous = CoercionUtils.toString((await this.db.findOne(SystemConstants.TABLE.META, { key: WorkspaceConsoleHandoff.userKey(user) }))?.value).trim();
       if (previous) await this.db.delete(SystemConstants.TABLE.META, { key: WorkspaceConsoleHandoff.tokenKey(previous) });
@@ -56,18 +57,18 @@ export class WorkspaceConsoleHandoff {
    * unknown, spent, expired, or for another workspace. Single use is enforced by the write itself — the stored value is
    * part of the filter, so two browsers with the same key race on the database and one gets nothing.
    */
-  async spend(token: string, tenantId: string, now = Date.now()): Promise<{ userId: string; sellerSiteId: string } | null> {
+  async spend(token: string, tenantId: string, now = Date.now()): Promise<{ userId: string; sellerSiteId: string; openedBy: string } | null> {
     const here = CoercionUtils.toString(tenantId).trim();
     if (!token || !here) return null;
     const key = await this.take(token, now);
-    return key && key.tenantId === here ? { userId: key.userId, sellerSiteId: key.sellerSiteId } : null;
+    return key && key.tenantId === here ? { userId: key.userId, sellerSiteId: key.sellerSiteId, openedBy: key.openedBy } : null;
   }
 
   /**
    * Spends a key on a CUSTOMERS' console, the one address for every workspace its sites sell: the key is
    * accepted when one of them issued it, and carries which workspace to open.
    */
-  async spendOnCustomerConsole(token: string, sellerSiteIds: string | readonly string[], now = Date.now()): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
+  async spendOnCustomerConsole(token: string, sellerSiteIds: string | readonly string[], now = Date.now()): Promise<{ userId: string; sellerSiteId: string; tenantId: string; openedBy: string } | null> {
     const sellers = [sellerSiteIds].flat().filter(Boolean);
     if (!token || !sellers.length) return null;
     const key = await this.take(token, now);
@@ -75,7 +76,7 @@ export class WorkspaceConsoleHandoff {
   }
 
   /** Takes the key once, whatever it is for: null when unknown, already spent, or expired. */
-  private async take(token: string, now: number): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
+  private async take(token: string, now: number): Promise<{ userId: string; sellerSiteId: string; tenantId: string; openedBy: string } | null> {
     const key = WorkspaceConsoleHandoff.tokenKey(WorkspaceConsoleHandoff.hash(token));
     return this.db.withPlatformAdmin(async () => {
       const raw = CoercionUtils.toString((await this.db.findOne(SystemConstants.TABLE.META, { key }))?.value);
@@ -89,7 +90,7 @@ export class WorkspaceConsoleHandoff {
       if (!Number.isFinite(expires) || expires < now) return null;
       const userId = CoercionUtils.toString(payload?.userId);
       const tenantId = CoercionUtils.toString(payload?.tenantId);
-      return userId && tenantId ? { userId, tenantId, sellerSiteId: CoercionUtils.toString(payload?.sellerSiteId) } : null;
+      return userId && tenantId ? { userId, tenantId, sellerSiteId: CoercionUtils.toString(payload?.sellerSiteId), openedBy: CoercionUtils.toString(payload?.openedBy) } : null;
     });
   }
 

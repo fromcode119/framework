@@ -16,6 +16,9 @@ export class AuthControllerSession extends AuthControllerLifecycle {
     if (req.user && req.user.jti) {
       try {
         await this.db.update(SystemConstants.TABLE.SESSIONS, { tokenId: req.user.jti }, { isRevoked: true, updatedAt: new Date() });
+        // A console opened from the site it was bought on: the person signs out once, not of each in turn.
+        const from = CoercionUtils.toString((await this.db.findOne(SystemConstants.TABLE.SESSIONS, { tokenId: req.user.jti }))?.opened_by);
+        if (from) await this.db.update(SystemConstants.TABLE.SESSIONS, { tokenId: from }, { isRevoked: true, updatedAt: new Date() });
 
         await this.manager.writeLog(
           'INFO',

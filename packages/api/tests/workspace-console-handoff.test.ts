@@ -31,7 +31,7 @@ describe('WorkspaceConsoleHandoff', () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
     const token = await handoff.issue('7', 'ws-1', 'seller');
-    expect(await handoff.spend(token, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller' });
+    expect(await handoff.spend(token, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller', openedBy: '' });
     expect(await handoff.spend(token, 'ws-1')).toBeNull();
   });
 
@@ -47,7 +47,7 @@ describe('WorkspaceConsoleHandoff', () => {
     const { db } = fakeDb();
     const handoff = new WorkspaceConsoleHandoff(db);
     const token = await handoff.issue('7', 'ws-1', 'seller');
-    expect(await handoff.spendOnCustomerConsole(token, 'seller')).toEqual({ userId: '7', tenantId: 'ws-1', sellerSiteId: 'seller' });
+    expect(await handoff.spendOnCustomerConsole(token, 'seller')).toEqual({ userId: '7', tenantId: 'ws-1', sellerSiteId: 'seller', openedBy: '' });
     expect(await handoff.spendOnCustomerConsole(token, 'seller')).toBeNull();
     const other = await handoff.issue('8', 'ws-2', 'seller');
     expect(await handoff.spendOnCustomerConsole(other, 'another-site')).toBeNull();
@@ -68,7 +68,13 @@ describe('WorkspaceConsoleHandoff', () => {
     const second = await handoff.issue('7', 'ws-1', 'seller');
     expect([...meta.keys()].some((key) => key.includes(first) || key.includes(second))).toBe(false);
     expect(await handoff.spend(first, 'ws-1')).toBeNull();
-    expect(await handoff.spend(second, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller' });
+    expect(await handoff.spend(second, 'ws-1')).toEqual({ userId: '7', sellerSiteId: 'seller', openedBy: '' });
+  });
+
+  it('remembers the session it was issued from', async () => {
+    const handoff = new WorkspaceConsoleHandoff(fakeDb().db);
+    const token = await handoff.issue('7', 'ws-1', 'seller', Date.now(), 'session-on-the-site');
+    expect((await handoff.spendOnCustomerConsole(token, ['seller']))?.openedBy).toBe('session-on-the-site');
   });
 
   it('refuses an empty key or workspace', async () => {
