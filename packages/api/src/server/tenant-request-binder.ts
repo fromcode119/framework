@@ -1,4 +1,5 @@
-import { IntegrationTenantAccess, PluginTenantAccess, RequestContextUtils, RequestSurfaceOriginUtils, SiteLocaleAccess, TenantThemeAccess } from '@fromcode119/core';
+import { Response } from 'express';
+import { ApiOutcomeCounter, IntegrationTenantAccess, PluginTenantAccess, RequestContextUtils, RequestSurfaceOriginUtils, SiteLocaleAccess, TenantThemeAccess } from '@fromcode119/core';
 import { TenantRecord } from '@fromcode119/core';
 import { ResponseEnd } from '@api/server/response-end';
 
@@ -22,6 +23,12 @@ export class TenantRequestBinder {
     private readonly db: { withTenant<T>(tenantId: string, fn: () => Promise<T>): Promise<T> },
     private readonly logger: { error(message: string, error?: unknown): void },
   ) {}
+
+  /** The answer for a site that is switched off. */
+  suspended(res: Response, host: string): void {
+    ApiOutcomeCounter.refused(res);
+    res.status(503).json({ error: 'tenant_suspended', host });
+  }
 
   async bind(req: any, res: any, locale: string, tenant: TenantRecord, next: () => void, surface: string): Promise<void> {
     req.tenantId = tenant.id;

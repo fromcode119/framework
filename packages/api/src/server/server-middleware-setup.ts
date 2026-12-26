@@ -211,16 +211,14 @@ export class ServerMiddlewareSetup {
           res.status(404).json({ error: 'unknown_host', host });
           return;
         }
-        if (!tenant.isActive) {
-          ApiOutcomeCounter.refused(res);
-          res.status(503).json({ error: 'tenant_suspended', host });
-          return;
-        }
+        if (!tenant.isActive) return this.parts().binder().suspended(res, host);
         const account = await this.parts().admin().customerConsoleAccount(req, tenant); // a customers' console session acting on the person's account
+        const served = (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? account.site;
+        if (!served.isActive) return this.parts().binder().suspended(res, host); // the console may belong to one site and the account to another
         req.consoleAccountSessionTenant = account.workspace;
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
-        await this.parts().binder().bind(req, res, locale, (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? account.site, next, TenantRequestBinder.STOREFRONT_SURFACE);
+        await this.parts().binder().bind(req, res, locale, served, next, TenantRequestBinder.STOREFRONT_SURFACE);
       })
       .catch((error: unknown) => {
         this.logger.error(`Tenant resolution failed for host "${host}"`, error);

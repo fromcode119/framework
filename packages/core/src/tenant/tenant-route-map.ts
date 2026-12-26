@@ -148,7 +148,7 @@ export class TenantRouteMap {
   }
 
   /** A site is shown under a host only while that host is a storefront of its own circle: whoever takes the domain over takes the path back. */
-  private static mayShow(tenant: TenantRecord, tenants: readonly TenantRecord[]): boolean {
+  static mayShow(tenant: TenantRecord, tenants: readonly TenantRecord[]): boolean {
     const host = tenant.publicAddress?.host;
     return Boolean(host && tenant.circleId) && tenants.some((other) => other.id !== tenant.id && other.circleId === tenant.circleId && other.storefrontHosts().includes(host!));
   }

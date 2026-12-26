@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants, CustomerConsole } from '@fromcode119/core';
+import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, TenantRouteMap, WorkspaceConsoleHandoff, WorkspacePlanGrants, CustomerConsole } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -216,13 +216,21 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     return res.redirect(302, customerConsole && AuthControllerConsoleHandoff.SECTION.test(section) ? AccountRouteUtils.sectionPath(section) : '/');
   }
 
-  /** Whether the navigation's Referer is one of the issuing site's own hosts. */
+  /**
+   * Whether the navigation's Referer is one of the issuing site's own addresses. A site shown under a path of
+   * another site's host counts there only while it is shown, and only under its path when the browser names one.
+   */
   private async cameFromSite(req: Request, siteId: string): Promise<boolean> {
-    let referer = '';
-    try { referer = new URL(CoercionUtils.toString(req.get('referer'))).hostname.toLowerCase(); } catch { return false; }
-    if (!referer || !siteId) return false;
-    const site = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(siteId));
+    let page: URL;
+    try { page = new URL(CoercionUtils.toString(req.get('referer'))); } catch { return false; }
+    if (!page.hostname || !siteId) return false;
+    const tenants = new TenantResolverService(this.db);
+    const site = await this.db.withPlatformAdmin(() => tenants.resolveById(siteId));
     if (!site) return false;
-    return [site.primaryHost, ...(site.hostAliases ?? []), site.publicAddress?.host].some((host) => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === referer);
+    const isPage = (host: unknown): boolean => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === page.hostname.toLowerCase();
+    if ([site.primaryHost, ...(site.hostAliases ?? [])].some(isPage)) return true;
+    const shown = site.publicAddress;
+    if (!shown || !isPage(shown.host) || (page.pathname !== '/' && shown.inner(page.pathname) === null)) return false;
+    return TenantRouteMap.mayShow(site, await this.db.withPlatformAdmin(() => tenants.list()));
   }
 }
