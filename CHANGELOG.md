@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.931] - 2026-12-26
+
+### Fixed
+
+- The api takes much less memory. The IP location database (120 MB) is read from disk a piece at a time; the api held all of it from its first lookup on.
+- The api gives back memory it no longer uses after starting and after heavy work, in a quiet moment, as the plugins' processes already did. Each time is in its log with what it took and gave back.
+
 ## [0.2.930] - 2026-12-26
 
 ### Added

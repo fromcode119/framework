@@ -17,5 +17,7 @@ export { ProcessEntry } from '@core/process/process-entry';
 export { GuestEntryPort } from '@core/process/guest-entry-port';
 export { SocketMessagePort } from '@core/process/socket-message-port';
 export { IpcMessagePort } from '@core/process/ipc-message-port';
+export { PluginGuestFreeMemory } from '@core/plugin/host/memory/plugin-guest-free-memory';
+export { PluginGuestIdleMemory } from '@core/plugin/host/memory/plugin-guest-idle-memory';
 export { PluginChannel } from '@core/plugin/host/plugin-channel';
 export * from '@core/contracts.generated';
