@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.926] - 2026-12-26
+
+### Fixed
+
+- Public pages are no longer drawn again in the background when their site changes. After an api restart every site's pages were planned again at once, on top of what the visitors asked for. A page is made again when its next visitor opens it, as before 0.2.924.
+
 ## [0.2.925] - 2026-12-26
 
 ### Fixed
