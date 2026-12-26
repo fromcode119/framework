@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.936] - 2026-12-26
+
+### Changed
+
+- The public pages visitors open most are made before the storefront takes its first visitor after an update or a restart. Until now each page's first visitor waited for it to be made.
+
 ## [0.2.935] - 2026-12-26
 
 ### Changed

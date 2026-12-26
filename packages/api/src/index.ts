@@ -115,7 +115,7 @@ export class APIServer {
       this.logger,
       () => this.settingsCache.get(SystemConstants.META_KEY.DEFAULT_LOCALE) || '',
     );
-    this.routesSetup = new ServerRoutesSetup(this.app, this.pluginRouter, manager, themeManager, this.auth, null as any, this.restController, this.graphQLService, () => this.maintenanceService.getStatus(), this.logger);
+    this.routesSetup = new ServerRoutesSetup(this.app, this.pluginRouter, manager, themeManager, this.auth, null as any, this.restController, this.graphQLService, () => this.maintenanceService.getStatus(), this.logger, this.cache);
   }
 
   public async initialize() {
@@ -159,7 +159,7 @@ export class APIServer {
       });
     }
 
-    this.routesSetup = new ServerRoutesSetup(this.app, this.pluginRouter, this.manager, this.themeManager, this.auth, this.mediaManager, this.restController, this.graphQLService, () => this.maintenanceService.getStatus(), this.logger, this.settingsCache);
+    this.routesSetup = new ServerRoutesSetup(this.app, this.pluginRouter, this.manager, this.themeManager, this.auth, this.mediaManager, this.restController, this.graphQLService, () => this.maintenanceService.getStatus(), this.logger, this.cache, this.settingsCache);
 
     const uploadsConfig = ServerUploadsStaticSetup.mount(
       this.app,

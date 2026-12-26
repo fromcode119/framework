@@ -39,6 +39,7 @@ import { ScopedKeyRouteGate } from '@api/server/scoped-key-route-gate';
 import { McpRouter } from '@api/routes/mcp-routes';
 import { HostPermitRouter } from '@api/routes/host-permit-router';
 import { RoutingRouter } from '@api/routes/routing-router';
+import { CacheManager } from '@fromcode119/cache';
 import { StorefrontInternalRoutesMount } from '@api/server/storefront-internal-routes-mount';
 import { EdgeRoutesMount } from '@api/server/edge-routes-mount';
 import { UpdaterRouter } from '@api/routes/updater-router';
@@ -82,6 +83,7 @@ export class ServerRoutesSetup {
     private readonly graphQLService: GraphQLService,
     private readonly getMaintenanceStatus: () => Promise<boolean>,
     private readonly logger: Logger,
+    private readonly cache: CacheManager,
     /** The live settings map, so routes read operator-tunable limits at request time. */
     private readonly settingsCache: Map<string, string> = new Map(),
   ) {}
@@ -221,15 +223,13 @@ export class ServerRoutesSetup {
     // The platform as an OAuth 2.1 authorization server on the MCP scopes; its discovery documents go at the host ROOT.
     new OAuthRoutesMount(this.manager, this.auth, mcpRegistry).mount(vApi, this.app);
 
-    // The first-run wizard polls this across the restart that commits its database choice. It has to
-    // exist on THIS server too, or the poll never sees the platform come back — see SetupStatusRouter.
+    // The first-run wizard polls this across a restart, so it has to exist on THIS server too (SetupStatusRouter).
     vApi.use(new SetupStatusRouter().router);
     // The platform gateway's host → app map (T6). Secret-only; see RoutingRouter.
     const tenantRegistry = new TenantRegistryService((this.manager as any).db, TenantResolverService.shared((this.manager as any).db));
     vApi.use(new RoutingRouter(tenantRegistry, this.settingsCache, new EdgeProtectionReader((this.manager as any).db, this.settingsCache), edgeStops, () => this.manager.getPlugins(), (this.manager as any).db).router);
-    new StorefrontInternalRoutesMount((this.manager as any).db, tenantRegistry).mount(vApi, this.app);
-    // The same truth as the routing map, asked one host at a time — what an edge doing on-demand TLS
-    // needs at handshake time, when it cannot poll a list or send a header.
+    new StorefrontInternalRoutesMount((this.manager as any).db, tenantRegistry, this.cache).mount(vApi, this.app);
+    // The routing map asked one host at a time, for an edge that issues certificates at handshake time.
     vApi.use(new HostPermitRouter(tenantRegistry, this.settingsCache, (this.manager as any).db).router);
     vApi.use(new UpdaterRouter(new UpdaterStatusStore((this.manager as any).db)).router);
     // The certificates and private keys whatever terminates TLS loads. Secret-only, never cached,

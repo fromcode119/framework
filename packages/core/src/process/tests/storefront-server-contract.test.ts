@@ -24,6 +24,7 @@ describe('the storefront server asks the api what the framework serves', () => {
     expect(constant(config, 'ROUTING_PATH')).toBe(ApiPathUtils.versioned(RouteConstants.SEGMENTS.INTERNAL_ROUTING));
     expect(constant(config, 'RENDERERS_PATH')).toBe(ApiPathUtils.versioned(RouteConstants.SEGMENTS.INTERNAL_SITE_RENDERERS));
     expect(constant(config, 'REVISIONS_PATH')).toBe(ApiPathUtils.versioned(RouteConstants.SEGMENTS.INTERNAL_CONTENT_REVISIONS));
+    expect(constant(config, 'OPEN_PAGES_PATH')).toBe(ApiPathUtils.versioned(RouteConstants.SEGMENTS.INTERNAL_OPEN_PAGES));
     expect(constant(config, 'SITE_CONFIG_PATH')).toBe(ApiPathUtils.versioned(SystemConstants.API_PATH.SYSTEM.FRONTEND));
   });
 
