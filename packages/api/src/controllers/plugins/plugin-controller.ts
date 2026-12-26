@@ -1,8 +1,10 @@
 import { Request, Response } from 'express';
 import fs from 'fs';
-import { BaseController, PluginManager, Logger, CoercionUtils, PluginHealthReportService, PluginRegistryHealth, PluginState, PluginTenantAccess, SystemConstants, TenantMode } from '@fromcode119/core';
+import { BaseController, PluginManager, Logger, CoercionUtils, PlatformWorkGate, PluginHealthReportService, PluginRegistryHealth, PluginState, PluginTenantAccess, SystemConstants, TenantMode } from '@fromcode119/core';
 import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
 import { PluginBatchUpdateOperation } from '@api/services/plugin-batch-update-operation';
+import { PluginMarketplaceInstallOperation } from '@api/services/plugin-marketplace-install-operation';
+import { PluginUpdateQueue } from '@api/services/plugin-update-queue';
 import { PluginHealthSupport } from '@api/controllers/plugins/plugin-health-support';
 import { PluginArchiveSupport } from '@api/controllers/plugins/plugin-archive-support';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
@@ -208,13 +210,9 @@ export class PluginController extends BaseController {
         return res.status(404).json({ error: `Plugin "${slug}"${requestedVersion ? ` v${requestedVersion}` : ''} not found in marketplace.` });
       }
 
-      const operation = this.operations.start(slug, 'marketplace install', async (reportProgress) => {
-        await PluginsChangedSignal.around(slug, () => this.manager.installOrUpdateFromMarketplace(slug, {
-          enable: true,
-          progressReporter: reportProgress,
-          version: requestedVersion || undefined,
-        }));
-      });
+      const operation = await PlatformWorkGate.platformUpdating()
+        ? await new PluginUpdateQueue((this.manager as any).db).add(slug, requestedVersion || String(marketplacePlugin.version))
+        : PluginMarketplaceInstallOperation.start(this.manager, slug, requestedVersion);
 
       res.status(202).json({
         success: true,
@@ -234,6 +232,12 @@ export class PluginController extends BaseController {
    */
   async updateAll(_req: Request, res: Response) {
     try {
+      if (await PlatformWorkGate.platformUpdating()) {
+        const queued = await new PluginUpdateQueue((this.manager as any).db).add(PluginUpdateQueue.ALL);
+        return res.status(202).json({ success: true, operationId: queued.id });
+      }
+      const running = await this.operations.runningBatch(); // pressed in another browser, or the hourly check
+      if (running) return res.status(202).json({ success: true, operationId: running.id });
       const { operation, outcome } = PluginBatchUpdateOperation.start(this.manager, 'marketplace update-all');
       outcome.catch(() => undefined); // the operation carries the failure to the console
       res.status(202).json({ success: true, operationId: operation.id });
@@ -244,7 +248,8 @@ export class PluginController extends BaseController {
   }
 
   async installOperation(req: Request, res: Response) {
-    const operation = await this.operations.get(CoercionUtils.toString(req.params.operationId));
+    const id = CoercionUtils.toString(req.params.operationId);
+    const operation = (await this.operations.get(id)) ?? (await new PluginUpdateQueue((this.manager as any).db).waiting(id));
     if (!operation) {
       return res.status(404).json({ error: 'Plugin install operation not found.' });
     }

@@ -1829,6 +1829,8 @@
       "overviewNewMany": "Neist {{count}} on uued."
     },
     "installProgress": {
+      "waitingForPlatform": "Oodatakse platvormi uuenduse lõppu...",
+      "platformUpdating": "Platvormi uuendatakse. Proovige uuesti, kui uuendus on lõppenud.",
       "queued": "Ettevalmistamine...",
       "completed": "Valmis.",
       "checkingMigrations": "Plugina \"{{pluginSlug}}\" migratsioonide kontrollimine...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "Pärast seda on ilmunud 1 väljalase",
       "releasesSinceMany": "Pärast seda on ilmunud {{count}} väljalaset",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} ootab: praegu paigaldatakse pluginaid. Uuendus algab ise, kui need on valmis.",
         "automatic": "Paigalda uuendused automaatselt",
         "automaticExplained": "Uued versioonid paigaldatakse nende ilmumisel. Ühilduvust rikkuvaks märgitud versioon ootab alati nupu Paigalda vajutamist.",
         "notRunning": "Uuendusteenus ei tööta selles paigalduses, seega ei saa uuendusi siit paigaldada. Selle lisamiseks käivitage pakett uuesti praeguste compose-failidega.",

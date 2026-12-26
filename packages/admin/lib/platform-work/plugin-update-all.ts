@@ -32,6 +32,7 @@ export class PluginUpdateAll {
 
   /** A batch nobody started from this page: the hourly check, or "Update all" pressed in another browser. */
   static found(operation: IPluginInstallOperation): void {
+    if (PlatformWorkTracker.find(operation.id)) return; // one plugin's update, already followed as that
     PluginUpdateAll.begin(operation.id, operation.targets ?? {});
   }
 
@@ -87,7 +88,9 @@ export class PluginUpdateAll {
   private static expected(work: IPlatformWork, finished: IPluginInstallOperation | null): Record<string, string> {
     const left = new Set([...(finished?.heldForCore?.slugs || []), ...(finished?.failedUpdates || []).map((failure) => failure.slug)]);
     const landed = finished?.updatedSlugs;
-    return Object.fromEntries(Object.entries(work.targets).filter(([slug]) => (landed ? landed.includes(slug) : !left.has(slug))));
+    // A batch that waited for the platform's update learned its versions only when it began.
+    const targets = PlatformWorkTracker.find(work.id)?.operation?.targets ?? work.targets;
+    return Object.fromEntries(Object.entries(targets).filter(([slug]) => (landed ? landed.includes(slug) : !left.has(slug))));
   }
 
   /**

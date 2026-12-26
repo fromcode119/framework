@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} dintre ele sunt noi."
     },
     "installProgress": {
+      "waitingForPlatform": "Se așteaptă finalizarea actualizării platformei...",
+      "platformUpdating": "Platforma este în curs de actualizare. Încercați din nou după ce actualizarea se încheie.",
       "queued": "Se pregătește...",
       "completed": "Gata.",
       "checkingMigrations": "Se verifică migrările pentru „{{pluginSlug}}”...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 versiune lansată după aceasta",
       "releasesSinceMany": "{{count}} versiuni lansate după aceasta",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} așteaptă: se instalează pluginuri chiar acum. Actualizarea pornește singură imediat ce acestea sunt gata.",
         "automatic": "Instalează actualizările automat",
         "automaticExplained": "Versiunile noi sunt instalate pe măsură ce sunt lansate. O versiune marcată ca incompatibilă așteaptă întotdeauna apăsarea butonului Instalează.",
         "notRunning": "Serviciul de actualizare nu rulează pe această instalare, așa că actualizările nu pot fi instalate de aici. Porniți din nou stack-ul cu fișierele compose actuale pentru a-l adăuga.",

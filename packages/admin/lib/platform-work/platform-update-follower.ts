@@ -51,13 +51,20 @@ export class PlatformUpdateFollower {
         PlatformWorkTracker.finish(work.id, PlatformUpdateFollower.result(update));
         return;
       }
-      if (update?.status?.state === 'updating') {
-        PlatformWorkTracker.report(work.id, { message: AdminI18n.t('settings.updates.selfUpdate.updating', { to: update.status.to, step: UpdateStepText.of(update.status.step) }) });
-      }
-      if (!check) PlatformWorkTracker.report(work.id, { message: AdminI18n.t('lib.theApiIsRestartingWaiting') });
+      PlatformWorkTracker.report(work.id, { message: PlatformUpdateFollower.progress(update) });
       await new Promise((resolve) => setTimeout(resolve, PlatformUpdateFollower.POLL_MS));
     }
     PlatformWorkTracker.finish(work.id);
+  }
+
+  /** What the update is at right now, said anew at every look: a reason that has passed must not stay on screen. */
+  private static progress(update: any): string {
+    if (!update) return AdminI18n.t('lib.theApiIsRestartingWaiting');
+    if (update.status?.state === 'updating') {
+      return AdminI18n.t('settings.updates.selfUpdate.updating', { to: update.status.to, step: UpdateStepText.of(update.status.step) });
+    }
+    if (update.plan?.reason === 'waitingPlugins') return AdminI18n.t('settings.updates.selfUpdate.waitingPlugins', { version: update.plan.heldBy });
+    return AdminI18n.t('settings.updates.applyingUpdate');
   }
 
   /** Null while the api does not answer, which in the middle of an update is expected. */

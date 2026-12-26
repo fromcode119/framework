@@ -22,6 +22,8 @@ export class AutomaticUpdatePolicy {
   static readonly NIGHT_TO_HOUR = 5;
   /** Within the night, one try an hour: each try downloads nothing new, but writes and restores the folder. */
   static readonly RETRY_EVERY_MS = 60 * 60 * 1000;
+  /** Plugins are being installed right now; the update starts once they are done. */
+  static readonly WAITING_PLUGINS = 'waitingPlugins';
   static readonly OFF = 'off';
   static readonly CURRENT = 'current';
   /** The release source could not be read, so whether anything newer exists is not known. */

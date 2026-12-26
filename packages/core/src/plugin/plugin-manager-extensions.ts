@@ -3,6 +3,7 @@ import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interfa
 import { ExtensionScope } from '@core/plugin/enums/extension-scope.enum';
 import { PluginManagerQueryService } from '@core/plugin/services/runtime/plugin-manager-query-service';
 import { PluginManagerState } from '@core/plugin/plugin-manager-state';
+import { PlatformWorkGate } from '@core/management/platform-work-gate';
 import { StorefrontRendererRefreshService } from '@core/management/storefront-renderer-refresh-service';
 import { TenantPluginInstaller } from '@core/plugin/tenant/tenant-plugin-installer';
 import { ITenantPluginHost } from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
@@ -26,7 +27,7 @@ export abstract class PluginManagerExtensions extends PluginManagerState {
     slug: string,
     options: { enable?: boolean; progressReporter?: IPluginInstallProgressReporter; version?: string } = {},
   ): Promise<IPluginManifest> {
-    const manifest = await this.installation.installOrUpdateFromMarketplace(slug, options);
+    const manifest = await PlatformWorkGate.whileInstallingPlugins(this.db, () => this.installation.installOrUpdateFromMarketplace(slug, options));
     await this.refreshStorefrontRenderer(`plugin "${slug}" installed/updated`);
     return manifest;
   }
@@ -35,7 +36,7 @@ export abstract class PluginManagerExtensions extends PluginManagerState {
   async updateAllFromMarketplace(
     options: { progressReporter?: IPluginInstallProgressReporter } = {},
   ): Promise<{ updated: string[]; failed: { slug: string; error: string }[]; heldForCore?: { slug: string; version: string; required: string }[] }> {
-    const outcome = await this.installation.updateAllFromMarketplace(options);
+    const outcome = await PlatformWorkGate.whileInstallingPlugins(this.db, () => this.installation.updateAllFromMarketplace(options));
     // ONE refresh for the whole batch, and only when something actually changed on disk.
     if (outcome.updated.length) {
       await this.refreshStorefrontRenderer(`plugins updated (${outcome.updated.join(', ')})`);
@@ -47,7 +48,7 @@ export abstract class PluginManagerExtensions extends PluginManagerState {
     filePath: string,
     options: { enable?: boolean; progressReporter?: IPluginInstallProgressReporter } = {},
   ): Promise<IPluginManifest> {
-    const manifest = await this.installation.installUploadedPluginArchive(filePath, options);
+    const manifest = await PlatformWorkGate.whileInstallingPlugins(this.db, () => this.installation.installUploadedPluginArchive(filePath, options));
     await this.refreshStorefrontRenderer(`plugin "${manifest.slug}" installed from an archive`);
     return manifest;
   }
@@ -57,7 +58,7 @@ export abstract class PluginManagerExtensions extends PluginManagerState {
     packageDir: string,
     options: { enable?: boolean; progressReporter?: IPluginInstallProgressReporter } = {},
   ): Promise<IPluginManifest> {
-    const manifest = await this.installation.installPluginDirectory(packageDir, options);
+    const manifest = await PlatformWorkGate.whileInstallingPlugins(this.db, () => this.installation.installPluginDirectory(packageDir, options));
     await this.refreshStorefrontRenderer(`plugin "${manifest.slug}" installed from a built package`);
     return manifest;
   }

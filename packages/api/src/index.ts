@@ -8,6 +8,7 @@ import cookieParser from 'cookie-parser';
 import * as http from 'http';
 import { PluginManager, ThemeManager, Logger, RecordVersions, WebSocketManager, RealtimeRoomTokens, RealtimeRoomClient, ProcessSignals, RedisProcessSignalTransport, ProcessScratchDirectory, ArchiveUploadSessionService } from '@fromcode119/core';
 import { PluginAutoUpdater } from '@api/services/plugin-auto-updater';
+import { PluginUpdateQueueRunner } from '@api/services/plugin-update-queue-runner';
 import { SystemConstants, ApplicationUrlUtils, LocalizationUtils, PrivateStorageDriverFactory, RouteConstants, AsyncRouteGuard, AuditOutcome, JournalRetentionService, JournalRetentionTargets, GeoDatabaseUpdater, ApiWorkers } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { MediaManager } from '@fromcode119/media';
@@ -133,18 +134,16 @@ export class APIServer {
     // Core settings must be synced BEFORE CORS and other middlewares to ensure they have access to latest config
     await this.setupSettingsSync();
 
-    // `_system_logs` had no retention at all, so it grew without bound and buried real warnings.
-    // Starts AFTER the settings sync so the declared window is readable; an unset window prunes nothing. First worker only.
+    // Log retention starts AFTER the settings sync so the declared window is readable; an unset window prunes nothing.
     if (ApiWorkers.isFirstWorker()) this.logRetention.start();
 
-    // The IP-location database follows its switch (Settings → Infrastructure): installed and kept
-    // current while on, removed while off. Downloaded here only (by the first worker); the extension host reads the file.
+    // The IP-location database follows its switch (Settings → Infrastructure); the extension host reads the file.
     if (ApiWorkers.isFirstWorker()) GeoDatabaseUpdater.for((this.manager as any).db, this.logger).start();
     PluginAutoUpdater.for(this.manager, (this.manager as any).db, this.logger).start(); // marketplace plugins: Settings → Updates switch, hourly
+    PluginUpdateQueueRunner.for(this.manager, (this.manager as any).db, this.logger).start(); // what waited for the platform's update
 
-    // Let ApplicationUrlUtils resolve the app URLs from the DB-backed settings, so a URL changed in
-    // admin Settings propagates to links, emails and PDFs — not only to CORS. Reads the same sync
-    // settings cache CORS uses. See ServerAppUrlReader.
+    // A URL changed in admin Settings propagates to links, emails and PDFs — not only to CORS.
+    // Reads the same sync settings cache CORS uses. See ServerAppUrlReader.
     ServerAppUrlReader.register(this.settingsCache);
 
     this.corsSetup.setup();
@@ -214,6 +213,7 @@ export class APIServer {
     this.logRetention.stop();
     GeoDatabaseUpdater.for((this.manager as any).db, this.logger).stop();
     PluginAutoUpdater.for(this.manager, (this.manager as any).db, this.logger).stop();
+    PluginUpdateQueueRunner.for(this.manager, (this.manager as any).db, this.logger).stop();
     await this.manager.shutdown();
     this.logger.info('API Server shut down complete.');
   }

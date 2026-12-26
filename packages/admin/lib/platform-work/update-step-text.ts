@@ -7,7 +7,7 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class UpdateStepText {
   /** The first match wins; any other step belongs to replacing the apps. */
   private static readonly PARTS: ReadonlyArray<readonly [RegExp, string]> = [
-    [/^Downloading/, 'download'],
+    [/^(Downloading|$)/, 'download'],
     [/previous version back/, 'undo'],
     [/^Waiting for/, 'check'],
     [/^(Removing|Rolling the gateway|Recreating|Leaving|Could not bring)/, 'finish'],

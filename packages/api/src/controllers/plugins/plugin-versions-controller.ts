@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { BaseController, CoercionUtils, PluginConsentRequiredError, PluginManager } from '@fromcode119/core';
+import { BaseController, CoercionUtils, PlatformUpdatingError, PluginConsentRequiredError, PluginManager } from '@fromcode119/core';
 import { PluginsChangedSignal } from '@api/services/plugins-changed-signal';
 
 /**
@@ -29,6 +29,7 @@ export class PluginVersionsController extends BaseController {
       res.json(await this.manager.versions(slug));
     } catch (err: any) {
       if (PluginConsentRequiredError.is(err)) return res.status(409).json({ error: err.message, code: err.code, summary: err.summary });
+      if (err instanceof PlatformUpdatingError) return res.status(err.statusCode).json({ error: err.message, code: err.code });
       res.status(String(err?.message || '').includes('is not kept') ? 400 : 500).json({ error: String(err?.message || err) });
     }
   }

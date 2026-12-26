@@ -55,6 +55,17 @@ describe('updating every plugin', () => {
     expect(PlatformWorkTracker.ended().map((notice) => notice.type)).toEqual([NotificationType.SUCCESS]);
   });
 
+  it('waits as long as the platform update takes, then is followed to its end', async () => {
+    const waiting = operation({ phase: 'waiting-for-platform', messageKey: 'waitingForPlatform' });
+    const unanswered = Array.from({ length: 200 }, () => new TypeError('Failed to fetch'));
+    const long = Array.from({ length: 1000 }, () => waiting);
+    answer([...long, ...unanswered, operation({ status: 'completed', phase: 'completed', updatedSlugs: ['sample-a'] })], { 'sample-a': '1.1.0' });
+    const done = PluginUpdateAll.follow(begin());
+    await vi.runAllTimersAsync();
+    await done;
+    expect(PlatformWorkTracker.ended().map((notice) => notice.type)).toEqual([NotificationType.SUCCESS]);
+  });
+
   it('is told by the installed versions when the api restarted and forgot the operation', async () => {
     answer([Object.assign(new Error('not found'), { status: 404 })], { 'sample-a': '1.1.0', 'sample-b': '2.0.0' });
     const done = PluginUpdateAll.follow(begin());

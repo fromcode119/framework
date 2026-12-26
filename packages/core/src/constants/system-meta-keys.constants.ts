@@ -290,6 +290,8 @@ export class SystemMetaKeys {
   /** Settings → Updates: automatic switch, the "Update now" request, the updater's last report, and the version allowed "Update with restart". */
   FRAMEWORK_AUTO_UPDATE: 'framework_auto_update', FRAMEWORK_UPDATE_REQUEST: 'framework_update_request', FRAMEWORK_UPDATE_STATUS: 'framework_update_status', FRAMEWORK_UPDATE_RESTART: 'framework_update_restart',
   /** Settings → Updates: install marketplace plugin updates automatically, and the last automatic run's report. */
-  PLUGINS_AUTO_UPDATE: 'plugins_auto_update', PLUGINS_AUTO_UPDATE_STATUS: 'plugins_auto_update_status'
+  PLUGINS_AUTO_UPDATE: 'plugins_auto_update', PLUGINS_AUTO_UPDATE_STATUS: 'plugins_auto_update_status',
+  /** Plugin updates asked for during a platform update, installed once it ends; and what is being installed right now. */
+  PLUGINS_UPDATE_QUEUE: 'plugins_update_queue', PLATFORM_WORK_RUNNING: 'platform_work_running'
   } as const;
 }

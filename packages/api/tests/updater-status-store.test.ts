@@ -1,7 +1,8 @@
 import { describe, expect, it, vi } from 'vitest';
 
 const stored = new Map<string, string>();
-vi.mock('@api/services/system/platform-meta-store', () => ({
+vi.mock('@fromcode119/core', async (original) => ({
+  ...(await original<Record<string, unknown>>()),
   PlatformMetaStore: class {
     async read(key: string) { return stored.get(key) ?? null; }
     async write(key: string, value: string) { stored.set(key, value); }

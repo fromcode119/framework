@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} av dem er nye."
     },
     "installProgress": {
+      "waitingForPlatform": "Venter på at plattformoppdateringen skal bli ferdig...",
+      "platformUpdating": "Plattformen oppdateres. Prøv igjen når oppdateringen er ferdig.",
       "queued": "Forbereder …",
       "completed": "Ferdig.",
       "checkingMigrations": "Sjekker migreringer for «{{pluginSlug}}» …",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 utgivelse siden denne",
       "releasesSinceMany": "{{count}} utgivelser siden denne",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} venter: utvidelser installeres akkurat nå. Oppdateringen starter av seg selv når de er ferdige.",
         "automatic": "Installer oppdateringer automatisk",
         "automaticExplained": "Nye versjoner installeres etter hvert som de utgis. En versjon merket som inkompatibel venter alltid på Installer-knappen.",
         "notRunning": "Oppdateringstjenesten kjører ikke på denne installasjonen, så oppdateringer kan ikke installeres herfra. Start stakken på nytt med de gjeldende compose-filene for å legge den til.",

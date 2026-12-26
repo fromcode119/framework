@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.923] - 2026-12-26
+
+### Added
+
+- Plugin updates and an update of the platform wait for each other. Plugins updated or installed from the marketplace while the platform is being updated are kept in a queue that survives the restart, and start by themselves once the update has finished, was undone or is held. An update of the platform waits for a plugin install that is running. The console says what waits for what.
+
+### Fixed
+
+- The hourly plugin check waits for an automatic update of the platform too, not only for one an operator asked for.
+- An update step that takes longer than five minutes no longer looks like an updater that stopped.
+- "Update all" pressed in two browsers at once runs one batch, which both of them follow.
+
 ## [0.2.922] - 2026-12-26
 
 ### Fixed

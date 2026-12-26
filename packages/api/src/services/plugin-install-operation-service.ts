@@ -2,7 +2,7 @@ import crypto from 'crypto';
 import { IPluginInstallProgress } from '@fromcode119/core';
 import { IPluginInstallOperationState } from '@api/services/interfaces/plugin-install-operation-state.interface';
 
-import { Logger } from '@fromcode119/core';
+import { Logger, PlatformUpdatingError } from '@fromcode119/core';
 
 export class PluginInstallOperationService {
   private static readonly logger = new Logger({ namespace: 'plugin-install' });
@@ -35,11 +35,13 @@ export class PluginInstallOperationService {
     pluginSlug: string,
     kind: string,
     execute: (reportProgress: (progress: IPluginInstallProgress) => void) => Promise<void>,
+    /** The id a queued request was given, so whoever follows it goes on following the same operation. */
+    id: string = crypto.randomUUID(),
   ): IPluginInstallOperationState {
     this.pruneExpired();
 
     const operation: IPluginInstallOperationState = {
-      id: crypto.randomUUID(),
+      id,
       pluginSlug,
       kind,
       status: 'running',
@@ -159,8 +161,8 @@ export class PluginInstallOperationService {
     operation.phase = 'failed';
     operation.error = error instanceof Error ? error.message : String(error);
     operation.message = operation.error;
-    // The error is the failing step's own words; the console shows it as given.
-    operation.messageKey = undefined;
+    // The error is the failing step's own words; the console shows it as given, unless it can word it itself.
+    operation.messageKey = error instanceof PlatformUpdatingError ? error.messageKey : undefined;
     operation.messageParams = undefined;
     operation.updatedAt = new Date().toISOString();
     // The admin polls this record and shows the message; the LOG must say it too, or a failed install

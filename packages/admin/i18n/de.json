@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} davon sind neu."
     },
     "installProgress": {
+      "waitingForPlatform": "Wartet auf das Ende der Plattformaktualisierung...",
+      "platformUpdating": "Die Plattform wird gerade aktualisiert. Versuchen Sie es erneut, sobald die Aktualisierung abgeschlossen ist.",
       "queued": "Wird vorbereitet...",
       "completed": "Fertig.",
       "checkingMigrations": "Migrationen für „{{pluginSlug}}“ werden geprüft...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 Release seit diesem",
       "releasesSinceMany": "{{count}} Releases seit diesem",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} wartet: Gerade werden Plugins installiert. Die Aktualisierung startet von selbst, sobald sie fertig sind.",
         "automatic": "Updates automatisch installieren",
         "automaticExplained": "Neue Versionen werden bei Veröffentlichung installiert. Eine als inkompatibel markierte Version wartet immer auf die Schaltfläche „Installieren“.",
         "notRunning": "Der Updater-Dienst läuft in dieser Installation nicht, daher können Updates hier nicht installiert werden. Starten Sie den Stack mit den aktuellen Compose-Dateien neu, um ihn hinzuzufügen.",

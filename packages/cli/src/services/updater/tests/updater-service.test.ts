@@ -1,5 +1,5 @@
 import path from 'path';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { UpdaterService } from '@cli/services/updater/updater-service';
 import { InMemoryDockerEngine } from '@cli/services/updater/tests/in-memory-docker-engine';
 import { UpdaterHandover } from '@cli/services/updater/updater-handover';
@@ -55,6 +55,23 @@ describe('UpdaterService', () => {
     expect(createdAfterFirst).toBeGreaterThan(0);
     expect(engine.created.length).toBe(createdAfterFirst);
     expect(api.reported.at(-1).state).toBe('rolledBack');
+  });
+
+  it('says it is updating before its first step, and goes on saying so while a step takes long', async () => {
+    const { updater, engine, api } = setup('0.2.392');
+    let finishPull!: () => void;
+    engine.pull = () => new Promise((resolve) => { finishPull = () => resolve('unreachable'); });
+
+    const update = updater.tick();
+    await vi.waitFor(() => expect(finishPull).toBeTypeOf('function'));
+    expect(api.reported[0]).toMatchObject({ state: 'updating', to: '0.2.392', step: '' });
+    const before = api.reported.length;
+    await updater.tick();
+    expect(api.reported.slice(before)).toMatchObject([{ state: 'updating', to: '0.2.392' }]);
+
+    finishPull();
+    await update;
+    expect(api.reported.at(-1).state).toBe('failed');
   });
 
   it('does try it again when an operator asks for it', async () => {

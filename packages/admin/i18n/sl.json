@@ -1829,6 +1829,8 @@
       "overviewNewMany": "Novih je {{count}}."
     },
     "installProgress": {
+      "waitingForPlatform": "Čakanje na konec posodobitve platforme...",
+      "platformUpdating": "Platforma se posodablja. Poskusite znova, ko bo posodobitev končana.",
       "queued": "Pripravljanje ...",
       "completed": "Končano.",
       "checkingMigrations": "Preverjanje migracij za \"{{pluginSlug}}\" ...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 izdaja od te",
       "releasesSinceMany": "Število izdaj od te: {{count}}",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} čaka: trenutno se nameščajo vtičniki. Posodobitev se začne sama, ko bodo končani.",
         "automatic": "Samodejno nameščaj posodobitve",
         "automaticExplained": "Nove različice se namestijo ob izidu. Različica, označena kot nezdružljiva, vedno počaka na gumb Namesti.",
         "notRunning": "Storitev za posodabljanje v tej namestitvi ne deluje, zato posodobitev od tu ni mogoče namestiti. Za dodajanje znova zaženite sklad s trenutnimi datotekami compose.",
