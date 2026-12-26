@@ -68,6 +68,11 @@ export class TenantResolverService {
     return [...(await this.tenants()).byId.values()].filter((tenant) => tenant.isActive);
   }
 
+  /** Every tenant, once each, suspended ones included: for a rule about how sites stand to each other. */
+  async list(): Promise<TenantRecord[]> {
+    return [...(await this.tenants()).byId.values()];
+  }
+
   /** Call after any write to `_system_tenants`. Every api process routes by its own copy, so all of them forget it. */
   invalidate(): void {
     this.cache = null;

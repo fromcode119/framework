@@ -43,9 +43,9 @@ export class SitePathMarkup {
     return value.split(/,\s+/).map((entry) => SitePathMarkup.outer(entry.trim(), site)).join(', ');
   }
 
-  /** `https://de.example.com/prices` → `https://example.com/de/prices`. */
+  /** `https://de.example.com/prices` → `https://example.com/de/prices`; the front page is `/de`, as its links name it. */
   private static absolute(text: string, site: IShownSite): string {
     const host = site.siteHost.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    return text.replace(new RegExp(`(https?:\\/\\/)${host}(?![\\w.:-])`, 'gi'), `$1${site.publicHost}${site.address.path}`);
+    return text.replace(new RegExp(`(https?:\\/\\/)${host}(?![\\w.:-])(?:\\/(?=["'\\s<>?#&]|$))?`, 'gi'), `$1${site.publicHost}${site.address.path}`);
   }
 }

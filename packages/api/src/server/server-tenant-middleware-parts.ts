@@ -1,4 +1,4 @@
-import { IShortPathClaimant, Logger, TenantMembershipService, TenantResolverService, WorkspacePlanGrants } from '@fromcode119/core';
+import { IShortPathClaimant, Logger, TenantMembershipService, TenantResolverService, WorkspacePlanGrants, WorkspaceSale } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AdminTenantResolver } from '@api/services/request/admin-tenant-resolver';
@@ -63,7 +63,8 @@ export class ServerTenantMiddlewareParts {
       this.resolver(),
       new TenantMembershipService(this.db),
       new WorkspaceHostService(this.resolver()),
-      (siteId, userId) => new WorkspacePlanGrants(this.db).memberOfSoldBy(siteId, userId),
+      (siteIds, userId) => new WorkspacePlanGrants(this.db).memberOfSoldBy(siteIds, userId),
+      async (workspaceId) => (await WorkspaceSale.read(this.db, workspaceId))?.sellerSiteId ?? '',
     ));
   }
 

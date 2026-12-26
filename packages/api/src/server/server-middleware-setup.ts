@@ -216,11 +216,11 @@ export class ServerMiddlewareSetup {
           res.status(503).json({ error: 'tenant_suspended', host });
           return;
         }
-        // A customers' console session acting on the person's account here: AdminTenantResolver.customerConsoleWorkspace.
-        req.consoleAccountSessionTenant = await this.parts().admin().customerConsoleWorkspace(req, tenant);
+        const account = await this.parts().admin().customerConsoleAccount(req, tenant); // a customers' console session acting on the person's account
+        req.consoleAccountSessionTenant = account.workspace;
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
-        await this.parts().binder().bind(req, res, locale, (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? tenant, next, TenantRequestBinder.STOREFRONT_SURFACE);
+        await this.parts().binder().bind(req, res, locale, (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? account.site, next, TenantRequestBinder.STOREFRONT_SURFACE);
       })
       .catch((error: unknown) => {
         this.logger.error(`Tenant resolution failed for host "${host}"`, error);

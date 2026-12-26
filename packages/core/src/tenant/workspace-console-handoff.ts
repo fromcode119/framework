@@ -64,14 +64,14 @@ export class WorkspaceConsoleHandoff {
   }
 
   /**
-   * Spends a key on the issuing site's CUSTOMERS' console, the one address for every workspace that site
-   * sells: the key is accepted when that site issued it, and carries which workspace to open.
+   * Spends a key on a CUSTOMERS' console, the one address for every workspace its sites sell: the key is
+   * accepted when one of them issued it, and carries which workspace to open.
    */
-  async spendOnCustomerConsole(token: string, sellerSiteId: string, now = Date.now()): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
-    const seller = CoercionUtils.toString(sellerSiteId).trim();
-    if (!token || !seller) return null;
+  async spendOnCustomerConsole(token: string, sellerSiteIds: string | readonly string[], now = Date.now()): Promise<{ userId: string; sellerSiteId: string; tenantId: string } | null> {
+    const sellers = [sellerSiteIds].flat().filter(Boolean);
+    if (!token || !sellers.length) return null;
     const key = await this.take(token, now);
-    return key && key.sellerSiteId === seller ? key : null;
+    return key && sellers.includes(key.sellerSiteId) ? key : null;
   }
 
   /** Takes the key once, whatever it is for: null when unknown, already spent, or expired. */

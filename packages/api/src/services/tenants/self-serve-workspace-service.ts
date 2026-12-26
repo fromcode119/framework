@@ -1,5 +1,5 @@
 import { IDatabaseManager } from '@fromcode119/database';
-import { CoercionUtils, SystemConstants, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale } from '@fromcode119/core';
+import { CoercionUtils, SystemConstants, StringUtils, TenantRegistryService, TenantResolverService, WorkspaceSale, CustomerConsole } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { TenantAdminService } from '@api/services/tenants/tenant-admin-service';
 import { TenantSiteSettings } from '@api/services/tenants/tenant-site-settings';
@@ -49,7 +49,7 @@ export class SelfServeWorkspaceService {
     // Where the person opens it: the site's one console for its customers when it has one. Known before
     // anything is created, so a workspace that could be opened nowhere is never made.
     const seller = await this.registry.get(input.siteId);
-    const opensAt = seller?.customerConsoleHosts()[0] || host;
+    const opensAt = (await CustomerConsole.hostOf(this.registry, seller)) || host;
     if (!opensAt) throw new Error('This site gives sign-up workspaces no address and has no console for its customers to open them in.');
     const siteHeld = offer.held && preset.kind.isSite;
     const readyAt = siteHeld ? offer.readyAt : '';

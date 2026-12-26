@@ -1,4 +1,4 @@
-import { ApiPathUtils, ApplicationUrlUtils, RequestSurfaceUtils, RouteConstants, SiteBaseUrl, SystemConstants, TenantHostRole, WorkspacePlanGrants } from '@fromcode119/core';
+import { ApiPathUtils, ApplicationUrlUtils, RequestSurfaceUtils, RouteConstants, SiteBaseUrl, SystemConstants, TenantHostRole, WorkspacePlanGrants, CustomerConsole } from '@fromcode119/core';
 import { TenantRecord, TenantResolverService } from '@fromcode119/core';
 import { RequestTenantService } from '@api/services/request/request-tenant-service';
 
@@ -88,16 +88,19 @@ export class WorkspaceHostService {
   }
 
   /**
-   * What a site's customers' console may open for one person: the workspaces that site sold them (their
-   * own, and the ones they were invited into).
+   * What a customers' console may open for one person: the workspaces its sites sold them (their own, and
+   * the ones they were invited into).
    * Null anywhere but on a customers' console, where nothing is narrowed.
    */
   static async soldOnCustomerConsole(req: any, db: unknown, userId: string): Promise<string[] | null> {
     const site = WorkspaceHostService.customerConsoleOf(req);
-    return site ? new WorkspacePlanGrants(db).memberOfSoldBy(site.id, userId) : null;
+    return site ? new WorkspacePlanGrants(db).memberOfSoldBy(await CustomerConsole.sellersOf(TenantResolverService.shared(db), site), userId) : null;
   }
 
-  /** The site whose customers' console the request arrived on, as the resolver published it. */
+  /**
+   * The site whose customer the request is for, on a customers' console: the one that sold the workspace the
+   * session is in, and before that the site the console's host belongs to. As the resolver published it.
+   */
   static customerConsoleOf(req: any): TenantRecord | null {
     const site = req?.customerConsoleSite;
     return site && typeof site === 'object' && typeof site.id === 'string' ? (site as TenantRecord) : null;

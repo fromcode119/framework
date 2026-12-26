@@ -1,4 +1,4 @@
-import { ISiteOpening, SiteOpening, CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale } from '@fromcode119/core';
+import { ISiteOpening, SiteOpening, CoercionUtils, TenantRecord, TenantRegistryService, WorkspaceSale, CustomerConsole } from '@fromcode119/core';
 import { TenantSignupWorkspace } from '@api/services/tenants/tenant-signup-workspace';
 
 /** One tenant as the Sites admin sees it: the registry row plus what is attached to it. */
@@ -44,7 +44,7 @@ export class TenantSummary {
   static async sellerConsoleOf(db: any, registry: TenantRegistryService, workspaceId: string): Promise<string> {
     const sale = await WorkspaceSale.read(db, workspaceId);
     const seller = sale ? await registry.get(sale.sellerSiteId) : null;
-    return seller?.customerConsoleHosts()[0] ?? '';
+    return CustomerConsole.hostOf(registry, seller);
   }
 
   /**

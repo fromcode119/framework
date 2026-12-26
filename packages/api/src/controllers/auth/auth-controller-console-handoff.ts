@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountDirectory, AccountRouteUtils, ApiPathUtils, CoercionUtils, CookieConstants, NetworkAddressUtils, RequestContextUtils, SystemConstants, TenantResolverService, WorkspaceConsoleHandoff, WorkspacePlanGrants, CustomerConsole } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { AuthControllerSignInLink } from '@api/controllers/auth/auth-controller-sign-in-link';
@@ -44,8 +44,8 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const site = CoercionUtils.toString(RequestContextUtils.getTenantId()).trim();
     const userId = CoercionUtils.toString((req as any).user?.id).trim();
     if (!site || !userId || (req as any).user?.isApiKey) return res.json({ stays: !site });
-    const seller = await TenantResolverService.shared(this.db).resolveById(site);
-    if (seller?.customerConsoleHosts()[0]) return res.json({ stays: false });
+    const tenants = TenantResolverService.shared(this.db);
+    if (await CustomerConsole.hostOf(tenants, await tenants.resolveById(site))) return res.json({ stays: false });
     const [offer, elsewhere] = await Promise.all([this.pendingWorkspaces?.offerFor(site), this.worksElsewhere(site, userId)]);
     if (offer?.enabled) return res.json({ stays: false });
     // Most people belong to this site alone, and then there is no sold workspace to look for.
@@ -79,8 +79,11 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (!site || !userId) return { url: '', console: '' };
     // A site with a customers' console keeps its whole account there: `console` is that address, so the
     // site's own account pages can send everyone to it, with a workspace to open or without.
-    const seller = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(site));
-    const consoleHost = CoercionUtils.toString(seller?.customerConsoleHosts()[0]).trim().toLowerCase();
+    const { consoleHost, sellers } = await this.db.withPlatformAdmin(async () => {
+      const tenants = new TenantResolverService(this.db);
+      const seller = await tenants.resolveById(site);
+      return { consoleHost: (await CustomerConsole.hostOf(tenants, seller)).trim().toLowerCase(), sellers: seller ? await CustomerConsole.sellersOf(tenants, seller) : [site] };
+    });
     const consoleAddress = consoleHost ? SelfServeWorkspaceService.address(consoleHost, this.getRequestHostAndProto(req)) : '';
     // The workspace belongs to the PERSON: a site account whose address also has a console account owns
     // it through that console account (the one that holds roles), so that is whom the console opens for.
@@ -89,6 +92,8 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     // Their own workspace first; else one its buyer invited them into, which is theirs to open as well.
     let [workspaceId] = await grants.soldTo(site, person);
     if (!workspaceId) [workspaceId] = await grants.memberOfSoldBy(site, person);
+    // Then one another site of the same console sold them: they only signed in on the wrong one.
+    if (!workspaceId) [workspaceId] = await grants.memberOfSoldBy(sellers, person);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {
       [workspaceId] = await grants.soldTo(site, person);
     }
@@ -167,9 +172,10 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const customerConsole = await this.db.withPlatformAdmin(() => new WorkspaceHostService(new TenantResolverService(this.db)).customerConsoleSite(req));
     (req as any).customerConsoleSite = customerConsole;
     const handoff = new WorkspaceConsoleHandoff(this.db);
+    const sellers = customerConsole ? await this.db.withPlatformAdmin(() => CustomerConsole.sellersOf(new TenantResolverService(this.db), customerConsole)) : [];
     // On the customers' console the key says which workspace to open; on a workspace host the host does.
     const key = customerConsole
-      ? await handoff.spendOnCustomerConsole(token, customerConsole.id)
+      ? await handoff.spendOnCustomerConsole(token, sellers)
       : await handoff.spend(token, CoercionUtils.toString(RequestContextUtils.getTenantId()).trim());
     if (!key) return res.redirect(302, login);
     const workspaceId = customerConsole && 'tenantId' in key ? String(key.tenantId) : '';
@@ -217,6 +223,6 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     if (!referer || !siteId) return false;
     const site = await this.db.withPlatformAdmin(() => new TenantResolverService(this.db).resolveById(siteId));
     if (!site) return false;
-    return [site.primaryHost, ...(site.hostAliases ?? [])].some((host) => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === referer);
+    return [site.primaryHost, ...(site.hostAliases ?? []), site.publicAddress?.host].some((host) => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === referer);
   }
 }

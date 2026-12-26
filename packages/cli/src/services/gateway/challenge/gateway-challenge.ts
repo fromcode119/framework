@@ -33,12 +33,12 @@ export class GatewayChallenge {
    * itself knows it, which differs from the request's for a site shown under a path of another.
    */
   handle(req: http.IncomingMessage, res: http.ServerResponse, protection: EdgeProtection, tenantId: string | null, force = false, own = req.url || '/'): boolean {
-    const url = new URL(req.url || '/', 'http://gateway.local');
+    const url = GatewayChallenge.addressOf(req.url || '/');
     if (url.pathname === GatewayChallenge.VERIFY_PATH) {
       this.verify(req, res, url, protection);
       return true;
     }
-    if (this.lets(req, protection, tenantId, GatewayChallenge.pathOf(own), force)) return false;
+    if (this.lets(req, protection, tenantId, GatewayChallenge.addressOf(own).pathname, force)) return false;
     if (req.method !== 'GET' && req.method !== 'HEAD') {
       GatewayChallenge.send(res, 403, 'application/json; charset=utf-8', JSON.stringify({ error: 'browser_check_required' }));
       return true;
@@ -49,7 +49,7 @@ export class GatewayChallenge {
 
   /** Whether a WebSocket upgrade may pass: the same rule, but an upgrade cannot show a page. */
   allowsUpgrade(req: http.IncomingMessage, protection: EdgeProtection, tenantId: string | null, force = false, own = req.url || '/'): boolean {
-    return this.lets(req, protection, tenantId, GatewayChallenge.pathOf(own), force);
+    return this.lets(req, protection, tenantId, GatewayChallenge.addressOf(own).pathname, force);
   }
 
   /** `force`: check this visitor even though the site is not under attack (a country always checked). */
@@ -122,8 +122,9 @@ export class GatewayChallenge {
     return secret ? crypto.createHash('sha256').update(`edge-challenge|${secret}`).digest() : this.fallbackKey;
   }
 
-  private static pathOf(url: string): string {
-    return new URL(url, 'http://gateway.local').pathname;
+  /** The request target as an address on this host. Read as a path always: `//` alone, or `//other.host`, is not another address. */
+  private static addressOf(target: string): URL {
+    return new URL(`http://gateway.local${target.startsWith('/') ? target : '/'}`);
   }
 
   static solves(token: string, answer: string): boolean {

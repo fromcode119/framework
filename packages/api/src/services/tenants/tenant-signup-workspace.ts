@@ -61,12 +61,12 @@ export class TenantSignupWorkspace {
   /**
    * Refuses a site whose sign-up workspaces would have nowhere to be opened: no address of their own
    * (no domain) and no console for the site's customers on any of its hosts. Checked against the site
-   * as the same save leaves it, so taking the console away while it is needed is refused too.
+   * as the same save leaves it (`shared`: the console its circle lends it), so taking the console away while it is needed is refused too.
    */
-  assertOpenableOn(site: TenantIdentity): void {
+  assertOpenableOn(site: TenantIdentity, shared = ''): void {
     if (!this.withoutOwnHost) return;
     const console = site.hostAliases.some((host) => site.hostRoles[host] === TenantHostRole.CUSTOMER_CONSOLE.value);
-    if (!console) {
+    if (!console && !shared) {
       throw new Error('Sign-up workspaces with no domain are opened in this site\'s console for its customers, and the site has none: give one of its hosts that role, or enter a domain.');
     }
   }

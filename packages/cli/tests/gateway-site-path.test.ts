@@ -5,11 +5,11 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { EdgeProtection, TenantRecord, TenantRoute, TenantRouteMap, GatewayTarget } from '@fromcode119/core';
 import { PlatformGateway } from '@cli/services/platform-gateway';
 
-const main = TenantRecord.from({ id: 'main', slug: 'main', primary_host: 'example.com', state: 'active', kind: 'site' });
-const german = TenantRecord.from({ id: 'de', slug: 'de', primary_host: 'de.example.com', state: 'active', kind: 'site', public_address: 'example.com/de' });
+const main = TenantRecord.from({ id: 'main', slug: 'main', primary_host: 'example.com', state: 'active', kind: 'site', circle_id: 'c1' });
+const german = TenantRecord.from({ id: 'de', slug: 'de', primary_host: 'de.example.com', state: 'active', kind: 'site', public_address: 'example.com/de', circle_id: 'c1' });
 const plain = TenantRouteMap.fromJson(TenantRouteMap.build([main, german], {}).toJSON());
 let map = plain;
-const PAGE = '<!DOCTYPE html><html lang="de"><head><link rel="canonical" href="https://de.example.com/preise"><style>a{background:url(/uploads/a.png)}</style>'
+const PAGE = '<!DOCTYPE html><html lang="de"><head><link rel="canonical" href="https://de.example.com/preise"><meta property="og:url" content="https://de.example.com/"><style>a{background:url(/uploads/a.png)}</style>'
   + '<script src="/fc-runtime/r.js"></script></head><body><a href="/preise">x</a><a href="/">h</a><a href="https://other.test/a">o</a><img src="/uploads/b.png" srcset="/uploads/b.png 1x, /uploads/c.png 2x"></body></html>';
 
 let app: http.Server;
@@ -55,6 +55,18 @@ describe('a site shown under a path of another site', () => {
     expect(seen.headers).toMatchObject({ origin: 'https://example.com', 'sec-fetch-site': 'same-site' });
   });
 
+  it('keeps a page of the shown site a stranger to the host\'s own', async () => {
+    await ask('/api/orders', { referer: 'https://example.com/de/preise', 'sec-fetch-site': 'same-origin' });
+    expect(seen.headers['sec-fetch-site']).toBe('same-site');
+    await ask('/api/orders', { referer: 'https://example.com/shop', 'sec-fetch-site': 'same-origin' });
+    expect(seen.headers['sec-fetch-site']).toBe('same-origin');
+  });
+
+  it('is shown there only while the host belongs to a site of its circle', () => {
+    const taken = TenantRecord.from({ id: 'x', slug: 'x', primary_host: 'example.com', state: 'active', kind: 'site', circle_id: 'c2' });
+    expect(TenantRouteMap.build([taken, german], {}).siteAt('example.com', '/de')).toBeNull();
+  });
+
   it('applies the shown site\'s own protection, to its own addresses', async () => {
     map = plain.withProtection(EdgeProtection.fromJson({ underAttack: ['de'], clearanceMinutes: 30, exemptPaths: ['/api/'], blockAttackPatterns: true, blockedPaths: ['/.env'] }));
     seen = { headers: {} };
@@ -64,6 +76,9 @@ describe('a site shown under a path of another site', () => {
     await ask('/de/api/health');
     expect(seen.url).toBe('/api/health');
     expect((await ask('/preise')).body.toString()).toBe(PAGE);
+    // Addresses no URL parser accepts are still only paths.
+    for (const odd of ['/de//', '//', '/de//evil.test/x']) await ask(odd);
+    expect((await ask('/preise')).status).toBe(200);
     map = plain;
   });
 
@@ -74,7 +89,7 @@ describe('a site shown under a path of another site', () => {
 
   it('puts the path back in front of every address the page names, and only those of this site', async () => {
     const html = (await ask('/de')).body.toString();
-    for (const wanted of ['<html data-fc-site-path="/de"', 'href="https://example.com/de/preise"', 'url(/de/uploads/a.png)', 'src="/fc-runtime/r.js"', 'href="/de/preise"', 'href="/de"', 'href="https://other.test/a"', 'srcset="/de/uploads/b.png 1x, /de/uploads/c.png 2x"']) expect(html).toContain(wanted);
+    for (const wanted of ['<html data-fc-site-path="/de"', 'href="https://example.com/de/preise"', 'content="https://example.com/de"', 'url(/de/uploads/a.png)', 'src="/fc-runtime/r.js"', 'href="/de/preise"', 'href="/de"', 'href="https://other.test/a"', 'srcset="/de/uploads/b.png 1x, /de/uploads/c.png 2x"']) expect(html).toContain(wanted);
   });
 
   it('compresses for the visitor and leaves data as it is', async () => {

@@ -23,34 +23,49 @@ const resolver = (record: TenantRecord, claim: Record<string, unknown> | null, s
   {} as never,
   {} as never,
   new WorkspaceHostService({ resolveByHost: async (host: string) => [record, other].find((tenant) => tenant.hosts().includes(host)) ?? null } as never),
-  async (siteId) => (siteId === record.id ? sold : []),
+  async (siteIds) => (siteIds.includes(record.id) ? sold : []),
 );
 
 const request = (host: string, cookie = 'fc_token=t') => ({ headers: { host, cookie, 'x-framework-client': 'frontend-ui' }, cookies: {}, get: () => undefined }) as any;
 
 describe('The account in a customers\' console', () => {
   it('acts for the workspace this site sold the person', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleWorkspace(request('app.product.example'), site())).toBe('ws-ana');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleAccount(request('app.product.example'), site())).workspace).toBe('ws-ana');
+  });
+
+  it('acts on the site of the circle that sold the workspace, on the circle\'s one console', async () => {
+    const home = site({ circle_id: 'c1' });
+    const seller = TenantRecord.from({ id: 'german', slug: 'german', primary_host: 'german.example', state: 'active', kind: 'site', circle_id: 'c1' });
+    const all = [home, seller, other];
+    const tenants = { list: async () => all, resolveById: async (id: string) => all.find((tenant) => tenant.id === id) ?? null };
+    const shared = new AdminTenantResolver(
+      { verifyToken: async () => ({ id: '7', tenantId: 'ws-ana' }) } as never, tenants as never, {} as never,
+      new WorkspaceHostService({ resolveByHost: async (host: string) => all.find((tenant) => tenant.hosts().includes(host)) ?? null } as never),
+      async (siteIds) => (siteIds.includes('german') && !siteIds.includes('other') ? ['ws-ana'] : []),
+      async () => 'german',
+    );
+    const account = await shared.customerConsoleAccount(request('app.product.example'), home);
+    expect([account.workspace, account.site.id]).toEqual(['ws-ana', 'german']);
   });
 
   it('does not act for a workspace this site did not sell', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-other' }, ['ws-ana']).customerConsoleWorkspace(request('app.product.example'), site())).toBe('');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-other' }, ['ws-ana']).customerConsoleAccount(request('app.product.example'), site())).workspace).toBe('');
   });
 
   it('does not act once the sale is gone', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-ana' }, []).customerConsoleWorkspace(request('app.product.example'), site())).toBe('');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-ana' }, []).customerConsoleAccount(request('app.product.example'), site())).workspace).toBe('');
   });
 
   it('does not act on the site\'s own storefront host', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleWorkspace(request('product.example'), site())).toBe('');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleAccount(request('product.example'), site())).workspace).toBe('');
   });
 
   it('does not act for another site resolved for the request', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleWorkspace(request('app.product.example'), other)).toBe('');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleAccount(request('app.product.example'), other)).workspace).toBe('');
   });
 
   it('does not act without a session, or with one that no longer verifies', async () => {
-    expect(await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleWorkspace(request('app.product.example', ''), site())).toBe('');
-    expect(await resolver(site(), null, ['ws-ana']).customerConsoleWorkspace(request('app.product.example'), site())).toBe('');
+    expect((await resolver(site(), { id: '7', tenantId: 'ws-ana' }, ['ws-ana']).customerConsoleAccount(request('app.product.example', ''), site())).workspace).toBe('');
+    expect((await resolver(site(), null, ['ws-ana']).customerConsoleAccount(request('app.product.example'), site())).workspace).toBe('');
   });
 });

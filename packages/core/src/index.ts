@@ -296,6 +296,7 @@ export { DatabaseRoleBootstrapService } from '@core/database/database-role-boots
 export { AppRoleGrantService } from '@core/database/app-role-grant-service';
 export { PlatformOwnershipService } from '@core/tenant/platform-ownership-service';
 export { PlatformOwnershipError } from '@core/tenant/platform-ownership-error';
+export { CustomerConsole } from '@core/tenant/customer-console';
 export { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 export { TenantEnvironmentGate } from '@core/tenant/tenant-environment-gate';
 export { StandaloneSitePolicy } from '@core/tenant/standalone-site-policy';

@@ -64,6 +64,9 @@ describe('TenantRegistryService', () => {
     await expect(service.update('t2', { publicAddress: 'nobody.test/de' })).rejects.toThrow(/needs another site/);
     expect(String((await service.update('t2', { publicAddress: 'https://ACME.test/de/' })).publicAddress)).toBe('acme.test/de');
     await expect(service.update('t1', { consolePath: '/de' })).rejects.toThrow(/is shown/);
+    // Neither the domain's own site nor a stranger may take the host from under it.
+    await expect(service.update('t1', { primaryHost: 'moved.test' })).rejects.toThrow(/is shown at/);
+    await expect(service.remove('t1')).rejects.toThrow(/is shown at/);
     expect((await service.update('t2', { publicAddress: '' })).publicAddress).toBeNull();
   });
 

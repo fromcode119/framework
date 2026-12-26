@@ -29,7 +29,7 @@ const resolver = (record: TenantRecord, claim: Record<string, unknown>, sold: st
   { resolveById: async (id: string) => TenantRecord.from({ id, slug: id, primary_host: `${id}.example`, state: 'active', kind: soldKind }) } as never,
   { hasAccess: async () => true } as never,
   hostService(record),
-  async (siteId) => (siteId === record.id ? sold : []),
+  async (siteIds) => (siteIds.includes(record.id) ? sold : []),
 );
 
 describe('A site\'s customers\' console', () => {

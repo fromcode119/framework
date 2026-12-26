@@ -141,7 +141,7 @@ export class PlatformGateway {
       res.on('error', (error: Error) => console.warn('[platform-gateway] response error:', error.message));
       req.on('error', (error: Error) => console.warn('[platform-gateway] request error:', error.message));
       this.accessLog.track(req, res);
-      void this.handlePlain(req, res);
+      this.handlePlain(req, res).catch(() => res.destroy());
     });
     server.on('clientError', (error: Error, socket) => {
       console.warn('[platform-gateway] client error:', error.message);
@@ -158,7 +158,7 @@ export class PlatformGateway {
     // is routed identically however it arrived — the only difference is which socket it came in on.
     if (this.tls) {
       this.tls.start({
-        request: (req, res) => { this.accessLog.track(req, res as http.ServerResponse); void this.handle(req, res); },
+        request: (req, res) => { this.accessLog.track(req, res as http.ServerResponse); this.handle(req, res).catch(() => res.destroy()); },
         upgrade: (req, socket, head) => { this.upgrade(req, socket, head); },
       });
       void this.certificates.refresh();
@@ -178,11 +178,11 @@ export class PlatformGateway {
 
   private upgrade(req: http.IncomingMessage, socket: Duplex, head: Buffer): void {
     this.accessLog.trackUpgrade(req, socket);
-    void this.targetFor(req).then(async (target) => {
+    this.targetFor(req).then(async (target) => {
       if (!target || !(await this.edge.allowsUpgrade(req))) { this.accessLog.upgradeRefused(req); socket.destroy(); return; }
       this.upgradeTargetOf.set(req, target);
       this.proxy.ws(req, socket, head, { target });
-    });
+    }).catch(() => socket.destroy());
   }
 
   /**

@@ -141,10 +141,16 @@ export class TenantRouteMap {
         const siteConsolePath = target === GatewayTarget.FRONTEND ? (tenant.consolePath || platformConsole) : '';
         // An api host may answer one extension at its root, where the operator bound one.
         const rootPlugin = target === GatewayTarget.API ? tenant.rootPluginFor(host) : '';
-        routes.push(new TenantRoute(host, target, tenant.id, siteConsolePath, '', rootPlugin, false, target === GatewayTarget.FRONTEND ? String(tenant.publicAddress ?? '') : ''));
+        routes.push(new TenantRoute(host, target, tenant.id, siteConsolePath, '', rootPlugin, false, target === GatewayTarget.FRONTEND && TenantRouteMap.mayShow(tenant, tenants) ? String(tenant.publicAddress) : ''));
       }
     }
     return new TenantRouteMap(routes, setup);
+  }
+
+  /** A site is shown under a host only while that host is a storefront of its own circle: whoever takes the domain over takes the path back. */
+  private static mayShow(tenant: TenantRecord, tenants: readonly TenantRecord[]): boolean {
+    const host = tenant.publicAddress?.host;
+    return Boolean(host && tenant.circleId) && tenants.some((other) => other.id !== tenant.id && other.circleId === tenant.circleId && other.storefrontHosts().includes(host!));
   }
 
   /** One declared role, as the upstream the gateway proxies to. */
@@ -178,6 +184,11 @@ export class TenantRouteMap {
     const found = this.shownUnder.get(name)?.find((entry) => entry.address.inner(url) !== null);
     // The console of the host itself always wins over a site shown under the same path.
     return found && !found.address.covers(this.byHost.get(name)?.consolePath) ? found : null;
+  }
+
+  /** Whether any site is shown under a path of this host. */
+  hasSitesUnder(host: string): boolean {
+    return this.shownUnder.has(String(host ?? '').trim().toLowerCase().replace(/:\d+$/, ''));
   }
 
   get size(): number {

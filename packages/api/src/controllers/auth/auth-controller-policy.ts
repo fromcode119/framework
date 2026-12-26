@@ -2,7 +2,7 @@ import { InspectorAccess } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
-import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants } from '@fromcode119/core';
+import { AccountScope, NetworkAddressUtils, PlatformSettingsService, SystemConstants, TenantMembershipService, TenantMode, CookieConstants, WorkspacePlanGrants, CustomerConsole, TenantResolverService } from '@fromcode119/core';
 import { randomUUID } from 'crypto';
 import { AuthControllerTenantSelection } from '@api/controllers/auth/auth-controller-tenant-selection';
 import { LoginTenantChoice } from '@api/controllers/auth/login-tenant-choice';
@@ -126,16 +126,18 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     if (workspace && !availableTenants.some((tenant) => tenant.id === workspace.id)) {
       throw new WorkspaceAccessDeniedError(workspace.slug);
     }
-    // On a site's CUSTOMERS' console the session enters one of the workspaces that site sold this
+    // On a CUSTOMERS' console the session enters one of the workspaces its sites sold this
     // person — the one the sign-in came for, else the first. Anyone it sold nothing is refused.
     const customerConsole = workspace ? null : WorkspaceHostService.customerConsoleOf(req);
     let soldWorkspaceId: string | undefined;
     if (customerConsole) {
-      let sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      const sellers = await CustomerConsole.sellersOf(TenantResolverService.shared(this.db), customerConsole);
+      let sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, String(user.id));
       // One of the site's own people with no workspace yet gets the one its sign-up would have given.
-      if (!sold.length && await memberships.hasAccess(String(user.id), customerConsole.id)
-        && await this.openOwedWorkspace(req, customerConsole.id, String(user.id))) {
-        sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(customerConsole.id, String(user.id));
+      for (const seller of sold.length ? [] : sellers) {
+        if (!(await memberships.hasAccess(String(user.id), seller)) || !(await this.openOwedWorkspace(req, seller, String(user.id)))) continue;
+        sold = await new WorkspacePlanGrants(this.db).memberOfSoldBy(sellers, String(user.id));
+        break;
       }
       if (!sold.length) throw new WorkspaceAccessDeniedError(customerConsole.slug);
       soldWorkspaceId = sold.includes(preferredTenantId) ? preferredTenantId : sold[0];

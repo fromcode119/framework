@@ -40,7 +40,7 @@ export class SitePublicAddress {
   /** The request as the site itself knows it (`/de/prices` is its `/prices`), or null when it is not for this site. */
   inner(url: string): string | null {
     if (url === this.path) return '/';
-    if (url.startsWith(`${this.path}/`)) return url.slice(this.path.length);
+    if (url.startsWith(`${this.path}/`)) return `/${url.slice(this.path.length).replace(/^\/+/, '')}`;
     return url.startsWith(`${this.path}?`) ? `/${url.slice(this.path.length)}` : null;
   }
 

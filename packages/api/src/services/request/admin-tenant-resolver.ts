@@ -1,4 +1,4 @@
-import { AdminScopeHeaderConstants, CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService } from '@fromcode119/core';
+import { AdminScopeHeaderConstants, CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService, CustomerConsole } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 
@@ -23,8 +23,10 @@ export class AdminTenantResolver {
     private readonly tenants: TenantResolverService,
     private readonly memberships: TenantMembershipService,
     private readonly workspaceHosts: WorkspaceHostService,
-    /** The workspaces a site sold that an account is a member of — what its customers' console may open. */
-    private readonly soldWorkspaces: (siteId: string, userId: string) => Promise<string[]> = async () => [],
+    /** The workspaces these sites sold that an account is a member of — what their customers' console may open. */
+    private readonly soldWorkspaces: (siteIds: string[], userId: string) => Promise<string[]> = async () => [],
+    /** The site that sold a workspace. */
+    private readonly sellerOf: (workspaceId: string) => Promise<string> = async () => '',
   ) {}
 
   /**
@@ -74,11 +76,13 @@ export class AdminTenantResolver {
     }
 
     if (customerConsole) {
-      // Only the workspaces this site sold the person, whatever else the account may administer: the
+      // Only the workspaces its sites sold the person, whatever else the account may administer: the
       // address belongs to the site's customers, and another site's data never opens on it.
-      const sold = await this.soldWorkspaces(customerConsole.id, userId);
+      const sold = await this.soldWorkspaces(await CustomerConsole.sellersOf(this.tenants, customerConsole), userId);
       if (!sold.length) return { tenant: null, reason: TenantResolutionRefusal.TENANT_ACCESS_REVOKED };
       if (!tenantId || !sold.includes(tenantId)) return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
+      // One console may serve several sites: from here on the request is about the one that sold this workspace.
+      req.customerConsoleSite = await this.sellerIn(tenantId, customerConsole);
     }
     if (!tenantId) return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
 
@@ -97,22 +101,30 @@ export class AdminTenantResolver {
   }
 
   /**
-   * On a site's customers' console host, the workspace a console session there is signed in to, when
-   * this site sold that workspace to the person; '' otherwise.
+   * On a customers' console host, the workspace a console session there is signed in to, when a site of that
+   * console sold it to the person ('' otherwise), and that site: the account is kept there.
    *
    * The account the person keeps with the selling site (subscription, support, profile…) is shown in
    * that console. Its requests are the SITE's storefront requests, authenticated by this session: the
-   * site is never named by the client (it owns the host the browser addressed, and only when the
-   * operator declared that host the customers' console), and the session must be one this console
+   * site is never named by the client (it sold the workspace, on a console the operator declared on
+   * the host the browser addressed), and the session must be one this console
    * itself would accept — the same proof, re-checked on every request.
    */
-  async customerConsoleWorkspace(req: any, site: TenantRecord): Promise<string> {
-    if ((await this.workspaceHosts.customerConsoleSite(req))?.id !== site.id) return '';
+  async customerConsoleAccount(req: any, site: TenantRecord): Promise<{ workspace: string; site: TenantRecord }> {
+    const none = { workspace: '', site };
+    if ((await this.workspaceHosts.customerConsoleSite(req))?.id !== site.id) return none;
     const claim = await this.newestValidClaim(AdminTenantResolver.tokensFrom(req));
     const userId = String(claim?.id || '').trim();
     const tenantId = String(claim?.tenantId || '').trim();
-    if (!userId || !tenantId) return '';
-    return (await this.soldWorkspaces(site.id, userId)).includes(tenantId) ? tenantId : '';
+    if (!userId || !tenantId) return none;
+    const sold = await this.soldWorkspaces(await CustomerConsole.sellersOf(this.tenants, site), userId);
+    return sold.includes(tenantId) ? { workspace: tenantId, site: await this.sellerIn(tenantId, site) } : none;
+  }
+
+  /** The site that sold this workspace; `site` itself when it cannot be read. */
+  private async sellerIn(workspaceId: string, site: TenantRecord): Promise<TenantRecord> {
+    const seller = await this.sellerOf(workspaceId);
+    return !seller || seller === site.id ? site : (await this.tenants.resolveById(seller)) ?? site;
   }
 
   /**

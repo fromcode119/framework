@@ -8,6 +8,7 @@ import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { ConsoleMountUtils } from '@core/utils/console-mount-utils';
+import { CustomerConsole } from '@core/tenant/customer-console';
 import { SoldSiteConsole } from '@core/tenant/sold-site-console';
 import { SoldWorkspaceShortAddress } from '@core/tenant/sold-workspace-short-address';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
@@ -57,8 +58,7 @@ export class SiteBaseUrl {
    * The base URL of the site `tenantId`, or '' when it cannot be answered.
    *
    * Unlike {@link forCurrentSite} there is NO fallback: a caller that SHOWS the address must not print
-   * the platform's host as the site's.
-   */
+   * the platform's host as the site's. */
   static async forSite(tenantId: string, app: string): Promise<string> {
     const id = String(tenantId ?? '').trim();
     if (!TenantMode.isEnabled() || !id || !SiteBaseUrl.database) return '';
@@ -194,7 +194,7 @@ export class SiteBaseUrl {
       const resolver = TenantResolverService.shared(SiteBaseUrl.database);
       const owner = await resolver.resolveByHost(url.host) ?? await resolver.resolveByHost(url.hostname);
       if (owner && (owner.id === id || owner.isWorkspace)) return url.origin;
-      return owner?.roleFor(url.hostname) === TenantHostRole.CUSTOMER_CONSOLE && await WorkspaceSale.soldBy(SiteBaseUrl.database, id, owner.id) ? url.origin : '';
+      return owner?.roleFor(url.hostname) === TenantHostRole.CUSTOMER_CONSOLE && await WorkspaceSale.soldBy(SiteBaseUrl.database, id, await CustomerConsole.sellersOf(resolver, owner)) ? url.origin : '';
     } catch (error: unknown) {
       SiteBaseUrl.logger.warn(`Could not check the console origin for site "${id}". ${error instanceof Error ? error.message : String(error)}`);
       return '';

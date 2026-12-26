@@ -23,7 +23,10 @@ export class GatewaySitePath {
   enter(map: TenantRouteMap | null, host: string, req: http.IncomingMessage): void {
     const url = req.url || '/';
     const found = map && !map.setup ? map.siteAt(host, url) : null;
-    if (!found) return;
+    if (!found) {
+      if (map && !map.setup) GatewaySitePath.nameNeighbour(req, map, host);
+      return;
+    }
     const publicHost = String(req.headers['x-forwarded-host'] || req.headers.host || host).split(',')[0].trim().toLowerCase();
     const port = /:\d+$/.exec(publicHost)?.[0] ?? '';
     const site: IShownSite = { address: found.address, siteHost: `${found.siteHost}${port}`, publicHost };
@@ -110,6 +113,13 @@ export class GatewaySitePath {
     } else if (req.headers['sec-fetch-site'] === 'same-origin') {
       req.headers['sec-fetch-site'] = 'same-site';
     }
+  }
+
+  /** The other way round: a page of a site shown under a path of this host is no page of the host's own site. */
+  private static nameNeighbour(req: http.IncomingMessage, map: TenantRouteMap, host: string): void {
+    if (req.headers['sec-fetch-site'] !== 'same-origin' || !map.hasSitesUnder(host)) return;
+    const page = GatewaySitePath.urlOf(req.headers.referer);
+    if (!page || map.siteAt(host, page.pathname)) req.headers['sec-fetch-site'] = 'same-site';
   }
 
   private static urlOf(value: unknown): URL | null {
