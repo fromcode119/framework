@@ -3,6 +3,7 @@ import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { OwnCopyRecord } from '@core/tenant/own-copy/own-copy-record';
+import { SiteKey } from '@core/tenant/site-key';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 
 export class MetaContextProxy {
@@ -12,7 +13,7 @@ export class MetaContextProxy {
    * handed to a workspace on the strength of them, so a plugin running in that workspace must not be able
    * to write them.
    */
-  private static readonly PLATFORM_KEYS = new Set([WorkspaceSale.SALE_KEY, WorkspaceSale.PLAN_KEY, OwnCopyRecord.KEY]);
+  private static readonly PLATFORM_KEYS = new Set([WorkspaceSale.SALE_KEY, WorkspaceSale.PLAN_KEY, OwnCopyRecord.KEY, SiteKey.KEY]);
 
   private static writable(key: string): string {
     if (MetaContextProxy.PLATFORM_KEYS.has(key)) throw new Error(`context.meta cannot write "${key}": only the platform writes it`);

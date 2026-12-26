@@ -6,6 +6,9 @@ import { SystemConstants } from '@core/constants/system.constants';
 import { TenantBespokePolicies } from '@core/database/tenant-bespoke-policies';
 import { TenantMembershipService } from '@core/tenant/tenant-membership-service';
 import { TenantRecord } from '@core/tenant/tenant-record';
+import { SingleSiteLabelChoice } from '@core/tenant/provisioning/enums/single-site-label-choice.enum';
+import { SingleSiteLabels } from '@core/tenant/provisioning/single-site-labels';
+import { ISingleSiteLabel } from '@core/tenant/provisioning/interfaces/single-site-label.interface';
 import { TenantArchiveUsersExport } from '@core/tenant/provisioning/tenant-archive-users-export';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 import { TenantRegistryService } from '@core/tenant/provisioning/tenant-registry-service';
@@ -38,16 +41,22 @@ export class TenantAdoptionService {
     private readonly tables: TenantTableDescriptor[],
   ) {}
 
-  async adopt(identity: TenantIdentity): Promise<{ tenant: TenantRecord; stamped: Record<string, number>; members: number; unassigned: Record<string, number>; restartRequired: true }> {
+  /** `labels`: what to do with records plugins filed under their own word for the only site; unsaid, finding any refuses. */
+  async adopt(identity: TenantIdentity, labels: SingleSiteLabelChoice | null = null): Promise<{ tenant: TenantRecord; stamped: Record<string, number>; members: number; unassigned: Record<string, number>; renamed: ISingleSiteLabel[]; restartRequired: true }> {
     if ((await this.registry.count()) > 0) {
       throw new Error('Adoption is only for a deployment with NO tenants. This one already has tenants; import a site instead.');
     }
     await this.refuseCollisions();
+    const siteLabels = new SingleSiteLabels(this.db);
+    const found = await siteLabels.find(this.tables);
+    if (found.length && !labels) throw SingleSiteLabels.undecided(found, identity.id);
+    const renamed = labels === SingleSiteLabelChoice.RENAME ? found : [];
     const tenant = await this.registry.create(identity);
     const stamped: Record<string, number> = {};
     try {
       await this.db.queryRaw('BEGIN');
       try {
+        await siteLabels.rename(renamed, tenant.id);
         for (const table of this.tables) {
           if (!table.hasTenantColumn) continue;
           stamped[table.name] = await this.stamp(table, tenant.id);
@@ -67,7 +76,7 @@ export class TenantAdoptionService {
     await this.activateCurrentTheme(tenant.id);
     const unassigned = await this.unassigned();
     this.logger.warn(`Deployment adopted as tenant "${tenant.slug}" (${tenant.id}); ${members} members. Tenancy takes effect when the api next starts.`);
-    return { tenant, stamped, members, unassigned, restartRequired: true };
+    return { tenant, stamped, members, unassigned, renamed, restartRequired: true };
   }
 
   /**

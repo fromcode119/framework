@@ -253,6 +253,8 @@ export class TenantAdminController extends BaseController {
       // and would have sent real email, payments and shipments.
       visibility: tenant.visibility,
       environment: tenant.environment,
+      // What the operator chose for records plugins filed under their own word for the only site.
+      siteLabels: tenant.siteLabels,
     };
   }
 
@@ -265,7 +267,9 @@ export class TenantAdminController extends BaseController {
     const message = error instanceof Error ? error.message : 'Tenant operation failed.';
     const status = CoercionUtils.toNumber((error as { statusCode?: unknown })?.statusCode) || TenantAdminController.statusFor(message);
     if (status >= 500) this.logger.error(message, error);
-    res.status(status).json({ error: message });
+    // Set when adoption stopped to ask about plugins' own site labels: the screen shows them and asks.
+    const siteLabels = (error as { siteLabels?: unknown })?.siteLabels;
+    res.status(status).json({ error: message, ...(siteLabels ? { siteLabels } : {}) });
   }
 
   private static statusFor(message: string): number {

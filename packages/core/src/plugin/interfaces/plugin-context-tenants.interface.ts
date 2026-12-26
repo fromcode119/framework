@@ -27,8 +27,19 @@ export interface IPluginContextTenants {
    *
    * Async in both worlds: an isolated plugin runs in its own process and must ask the host. A
    * signature that differed between them is the shape of bug this whole surface exists to prevent.
+   *
+   * For a cache key or a log line, never for a value you STORE: it is null while the deployment has one
+   * site and that site's id from the day a second is added, so records filed under it stop being found.
+   * A plugin's rows need no site of their own (the framework keeps them apart); where a stored name is
+   * unavoidable, use {@link siteKey}.
    */
   current(): Promise<string | null>;
+
+  /**
+   * The site's permanent key, safe to store: the same with one site, after a second is added, and after
+   * the site's id changes. Null only where sites are on and no site is bound (boot, a platform task).
+   */
+  siteKey(): Promise<string | null>;
 
   /** Whether this deployment serves more than one site. For deciding whether to fan work out. */
   isMultiSite(): Promise<boolean>;

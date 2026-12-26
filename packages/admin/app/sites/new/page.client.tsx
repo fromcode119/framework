@@ -13,6 +13,8 @@ import { SitesClient } from '@/lib/tenants/sites-client';
 import { SiteFormValues } from '@/app/sites/site-form-values';
 import { SiteForm } from '@/app/sites/components/view/site-form.client';
 import { SitesTurningOnCard } from '@/app/sites/components/view/sites-turning-on-card.client';
+import { SiteLabelsDialog } from '@/app/sites/components/view/site-labels-dialog.client';
+import { SiteLabelsQuestion } from '@/lib/tenants/site-labels-question';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminRichText } from '@/components/ui/view/admin-rich-text.client';
 
@@ -24,6 +26,11 @@ export class NewSitePageClient extends AdminComponent {
   @state firstSite: { id: string; restarting: boolean } | null = null;
   /** The site this installation becomes in the same click, on a single-site installation. */
   @state currentSite: { slug: string; primaryHost: string } | null = null;
+
+  @state labels: SiteLabelsQuestion | null = null;
+
+  @bound closeLabels(): void { this.labels = null; }
+  @bound start(): void { void this.save(); }
 
   async componentDidMount(): Promise<void> {
     try {
@@ -40,10 +47,11 @@ export class NewSitePageClient extends AdminComponent {
   }
 
   @bound
-  async save(): Promise<void> {
+  async save(siteLabels?: string): Promise<void> {
     this.saving = true;
     try {
-      const { site, restart } = await SitesClient.create(this.values.toCreatePayload());
+      const { site, restart } = await SitesClient.create({ ...this.values.toCreatePayload(), siteLabels });
+      this.labels = null;
       if (restart) {
         // The first site: the api restarts to turn sites on, and the card below waits for it.
         this.firstSite = { id: site.id, restarting: restart.restarting };
@@ -53,6 +61,8 @@ export class NewSitePageClient extends AdminComponent {
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.siteCreated'), message: AdminI18n.t('sites.isLiveForRoutingNo', { primaryHost: site.primaryHost }), type: NotificationType.INFO });
       this.router.push(AdminConstants.ROUTES.SITES.DETAIL(site.id));
     } catch (err: any) {
+      this.labels = SiteLabelsQuestion.fromError(err);
+      if (this.labels) return;
       this.runtime.notify.addNotification({ title: AdminI18n.t('sites.notCreated'), message: err?.message || AdminI18n.t('sites.theSiteCouldNotBe'), type: NotificationType.ERROR });
     } finally {
       this.saving = false;
@@ -68,7 +78,7 @@ export class NewSitePageClient extends AdminComponent {
           title={AdminI18n.t('sites.newSite')}
           subtitle={AdminI18n.t('sites.aSiteIsACustomer')}
           backHref={AdminConstants.ROUTES.SITES.ROOT}
-          actions={this.firstSite ? null : <Button onClick={this.save} isLoading={this.saving} icon={<FrameworkIcons.Save size={14} />}>{AdminI18n.t('sites.createSite')}</Button>}
+          actions={this.firstSite ? null : <Button onClick={this.start} isLoading={this.saving} icon={<FrameworkIcons.Save size={14} />}>{AdminI18n.t('sites.createSite')}</Button>}
         />
         <div className="fc-sites__body">
         {this.firstSite ? (
@@ -88,6 +98,7 @@ export class NewSitePageClient extends AdminComponent {
           </>
         )}
         </div>
+        <SiteLabelsDialog question={this.labels} busy={this.saving} onAnswer={this.save} onClose={this.closeLabels} />
       </div>
     );
   }

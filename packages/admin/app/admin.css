@@ -556,6 +556,7 @@ html.dark {
 .fc-sites__export { font-size: 12px; font-variant-numeric: tabular-nums; }
 .fc-sites__text { font-size: 13px; line-height: 1.55; margin: 0 0 8px; }
 .fc-sites__text--warn { color: var(--fc-warning-strong); }
+.fc-sites__labels { display: grid; gap: 6px; margin: 0; padding: 0; list-style: none; font-size: 13px; line-height: 1.55; overflow-wrap: anywhere; }
 .fc-sites__members { list-style: none; margin: 0 0 12px; padding: 0; display: flex; flex-direction: column; gap: 6px; }
 .fc-sites__member { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid rgba(100, 116, 139, 0.15); }
 .fc-sites__member:last-child { border-bottom: 0; }
