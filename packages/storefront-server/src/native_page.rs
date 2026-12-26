@@ -29,6 +29,7 @@ use crate::openings::Openings;
 use crate::ready_pages::ReadyPages;
 use crate::plan::{document_status, Dictionary, Planned, Program};
 use crate::native_report::{Check, NativeReport};
+use crate::page_css;
 use crate::plan::Render;
 use crate::program_host::{Kind, Programs};
 use serde_json::Value;
@@ -276,7 +277,7 @@ impl Native {
         let format = if markdown { Format::Markdown } else { Format::Html };
         let text = match format {
             Format::Markdown => agent_markdown::from_html(&html),
-            Format::Html => html,
+            Format::Html => page_css::trimmed(&html),
         };
         let body = Bytes::from(compression::encode(text.as_bytes(), encoding));
         // Kept only for what a document cache keeps: a key, and no cookie set on the way.

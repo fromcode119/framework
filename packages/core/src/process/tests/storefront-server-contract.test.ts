@@ -27,6 +27,11 @@ describe('the storefront server asks the api what the framework serves', () => {
     expect(constant(config, 'SITE_CONFIG_PATH')).toBe(ApiPathUtils.versioned(SystemConstants.API_PATH.SYSTEM.FRONTEND));
   });
 
+  it('with the same mark between the sheets of one style element', () => {
+    const model = readFileSync(path.join(ProjectPaths.getProjectRoot(), 'packages/document-plan/src/plan/document/theme-head-model.ts'), 'utf8');
+    expect(model).toContain(`SHEET_END = '${constant(source('page_css.rs'), 'SHEET_END')}'`);
+  });
+
   it('with the same secret', () => {
     expect(constant(source('internal.rs'), 'HEADER')).toBe(InternalServiceAuth.HEADER);
     expect(constant(source('internal.rs'), 'ENV_KEY')).toBe(InternalServiceAuth.ENV_KEY);

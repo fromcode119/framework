@@ -9,6 +9,9 @@ import { ThemeHeadLink } from './theme-head-link';
  * with no access to the api, so a process that only renders can hold it too.
  */
 export class ThemeHeadModel {
+  /** Between two sheets of `inlinedCss`, so the storefront server can tell which file a rule is in (`page_css.rs`). */
+  static readonly SHEET_END = '/*fc-sheet*/';
+
   constructor(
     readonly slug: string,
     readonly apiUrl: string,
@@ -23,6 +26,8 @@ export class ThemeHeadModel {
     readonly modulePreloadUrls: string[],
     readonly prefetchData: Record<string, unknown>,
     readonly lcpPreload: ILcpImagePreload | null,
+    /** The files `inlinedCss` is made of, one for each part {@link SHEET_END} separates; empty when it was not inlined. */
+    readonly inlinedCssHrefs: string[] = [],
   ) {}
 
   /** The model as plain data (what a document plan carries) and back; both ends build the same getters from it. */
@@ -31,6 +36,7 @@ export class ThemeHeadModel {
       slug: this.slug, apiUrl: this.apiUrl, cssVariables: this.cssVariables, inlinedCss: this.inlinedCss, fallbackCssHrefs: this.fallbackCssHrefs,
       headLinks: this.headLinks.map((link) => link.toData()), inlinedBootScript: this.inlinedBootScript, externalStylesheets: this.externalStylesheets,
       versionedEntryUrl: this.versionedEntryUrl, modulePreloadUrls: this.modulePreloadUrls, prefetchData: this.prefetchData, lcpPreload: this.lcpPreload,
+      inlinedCssHrefs: this.inlinedCssHrefs,
     };
   }
 
@@ -38,7 +44,7 @@ export class ThemeHeadModel {
     return new ThemeHeadModel(
       data.slug, data.apiUrl, data.cssVariables, data.inlinedCss, data.fallbackCssHrefs,
       data.headLinks.map((link: Record<string, string>) => ThemeHeadLink.fromData(link)), data.inlinedBootScript, data.externalStylesheets,
-      data.versionedEntryUrl, data.modulePreloadUrls, data.prefetchData, data.lcpPreload,
+      data.versionedEntryUrl, data.modulePreloadUrls, data.prefetchData, data.lcpPreload, data.inlinedCssHrefs,
     );
   }
 
