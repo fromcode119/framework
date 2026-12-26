@@ -22,7 +22,7 @@ export class StagedBuildOffer {
     private readonly versions: (identity: BuildSourceIdentity) => Promise<{ installed: string | null; built: string | null }>,
     private readonly artifact: (identity: BuildSourceIdentity) => Promise<IBuiltPackageArtifact | null>,
     private readonly installer: BuiltPackageInstaller,
-    /** Clears the "waiting for core" note once the package is in. */
+    /** Clears the "waiting" note once the package is in. */
     private readonly clearWaiting: (identity: BuildSourceIdentity) => Promise<void> = async () => undefined,
   ) {}
 
@@ -33,8 +33,9 @@ export class StagedBuildOffer {
   }
 
   /**
-   * Called on every scheduled check. A build the installer refused because the core was too old waits
-   * staged with a note on its row; once the core is updated it is installed, and the note is cleared.
+   * Called on every scheduled check. A build the installer refused because the core was too old, or
+   * because the platform was being updated, waits staged with a note on its row; once that is over it is
+   * installed, and the note is cleared.
    * Only a source carrying that note is touched, so a version put back on purpose stays put.
    */
   async offerWaiting(identity: BuildSourceIdentity): Promise<void> {
@@ -45,7 +46,7 @@ export class StagedBuildOffer {
     const source = await this.rawSource(identity);
     if (!source || CoercionUtils.toString(source.lastBuildStatus ?? source.last_build_status) !== 'success') return;
     if (!BuiltPackageInstaller.readFlag(source.installAfterBuild ?? source.install_after_build)) return;
-    if (onlyWhileWaiting && !CoercionUtils.toString(source.lastError ?? source.last_error).startsWith(BuiltPackageInstaller.WAITING_FOR_CORE)) return;
+    if (onlyWhileWaiting && !BuiltPackageInstaller.isWaiting(CoercionUtils.toString(source.lastError ?? source.last_error))) return;
 
     const { installed, built } = await this.versions(identity);
     if (!built || (installed && !StagedBuildOffer.isNewer(built, installed))) {

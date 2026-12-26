@@ -1,4 +1,4 @@
-import { ExtensionScope } from '@fromcode119/core';
+import { ExtensionScope, PlatformUpdatingError } from '@fromcode119/core';
 import { describe, expect, it, vi } from 'vitest';
 import { BuildSourceIdentity } from '@sources/sources/build-source-identity';
 import { BuiltPackageInstaller } from '@sources/packaging/built-package-installer';
@@ -13,10 +13,10 @@ describe('a staged build that waits for a newer core', () => {
   const identity = BuildSourceIdentity.parse(ExtensionScope.PLUGIN, 'guestbook');
   const tooOld = Object.assign(new Error('"guestbook" needs core >=0.2.700, but this installation runs 0.2.624.'), { code: 'CORE_TOO_OLD' });
 
-  const setup = () => {
+  const setup = (refusal: Error = tooOld) => {
     const state = { lastError: '', installed: '0.1.0', coreIsNew: false };
     const installExtensionDirectory = vi.fn(async () => {
-      if (!state.coreIsNew) throw tooOld;
+      if (!state.coreIsNew) throw refusal;
       state.installed = '0.2.0';
     });
     const installer = { installExtensionDirectory, isExtensionInstalled: vi.fn(async () => true) };
@@ -54,6 +54,17 @@ describe('a staged build that waits for a newer core', () => {
     expect(state.installed).toBe('0.2.0');
     expect(state.lastError).toBe('');
     expect(installExtensionDirectory).toHaveBeenCalledTimes(3);
+  });
+
+  it('waits the same way when the build ended while the platform was being updated', async () => {
+    const { state, built, offer } = setup(new PlatformUpdatingError());
+    await built.install(identity, artifact, source);
+    expect(state.lastError).toBe(BuiltPackageInstaller.WAITING_FOR_PLATFORM);
+
+    state.coreIsNew = true;
+    await offer.offerWaiting(identity);
+    expect(state.installed).toBe('0.2.0');
+    expect(state.lastError).toBe('');
   });
 
   it('never replaces a version that was put back on purpose (no waiting note on the row)', async () => {

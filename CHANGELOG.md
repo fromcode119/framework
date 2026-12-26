@@ -6,6 +6,12 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.925] - 2026-12-26
+
+### Fixed
+
+- An extension whose build from its repository ended while the platform was being updated is installed at the next check after the update. In 0.2.923 it was refused, noted as a failure and left until its next commit.
+
 ## [0.2.924] - 2026-12-26
 
 ### Changed
