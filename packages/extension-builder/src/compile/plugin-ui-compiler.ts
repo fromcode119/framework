@@ -66,11 +66,11 @@ export class PluginUiCompiler {
     const packageJsonPath = path.join(uiDir, 'package.json');
     if (this.toolchain.hasBuildScript(packageJsonPath)) {
       await this.toolchain.installBuildDependencies(uiDir);
-      await PluginUiCompiler.execFileAsync('npm', ['run', 'build'], {
+      await Core.BackgroundPriority.of(PluginUiCompiler.execFileAsync('npm', ['run', 'build'], {
         cwd: uiDir,
         timeout: 120000,
         env: { ...process.env, NODE_ENV: 'production' },
-      });
+      }));
       const esbuild = this.toolchain.loadEsbuild();
       await this.compileFrontendRuntime(sourceDir, uiDir, manifest, [], esbuild);
       await this.mirrorToServedDir(uiDir, servedUiDir, manifest);

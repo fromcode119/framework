@@ -288,13 +288,15 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
     let api = api_proxy::ApiProxy::at_plan_api(&plan_url).unwrap_or_else(|e| exit(&e));
     let front = Arc::new(Front { rules, files: static_files::StaticFiles::new(&config.app), api, internal, native });
 
+    let internal_headers = vec![(hyper::header::HeaderName::from_static(internal::HEADER), secret_header)];
+    let revisions = ready_pages::Revisions::new(config.url(config::REVISIONS_PATH), internal_headers.clone());
     // The sites are warmed through this front on a private address before the public one is taken, so a new container
     // refuses visitors until then and a rolling deploy keeps sending them to the old one meanwhile.
     match TcpListener::bind("127.0.0.1:0").await {
         Ok(private) => {
             let local = private.local_addr().map(|a| a.to_string()).unwrap_or_default();
             let serving = tokio::task::spawn(accept(private, front.clone()));
-            warm::WarmUp::new(&config, vec![(hyper::header::HeaderName::from_static(internal::HEADER), secret_header)]).run(&local).await;
+            warm::WarmUp::new(&config, internal_headers).run(&local).await;
             serving.abort();
         }
         Err(error) => eprintln!("[storefront-server] the sites are not warmed: {error}"),
@@ -315,7 +317,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
     tokio::spawn(async move {
         loop {
             tokio::time::sleep(ready_pages::TICK).await;
-            native.make_ready().await;
+            native.make_ready(&revisions).await;
         }
     });
     let listener = TcpListener::bind(&config.listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {}: {e}", config.listen)));

@@ -174,9 +174,9 @@ impl Native {
             ApiOutcome::Document(Keyed::Key { key, headers, markdown }) => {
                 // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
-                if let Some(stored) = kept.as_deref().and_then(|key| self.cache.get(key, encoding)) {
+                if let Some((kept, stored)) = kept.as_deref().and_then(|key| Some((key, self.cache.get(key, encoding)?))) {
                     if stored.status == StatusCode::OK && !stored.markdown {
-                        self.ready.seen(visit, encoding);
+                        self.ready.seen(visit, encoding, kept);
                     }
                     let format = if stored.markdown { Format::Markdown } else { Format::Html };
                     return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
@@ -203,16 +203,17 @@ impl Native {
         })
     }
 
-    /// The page drawn and kept, unless it is kept already. False when it is no page a copy may serve any more.
-    pub async fn redraw(&self, visit: &Visit<'_>) -> Result<bool, String> {
+    /// The page drawn and kept, unless it is kept already: the key it is kept under. None when it is no page a copy may
+    /// serve any more.
+    pub async fn redraw(&self, visit: &Visit<'_>) -> Result<Option<String>, String> {
         let encoding = Encoding::negotiate(visit.accept());
-        let Some(key) = self.kept_under(visit).await? else { return Ok(false) };
+        let Some(key) = self.kept_under(visit).await? else { return Ok(None) };
         if self.cache.get(&key, encoding).is_some() {
-            return Ok(true);
+            return Ok(Some(key));
         }
-        let ApiOutcome::Document(planned) = self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? else { return Ok(false) };
-        let answer = self.document(planned, Some(key), encoding, visit, &HeaderRules::default()).await;
-        Ok(answer.status() == StatusCode::OK || answer.status().is_server_error())
+        let ApiOutcome::Document(planned) = self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? else { return Ok(None) };
+        let answer = self.document(planned, Some(key.clone()), encoding, visit, &HeaderRules::default()).await;
+        Ok((answer.status() == StatusCode::OK || answer.status().is_server_error()).then_some(key))
     }
 
     /// The program that drew the last page asked under this name is made ready beside the call that plans this one.
@@ -253,7 +254,7 @@ impl Native {
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
             if status == StatusCode::OK && !markdown {
-                self.ready.seen(visit, encoding);
+                self.ready.seen(visit, encoding, key);
             }
             // Under the key this request asked by, whichever format it got.
             let key = if markdown { markdown_key(key) } else { key.to_string() };

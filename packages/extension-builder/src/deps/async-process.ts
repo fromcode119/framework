@@ -1,3 +1,4 @@
+import { Core } from '@extension-builder/core-bridge';
 import { spawn, SpawnOptions } from 'child_process';
 
 /**
@@ -11,6 +12,7 @@ export class AsyncProcess {
   static run(command: string, args: readonly string[], options: SpawnOptions = {}): Promise<{ status: number | null; signal: NodeJS.Signals | null; stdout: string; stderr: string }> {
     return new Promise((resolve) => {
       const child = spawn(command, [...args], { ...options, stdio: ['ignore', 'pipe', 'pipe'] });
+      Core.BackgroundPriority.give(child);
       let stdout = '';
       let stderr = '';
       child.stdout?.setEncoding('utf8').on('data', (chunk: string) => { stdout += chunk; });

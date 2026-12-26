@@ -136,7 +136,7 @@ pub fn sites_of(map: &Value) -> Vec<Site> {
     sites
 }
 
-fn json_of(status: StatusCode, body: &Bytes) -> Result<Value, String> {
+pub fn json_of(status: StatusCode, body: &Bytes) -> Result<Value, String> {
     if !status.is_success() {
         return Err(format!("answered {status}"));
     }

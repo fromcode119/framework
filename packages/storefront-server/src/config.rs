@@ -16,6 +16,7 @@ use std::path::{Path, PathBuf};
 pub const PLAN_PATH: &str = "/api/internal/document-plan";
 pub const ROUTING_PATH: &str = "/api/internal/routing";
 pub const RENDERERS_PATH: &str = "/api/internal/site-renderers";
+pub const REVISIONS_PATH: &str = "/api/internal/content-revisions";
 pub const SITE_CONFIG_PATH: &str = "/api/system/frontend";
 
 const API_URL: &str = "INTERNAL_API_URL";

@@ -5,19 +5,33 @@
 //! What is remembered of a page is its address and how it was asked for; nothing of who asked: no cookie, no address, no
 //! browser. Such a request is told apart from a visitor's (`Visit::refresh`) and is not itself a visit.
 //!
-//! One question to the api a tick says whether a site changed: the key of its most opened page. A site that changes all
-//! the time does not keep the server busy: after its pages were drawn it rests four times as long as that took.
+//! One question to the api a tick says which sites changed (`Revisions`), for all of them at once. Only one that did,
+//! or that was not looked at for `FULL_CHECK`, is asked for the key of its most opened page, which also moves with what
+//! is no content: its theme, its plugins, its settings. Its pages are drawn once
+//! that key has stood still for `QUIET`: an update of a plugin or an import writes tens of times in a row, and pages
+//! drawn between two of its writes are out of use at once. They are drawn one at a time, each followed by a pause as
+//! long as it took, so visitors' own pages are not kept waiting; then the site rests four times as long as that took.
+//! A page the document cache had no room to keep is drawn again when its site is next looked at.
 
 use crate::compression::Encoding;
 use crate::last_drawn::LastDrawn;
 use crate::native_page::{Native, Visit};
-use hyper::header::{HeaderMap, HeaderValue, ACCEPT_ENCODING};
+use crate::warm;
+use hyper::header::{HeaderMap, HeaderName, HeaderValue, ACCEPT_ENCODING};
+use serde_json::Value;
 use std::collections::HashMap;
 use std::sync::{Arc, Mutex};
 use std::time::{Duration, Instant};
 
 /// How often a site is asked whether it changed.
 pub const TICK: Duration = Duration::from_secs(2);
+/// How long a site must have stood unchanged before its pages are drawn again.
+const QUIET: Duration = Duration::from_secs(6);
+/// How long a site may go on changing before the log says that its pages are not kept ready.
+const RESTLESS: Duration = Duration::from_secs(5 * 60);
+/// How long a site whose content stands still goes without its key being asked.
+const FULL_CHECK: Duration = Duration::from_secs(60);
+const REVISIONS_TIMEOUT: Duration = Duration::from_secs(5);
 /// How many pages of a site are kept ready, and of how many sites.
 const PAGES: usize = 24;
 const SITES: usize = 64;
@@ -37,6 +51,8 @@ struct Page {
     headers: HeaderMap,
     visits: u64,
     seen: Instant,
+    /// The key it was last kept under.
+    key: String,
 }
 
 impl Page {
@@ -51,6 +67,39 @@ struct Site {
     /// The key the site's most opened page had when its pages were last ready, with that page's address.
     ready: Option<(String, String)>,
     rests_until: Option<Instant>,
+    /// The key its most opened page was last seen under while not ready, and since when.
+    moved: Option<(String, Instant)>,
+    /// Since when it has been changing without standing still for `QUIET`; None once the log said so.
+    restless: Option<Option<Instant>>,
+    /// The content revision its pages were last found ready at (None: the api names none for it), and when.
+    checked: Option<(Option<String>, Instant)>,
+}
+
+/// The api's answer to which sites changed.
+pub struct Revisions {
+    url: String,
+    headers: Vec<(HeaderName, HeaderValue)>,
+}
+
+impl Revisions {
+    pub fn new(url: String, headers: Vec<(HeaderName, HeaderValue)>) -> Revisions {
+        Revisions { url, headers }
+    }
+
+    /// The content revision of each site by the name it is asked under; a name of no site has none.
+    async fn of(&self, names: &[&str]) -> Result<HashMap<String, String>, String> {
+        let (status, body) = warm::get(&self.address(names), &self.headers, REVISIONS_TIMEOUT).await?;
+        let answer = warm::json_of(status, &body)?;
+        let revisions = answer.get("revisions").and_then(Value::as_object).ok_or("the answer has no revisions")?;
+        Ok(revisions.iter().filter_map(|(name, revision)| Some((name.clone(), revision.as_str()?.to_string()))).collect())
+    }
+
+    /// A name is what a visitor's request said its host is: one that is no host is not asked about.
+    fn address(&self, names: &[&str]) -> String {
+        let host = |name: &&&str| !name.is_empty() && name.bytes().all(|b| b.is_ascii_alphanumeric() || b"-._:".contains(&b));
+        let asked: Vec<String> = names.iter().filter(host).map(|name| format!("host={name}")).collect();
+        format!("{}?{}", self.url, asked.join("&"))
+    }
 }
 
 #[derive(Default)]
@@ -60,7 +109,7 @@ pub struct ReadyPages {
 
 impl ReadyPages {
     /// A visitor was answered this page, which a copy may serve.
-    pub fn seen(&self, visit: &Visit<'_>, encoding: Encoding) {
+    pub fn seen(&self, visit: &Visit<'_>, encoding: Encoding, key: &str) {
         if visit.refresh {
             return;
         }
@@ -73,7 +122,7 @@ impl ReadyPages {
         let accept = HeaderValue::from_static(encoding.canonical());
         let now = Instant::now();
         if let Some(page) = pages.iter_mut().find(|p| p.path_and_query == visit.path_and_query && p.headers.get(ACCEPT_ENCODING) == Some(&accept)) {
-            (page.visits, page.seen) = (page.visits + 1, now);
+            (page.visits, page.seen, page.key) = (page.visits + 1, now, key.into());
             return;
         }
         if pages.len() >= PAGES {
@@ -84,7 +133,7 @@ impl ReadyPages {
         }
         let mut headers: HeaderMap = KEPT.iter().filter_map(|name| Some((hyper::header::HeaderName::from_static(name), visit.headers.get(*name)?.clone()))).collect();
         headers.insert(ACCEPT_ENCODING, accept);
-        pages.push(Page { path_and_query: visit.path_and_query.into(), path: visit.path.into(), headers, visits: 1, seen: now });
+        pages.push(Page { path_and_query: visit.path_and_query.into(), path: visit.path.into(), headers, visits: 1, seen: now, key: key.into() });
     }
 
     /// The pages of each site not resting, the most opened first.
@@ -108,11 +157,55 @@ impl ReadyPages {
         self.sites.lock().unwrap().get(name).and_then(|site| site.ready.as_ref()).is_some_and(|(at, under)| at == path && under == key)
     }
 
+    /// Whether the site's key need not be asked now: its pages were found ready at this content revision not long ago.
+    fn stands(&self, name: &str, revision: Option<&String>, now: Instant) -> bool {
+        let sites = self.sites.lock().unwrap();
+        let checked = sites.get(name).filter(|site| site.ready.is_some()).and_then(|site| site.checked.as_ref());
+        checked.is_some_and(|(at, when)| at.as_ref() == revision && now.duration_since(*when) < FULL_CHECK)
+    }
+
+    fn found_ready(&self, name: &str, revision: Option<&String>, now: Instant) {
+        if let Some(site) = self.sites.lock().unwrap().get_mut(name) {
+            site.checked = Some((revision.cloned(), now));
+        }
+    }
+
+    /// Whether the site has stood under this key for `QUIET`; the first time a key is seen starts the wait.
+    fn is_quiet(&self, name: &str, key: &str, now: Instant) -> bool {
+        let mut sites = self.sites.lock().unwrap();
+        let Some(site) = sites.get_mut(name) else { return false };
+        match &site.moved {
+            Some((under, since)) if under == key => {
+                let quiet = now.duration_since(*since) >= QUIET;
+                if quiet {
+                    site.restless = None;
+                }
+                quiet
+            }
+            _ => {
+                site.moved = Some((key.to_string(), now));
+                if site.restless.get_or_insert(Some(now)).is_some_and(|since| now.duration_since(since) >= RESTLESS) {
+                    site.restless = Some(None);
+                    eprintln!("[storefront-server] {name} has not stood unchanged for {} s in {} minutes: its public pages are made when a visitor asks, not kept ready", QUIET.as_secs(), RESTLESS.as_secs() / 60);
+                }
+                false
+            }
+        }
+    }
+
     /// `under`: the page and its key the site is ready under; None when a page could not be made, so the next turn tries it again.
     fn made_ready(&self, name: &str, under: Option<(String, String)>, took: Duration) {
         if let Some(site) = self.sites.lock().unwrap().get_mut(name) {
             site.ready = under;
             site.rests_until = Some(Instant::now() + took * REST);
+        }
+    }
+
+    fn kept(&self, name: &str, page: &Page, key: String) {
+        let mut sites = self.sites.lock().unwrap();
+        let pages = sites.get_mut(name).map(|site| site.pages.iter_mut());
+        if let Some(kept) = pages.and_then(|mut pages| pages.find(|p| p.path_and_query == page.path_and_query && p.headers.get(ACCEPT_ENCODING) == page.headers.get(ACCEPT_ENCODING))) {
+            kept.key = key;
         }
     }
 
@@ -126,26 +219,43 @@ impl ReadyPages {
 
 impl Native {
     /// Once: the pages of every site that changed since the last time are drawn again, one at a time.
-    pub async fn make_ready(self: &Arc<Self>) {
-        for (name, pages) in self.ready.due() {
-            let first = &pages[0];
-            // The api not answering is no change; it is asked again on the next tick.
+    pub async fn make_ready(self: &Arc<Self>, revisions: &Revisions) {
+        let due = self.ready.due();
+        if due.is_empty() {
+            return;
+        }
+        // The api not answering is no change; it is asked again on the next tick.
+        let Ok(revisions) = revisions.of(&due.iter().map(|(name, _)| name.as_str()).collect::<Vec<_>>()).await else { return };
+        for (name, mut pages) in due {
+            let revision = revisions.get(&name);
+            if self.ready.stands(&name, revision, Instant::now()) {
+                continue;
+            }
+            let first = pages[0].clone();
             let Ok(key) = self.kept_under(&first.visit()).await else { continue };
             let Some(key) = key else {
                 self.ready.forget(&name, &first.path_and_query);
                 continue;
             };
             if self.ready.is_ready(&name, &first.path_and_query, &key) {
+                self.ready.found_ready(&name, revision, Instant::now());
+                pages.retain(|page| !self.cache.holds(&page.key));
+                if pages.is_empty() {
+                    continue;
+                }
+            } else if !self.ready.is_quiet(&name, &key, Instant::now()) {
                 continue;
             }
             let started = Instant::now();
             let mut whole = true;
             for page in &pages {
+                let begun = Instant::now();
                 match self.redraw(&page.visit()).await {
-                    Ok(true) => {}
-                    Ok(false) => self.ready.forget(&name, &page.path_and_query),
+                    Ok(Some(key)) => self.ready.kept(&name, page, key),
+                    Ok(None) => self.ready.forget(&name, &page.path_and_query),
                     Err(_) => whole = false,
                 }
+                tokio::time::sleep(begun.elapsed()).await;
             }
             self.ready.made_ready(&name, whole.then(|| (first.path_and_query.clone(), key)), started.elapsed());
         }
@@ -161,7 +271,7 @@ mod tests {
         for (name, value) in [("host", "shop.x"), ("cookie", "_ga=1"), ("user-agent", "Marta's phone"), ("x-forwarded-for", "10.0.0.9"), ("accept", "text/html")] {
             headers.insert(name, value.parse().unwrap());
         }
-        ready.seen(&Visit { path_and_query: path, path, headers: &headers, peer: None, head: false, fresh: false, refresh }, Encoding::Gzip);
+        ready.seen(&Visit { path_and_query: path, path, headers: &headers, peer: None, head: false, fresh: false, refresh }, Encoding::Gzip, "k0");
     }
 
     #[test]
@@ -207,5 +317,55 @@ mod tests {
         assert!(ready.due().is_empty());
         let until = ready.sites.lock().unwrap()["shop.x"].rests_until.unwrap();
         assert!(until > Instant::now() + Duration::from_secs(3));
+    }
+
+    #[test]
+    fn a_site_is_drawn_again_only_once_its_changes_have_stopped() {
+        let ready = ReadyPages::default();
+        asked(&ready, "/", false);
+        let start = Instant::now();
+        let at = |ms: u64| start + Duration::from_millis(ms);
+        // Thirty writes, one a second: never quiet between them.
+        for write in 0..30u64 {
+            assert!(!ready.is_quiet("shop.x", &format!("k{write}"), at(write * 1000)));
+        }
+        assert!(!ready.is_quiet("shop.x", "k29", at(34_000)));
+        assert!(ready.is_quiet("shop.x", "k29", at(35_000)));
+        let said = |ready: &ReadyPages| ready.sites.lock().unwrap()["shop.x"].restless == Some(None);
+        for write in 100..=400u64 {
+            assert!(!said(&ready), "said once, after five minutes");
+            ready.is_quiet("shop.x", &format!("k{write}"), at(write * 1000));
+        }
+        assert!(said(&ready));
+    }
+
+    #[test]
+    fn a_site_whose_content_stands_still_is_not_asked_for_its_key_every_time() {
+        let ready = ReadyPages::default();
+        asked(&ready, "/", false);
+        let (now, one, two) = (Instant::now(), "e.0.1".to_string(), "e.0.2".to_string());
+        ready.found_ready("shop.x", Some(&one), now);
+        assert!(!ready.stands("shop.x", Some(&one), now), "its pages are not ready yet");
+        ready.made_ready("shop.x", Some(("/".into(), "k1".into())), Duration::ZERO);
+        assert!(ready.stands("shop.x", Some(&one), now + Duration::from_secs(59)));
+        assert!(!ready.stands("shop.x", Some(&two), now), "its content changed");
+        assert!(!ready.stands("shop.x", Some(&one), now + FULL_CHECK), "a theme or a setting may have");
+    }
+
+    #[test]
+    fn a_page_is_known_by_the_key_it_was_last_kept_under() {
+        let ready = ReadyPages::default();
+        asked(&ready, "/", false);
+        asked(&ready, "/a", false);
+        let key = |path: &str| ready.due().remove(0).1.into_iter().find(|p| p.path_and_query == path).unwrap();
+        assert_eq!(key("/").key, "k0");
+        ready.kept("shop.x", &key("/"), "k1".into());
+        assert_eq!((key("/").key.as_str(), key("/a").key.as_str()), ("k1", "k0"));
+    }
+
+    #[test]
+    fn only_a_host_is_asked_about() {
+        let revisions = Revisions::new("http://api:3000/r".into(), vec![]);
+        assert_eq!(revisions.address(&["shop.x", "a b&c=d", "y.localhost:8080", ""]), "http://api:3000/r?host=shop.x&host=y.localhost:8080");
     }
 }

@@ -1,16 +1,20 @@
 //! Documents the native front has drawn, kept for the visitors the api says may be served from a cache, under the key
 //! the api gives (`StorefrontDocumentCache.key`: site revision and payload fingerprint, origin, path, query, locale
-//! and encoding, so a changed site starts new keys by itself). Bounded by bytes, least recently used out first, like the
-//! storefront's Next server's own. Only the compressed body and its status are kept: the headers an answer leaves with are the site's
+//! and encoding, so a changed site starts new keys by itself). A page is kept once: under a new key it takes the place
+//! of its old copy, which nobody can ask for again. Bounded by bytes, least recently used out first. Only the compressed body and its status are kept: the headers an answer leaves with are the site's
 //! current ones, fetched with the key, so a cached page never keeps headers the site has since changed.
 
+use crate::agent_markdown;
 use crate::compression::Encoding;
 use bytes::Bytes;
 use hyper::StatusCode;
 use std::collections::{HashMap, VecDeque};
 use std::sync::Mutex;
 
-const MAX_BYTES: usize = 12 * 1024 * 1024;
+/// Room for the pages kept ready (`ready_pages`) of every site beside the ones opened now and then.
+const MAX_BYTES: usize = 48 * 1024 * 1024;
+/// The largest document worth keeping.
+const MAX_DOCUMENT: usize = 1536 * 1024;
 
 #[derive(Clone)]
 pub struct Stored {
@@ -26,9 +30,31 @@ pub struct Stored {
 #[derive(Default)]
 struct Inner {
     entries: HashMap<String, Stored>,
+    /// The key each page is kept under.
+    pages: HashMap<String, String>,
     /// Least recently used first.
     order: VecDeque<String>,
     bytes: usize,
+}
+
+impl Inner {
+    fn remove(&mut self, key: &str) {
+        if let Some(removed) = self.entries.remove(key) {
+            self.bytes -= removed.body.len();
+            self.order.retain(|k| k != key);
+            self.pages.remove(&page_of(key));
+        }
+    }
+}
+
+/// The page a key is of: the key without the site's revision and fingerprint, its last two parts.
+fn page_of(key: &str) -> String {
+    let (html, markdown) = match key.strip_suffix(agent_markdown::CONTENT_TYPE).and_then(|k| k.strip_suffix('|')) {
+        Some(html) => (html, agent_markdown::CONTENT_TYPE),
+        None => (key, ""),
+    };
+    let page = html.rsplitn(3, '|').nth(2).unwrap_or(html);
+    format!("{page}|{markdown}")
 }
 
 #[derive(Default)]
@@ -45,24 +71,28 @@ impl DocumentCache {
         Some(stored)
     }
 
+    /// Whether a page is still kept under this key. Asking is no use of it.
+    pub fn holds(&self, key: &str) -> bool {
+        self.inner.lock().unwrap().entries.contains_key(key)
+    }
+
     /// Kept only if it is a plain 200 or 404 and small enough to be worth a share of the bound.
     pub fn put(&self, key: &str, stored: Stored) {
-        if (stored.status != StatusCode::OK && stored.status != StatusCode::NOT_FOUND) || stored.body.len() > MAX_BYTES / 8 {
+        if (stored.status != StatusCode::OK && stored.status != StatusCode::NOT_FOUND) || stored.body.len() > MAX_DOCUMENT {
             return;
         }
         let mut inner = self.inner.lock().unwrap();
-        if let Some(previous) = inner.entries.remove(key) {
-            inner.bytes -= previous.body.len();
-            inner.order.retain(|k| k != key);
+        let page = page_of(key);
+        if let Some(previous) = inner.pages.get(&page).cloned() {
+            inner.remove(&previous);
         }
+        inner.pages.insert(page, key.to_string());
         inner.bytes += stored.body.len();
         inner.entries.insert(key.to_string(), stored);
         inner.order.push_back(key.to_string());
         while inner.bytes > MAX_BYTES {
-            let Some(oldest) = inner.order.pop_front() else { break };
-            if let Some(removed) = inner.entries.remove(&oldest) {
-                inner.bytes -= removed.body.len();
-            }
+            let Some(oldest) = inner.order.front().cloned() else { break };
+            inner.remove(&oldest);
         }
     }
 }
@@ -80,18 +110,34 @@ mod tests {
         let cache = DocumentCache::default();
         cache.put("redirect", doc(StatusCode::FOUND, 10));
         assert!(cache.get("redirect", Encoding::Identity).is_none(), "a redirect is rendered every time");
-        cache.put("huge", doc(StatusCode::OK, MAX_BYTES / 8 + 1));
-        assert!(cache.get("huge", Encoding::Identity).is_none(), "one document may not take more than an eighth of the bound");
-        let size = MAX_BYTES / 8;
-        for i in 0..8 {
+        cache.put("huge", doc(StatusCode::OK, MAX_DOCUMENT + 1));
+        assert!(cache.get("huge", Encoding::Identity).is_none(), "one document may not take a large share of the bound");
+        let full = MAX_BYTES / MAX_DOCUMENT;
+        let size = MAX_DOCUMENT;
+        for i in 0..full {
             cache.put(&format!("k{i}"), doc(StatusCode::OK, size));
         }
         assert!(cache.get("k0", Encoding::Identity).is_some(), "exactly full: nothing out yet");
-        cache.put("k8", doc(StatusCode::NOT_FOUND, size));
+        cache.put("last", doc(StatusCode::NOT_FOUND, size));
         assert!(cache.get("k1", Encoding::Identity).is_none(), "k0 was read last, so k1 is the oldest and goes");
-        assert!(cache.get("k0", Encoding::Identity).is_some() && cache.get("k8", Encoding::Identity).is_some());
+        assert!(cache.get("k0", Encoding::Identity).is_some() && cache.get("last", Encoding::Identity).is_some());
         cache.put("k0", doc(StatusCode::OK, 5));
         assert_eq!(cache.get("k0", Encoding::Identity).unwrap().body.len(), 5, "a key written again is replaced");
+    }
+
+    #[test]
+    fn a_page_under_a_new_key_takes_the_place_of_its_old_copy() {
+        let cache = DocumentCache::default();
+        let key = |page: &str, revision: &str| format!("https://shop.x|{page}||bg|br|{revision}|f1");
+        let markdown = format!("{}|{}", key("/", "1"), agent_markdown::CONTENT_TYPE);
+        cache.put(&key("/", "1"), doc(StatusCode::OK, 10));
+        cache.put(&key("/a", "1"), doc(StatusCode::OK, 10));
+        cache.put(&markdown, doc(StatusCode::OK, 10));
+        cache.put(&key("/", "2"), doc(StatusCode::OK, 7));
+        assert!(!cache.holds(&key("/", "1")) && cache.holds(&key("/", "2")));
+        assert!(cache.holds(&key("/a", "1")) && cache.holds(&markdown), "another page, and the same one as Markdown, stay");
+        let inner = cache.inner.lock().unwrap();
+        assert_eq!((inner.bytes, inner.entries.len(), inner.order.len(), inner.pages.len()), (27, 3, 3, 3));
     }
 
     #[test]
