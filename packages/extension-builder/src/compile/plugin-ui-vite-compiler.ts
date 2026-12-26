@@ -127,7 +127,7 @@ export class PluginUiViteCompiler {
 
     const className = base === 'plugin-ui' ? 'PluginUiViteConfig' : 'PluginUiSsrViteConfig';
     const configFile = path.join(stagingDir, `${base}.config.ts`);
-    await PluginUiViteCompiler.execFileAsync(
+    await Core.BackgroundPriority.of(PluginUiViteCompiler.execFileAsync(
       process.execPath,
       [
         this.resolveNextorCli(),
@@ -137,7 +137,7 @@ export class PluginUiViteCompiler {
         configFile,
       ],
       { timeout: 60_000 },
-    );
+    ));
     if (!fs.existsSync(configFile)) {
       throw new Error(`Vite config entry was not generated: ${configFile}`);
     }
@@ -174,11 +174,11 @@ export class PluginUiViteCompiler {
 
   private async runVite(stagingDir: string, configFile: string, env: Record<string, string>): Promise<void> {
     try {
-      await PluginUiViteCompiler.execFileAsync(
+      await Core.BackgroundPriority.of(PluginUiViteCompiler.execFileAsync(
         process.execPath,
         [this.resolveViteCli(), 'build', '--config', configFile],
         { cwd: path.dirname(stagingDir), timeout: 300_000, env: { ...process.env, ...env } },
-      );
+      ));
     } catch (error: unknown) {
       /*
        * Vite's own words, not just "Command failed: node .../vite.js build --config ...". That

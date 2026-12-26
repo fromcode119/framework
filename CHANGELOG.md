@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.932] - 2026-12-26
+
+### Changed
+
+- The pages visitors open most stay ready: drawn again once a site's changes stop, one at a time, and again when the cache had no room to keep them.
+- The storefront learns which sites changed in one question to the api, instead of one for each site every two seconds.
+- Building an extension or installing its dependencies runs at the lowest process priority, so it yields to the pages being served.
+
+### Fixed
+
+- A page kept under a new key takes the place of its old copy, and the cache holds 48 MB instead of 12, so one busy site no longer pushes out the pages of the others.
+
 ## [0.2.931] - 2026-12-26
 
 ### Fixed

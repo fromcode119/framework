@@ -36,4 +36,9 @@ export class Core {
   static get DependencyInstaller(): any {
     return Core.required.DependencyInstaller;
   }
+
+  /** Build tools run beside the sites this machine serves, at the lowest priority. */
+  static get BackgroundPriority(): any {
+    return Core.required.BackgroundPriority;
+  }
 }

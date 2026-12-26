@@ -1,3 +1,4 @@
+import { BackgroundPriority } from '@core/process/background-priority';
 import fs from 'fs';
 import path from 'path';
 import { spawn } from 'child_process';
@@ -102,6 +103,7 @@ export class DependencyInstaller {
         stdio: 'inherit',
         env: { ...process.env, NODE_ENV: 'production', ...NpmCacheDirectory.environmentFor(directory) },
       });
+      BackgroundPriority.give(child);
       child.once('error', (error) => reject(new Error(`Dependency install failed for ${directory}: ${error.message}`)));
       child.once('close', (code) => (code === 0 ? resolve() : reject(new Error(`Dependency install failed for ${directory}`))));
     });

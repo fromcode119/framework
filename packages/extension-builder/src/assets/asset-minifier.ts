@@ -1,3 +1,4 @@
+import { Core } from '@extension-builder/core-bridge';
 import * as fs from 'fs';
 import * as path from 'path';
 import { execFile } from 'child_process';
@@ -67,12 +68,12 @@ export class AssetMinifier {
     const hadShim = fs.readFileSync(file, 'utf8').includes(AssetMinifier.SHIM_MARKER);
 
     const ok = await new Promise<boolean>((resolve) => {
-      execFile(binary, [
+      Core.BackgroundPriority.give(execFile(binary, [
         file, '--module',
         '--compress', 'drop_console=true,drop_debugger=true',
         '--mangle', '--format', 'comments=false',
         '-o', temporary,
-      ], (error) => resolve(!error));
+      ], (error) => resolve(!error)));
     });
 
     // A file terser cannot parse is KEPT unminified. Losing it would be far worse than shipping it

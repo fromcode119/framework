@@ -126,11 +126,11 @@ export class ThemeBundleCompiler {
     }
 
     const configFile = path.join(stagingDir, `${base.replace(/-vite-config$/, '')}.config.ts`);
-    await ThemeBundleCompiler.execFileAsync(
+    await Core.BackgroundPriority.of(ThemeBundleCompiler.execFileAsync(
       process.execPath,
       [this.resolveNextorCli(), 'vite-config', path.join(stagingDir, base), className, configFile],
       { timeout: 60_000 },
-    );
+    ));
     if (!fs.existsSync(configFile)) {
       throw new Error(`Vite config entry was not generated: ${configFile}`);
     }
@@ -146,11 +146,11 @@ export class ThemeBundleCompiler {
   }
 
   private async runVite(stagingDir: string, configFile: string, env: Record<string, string>): Promise<void> {
-    await ThemeBundleCompiler.execFileAsync(
+    await Core.BackgroundPriority.of(ThemeBundleCompiler.execFileAsync(
       process.execPath,
       [this.resolveViteCli(), 'build', '--config', configFile],
       { cwd: path.dirname(stagingDir), timeout: 600_000, env: { ...process.env, ...env } },
-    );
+    ));
   }
 
   /** The directory whose `node_modules` provides vite — and therefore the config's plugin deps too. */
