@@ -21,10 +21,11 @@ use crate::last_drawn::LastDrawn;
 use crate::native_page::{Native, Visit};
 use crate::warm;
 use hyper::header::{HeaderMap, HeaderName, HeaderValue, ACCEPT_ENCODING};
+use serde::{Deserialize, Serialize};
 use serde_json::Value;
-use std::collections::HashMap;
+use std::collections::{BTreeMap, HashMap};
 use std::sync::{Arc, Mutex};
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// How often a site is asked whether it changed.
 pub const TICK: Duration = Duration::from_secs(2);
@@ -38,6 +39,8 @@ const REVISIONS_TIMEOUT: Duration = Duration::from_secs(5);
 /// How many pages of a site are kept ready, and of how many sites.
 const PAGES: usize = 24;
 const SITES: usize = 64;
+/// How many pages of all sites are left for the server that starts after this one (`open_pages`).
+const SAVED: usize = 400;
 /// A page nobody opened for this long is no longer kept ready.
 const UNSEEN: Duration = Duration::from_secs(24 * 60 * 60);
 /// How many times as long as drawing its pages took a site then rests: they take a fifth of the time at most. One save
@@ -56,6 +59,21 @@ struct Page {
     seen: Instant,
     /// The key it was last kept under.
     key: String,
+}
+
+/// A page as it is left for the server that starts after this one: what `Page` remembers, when it was last opened in
+/// seconds of the clock.
+#[derive(Clone, Debug, PartialEq, Serialize, Deserialize)]
+pub struct Saved {
+    pub site: String,
+    pub path: String,
+    pub visits: u64,
+    pub seen: u64,
+    pub headers: BTreeMap<String, String>,
+}
+
+fn clock() -> u64 {
+    SystemTime::now().duration_since(UNIX_EPOCH).map(|since| since.as_secs()).unwrap_or(0)
 }
 
 impl Page {
@@ -141,6 +159,48 @@ impl ReadyPages {
         let mut headers: HeaderMap = KEPT.iter().filter_map(|name| Some((hyper::header::HeaderName::from_static(name), visit.headers.get(*name)?.clone()))).collect();
         headers.insert(ACCEPT_ENCODING, accept);
         pages.push(Page { path_and_query: visit.path_and_query.into(), path: visit.path.into(), headers, visits: 1, seen: now, key: key.into() });
+    }
+
+    /// The pages to leave for the next server, the most opened first.
+    pub fn saved(&self) -> Vec<Saved> {
+        let (now, clock) = (Instant::now(), clock());
+        let sites = self.sites.lock().unwrap();
+        let pages = sites.iter().flat_map(|(site, of)| of.pages.iter().map(move |page| (site, page)));
+        let mut saved: Vec<Saved> = pages.filter(|(_, page)| !page.path_and_query.contains('?')).map(|(site, page)| Saved {
+            site: site.clone(),
+            path: page.path_and_query.clone(),
+            visits: page.visits,
+            seen: clock.saturating_sub(now.duration_since(page.seen).as_secs()),
+            headers: page.headers.iter().filter_map(|(name, value)| Some((name.to_string(), value.to_str().ok()?.to_string()))).collect(),
+        }).collect();
+        saved.sort_by(|a, b| (b.visits, b.seen, &a.site, &a.path).cmp(&(a.visits, a.seen, &b.site, &b.path)));
+        saved.truncate(SAVED);
+        saved
+    }
+
+    /// The pages an earlier server left, remembered as if they had been opened here: how many.
+    pub fn restore(&self, saved: Vec<Saved>) -> usize {
+        let (now, clock) = (Instant::now(), clock());
+        let mut sites = self.sites.lock().unwrap();
+        let mut known = 0;
+        for page in saved.into_iter().take(SAVED) {
+            let headers: HeaderMap = page.headers.iter().filter(|(name, _)| KEPT.contains(&name.as_str()) || *name == ACCEPT_ENCODING.as_str())
+                .filter_map(|(name, value)| Some((HeaderName::from_bytes(name.as_bytes()).ok()?, HeaderValue::from_str(value).ok()?))).collect();
+            let Some(seen) = now.checked_sub(Duration::from_secs(clock.saturating_sub(page.seen))) else { continue };
+            // A page is asked under the name it is kept for, and no other.
+            if !page.path.starts_with('/') || page.path.contains('?') || LastDrawn::name(&headers) != page.site || now.duration_since(seen) >= UNSEEN {
+                continue;
+            }
+            if sites.len() >= SITES && !sites.contains_key(&page.site) {
+                continue;
+            }
+            let pages = &mut sites.entry(page.site).or_default().pages;
+            if pages.len() < PAGES {
+                pages.push(Page { path_and_query: page.path.clone(), path: page.path, headers, visits: page.visits, seen, key: String::new() });
+                known += 1;
+            }
+        }
+        known
     }
 
     /// The pages of each site not resting, the most opened first.
@@ -237,6 +297,26 @@ impl ReadyPages {
 }
 
 impl Native {
+    /// Every remembered page drawn once, the most opened of all sites first, until `deadline`: how many are kept.
+    pub async fn draw_known(self: &Arc<Self>, deadline: Instant) -> usize {
+        let mut pages: Vec<(String, Page)> = self.ready.due().into_iter().flat_map(|(name, pages)| pages.into_iter().map(move |page| (name.clone(), page))).collect();
+        pages.sort_by_key(|(_, page)| std::cmp::Reverse(page.visits));
+        let mut drawn = 0;
+        for (name, page) in &pages {
+            let left = deadline.saturating_duration_since(Instant::now());
+            match tokio::time::timeout(left, self.redraw(&page.visit())).await {
+                Ok(Ok(Some(key))) => {
+                    self.ready.kept(name, page, key);
+                    drawn += 1;
+                }
+                Ok(Ok(None)) => self.ready.forget(name, &page.path_and_query),
+                Ok(Err(_)) => {}
+                Err(_) => break,
+            }
+        }
+        drawn
+    }
+
     /// Once: the pages of every site that changed since the last time are drawn again, one at a time.
     pub async fn make_ready(self: &Arc<Self>, revisions: &Revisions) {
         let due = self.ready.due();
@@ -308,6 +388,38 @@ mod tests {
         let mut kept: Vec<&str> = pages[0].headers.keys().map(|n| n.as_str()).collect();
         kept.sort();
         assert_eq!(kept, ["accept", "accept-encoding", "host"]);
+    }
+
+    #[test]
+    fn the_pages_people_open_are_known_to_the_server_that_starts_next() {
+        let ready = ReadyPages::default();
+        for path in ["/a", "/", "/", "/shop?find=marta"] {
+            asked(&ready, path, false);
+        }
+        let saved = ready.saved();
+        assert_eq!(saved.iter().map(|p| (p.path.as_str(), p.visits)).collect::<Vec<_>>(), [("/", 2), ("/a", 1)], "none that was asked with a query");
+        let next = ReadyPages::default();
+        assert_eq!(next.restore(serde_json::from_str(&serde_json::to_string(&saved).unwrap()).unwrap()), 2);
+        let pages = next.due().remove(0).1;
+        assert_eq!((pages[0].path_and_query.as_str(), pages[0].visits, pages[0].headers.len()), ("/", 2, 3));
+        asked(&next, "/", false);
+        assert_eq!(next.due().remove(0).1[0].visits, 3, "the same page, not a second one");
+    }
+
+    #[test]
+    fn a_page_left_under_another_name_or_long_unseen_is_not_taken() {
+        let ready = ReadyPages::default();
+        asked(&ready, "/", false);
+        let page = ready.saved().remove(0);
+        let other = Saved { site: "bank.x".into(), ..page.clone() };
+        let old = Saved { seen: page.seen - UNSEEN.as_secs() - 1, ..page.clone() };
+        let elsewhere = Saved { path: "http://bank.x/".into(), ..page.clone() };
+        assert_eq!(ReadyPages::default().restore(vec![other, old, elsewhere]), 0);
+        let mut cookie = page.clone();
+        cookie.headers.insert("cookie".into(), "session=1".into());
+        let next = ReadyPages::default();
+        assert_eq!(next.restore(vec![cookie]), 1);
+        assert!(!next.due().remove(0).1[0].headers.contains_key("cookie"));
     }
 
     #[test]

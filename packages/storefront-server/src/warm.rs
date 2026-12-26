@@ -11,8 +11,8 @@
 
 use crate::config::{Config, RENDERERS_PATH, ROUTING_PATH, SITE_CONFIG_PATH};
 use bytes::Bytes;
-use http_body_util::{BodyExt, Empty};
-use hyper::header::{HeaderName, HeaderValue, HOST};
+use http_body_util::{BodyExt, Full};
+use hyper::header::{HeaderName, HeaderValue, CONTENT_TYPE, HOST};
 use hyper::{Request, StatusCode};
 use hyper_util::rt::TokioIo;
 use serde_json::Value;
@@ -145,17 +145,28 @@ pub fn json_of(status: StatusCode, body: &Bytes) -> Result<Value, String> {
 
 /// A GET over plain http (the api and this front are on the private network), its status and whole body.
 pub async fn get(url: &str, headers: &[(HeaderName, HeaderValue)], timeout: Duration) -> Result<(StatusCode, Bytes), String> {
+    ask("GET", url, headers, Bytes::new(), timeout).await
+}
+
+/// The same with a JSON body.
+pub async fn post(url: &str, headers: &[(HeaderName, HeaderValue)], body: &Value, timeout: Duration) -> Result<(StatusCode, Bytes), String> {
+    let mut headers = headers.to_vec();
+    headers.push((CONTENT_TYPE, HeaderValue::from_static("application/json")));
+    ask("POST", url, &headers, Bytes::from(body.to_string()), timeout).await
+}
+
+async fn ask(method: &str, url: &str, headers: &[(HeaderName, HeaderValue)], body: Bytes, timeout: Duration) -> Result<(StatusCode, Bytes), String> {
     let rest = url.strip_prefix("http://").ok_or_else(|| format!("{url} is not an http:// address"))?;
     let (authority, path) = rest.split_at(rest.find('/').unwrap_or(rest.len()));
     let authority = if authority.contains(':') { authority.to_string() } else { format!("{authority}:80") };
-    let mut request = Request::builder().method("GET").uri(if path.is_empty() { "/" } else { path });
+    let mut request = Request::builder().method(method).uri(if path.is_empty() { "/" } else { path });
     if !headers.iter().any(|(name, _)| name == HOST) {
         request = request.header(HOST, &authority);
     }
     for (name, value) in headers {
         request = request.header(name, value);
     }
-    let request = request.body(Empty::<Bytes>::new()).map_err(|e| e.to_string())?;
+    let request = request.body(Full::new(body)).map_err(|e| e.to_string())?;
     let exchange = async {
         let stream = TcpStream::connect(&authority).await.map_err(|e| format!("{authority} unreachable: {e}"))?;
         let (mut sender, connection) = hyper::client::conn::http1::handshake(TokioIo::new(stream)).await.map_err(|e| e.to_string())?;
@@ -189,7 +200,6 @@ mod tests {
 
     #[tokio::test]
     async fn native_sites_go_first_the_largest_first_then_the_rest_in_the_maps_order() {
-        use http_body_util::Full;
         use hyper::server::conn::http1;
         use hyper::service::service_fn;
         let listener = tokio::net::TcpListener::bind("127.0.0.1:0").await.unwrap();
