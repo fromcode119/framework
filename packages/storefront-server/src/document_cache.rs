@@ -57,6 +57,12 @@ fn page_of(key: &str) -> String {
     format!("{page}|{markdown}")
 }
 
+/// The site's content revision in a key: the last part but one.
+fn revision_of(key: &str) -> Option<&str> {
+    let html = key.strip_suffix(agent_markdown::CONTENT_TYPE).and_then(|k| k.strip_suffix('|')).unwrap_or(key);
+    html.rsplitn(3, '|').nth(1)
+}
+
 #[derive(Default)]
 pub struct DocumentCache {
     inner: Mutex<Inner>,
@@ -71,10 +77,11 @@ impl DocumentCache {
         Some(stored)
     }
 
-    /// The page of this key as it was last drawn, under whatever key: one the site has moved on from.
+    /// The page of this key as it was last drawn, when only what draws it has changed since: a copy from before a change of
+    /// the site's content could show what is no longer there.
     pub fn last(&self, key: &str, encoding: Encoding) -> Option<Stored> {
         let inner = self.inner.lock().unwrap();
-        inner.pages.get(&page_of(key)).and_then(|key| inner.entries.get(key)).filter(|stored| stored.encoding == encoding).cloned()
+        inner.pages.get(&page_of(key)).filter(|last| revision_of(last) == revision_of(key)).and_then(|key| inner.entries.get(key)).filter(|stored| stored.encoding == encoding).cloned()
     }
 
     /// Whether a page is still kept under this key. Asking is no use of it.
@@ -147,15 +154,16 @@ mod tests {
     }
 
     #[test]
-    fn a_page_is_found_as_it_was_last_drawn_after_its_site_changed() {
+    fn a_page_is_found_as_it_was_last_drawn_while_its_content_is_the_same() {
         let cache = DocumentCache::default();
         cache.put("https://a.x|/|||br|r1|f1", Stored { encoding: Encoding::Brotli, ..doc(StatusCode::OK, 7) });
-        assert!(cache.get("https://a.x|/|||br|r2|f2", Encoding::Brotli).is_none());
-        assert_eq!(cache.last("https://a.x|/|||br|r2|f2", Encoding::Brotli).unwrap().body.len(), 7);
-        assert!(cache.last("https://a.x|/|||br|r2|f2", Encoding::Gzip).is_none());
-        for other in ["https://b.x|/|||br|r2|f2", "https://a.x|/a|||br|r2|f2", "https://a.x|/||bg|br|r2|f2"] {
+        assert!(cache.get("https://a.x|/|||br|r1|f2", Encoding::Brotli).is_none());
+        assert_eq!(cache.last("https://a.x|/|||br|r1|f2", Encoding::Brotli).unwrap().body.len(), 7);
+        assert!(cache.last("https://a.x|/|||br|r1|f2", Encoding::Gzip).is_none());
+        for other in ["https://b.x|/|||br|r1|f2", "https://a.x|/a|||br|r1|f2", "https://a.x|/||bg|br|r1|f2"] {
             assert!(cache.last(other, Encoding::Brotli).is_none(), "another site's, another address's and another language's page is not it: {other}");
         }
+        assert!(cache.last("https://a.x|/|||br|r2|f2", Encoding::Brotli).is_none(), "the site's content has changed since");
     }
 
     #[test]

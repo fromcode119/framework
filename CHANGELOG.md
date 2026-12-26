@@ -10,7 +10,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Changed
 
-- After a theme or a plugin is installed, no visitor waits for the site's new program: a public page is answered as it was last drawn, any other is drawn by the program the site had until then, and the new one is made at once.
+- After a theme or a plugin is installed, no visitor waits for the site's new program: a public page whose content has not changed is answered as it was last drawn, any other is drawn by the program the site had until then, and the new one is made at once.
 - Starting one site's program no longer holds up the pages of every other site.
 - The api leaves at least two minutes between two releases of unused memory, each of which holds up requests for a moment.
 

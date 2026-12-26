@@ -12,7 +12,7 @@
 //! The guest a page will most likely be drawn by is started while the api plans the page (`ahead`), not after.
 //!
 //! After a theme or a plugin was installed the site's program is made anew. Until it is, a public page is answered as it
-//! was last drawn (`meanwhile`), and any other is drawn by the program the site had until now (`stood_in`).
+//! was last drawn if the site's content is the same (`meanwhile`), and any other is drawn by the program the site had until now (`stood_in`).
 //!
 //! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
 //! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
@@ -202,7 +202,7 @@ impl Native {
 
     /// The page as it was last drawn, while the program that will draw it is being made: an installed theme or plugin
     /// gives the site a new one, which takes seconds on a large site. The api has just said that the page is still there
-    /// and public. None when nothing needs waiting for, or this page was not drawn before.
+    /// and public. None when nothing needs waiting for, this page was not drawn before, or the site's content has changed.
     fn meanwhile(&self, planned: &Planned, key: &str, encoding: Encoding, visit: &Visit<'_>) -> Option<Stored> {
         let render = planned.render.as_ref().filter(|render| render.renderer == NATIVE)?;
         if planned.markdown || document_status(&planned.plan) != StatusCode::OK || !self.programs.in_the_making(render) {
