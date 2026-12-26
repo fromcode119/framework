@@ -110,11 +110,11 @@ export class AuthControllerSharedInfrastructure extends BaseController {
    * console names whose console it is. `inherits` false: a site with no row of its own answers ''.
    */
   protected async readOwnerMetaValue(key: string, ownerTenantId: string | null, inherits = true): Promise<string> {
-    const rows = await this.db.withPlatformAdmin(() => this.db.find(SystemConstants.TABLE.META, { where: { key } }));
-    const list: any[] = Array.isArray(rows) ? rows : [];
-    const own = ownerTenantId ? list.find((row) => row?.tenant_id === ownerTenantId) : undefined;
+    const rowOf = async (siteId: string | null) => (await this.db.find(SystemConstants.TABLE.META, { where: { key } }) as any[]).find((row) => (row?.tenant_id ?? null) === siteId);
+    // Bound to the owner: only a connection bound to a site sees that site's rows.
+    const own = ownerTenantId ? await this.db.withTenant(ownerTenantId, () => rowOf(ownerTenantId)) : undefined;
     if (ownerTenantId && !own && !inherits) return '';
-    const row = own ?? list.find((candidate) => (candidate?.tenant_id ?? null) === null);
+    const row = own ?? await this.db.withPlatformAdmin(() => rowOf(null));
     return String(row?.value ?? '').trim();
   }
 

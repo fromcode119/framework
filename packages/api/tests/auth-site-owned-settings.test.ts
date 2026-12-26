@@ -12,6 +12,7 @@ import { TwoFactorRecoveryCodes } from '@api/controllers/system/two-factor-recov
  */
 class MetaStub {
   private platformScope = false;
+  private boundTo = 'shop';
   constructor(
     private readonly platformRows: Record<string, string>,
     private siteRows: Record<string, string>,
@@ -21,7 +22,7 @@ class MetaStub {
   /** Under the platform marker the real table shows every partition: other sites' rows come back too. */
   async find(_table: string, options: { where: { key: string } }): Promise<Array<{ key: string; value: string; tenant_id: string | null }>> {
     const key = options.where.key;
-    if (!this.platformScope) return key in this.siteRows ? [{ key, value: this.siteRows[key], tenant_id: 'shop' }] : [];
+    if (!this.platformScope) return key in this.siteRows ? [{ key, value: this.siteRows[key], tenant_id: this.boundTo }] : [];
     return [
       ...(key in this.otherSiteRows ? [{ key, value: this.otherSiteRows[key], tenant_id: 'other' }] : []),
       ...(key in this.platformRows ? [{ key, value: this.platformRows[key], tenant_id: null }] : []),
@@ -34,10 +35,11 @@ class MetaStub {
   }
 
   /** Another site's own partition; a row nobody declared for it is not there. */
-  async withTenant<T>(_id: string, fn: () => Promise<T>): Promise<T> {
-    const own = this.siteRows;
-    this.siteRows = this.otherSiteRows;
-    try { return await fn(); } finally { this.siteRows = own; }
+  async withTenant<T>(id: string, fn: () => Promise<T>): Promise<T> {
+    const [own, bound] = [this.siteRows, this.boundTo];
+    this.siteRows = id === 'bare' ? {} : this.otherSiteRows;
+    this.boundTo = id;
+    try { return await fn(); } finally { this.siteRows = own; this.boundTo = bound; }
   }
 
   async findOne(_table: string, where: { key: string }): Promise<{ key: string; value: string } | null> {
