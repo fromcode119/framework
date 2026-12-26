@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.924] - 2026-12-26
+
+### Changed
+
+- When a site changes, the pages its visitors open most are drawn again at once, so the next visitor is not the one who waits for them.
+- A page for a signed-in visitor names the theme's stylesheets, which the browser keeps, instead of carrying them inside: about half the size.
+
 ## [0.2.923] - 2026-12-26
 
 ### Added

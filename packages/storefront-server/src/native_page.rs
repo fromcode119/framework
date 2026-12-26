@@ -23,6 +23,7 @@ use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::last_drawn::LastDrawn;
 use crate::openings::Openings;
+use crate::ready_pages::ReadyPages;
 use crate::plan::{document_status, Dictionary, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::plan::Render;
@@ -53,7 +54,7 @@ mod tests {
         use hyper::header::HeaderMap;
         let (plain, mut known) = (HeaderMap::new(), HeaderMap::new());
         known.insert("cookie", "a=b".parse().unwrap());
-        let ask = |path_and_query, headers| super::Visit { path_and_query, path: "/", headers, peer: None, head: false, fresh: false }.may_be_planned_at_once();
+        let ask = |path_and_query, headers| super::Visit { path_and_query, path: "/", headers, peer: None, head: false, fresh: false, refresh: false }.may_be_planned_at_once();
         assert!(!ask("/", &plain));
         assert!(ask("/?from=ad", &plain));
         assert!(ask("/", &known));
@@ -75,6 +76,8 @@ pub struct Native {
     pub cache: DocumentCache,
     /// What a page drawn for one visitor begins with while it is being made.
     pub openings: Openings,
+    /// The public pages drawn again when their site changes.
+    pub ready: ReadyPages,
     /// This build's document assets, laid over every plan.
     pub assets: DocumentAssets,
     /// What the native renderer did for each site, for the console.
@@ -104,6 +107,8 @@ pub struct Visit<'a> {
     /// A request no copy may answer and none is kept from (a page asked with POST, PUT, PATCH or DELETE): drawn as the
     /// page is drawn for a GET, as the storefront draws it.
     pub fresh: bool,
+    /// Asked by this server itself to keep the page ready (`ready_pages`), not by a visitor.
+    pub refresh: bool,
 }
 
 impl Visit<'_> {
@@ -170,6 +175,9 @@ impl Native {
                 // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
                 if let Some(stored) = kept.as_deref().and_then(|key| self.cache.get(key, encoding)) {
+                    if stored.status == StatusCode::OK && !stored.markdown {
+                        self.ready.seen(visit, encoding);
+                    }
                     let format = if stored.markdown { Format::Markdown } else { Format::Html };
                     return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
                 }
@@ -184,6 +192,27 @@ impl Native {
             ApiOutcome::Declined => return Ok(not_found(visit, rules)),
         };
         Ok(self.document(planned, key, encoding, visit, rules).await)
+    }
+
+    /// The key a public page would be kept under now; None when no copy may serve it. Err when the api could not say.
+    pub async fn kept_under(&self, visit: &Visit<'_>) -> Result<Option<String>, String> {
+        let encoding = Encoding::negotiate(visit.accept());
+        Ok(match self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding, false).await? {
+            ApiOutcome::Document(Keyed::Key { key, markdown: false, .. }) => key,
+            _ => None,
+        })
+    }
+
+    /// The page drawn and kept, unless it is kept already. False when it is no page a copy may serve any more.
+    pub async fn redraw(&self, visit: &Visit<'_>) -> Result<bool, String> {
+        let encoding = Encoding::negotiate(visit.accept());
+        let Some(key) = self.kept_under(visit).await? else { return Ok(false) };
+        if self.cache.get(&key, encoding).is_some() {
+            return Ok(true);
+        }
+        let ApiOutcome::Document(planned) = self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? else { return Ok(false) };
+        let answer = self.document(planned, Some(key), encoding, visit, &HeaderRules::default()).await;
+        Ok(answer.status() == StatusCode::OK || answer.status().is_server_error())
     }
 
     /// The program that drew the last page asked under this name is made ready beside the call that plans this one.
@@ -223,6 +252,9 @@ impl Native {
         // Kept only for what a document cache keeps: a key, and no cookie set on the way.
         let cacheable = whole && key.is_some() && !headers.contains_key("set-cookie");
         if let (true, Some(key)) = (cacheable, key.as_deref()) {
+            if status == StatusCode::OK && !markdown {
+                self.ready.seen(visit, encoding);
+            }
             // Under the key this request asked by, whichever format it got.
             let key = if markdown { markdown_key(key) } else { key.to_string() };
             self.cache.put(&key, Stored { status, encoding, body: body.clone(), markdown: matches!(format, Format::Markdown) });
