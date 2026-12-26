@@ -32,4 +32,10 @@ describe('StringUtils', () => {
       ],
     });
   });
+
+  it.each([['Holm Tagdækning', 'holm-tagdaekning'], ['Ørsted & Søn', 'orsted-son'], ['Łódź Dachy', 'lodz-dachy'], ['Straßer Bäder', 'strasser-bader'], ['Åkesson Måleri', 'akesson-maleri']])(
+    'keeps every letter of "%s" in its address', (name, slug) => {
+      expect(StringUtils.slugify(name)).toBe(slug);
+    },
+  );
 });

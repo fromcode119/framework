@@ -88,15 +88,22 @@ export class StringUtils {
     return output;
   }
 
+  /** Latin letters that Unicode does not take apart into a plain letter and an accent. */
+  private static readonly SPELLED: Record<string, string> = { æ: 'ae', œ: 'oe', ø: 'o', ß: 'ss', ł: 'l', đ: 'd', ð: 'd', þ: 'th', ı: 'i' };
+
+  private static readonly SPELLED_LETTERS = /[æœøßłđðþı]/g;
+
   /**
    * Convert text to a URL-safe slug.
-   * Strips accents, lowercases, replaces whitespace/special chars with hyphens.
+   * Strips accents, lowercases, replaces whitespace/special chars with hyphens. A letter with no plain
+   * form of its own is spelled out, so "Tagdækning" gives "tagdaekning" and not "tagdkning".
    */
   static slugify(text: unknown, fallback = 'item'): string {
     const slug = String(text ?? '')
       .normalize('NFKD')
       .replace(/[\u0300-\u036f]/g, '')
       .toLowerCase()
+      .replace(StringUtils.SPELLED_LETTERS, (letter) => StringUtils.SPELLED[letter])
       .trim()
       .replace(/[^\w\s-]/g, '')
       .replace(/[\s_]+/g, '-')
