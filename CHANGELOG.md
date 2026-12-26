@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.927] - 2026-12-26
+
+### Fixed
+
+- Erasing a person on a site with a long audit trail no longer stops the platform. The whole trail was read into memory, the api ran out of it, and the erasure was tried again after every restart. The database now finds the person's rows and they are handled a page at a time.
+- An erasure whose audit trail or system log could not be read is reported as failed and tried again, not as done.
+
 ## [0.2.926] - 2026-12-26
 
 ### Fixed

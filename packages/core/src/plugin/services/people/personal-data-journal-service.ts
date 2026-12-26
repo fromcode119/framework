@@ -14,10 +14,15 @@ import { IPersonalDataSubject } from '@core/plugin/services/interfaces/personal-
  *
  * Split out of `PersonalDataErasureService` with its own scoping rule, because that rule is subtle
  * enough to be worth reading on its own — see `anonymise`.
+ *
+ * A journal holds millions of rows, so it is never read whole: the database picks the rows that can name
+ * the subject, and they are handled a page at a time.
  */
 export class PersonalDataJournalService {
   /** What replaces an identifier. Recognisable as a tombstone, never mistakable for a real value. */
   static readonly TOMBSTONE = '[erased]';
+  /** How many rows of a journal are held at once. */
+  private static readonly PAGE = 500;
 
   constructor(private readonly db: any) {}
 
@@ -33,14 +38,15 @@ export class PersonalDataJournalService {
     const { table, blob, isAudit } = journal;
 
     const scrubRows = async (): Promise<IPersonalDataErasure> => {
-      const rows: any[] = await this.matchRows(journal, subject);
-      for (const row of rows) {
+      let anonymised = 0;
+      for await (const row of this.matchingRows(journal, subject)) {
         const scrubbed = PersonalDataJournalService.scrub(row?.[blob]);
         const patch: Record<string, unknown> = { [blob]: scrubbed };
         if (!isAudit) patch.message = PersonalDataJournalService.scrubText(String(row?.message ?? ''), subject);
         await this.db.update(table, { id: row.id }, patch);
+        anonymised += 1;
       }
-      return { strategy, erased: 0, anonymised: rows.length, retained: 0, remaining: 0 };
+      return { strategy, erased: 0, anonymised, retained: 0, remaining: 0 };
     };
 
     // INSIDE A REQUEST, stay in the site's own scope. The journal policy admits a platform-admin
@@ -60,20 +66,55 @@ export class PersonalDataJournalService {
     return await this.db.withPlatformAdmin(scrubRows);
   }
 
-  private async matchRows(journal: PersonalDataJournal, subject: IPersonalDataSubject): Promise<any[]> {
-    const { table, blob } = journal;
+  /**
+   * The subject's rows, each once: those naming their address, then those naming their account.
+   * The database's text search finds every row that can match and some that do not (an account id is also
+   * part of other numbers), so each row is still checked here.
+   */
+  private async *matchingRows(journal: PersonalDataJournal, subject: IPersonalDataSubject): AsyncGenerator<any> {
+    const { blob, isAudit } = journal;
     const email = String(subject?.email ?? '').trim().toLowerCase();
     const userId = PersonalDataSubjectReader.userIdOf(subject);
-    const rows: any[] = await this.db.find(table, { where: {} , limit: 0 }).catch(() => []);
-    return (Array.isArray(rows) ? rows : []).filter((row) => {
-      const bag = PersonalDataJournalService.asObject(row?.[blob]);
-      const inBlob = (bag.email && String(bag.email).toLowerCase() === email)
-        || (userId && bag.userId != null && String(bag.userId) === userId);
+    const namesAddress = (row: any): boolean => {
+      if (!email) return false;
+      if (String(PersonalDataJournalService.asObject(row?.[blob]).email ?? '').toLowerCase() === email) return true;
       // Only the system log puts identifiers in its `message`; an audit row's message is the action.
-      const inMessage = !journal.isAudit && email
-        && String(row?.message ?? '').toLowerCase().includes(email);
-      return Boolean(inBlob || inMessage);
-    });
+      return !isAudit && String(row?.message ?? '').toLowerCase().includes(email);
+    };
+    // Not `namesAddress` again below: a database that minds the case of a letter in JSON (MySQL) can miss one here.
+    const seen = new Set<unknown>();
+    if (email) {
+      const search = { columns: isAudit ? [blob] : [blob, 'message'], value: email };
+      for await (const row of this.pages(journal, {}, search)) {
+        if (!namesAddress(row)) continue;
+        seen.add(row.id);
+        yield row;
+      }
+    }
+    if (userId) {
+      const search = { columns: [blob], value: userId };
+      for await (const row of this.pages(journal, { [blob]: { contains: 'userId' } }, search)) {
+        const named = PersonalDataJournalService.asObject(row?.[blob]).userId;
+        if (named != null && String(named) === userId && !seen.has(row.id)) yield row;
+      }
+    }
+  }
+
+  /** The journal's rows under this filter, oldest first, one page in memory at a time. */
+  private async *pages(
+    journal: PersonalDataJournal,
+    where: Record<string, unknown>,
+    search: { columns: string[]; value: string },
+  ): AsyncGenerator<any> {
+    const limit = PersonalDataJournalService.PAGE;
+    for (let after = 0; ;) {
+      const rows: any[] = await this.db.find(journal.table, {
+        where: { ...where, id: { gt: after } }, search, orderBy: { id: 'asc' }, limit,
+      });
+      yield* rows;
+      if (rows.length < limit) return;
+      after = Number(rows[rows.length - 1].id);
+    }
   }
 
   private static scrub(blob: unknown): Record<string, unknown> {
@@ -112,7 +153,11 @@ export class PersonalDataJournalService {
    * subject as the answer about their data.
    */
   async count(journal: PersonalDataJournal, subject: IPersonalDataSubject): Promise<number> {
-    const rows = async (): Promise<number> => (await this.matchRows(journal, subject)).length;
+    const rows = async (): Promise<number> => {
+      let count = 0;
+      for await (const _row of this.matchingRows(journal, subject)) count += 1;
+      return count;
+    };
     if (RequestContextUtils.getTenantId()) return rows();
     return await this.db.withPlatformAdmin(rows);
   }

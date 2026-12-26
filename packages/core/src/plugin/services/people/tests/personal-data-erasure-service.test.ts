@@ -141,6 +141,44 @@ describe('PersonalDataErasureService — the journals', () => {
     expect(db.tables._system_audit_logs[1].metadata.email).toBe('other@example.invalid');
   });
 
+  it('never holds a whole journal: asks for the subject\'s rows, a page at a time', async () => {
+    const rows = Array.from({ length: 1203 }, (_, at) => ({
+      id: at + 1, action: 'login', metadata: at % 2 ? { userId: 7 } : { userId: 7, email: SUBJECT.email },
+    }));
+    const db = makeDb({ _system_audit_logs: rows });
+    db.find = vi.fn(async (_table: string, opts: any) => {
+      const text = (row: any) => JSON.stringify(row.metadata).toLowerCase();
+      return rows.filter((row) => row.id > opts.where.id.gt && text(row).includes(opts.search.value)).slice(0, opts.limit);
+    });
+
+    const result = await new PersonalDataErasureService(db).eraseDataset('audit-log', SUBJECT, 'anonymise');
+
+    expect(result.anonymised).toBe(1203);
+    expect(rows.every((row) => row.metadata.userId === PersonalDataErasureService.TOMBSTONE)).toBe(true);
+    for (const [, opts] of db.find.mock.calls) {
+      expect(opts.limit).toBeGreaterThan(0);
+      expect(opts.search.value).toBeTruthy();
+    }
+  });
+
+  it('finds an address written in capitals by its account where the database minds the case', async () => {
+    const rows = [{ id: 1, metadata: { userId: 7, email: 'Subject@Example.invalid' } }, { id: 2, metadata: { userId: 7, email: SUBJECT.email } }];
+    const db = makeDb({ _system_audit_logs: rows });
+    db.find = vi.fn(async (_table: string, opts: any) =>
+      rows.filter((row) => row.id > opts.where.id.gt && JSON.stringify(row.metadata).includes(opts.search.value)));
+
+    const result = await new PersonalDataErasureService(db).eraseDataset('audit-log', SUBJECT, 'anonymise');
+
+    expect(result.anonymised).toBe(2);
+  });
+
+  it('is not reported as done when the journal could not be read', async () => {
+    const db = makeDb({});
+    db.find = vi.fn(async () => { throw new Error('connection lost'); });
+
+    await expect(new PersonalDataErasureService(db).eraseDataset('audit-log', SUBJECT, 'anonymise')).rejects.toThrow('connection lost');
+  });
+
   /**
    * WHICH scope the journal is touched in, and why it is not always the platform marker.
    *
