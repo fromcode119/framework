@@ -2,8 +2,8 @@
 export interface IAutomaticUpdatePlan {
   current: string;
   target: string;
-  /** `requested` | `automatic` | `heldBreaking` | `heldFailed` | `heldRolling` | `off` | `current` | `unknown` */
+  /** `requested` | `automatic` | `heldBreaking` | `heldFailed` | `heldRolling` | `waitingPlugins` | `off` | `current` | `unknown` */
   reason: string;
-  /** The version that holds an automatic update back (breaking, or failed here before); '' when none. */
+  /** The version that holds an automatic update back (breaking, or failed here before), or that waits; '' when none. */
   heldBy: string;
 }

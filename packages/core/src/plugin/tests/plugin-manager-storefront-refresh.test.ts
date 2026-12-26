@@ -19,6 +19,8 @@ describe('PluginManager storefront renderer refresh', () => {
     const manager = Object.create(PluginManager.prototype);
     manager.installation = installation;
     manager.archiveInstaller = archiveInstaller;
+    // Every install marks itself as running in the platform's settings (PlatformWorkGate).
+    manager.db = { withPlatformAdmin: (work: () => unknown) => work(), find: async () => [], update: async () => null, insert: async () => null };
     manager.logger = { info: () => {}, warn: () => {}, error: () => {} };
     return manager;
   }

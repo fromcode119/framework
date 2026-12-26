@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} daarvan zijn nieuw."
     },
     "installProgress": {
+      "waitingForPlatform": "Wacht tot de platformupdate klaar is...",
+      "platformUpdating": "Het platform wordt bijgewerkt. Probeer het opnieuw zodra de update klaar is.",
       "queued": "Voorbereiden...",
       "completed": "Klaar.",
       "checkingMigrations": "Migraties voor \"{{pluginSlug}}\" controleren...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 release sinds deze",
       "releasesSinceMany": "{{count}} releases sinds deze",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} wacht: er worden nu plugins geïnstalleerd. De update start vanzelf zodra ze klaar zijn.",
         "automatic": "Updates automatisch installeren",
         "automaticExplained": "Nieuwe versies worden geïnstalleerd zodra ze uitkomen. Een versie die als breaking is gemarkeerd, wacht altijd op de knop Installeren.",
         "notRunning": "De updaterservice draait niet op deze installatie, dus updates kunnen hier niet worden geïnstalleerd. Start de stack opnieuw met de huidige compose-bestanden om deze toe te voegen.",

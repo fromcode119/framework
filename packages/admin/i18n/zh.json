@@ -1829,6 +1829,8 @@
       "overviewNewMany": "其中 {{count}} 项为新增。"
     },
     "installProgress": {
+      "waitingForPlatform": "正在等待平台更新完成...",
+      "platformUpdating": "平台正在更新。请在更新完成后重试。",
       "queued": "正在准备...",
       "completed": "完成。",
       "checkingMigrations": "正在检查“{{pluginSlug}}”的迁移...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "此后已有 1 个新版本",
       "releasesSinceMany": "此后已有 {{count}} 个新版本",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} 正在等待：当前正在安装插件。安装完成后更新会自动开始。",
         "automatic": "自动安装更新",
         "automaticExplained": "新版本发布后将自动安装。标记为破坏性更新的版本始终需要点击“安装”按钮。",
         "notRunning": "此安装上未运行更新服务，因此无法在此处安装更新。请使用当前的 compose 文件重新启动服务栈以添加该服务。",

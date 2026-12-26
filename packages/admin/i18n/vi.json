@@ -1829,6 +1829,8 @@
       "overviewNewMany": "Trong đó có {{count}} quyền mới."
     },
     "installProgress": {
+      "waitingForPlatform": "Đang chờ nền tảng cập nhật xong...",
+      "platformUpdating": "Nền tảng đang được cập nhật. Hãy thử lại khi cập nhật xong.",
       "queued": "Đang chuẩn bị...",
       "completed": "Hoàn tất.",
       "checkingMigrations": "Đang kiểm tra migration cho \"{{pluginSlug}}\"...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 bản phát hành kể từ bản này",
       "releasesSinceMany": "{{count}} bản phát hành kể từ bản này",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} đang chờ: các plugin đang được cài đặt. Bản cập nhật tự bắt đầu ngay khi chúng xong.",
         "automatic": "Tự động cài đặt cập nhật",
         "automaticExplained": "Phiên bản mới được cài đặt ngay khi phát hành. Phiên bản được đánh dấu có thay đổi phá vỡ tương thích luôn chờ bạn nhấn nút Cài đặt.",
         "notRunning": "Dịch vụ cập nhật không chạy trên bản cài đặt này, nên không thể cài đặt cập nhật từ đây. Hãy khởi động lại stack với các tệp compose hiện tại để thêm dịch vụ này.",

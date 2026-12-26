@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} sa mga ito ay bago."
     },
     "installProgress": {
+      "waitingForPlatform": "Hinihintay na matapos ang pag-update ng platform...",
+      "platformUpdating": "Ina-update ang platform. Subukan muli kapag tapos na ang pag-update.",
       "queued": "Inihahanda...",
       "completed": "Tapos na.",
       "checkingMigrations": "Sinusuri ang mga migration para sa \"{{pluginSlug}}\"...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 release mula sa bersyong ito",
       "releasesSinceMany": "{{count}} release mula sa bersyong ito",
       "selfUpdate": {
+        "waitingPlugins": "Naghihintay ang v{{version}}: may mga plugin na ini-install ngayon. Kusang magsisimula ang pag-update kapag tapos na ang mga ito.",
         "automatic": "Awtomatikong i-install ang mga update",
         "automaticExplained": "Ini-install ang mga bagong bersyon kapag na-release na. Ang bersyong may markang breaking ay laging naghihintay sa button na I-install.",
         "notRunning": "Hindi tumatakbo ang updater service sa installation na ito, kaya hindi makakapag-install ng mga update mula rito. Simulan muli ang stack gamit ang kasalukuyang mga compose file para maidagdag ito.",

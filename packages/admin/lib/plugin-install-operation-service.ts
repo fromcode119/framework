@@ -13,6 +13,8 @@ export class PluginInstallOperationService {
   private static readonly TIMEOUT_MS = 10 * 60 * 1000;
   private static readonly RESTART_RECOVERY_TIMEOUT_MS = 90 * 1000;
   private static readonly RESTART_RECOVERY_POLL_INTERVAL_MS = 1000;
+  /** A platform update may take the api away for longer than a plugin's restart does. */
+  private static readonly PLATFORM_RECOVERY_TIMEOUT_MS = 10 * 60 * 1000;
 
   static async startMarketplaceInstall(slug: string, version?: string): Promise<{ operationId: string; dependencies: string[] }> {
     const normalizedVersion = String(version || '').trim();
@@ -77,7 +79,7 @@ export class PluginInstallOperationService {
     onUpdate?: (operation: IPluginInstallOperation) => void,
     last: IPluginInstallOperation | null = null,
   ): Promise<IPluginInstallOperation> {
-    const startedAt = Date.now();
+    let startedAt = Date.now();
     let lastAnswerAt = startedAt;
     let lastOperation = last;
 
@@ -93,7 +95,7 @@ export class PluginInstallOperationService {
         lastAnswerAt = Date.now();
       } catch (error) {
         if (this.shouldRecoverFromRestart(lastOperation)) return this.recovered(lastOperation, onUpdate);
-        if (!PluginVersionWaitService.isTransientRestartError(error) || Date.now() - lastAnswerAt > this.RESTART_RECOVERY_TIMEOUT_MS) throw error;
+        if (!PluginVersionWaitService.isTransientRestartError(error) || Date.now() - lastAnswerAt > this.unansweredFor(lastOperation)) throw error;
         await new Promise((resolve) => setTimeout(resolve, this.RESTART_RECOVERY_POLL_INTERVAL_MS));
         continue;
       }
@@ -104,12 +106,14 @@ export class PluginInstallOperationService {
       }
 
       lastOperation = operation;
+      // Waiting for the platform's own update is not this operation taking long.
+      if (this.waitsForPlatform(operation)) startedAt = Date.now();
       PlatformWorkTracker.report(operationId, { operation, message: operation.message, ...this.percentOf(operationId, operation) });
       onUpdate?.(operation);
 
       if (operation.status === 'completed') return operation;
       if (operation.status === 'failed') {
-        throw new Error(operation.error || operation.message || AdminI18n.t('lib.pluginInstallFailed'));
+        throw new Error((operation.messageKey && operation.message) || operation.error || operation.message || AdminI18n.t('lib.pluginInstallFailed'));
       }
 
       await new Promise((resolve) => setTimeout(resolve, this.POLL_INTERVAL_MS));
@@ -125,6 +129,15 @@ export class PluginInstallOperationService {
     if (total < 2 || !Number.isFinite(remaining)) return {};
     // Before the first one is done the bar only says that it is going; an empty one looks stuck.
     return { percent: remaining < total ? Math.round(((total - remaining) / total) * 100) : null };
+  }
+
+  private static waitsForPlatform(operation: IPluginInstallOperation | null): boolean {
+    return operation?.phase === 'waiting-for-platform';
+  }
+
+  /** How long questions about the operation may go unanswered before it is given up. */
+  private static unansweredFor(operation: IPluginInstallOperation | null): number {
+    return this.waitsForPlatform(operation) ? this.PLATFORM_RECOVERY_TIMEOUT_MS : this.RESTART_RECOVERY_TIMEOUT_MS;
   }
 
   private static async recovered(

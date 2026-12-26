@@ -1,13 +1,10 @@
-import { SystemConstants, UpdaterState } from '@fromcode119/core';
-import { PlatformMetaStore } from '@api/services/system/platform-meta-store';
+import { PlatformMetaStore, PlatformUpdateActivity, SystemConstants, SystemUpdateService, UpdaterState } from '@fromcode119/core';
 
 /**
  * The two platform settings the updater and Settings → Updates share: the version an operator asked for,
  * and the updater's last report. Both are written here and nowhere else, so neither can be typed in.
  */
 export class UpdaterStatusStore {
-  /** An updater that has not reported for this long is not running; the screen says so instead of waiting. */
-  static readonly SILENT_AFTER_MS = 5 * 60 * 1000;
   private static readonly MAX_STEPS = 40;
   private static readonly FINISHED = [UpdaterState.SUCCEEDED.value, UpdaterState.FAILED.value, UpdaterState.ROLLED_BACK.value];
   /** Outcomes a restarted updater's `idle` must not erase. HELD keeps its request: the update still waits. */
@@ -65,9 +62,12 @@ export class UpdaterStatusStore {
 
   /** An update of the platform is asked for or being installed. One held back waits for the operator. */
   async isUpdating(): Promise<boolean> {
-    const status = await this.status();
-    if (!UpdaterStatusStore.isRunning(status) || status?.state === UpdaterState.HELD.value) return false;
-    return status?.state === UpdaterState.UPDATING.value || Boolean(await this.requested());
+    return PlatformUpdateActivity.isUpdating({
+      status: await this.status(),
+      requested: await this.requested(),
+      restartAllowed: (await this.read(SystemConstants.META_KEY.FRAMEWORK_UPDATE_RESTART)) ?? '',
+      installed: SystemUpdateService.installedVersion(),
+    });
   }
 
   /** How the platform's last update ended, and when. */
@@ -79,8 +79,7 @@ export class UpdaterStatusStore {
   }
 
   static isRunning(status: Record<string, string> | null, now = Date.now()): boolean {
-    const at = Date.parse(String(status?.reportedAt ?? ''));
-    return Number.isFinite(at) && now - at < UpdaterStatusStore.SILENT_AFTER_MS;
+    return PlatformUpdateActivity.isReporting(status, now);
   }
 
   private read(key: string): Promise<string | null> {

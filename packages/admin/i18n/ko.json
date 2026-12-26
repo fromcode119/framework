@@ -1829,6 +1829,8 @@
       "overviewNewMany": "그중 {{count}}개는 새 권한입니다."
     },
     "installProgress": {
+      "waitingForPlatform": "플랫폼 업데이트가 끝나기를 기다리는 중...",
+      "platformUpdating": "플랫폼을 업데이트하는 중입니다. 업데이트가 끝나면 다시 시도하세요.",
       "queued": "준비 중...",
       "completed": "완료되었습니다.",
       "checkingMigrations": "\"{{pluginSlug}}\"의 마이그레이션 확인 중...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "이후 릴리스 1개",
       "releasesSinceMany": "이후 릴리스 {{count}}개",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} 대기 중: 지금 플러그인을 설치하고 있습니다. 설치가 끝나면 업데이트가 자동으로 시작됩니다.",
         "automatic": "업데이트 자동 설치",
         "automaticExplained": "새 버전이 출시되면 자동으로 설치됩니다. 호환성이 깨지는 변경으로 표시된 버전은 항상 설치 버튼을 누를 때까지 대기합니다.",
         "notRunning": "이 설치 환경에서 업데이터 서비스가 실행되고 있지 않아 여기에서 업데이트를 설치할 수 없습니다. 최신 compose 파일로 스택을 다시 시작하여 서비스를 추가하세요.",

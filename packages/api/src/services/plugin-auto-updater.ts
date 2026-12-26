@@ -1,8 +1,7 @@
-import { ApiWorkers, SystemConstants, SystemSettingRegistry, PlatformSettingsService } from '@fromcode119/core';
+import { ApiWorkers, PlatformMetaStore, PlatformWorkGate, SystemConstants, SystemSettingRegistry, PlatformSettingsService } from '@fromcode119/core';
 import { PluginManager } from '@fromcode119/core';
 import { PluginBatchUpdateOperation } from '@api/services/plugin-batch-update-operation';
 import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
-import { PlatformMetaStore } from '@api/services/system/platform-meta-store';
 import { IPluginAutoUpdateStatus } from '@api/services/interfaces/plugin-auto-update-status.interface';
 
 /**
@@ -65,7 +64,7 @@ export class PluginAutoUpdater {
 
   /** One check. Never throws: a timer must not take the api down, and the report says what happened. */
   async check(): Promise<void> {
-    if (this.running || !(await this.enabled()) || await this.platformUpdateRequested()) return;
+    if (this.running || !(await this.enabled()) || await PlatformWorkGate.platformUpdating()) return;
     // Somebody pressed "Update all": the same updates are being installed already.
     if (await PluginInstallOperationService.getInstance().runningBatch()) return;
     this.running = true;
@@ -97,11 +96,6 @@ export class PluginAutoUpdater {
   private async enabled(): Promise<boolean> {
     const key = SystemConstants.META_KEY.PLUGINS_AUTO_UPDATE;
     return ((await PlatformSettingsService.getSetting(key)) ?? SystemSettingRegistry.defaultValueOf(key)) === 'true';
-  }
-
-  /** A platform update restarts the api; replacing plugins in the middle of it would only race it. */
-  private async platformUpdateRequested(): Promise<boolean> {
-    return Boolean(await PlatformSettingsService.getSetting(SystemConstants.META_KEY.FRAMEWORK_UPDATE_REQUEST));
   }
 
   private static async stored(meta: PlatformMetaStore): Promise<IPluginAutoUpdateStatus> {

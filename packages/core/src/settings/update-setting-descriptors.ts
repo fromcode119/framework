@@ -22,5 +22,7 @@ export class UpdateSettingDescriptors {
       seed: { value: 'true', description: "Install new versions of marketplace plugins automatically, checked every hour. A version that asks for a new permission always waits for your approval.", group: "Updates" },
     },
     [SystemConstants.META_KEY.PLUGINS_AUTO_UPDATE_STATUS]: { scope: SettingScope.PLATFORM, writable: false, exposed: true },
+    [SystemConstants.META_KEY.PLUGINS_UPDATE_QUEUE]: { scope: SettingScope.PLATFORM, writable: false, exposed: true },
+    [SystemConstants.META_KEY.PLATFORM_WORK_RUNNING]: { scope: SettingScope.PLATFORM, writable: false, exposed: true },
   };
 }

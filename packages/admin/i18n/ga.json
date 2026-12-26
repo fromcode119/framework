@@ -1829,6 +1829,8 @@
       "overviewNewMany": "Tá {{count}} díobh nua."
     },
     "installProgress": {
+      "waitingForPlatform": "Ag fanacht go gcríochnóidh nuashonrú an ardáin...",
+      "platformUpdating": "Tá an t-ardán á nuashonrú. Bain triail eile as nuair a bheidh an nuashonrú críochnaithe.",
       "queued": "Á ullmhú...",
       "completed": "Déanta.",
       "checkingMigrations": "Ag seiceáil imirceanna do \"{{pluginSlug}}\"...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "1 eisiúint ó shin",
       "releasesSinceMany": "{{count}} eisiúint ó shin",
       "selfUpdate": {
+        "waitingPlugins": "Tá v{{version}} ag fanacht: tá breiseáin á suiteáil faoi láthair. Tosóidh an nuashonrú uaidh féin a luaithe a bheidh siad críochnaithe.",
         "automatic": "Suiteáil nuashonruithe go huathoibríoch",
         "automaticExplained": "Suiteáiltear leaganacha nua de réir mar a eisítear iad. Fanann leagan atá marcáilte mar leagan briste i gcónaí leis an gcnaipe Suiteáil.",
         "notRunning": "Níl seirbhís an nuashonraitheora ag rith ar an suiteáil seo, mar sin ní féidir nuashonruithe a shuiteáil as seo. Atosaigh an stack leis na comhaid compose reatha chun é a chur leis.",

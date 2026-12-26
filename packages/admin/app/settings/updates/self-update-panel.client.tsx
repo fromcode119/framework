@@ -152,6 +152,7 @@ export class SelfUpdatePanel extends AdminComponent {
     if (!updaterRunning) return { text: AdminI18n.t('settings.updates.selfUpdate.notRunning'), tone: 'danger' };
     if (status?.step === SelfUpdatePanel.OFF_STEP) return { text: AdminI18n.t('settings.updates.selfUpdate.turnedOff'), tone: 'warning' };
     if (status?.state === 'updating') return { text: AdminI18n.t('settings.updates.selfUpdate.updating', { to: status.to, step: UpdateStepText.of(status.step) }), tone: 'info' };
+    if (plan?.reason === 'waitingPlugins') return { text: AdminI18n.t('settings.updates.selfUpdate.waitingPlugins', { version: plan.heldBy }), tone: 'info' };
     if (this.held) return { text: AdminI18n.t('settings.updates.selfUpdate.heldRolling', { version: plan.heldBy, reason: DeployReasonText.of(status?.deployReason) }), tone: 'warning' };
     if (plan?.reason === 'heldFailed') return { text: AdminI18n.t('settings.updates.selfUpdate.heldFailed', { version: plan.heldBy, error: status?.error ?? '' }), tone: 'danger' };
     if (status?.state === 'failed') return { text: AdminI18n.t('settings.updates.selfUpdate.failed', { to: status.to, error: status.error }), tone: 'danger' };

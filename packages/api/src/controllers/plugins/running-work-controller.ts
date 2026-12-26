@@ -1,6 +1,7 @@
 import { Request, Response } from 'express';
 import { BaseController, PluginManager } from '@fromcode119/core';
 import { PluginInstallOperationService } from '@api/services/plugin-install-operation-service';
+import { PluginUpdateQueue } from '@api/services/plugin-update-queue';
 import { PluginAutoUpdater } from '@api/services/plugin-auto-updater';
 import { UpdaterStatusStore } from '@api/services/system/updater-status-store';
 
@@ -20,12 +21,14 @@ export class RunningWorkController extends BaseController {
   }
 
   async show(_req: Request, res: Response) {
-    const [platform, plugins, lastPlatform, lastPlugins] = await Promise.all([
+    const [platform, running, queued, lastPlatform, lastPlugins] = await Promise.all([
       this.updater.isUpdating(),
       PluginInstallOperationService.getInstance().runningBatch(),
+      new PluginUpdateQueue(this.db).waiting(),
       this.updater.lastEnded(),
       PluginAutoUpdater.lastInstalled(this.db),
     ]);
-    res.json({ platform, plugins, ended: { platform: lastPlatform, plugins: lastPlugins } });
+    // What waits for the platform's update is followed like a running batch: it becomes one, under the same id.
+    res.json({ platform, plugins: running ?? queued, ended: { platform: lastPlatform, plugins: lastPlugins } });
   }
 }

@@ -107,8 +107,12 @@ describe('PluginAutoUpdater', () => {
     expect(updateAllFromMarketplace).not.toHaveBeenCalled();
   });
 
-  it('waits while a platform update is requested', async () => {
-    settings.set(META.FRAMEWORK_UPDATE_REQUEST, '0.2.600');
+  it.each([
+    ['requested', '99.0.0', 'idle'],
+    ['installed automatically', '', 'updating'],
+  ])('waits while a platform update is %s', async (_how, requested, state) => {
+    settings.set(META.FRAMEWORK_UPDATE_REQUEST, requested);
+    settings.set(META.FRAMEWORK_UPDATE_STATUS, JSON.stringify({ state, to: '99.0.0', reportedAt: new Date().toISOString() }));
     const updateAllFromMarketplace = vi.fn(async () => ({ updated: [], failed: [] }));
     await new PluginAutoUpdater({ updateAllFromMarketplace } as any, db, logger).check();
 

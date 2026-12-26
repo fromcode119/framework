@@ -50,7 +50,7 @@ export class PluginVersionsDialog extends AdminComponent {
     try {
       await run();
     } catch (err: any) {
-      this.error = String(err?.message || AdminI18n.t('plugins.versions.couldNotInstall'));
+      this.error = err?.data?.code === 'platform_updating' ? AdminI18n.t('plugins.installProgress.platformUpdating') : String(err?.message || AdminI18n.t('plugins.versions.couldNotInstall'));
     } finally {
       this.installing = null;
       await this.onChanged();

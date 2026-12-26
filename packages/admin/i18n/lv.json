@@ -1829,6 +1829,8 @@
       "overviewNewMany": "{{count}} no tām ir jaunas."
     },
     "installProgress": {
+      "waitingForPlatform": "Gaida platformas atjaunināšanas beigas...",
+      "platformUpdating": "Platforma tiek atjaunināta. Mēģiniet vēlreiz, kad atjaunināšana būs pabeigta.",
       "queued": "Sagatavo...",
       "completed": "Gatavs.",
       "checkingMigrations": "Pārbauda \"{{pluginSlug}}\" migrācijas...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "Kopš šī ir 1 laidiens",
       "releasesSinceMany": "Kopš šī ir laidieni: {{count}}",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} gaida: pašlaik tiek instalēti spraudņi. Atjaunināšana sāksies pati, tiklīdz tie būs gatavi.",
         "automatic": "Instalēt atjauninājumus automātiski",
         "automaticExplained": "Jaunas versijas tiek instalētas, tiklīdz tās tiek izlaistas. Versija, kas atzīmēta kā nesaderīga, vienmēr gaida pogas Instalēt nospiešanu.",
         "notRunning": "Šajā instalācijā atjaunināšanas pakalpojums nedarbojas, tāpēc atjauninājumus nevar instalēt no šejienes. Lai to pievienotu, palaidiet steku vēlreiz ar pašreizējiem compose failiem.",

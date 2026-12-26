@@ -1,6 +1,7 @@
 import semver from 'semver';
 import { AutomaticUpdatePolicy } from '@core/management/automatic-update-policy';
 import { FrameworkReleaseSource } from '@core/management/framework-release-source';
+import { PlatformWorkGate } from '@core/management/platform-work-gate';
 import { PlatformSettingsService } from '@core/management/platform-settings-service';
 import { SystemConstants } from '@core/constants/system.constants';
 import { SystemSettingRegistry } from '@core/settings/system-setting-registry';
@@ -24,11 +25,15 @@ export class SelfUpdatePlanner {
     const status = await SelfUpdatePlanner.lastStatus();
     const restartAllowed = (await PlatformSettingsService.getSetting(SystemConstants.META_KEY.FRAMEWORK_UPDATE_RESTART)) ?? '';
     const finished = (state: UpdaterState) => status?.state === state.value ? String(status?.to ?? '') : '';
-    const plan = AutomaticUpdatePolicy.decide({
+    const decided = AutomaticUpdatePolicy.decide({
       current: installed, latest, automatic, requested, pending, restartAllowed,
       failed: finished(UpdaterState.FAILED) || finished(UpdaterState.ROLLED_BACK),
       held: finished(UpdaterState.HELD), heldAt: String(status?.finishedAt ?? ''),
     });
+    // Replacing the api in the middle of a plugin install would cut it off half-done: the update waits for it.
+    const plan = decided.target && await PlatformWorkGate.pluginsInstalling()
+      ? { ...decided, target: '', reason: AutomaticUpdatePolicy.WAITING_PLUGINS, heldBy: decided.target }
+      : decided;
     const allowRestart = Boolean(plan.target) && restartAllowed.replace(/^v/, '') === plan.target;
     // Nothing newer found because GitHub did not answer is NOT "up to date"; the screen says which.
     const unknown = plan.reason === AutomaticUpdatePolicy.CURRENT && !(await FrameworkReleaseSource.reachable());

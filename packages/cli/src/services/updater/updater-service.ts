@@ -1,6 +1,6 @@
 import os from 'os';
 import path from 'path';
-import { ApiVersionUtils, AutomaticUpdatePolicy, BootstrapSecretsService, EnvUtils, UpdaterState } from '@fromcode119/core';
+import { ApiVersionUtils, AutomaticUpdatePolicy, BootstrapSecretsService, EnvUtils, PlatformUpdateActivity, UpdaterState } from '@fromcode119/core';
 import { SelfUpdateRun } from '@cli/services/updater/self-update-run';
 import { UpdaterApiClient } from '@cli/services/updater/updater-api-client';
 import { DockerEngineClient } from '@cli/services/updater/docker-engine-client';
@@ -25,7 +25,7 @@ export class UpdaterService {
   static readonly ENV_SOCKET = 'UPDATER_DOCKER_SOCKET';
   static readonly ENV_SWITCH = 'FROMCODE_UPDATER';
   /** The step text the screen recognises for a deployment that turned the updater off. */
-  static readonly OFF_STEP = 'turnedOffByDeployment';
+  static readonly OFF_STEP = PlatformUpdateActivity.OFF_STEP;
 
   private last: IUpdaterStatus = UpdaterService.status(UpdaterState.IDLE.value);
   /** The version this process failed to keep; never taken again automatically, whatever the api says. */
@@ -95,7 +95,13 @@ export class UpdaterService {
   }
 
   async tick(): Promise<void> {
-    if (this.busy || this.handedOver) return;
+    if (this.handedOver) return;
+    if (this.busy) {
+      // One step (a slow download) can outlast the time after which a silent updater counts as gone, and
+      // plugins waiting for this update would then be installed in the middle of it.
+      if (this.last.state === UpdaterState.UPDATING.value) await this.api.report(this.last);
+      return;
+    }
     BootstrapSecretsService.adopt();
     if (UpdaterService.turnedOff) {
       await this.api.report({ ...UpdaterService.status(UpdaterState.IDLE.value), step: UpdaterService.OFF_STEP });
@@ -133,6 +139,9 @@ export class UpdaterService {
       this.last = { ...UpdaterService.status(UpdaterState.UPDATING.value), from, to, startedAt, step, steps: [...steps], ...plan() };
       void this.api.report(this.last);
     };
+    // Said before the first step, so no plugin install starts between the plan and the first download.
+    this.last = { ...UpdaterService.status(UpdaterState.UPDATING.value), from, to, startedAt };
+    await this.api.report(this.last);
     const run = new SelfUpdateRun(this.engine, this.api, this.versionFile, this.directory, this.project, report);
     const outcome = await run.run(from, to, allowRestart)
       .catch((error: Error) => ({ state: UpdaterState.FAILED.value, error: error.message }));

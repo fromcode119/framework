@@ -1829,6 +1829,8 @@
       "overviewNewMany": "Nové sú: {{count}}."
     },
     "installProgress": {
+      "waitingForPlatform": "Čaká sa na dokončenie aktualizácie platformy...",
+      "platformUpdating": "Platforma sa práve aktualizuje. Skúste to znova po dokončení aktualizácie.",
       "queued": "Pripravuje sa...",
       "completed": "Hotovo.",
       "checkingMigrations": "Kontrolujú sa migrácie pre „{{pluginSlug}}“...",
@@ -3350,6 +3352,7 @@
       "releasesSinceOne": "Od tohto vydania vyšlo 1 ďalšie",
       "releasesSinceMany": "Počet vydaní od tohto: {{count}}",
       "selfUpdate": {
+        "waitingPlugins": "v{{version}} čaká: práve sa inštalujú pluginy. Aktualizácia sa spustí sama, keď budú hotové.",
         "automatic": "Inštalovať aktualizácie automaticky",
         "automaticExplained": "Nové verzie sa inštalujú hneď po vydaní. Verzia označená ako nekompatibilná vždy čaká na tlačidlo Inštalovať.",
         "notRunning": "Služba aktualizátora v tejto inštalácii nebeží, preto odtiaľto nemožno inštalovať aktualizácie. Ak ju chcete pridať, spustite stack znova s aktuálnymi súbormi compose.",

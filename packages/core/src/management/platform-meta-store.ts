@@ -1,4 +1,4 @@
-import { SystemConstants } from '@fromcode119/core';
+import { SystemConstants } from '@core/constants/system.constants';
 
 /**
  * Reads and writes ONE platform-level `_system_meta` row (the one no site owns), as the platform.
@@ -25,5 +25,10 @@ export class PlatformMetaStore {
       }
       await this.db.insert(SystemConstants.TABLE.META, { key, value });
     });
+  }
+
+  /** Writes `value` only while the row still holds `expected`; false when somebody changed it meanwhile. */
+  async replace(key: string, expected: string, value: string): Promise<boolean> {
+    return this.db.withPlatformAdmin(async () => Boolean(await this.db.update(SystemConstants.TABLE.META, { key, value: expected }, { value })));
   }
 }
