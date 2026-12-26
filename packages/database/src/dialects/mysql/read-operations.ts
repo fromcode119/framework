@@ -115,18 +115,25 @@ export class MysqlReadOperations extends BaseDialect {
     return this.statements.find(tableOrName, { columns, joins, where: filter, orderBy: orderList, limit, offset });
   }
 
+  /**
+   * MySQL compares a JSON column as binary text, so a plain LIKE minds the case of a letter there and in no
+   * other column. Lowered on both sides a search means the same on every column, as it does on Postgres. It
+   * begins with a wildcard, so no index is lost.
+   */
+  private static names(column: any, value: string): any {
+    return Sql.query`lower(cast(${column} as char)) like ${`%${value.toLowerCase()}%`}`;
+  }
+
   /** A table-by-name search, already resolved to its real columns. */
   private stringSearch(search: { columns: string[]; value: string }): any {
-    const pattern = `%${search.value}%`;
-    const matches = search.columns.map((col: string) => Sql.like(this.resolveColumn(col), pattern));
+    const matches = search.columns.map((col: string) => MysqlReadOperations.names(this.resolveColumn(col), search.value));
     return matches.length === 1 ? matches[0] : Sql.or(...matches);
   }
 
   /** The search over named columns, as one condition — or none. A table by name resolves its columns first. */
   private searchCondition(table: any, search: any): any {
     if (!(search && search.columns.length > 0 && search.value)) return undefined;
-    const pattern = `%${search.value}%`;
-    const matches = search.columns.map((col: string) => this.like(this.resolveColumn(col, typeof table === 'string' ? undefined : table), pattern));
+    const matches = search.columns.map((col: string) => MysqlReadOperations.names(this.resolveColumn(col, typeof table === 'string' ? undefined : table), search.value));
     return matches.length === 1 ? matches[0] : Sql.or(...matches);
   }
 

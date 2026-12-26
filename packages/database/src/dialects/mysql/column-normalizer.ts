@@ -17,8 +17,9 @@ export class MysqlColumnNormalizer extends DialectColumnNormalizer {
     const cached = this.columnTypesCache.get(tableName);
     if (cached) return cached;
 
+    // Named here because MySQL 8 answers these headings in capitals, whatever the query wrote.
     const [rows]: any = await this.pool.execute(
-      `SELECT column_name, data_type
+      `SELECT column_name AS name, data_type AS type
        FROM information_schema.columns
        WHERE table_schema = DATABASE()
          AND table_name = ?`,
@@ -26,8 +27,8 @@ export class MysqlColumnNormalizer extends DialectColumnNormalizer {
     );
     const types = new Map<string, string>(
       (rows || []).map((row: any) => [
-        String(row?.column_name || '').toLowerCase(),
-        String(row?.data_type || '').toUpperCase(),
+        String(row?.name || '').toLowerCase(),
+        String(row?.type || '').toUpperCase(),
       ])
     );
     this.columnTypesCache.set(tableName, types);

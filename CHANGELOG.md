@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.929] - 2026-12-26
+
+### Fixed
+
+- On MySQL a search over named columns works: the columns of a table were read as none, so every such search was refused.
+- On MySQL a search finds text in a JSON column whatever the case of its letters, as on Postgres. Erasing a person relies on it to find an address written in capitals.
+
 ## [0.2.928] - 2026-12-26
 
 ### Fixed

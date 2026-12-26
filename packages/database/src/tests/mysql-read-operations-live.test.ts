@@ -69,6 +69,20 @@ describe('MySQL read operations, against a live server', async () => {
     expect(row.kind).toBeDefined();
   });
 
+  it.skipIf(!available)('searches a JSON column without minding the case of a letter', async () => {
+    const journal = '_fc_read_ops_json_probe';
+    await db.execute(Sql.raw(`DROP TABLE IF EXISTS ${journal}`));
+    await db.execute(Sql.raw(`CREATE TABLE ${journal} (id INT AUTO_INCREMENT PRIMARY KEY, name VARCHAR(191), metadata JSON)`));
+    await db.execute(Sql.raw(`INSERT INTO ${journal} (name, metadata) VALUES
+      ('mixed', '{"email":"Subject@Example.invalid"}'), ('other', '{"email":"other@example.invalid"}')`));
+
+    const search = { columns: ['metadata', 'name'], value: 'subject@example.invalid' };
+
+    expect((await db.find(journal, { search })).map((row: any) => row.name)).toEqual(['mixed']);
+    expect(await db.count(journal, { search })).toBe(1);
+    await db.execute(Sql.raw(`DROP TABLE ${journal}`));
+  });
+
   it.skipIf(!available)('still honours an explicit column list', async () => {
     const rows = await db.find(table, { columns: { name: true } });
 
