@@ -42,7 +42,7 @@ impl Native {
         let (native, sent, peer) = (self.clone(), visit.headers.clone(), visit.peer);
         let (path_and_query, path) = (visit.path_and_query.to_string(), visit.path.to_string());
         let rest = tokio::spawn(async move {
-            let visit = Visit { path_and_query: &path_and_query, path: &path, headers: &sent, peer, head: false, fresh: false };
+            let visit = Visit { path_and_query: &path_and_query, path: &path, headers: &sent, peer, head: false, fresh: false, refresh: false };
             Bytes::from(parted.rest(native.after_opening(opened, &visit).await.as_bytes()))
         });
         let body = TwoParts { first: Some(first), rest: Some(rest) }.boxed();

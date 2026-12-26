@@ -59,6 +59,7 @@ mod guests;
 mod render_parent;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
+mod ready_pages;
 mod reaper;
 #[cfg(target_os = "linux")]
 #[allow(dead_code)]
@@ -143,7 +144,7 @@ impl Front {
         #[cfg(target_os = "linux")]
         {
             let target = request.uri().path_and_query().map(|p| p.as_str().to_string()).unwrap_or_else(|| "/".into());
-            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: method == hyper::Method::HEAD, fresh: !read };
+            let visit = native_page::Visit { path_and_query: &target, path: &path, headers: request.headers(), peer, head: method == hyper::Method::HEAD, fresh: !read, refresh: false };
             if read || method_answer::is_page_path(&path) {
                 Ok(self.native.page(&visit, &self.rules, &self.files).await)
             } else {
@@ -271,6 +272,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         )),
         cache: document_cache::DocumentCache::default(),
         openings: openings::Openings::default(),
+        ready: ready_pages::ReadyPages::default(),
         assets: assets.clone(),
         report: report.clone(),
     });
@@ -307,6 +309,13 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
             tick.tick().await;
             programs.retire_idle(program_host::NODE_IDLE).await;
             return_free_memory();
+        }
+    });
+    let native = front.native.clone();
+    tokio::spawn(async move {
+        loop {
+            tokio::time::sleep(ready_pages::TICK).await;
+            native.make_ready().await;
         }
     });
     let listener = TcpListener::bind(&config.listen).await.unwrap_or_else(|e| exit(&format!("cannot listen on {}: {e}", config.listen)));

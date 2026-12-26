@@ -23,6 +23,7 @@ struct Rule {
     headers: Vec<(String, String)>,
 }
 
+#[derive(Default)]
 pub struct HeaderRules {
     rules: Vec<Rule>,
 }

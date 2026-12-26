@@ -1,8 +1,8 @@
+import { ImpersonalVisitor } from '../../impersonal-visitor';
 import { ServerApiHost } from '../../server-api/server-api-host';
 import { ThemeAssetTextCache } from './theme-asset-text-cache';
 import { ApiPathUtils, FrontendAssetVersionUrlService, PublicAssetUrlUtils, ThemePackageLayout } from '@fromcode119/core/client';
 import { ServerApiPaths } from '../../server-api/server-api-paths';
-import { AccountPageState } from '../../resolution/account-page-state';
 import { FrontendConfigCache } from '../../resolution/frontend-config-cache';
 import { ThemeCssUrlRewriter } from '../theme/theme-css-url-rewriter';
 import { ThemeDataPrefetcher } from '../theme/theme-data-prefetcher';
@@ -101,9 +101,9 @@ export class ThemeHeadLoader {
     if (!cssPaths.length) return { inlinedCss: '', fallbackCssHrefs: [] };
     const publicHrefs = cssPaths.map((cssPath) => (cssPath.startsWith('http') ? cssPath : ApiPathUtils.themeUiAssetUrl(apiUrl, theme.slug, cssPath)));
     const linked = publicHrefs.map((href) => FrontendAssetVersionUrlService.appendVersion(href, assetStamp));
-    // An account page is drawn and sent anew on every visit, to somebody who opens several in a row: the browser keeps
-    // the theme's stylesheets instead of receiving them inside each page.
-    if (AccountPageState.isOpen()) return { inlinedCss: '', fallbackCssHrefs: linked };
+    // A page for somebody signed in is drawn and sent anew on every visit, to somebody who opens several in a row: the
+    // browser keeps the theme's stylesheets instead of receiving them inside each page.
+    if (await ImpersonalVisitor.isSomebody()) return { inlinedCss: '', fallbackCssHrefs: linked };
     try {
       const internalBase = ServerApiHost.transport().internalBase();
       const cssResults = await Promise.all(publicHrefs.map(async (publicHref) => {
