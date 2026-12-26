@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Filer delt med dig",
+      "loading": "Henter…",
+      "unavailable": "Linket er ikke tilgængeligt længere.",
+      "loadFailed": "Linket kunne ikke åbnes lige nu.",
+      "remaining": "{{count}} download(s) tilbage",
+      "download": "Hent",
+      "expiresOn": "Tilgængelig til {{date}}",
+      "privateNote": "Linket er sendt til dig personligt. Send det ikke videre."
+    }
+  }
+}

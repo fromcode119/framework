@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.930] - 2026-12-26
+
+### Added
+
+- Sign-in, the account and the shared site words in Dutch, Polish, Swedish, Danish, Norwegian and Finnish.
+
+### Fixed
+
+- A page an extension asks a site to have no longer replaces one the site already filled. When both were made at the same moment, the finished page could be left empty.
+
 ## [0.2.929] - 2026-12-26
 
 ### Fixed

@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Ustawienia konta",
+      "manageYourProfileSecurityAnd": "Zarządzaj profilem, bezpieczeństwem i sesjami."
+    },
+    "profileCard": {
+      "profile": "Profil",
+      "name": "Imię i nazwisko:",
+      "email": "E-mail:"
+    },
+    "securityCard": {
+      "security": "Bezpieczeństwo",
+      "manageYourPasswordAndAccount": "Zarządzaj hasłem i bezpieczeństwem konta."
+    },
+    "sessionCard": {
+      "activeSessions": "Aktywne sesje",
+      "unknownDevice": "Nieznane urządzenie",
+      "noActiveSessions": "Brak aktywnych sesji."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Logowanie dwuetapowe",
+      "enabled": "Włączone",
+      "disabled": "Wyłączone"
+    },
+    "dashboard": {
+      "myAccount": "Moje konto"
+    },
+    "dashboardHero": {
+      "myAccount": "Moje konto"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Prace techniczne",
+      "weAreCurrentlyPerformingScheduled": "Trwają zaplanowane prace, które ulepszają nasze usługi. Strona niedługo wróci."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "nie wchodzi ci w drogę",
+      "atlantisIsTheOpenSource": "Fromcode Framework to platforma full-stack open source dla zespołów, które chcą budować aplikacje gotowe do pracy: szybko, z modułów i na własnych zasadach.",
+      "openAdmin": "Otwórz panel →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Framework, który",
+      "builtBy": "Twórca:",
+      "publishHomepageContent": ". Opublikuj w panelu treść strony głównej, żeby zastąpić tę stronę."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Full-stack w jednym repozytorium",
+      "adminPanelRestApiAnd": "Panel administracyjny, REST API i frontend w jednym pakiecie. Bez sklejania i bez ceregieli, tylko twój produkt.",
+      "isolatedPluginSystem": "Izolowany system wtyczek",
+      "everyPluginIsASealed": "Każda wtyczka to zamknięty moduł. Porozumiewają się przez typowaną szynę zdarzeń i nie dotykają się nawzajem.",
+      "themeSwappableUi": "Wygląd na wymianę",
+      "replaceTheEntireVisualLayer": "Wymień całą warstwę wizualną w trakcie działania. Układy, style i komponenty należą do motywu."
+    },
+    "siteBanner": {
+      "previewTitle": "Nieopublikowana, widzisz ją tylko ty.",
+      "previewNote": "Odwiedzający widzą stronę zastępczą.",
+      "contentPreviewTitle": "Podgląd: widzisz tę stronę jako administrator.",
+      "contentPreviewNote": "Odwiedzający mogą jej nie widzieć pod tym adresem.",
+      "nonProductionTitle": "Strona testowa, nic z niej nie wychodzi.",
+      "nonProductionNote": "Nie zostanie wysłany żaden mail, płatność, przesyłka ani zaplanowane zadanie."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Zaloguj się"
+      },
+      "register": {
+        "title": "Załóż konto"
+      },
+      "forgotPassword": {
+        "title": "Nie pamiętasz hasła"
+      },
+      "resetPassword": {
+        "title": "Nowe hasło"
+      },
+      "verifyEmail": {
+        "title": "Potwierdź e-mail"
+      },
+      "account": {
+        "title": "Moje konto"
+      },
+      "verifyEmailChange": {
+        "title": "Potwierdź zmianę e-maila"
+      },
+      "emailPreferences": {
+        "title": "Ustawienia maili"
+      },
+      "fileShare": {
+        "title": "Udostępnione pliki"
+      }
+    }
+  }
+}

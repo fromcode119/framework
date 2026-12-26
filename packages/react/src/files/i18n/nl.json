@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Met jou gedeelde bestanden",
+      "loading": "Laden…",
+      "unavailable": "Deze link is niet meer beschikbaar.",
+      "loadFailed": "Deze link kon nu niet worden geopend.",
+      "remaining": "Nog {{count}} keer te downloaden",
+      "download": "Download",
+      "expiresOn": "Beschikbaar tot {{date}}",
+      "privateNote": "Deze link is persoonlijk naar jou gestuurd. Stuur hem niet door."
+    }
+  }
+}

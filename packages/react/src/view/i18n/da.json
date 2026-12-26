@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Fejl 404",
+      "title": "Siden blev ikke fundet",
+      "body": "Adressen, du åbnede, passer ikke til nogen side her.",
+      "home": "Til forsiden"
+    },
+    "recordsHub": {
+      "loading": "Henter poster…",
+      "empty": "Ingen poster om denne person endnu.",
+      "loadFailed": "Posterne kunne ikke hentes",
+      "partial": "Nogle kilder kunne ikke hentes: {{providers}}",
+      "download": "Hent",
+      "downloadItem": "Hent {{title}}",
+      "open": "Åbn",
+      "openItem": "Åbn {{title}}",
+      "all": "Alle"
+    }
+  }
+}

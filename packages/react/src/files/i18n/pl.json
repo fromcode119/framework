@@ -1,0 +1,14 @@
+{
+  "files": {
+    "share": {
+      "title": "Pliki udostępnione tobie",
+      "loading": "Wczytuję…",
+      "unavailable": "Ten link już nie działa.",
+      "loadFailed": "Nie udało się teraz otworzyć linku.",
+      "remaining": "Pozostałe pobrania: {{count}}",
+      "download": "Pobierz",
+      "expiresOn": "Dostępne do {{date}}",
+      "privateNote": "Ten link jest tylko dla ciebie. Nie przekazuj go dalej."
+    }
+  }
+}

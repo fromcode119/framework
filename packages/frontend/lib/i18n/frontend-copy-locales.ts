@@ -4,6 +4,12 @@ import pt from '@/i18n/pt.json';
 import de from '@/i18n/de.json';
 import fr from '@/i18n/fr.json';
 import it from '@/i18n/it.json';
+import nl from '@/i18n/nl.json';
+import pl from '@/i18n/pl.json';
+import sv from '@/i18n/sv.json';
+import da from '@/i18n/da.json';
+import nb from '@/i18n/nb.json';
+import fi from '@/i18n/fi.json';
 import { LocalizationUtils } from '@fromcode119/core/client';
 import { FrontendCopy } from '@/lib/i18n/frontend-copy';
 
@@ -15,7 +21,7 @@ import { FrontendCopy } from '@/lib/i18n/frontend-copy';
  * A new language is one more JSON file and one more entry in `PACKS`.
  */
 export class FrontendCopyLocales {
-  private static readonly PACKS: Record<string, Record<string, unknown>> = { bg, es, pt, de, fr, it };
+  private static readonly PACKS: Record<string, Record<string, unknown>> = { bg, es, pt, de, fr, it, nl, pl, sv, da, nb, fi };
 
   /** One language's copy; empty for English and for a language with no pack. */
   static forLocale(locale: string): Record<string, unknown> {

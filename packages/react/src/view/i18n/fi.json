@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Virhe 404",
+      "title": "Sivua ei löytynyt",
+      "body": "Avaamasi osoite ei vastaa mitään julkaistua sivua.",
+      "home": "Etusivulle"
+    },
+    "recordsHub": {
+      "loading": "Tietoja ladataan…",
+      "empty": "Tällä henkilöllä ei ole vielä tietoja.",
+      "loadFailed": "Tietojen lataaminen ei onnistunut",
+      "partial": "Joitakin lähteitä ei voitu ladata: {{providers}}",
+      "download": "Lataa",
+      "downloadItem": "Lataa {{title}}",
+      "open": "Avaa",
+      "openItem": "Avaa {{title}}",
+      "all": "Kaikki"
+    }
+  }
+}

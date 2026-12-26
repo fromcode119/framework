@@ -1,0 +1,21 @@
+{
+  "view": {
+    "notFound": {
+      "eyebrow": "Feil 404",
+      "title": "Siden finnes ikke",
+      "body": "Adressen du åpnet, fører ikke til noen side her.",
+      "home": "Til forsiden"
+    },
+    "recordsHub": {
+      "loading": "Laster inn dokumenter…",
+      "empty": "Ingen dokumenter for denne personen ennå.",
+      "loadFailed": "Dokumentene kunne ikke lastes inn",
+      "partial": "Noen kilder kunne ikke lastes inn: {{providers}}",
+      "download": "Last ned",
+      "downloadItem": "Last ned {{title}}",
+      "open": "Åpne",
+      "openItem": "Åpne {{title}}",
+      "all": "Alle"
+    }
+  }
+}

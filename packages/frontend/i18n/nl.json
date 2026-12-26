@@ -1,0 +1,92 @@
+{
+  "frontend": {
+    "overviewPanel": {
+      "accountSettings": "Accountinstellingen",
+      "manageYourProfileSecurityAnd": "Beheer je profiel, beveiliging en sessies."
+    },
+    "profileCard": {
+      "profile": "Profiel",
+      "name": "Naam:",
+      "email": "E-mail:"
+    },
+    "securityCard": {
+      "security": "Beveiliging",
+      "manageYourPasswordAndAccount": "Beheer je wachtwoord en de beveiliging van je account."
+    },
+    "sessionCard": {
+      "activeSessions": "Actieve sessies",
+      "unknownDevice": "Onbekend apparaat",
+      "noActiveSessions": "Geen actieve sessies."
+    },
+    "twoFactorCard": {
+      "twoFactorAuthentication": "Inloggen in twee stappen",
+      "enabled": "Aan",
+      "disabled": "Uit"
+    },
+    "dashboard": {
+      "myAccount": "Mijn account"
+    },
+    "dashboardHero": {
+      "myAccount": "Mijn account"
+    },
+    "maintenanceScreen": {
+      "systemMaintenance": "Onderhoud",
+      "weAreCurrentlyPerformingScheduled": "We doen gepland onderhoud om onze diensten te verbeteren. De site is binnenkort weer online."
+    },
+    "starterHero": {
+      "logoAlt": "Fromcode Framework",
+      "doesnTGetInYour": "je niet in de weg zit",
+      "atlantisIsTheOpenSource": "Fromcode Framework is het opensource full-stack platform voor teams die professionele applicaties willen bouwen: snel, modulair en op hun eigen voorwaarden.",
+      "openAdmin": "Open beheer →",
+      "fromcode": "Fromcode",
+      "theFrameworkThat": "Het framework dat",
+      "builtBy": "Gebouwd door",
+      "publishHomepageContent": "Publiceer homepage-inhoud in het beheer om deze pagina te vervangen."
+    },
+    "starterHeroPillars": {
+      "fullStackInOneRepo": "Full-stack in één repo",
+      "adminPanelRestApiAnd": "Beheer, REST API en frontend worden samen geleverd. Geen lijmcode, geen omwegen, alleen je product.",
+      "isolatedPluginSystem": "Geïsoleerd pluginsysteem",
+      "everyPluginIsASealed": "Elke plugin is een afgesloten module. Ze communiceren via een getypeerde event bus zonder elkaar aan te raken.",
+      "themeSwappableUi": "UI per thema te wisselen",
+      "replaceTheEntireVisualLayer": "Vervang de hele visuele laag terwijl alles draait. Lay-outs, stijlen en componenten zijn allemaal van het thema."
+    },
+    "siteBanner": {
+      "previewTitle": "Niet gepubliceerd, alleen jij ziet dit.",
+      "previewNote": "Bezoekers krijgen een wachtpagina.",
+      "contentPreviewTitle": "Voorbeeld: je ziet deze pagina als beheerder.",
+      "contentPreviewNote": "Bezoekers zien hem misschien niet op dit adres.",
+      "nonProductionTitle": "Geen productiesite: er gaat niets naar buiten.",
+      "nonProductionNote": "Er worden geen e-mails, betalingen, zendingen of geplande taken verstuurd."
+    },
+    "frameworkPages": {
+      "login": {
+        "title": "Inloggen"
+      },
+      "register": {
+        "title": "Account maken"
+      },
+      "forgotPassword": {
+        "title": "Wachtwoord vergeten"
+      },
+      "resetPassword": {
+        "title": "Nieuw wachtwoord"
+      },
+      "verifyEmail": {
+        "title": "E-mail bevestigen"
+      },
+      "account": {
+        "title": "Mijn account"
+      },
+      "verifyEmailChange": {
+        "title": "Nieuw e-mailadres bevestigen"
+      },
+      "emailPreferences": {
+        "title": "E-mailvoorkeuren"
+      },
+      "fileShare": {
+        "title": "Gedeelde bestanden"
+      }
+    }
+  }
+}

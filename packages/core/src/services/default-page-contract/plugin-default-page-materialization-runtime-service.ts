@@ -153,8 +153,8 @@ export class PluginDefaultPageMaterializationRuntimeService extends BaseService 
       this.buildPagePayload(collection, { ...payload, title: await new DefaultPageSiteTitle(this.manager).resolve(payload), defaultContent: await new DefaultPageContentValues(this.manager).fill(payload) }),
       {
         targetKey: collection.slug,
-        fields: ['slug', 'customPermalink'],
-        scanLimit: 5000,
+        fields: ['slug', 'customPermalink'], scanLimit: 5000,
+        keepExisting: true, // a page filled since the plan was made keeps its content
       },
     );
 
