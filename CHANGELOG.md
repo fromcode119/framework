@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.926] - 2026-12-26
+
+### Fixed
+
+- A site's console and its sign-in page open in the site's own language, and a site sold by another site takes over that site's language.
+- The page that confirms an email address starts at once, without waiting for a touch or for the page to go quiet.
+- The shared sign-in, account and storefront words in Portuguese are European Portuguese throughout; they mixed it with Brazilian.
+
 ## [0.2.925] - 2026-12-26
 
 ### Fixed

@@ -65,9 +65,11 @@ describe('creating a site from a preset that sells sites', () => {
     const { manager, metaOf } = buildService();
     metaOf('seller').set(PlatformCountryUtils.SETTING_KEY, 'IE');
     metaOf('seller').set(PlatformCountryUtils.LANGUAGE_KEYS[1], 'en');
+    metaOf('seller').set(SystemConstants.META_KEY.ADMIN_DEFAULT_LOCALE, 'en');
     await new TenantSiteSettings(manager.db).inheritLocale('acme', 'seller');
     expect(metaOf('acme').get(PlatformCountryUtils.SETTING_KEY)).toBe('IE');
     expect(metaOf('acme').get(PlatformCountryUtils.LANGUAGE_KEYS[1])).toBe('en');
+    expect(metaOf('acme').get(SystemConstants.META_KEY.ADMIN_DEFAULT_LOCALE)).toBe('en');
     expect(metaOf('acme').has(PlatformCountryUtils.LANGUAGE_KEYS[0])).toBe(false);
   });
 

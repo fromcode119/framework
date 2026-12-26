@@ -36,6 +36,7 @@ class AppearanceProbe extends AuthControllerTenantSelection {
   read(tenant: { id: string; kind: string; appearance: string }) { return this.boundAppearance(tenant); }
   shadows(tenant: { id: string; kind: string }) { return this.boundShadows(tenant); }
   brand(appearance: string) { return this.boundBrand(appearance); }
+  owner(key: string, siteId: string | null, inherits?: boolean) { return this.readOwnerMetaValue(key, siteId, inherits); }
 }
 
 const installed = (items: Array<Record<string, unknown>>) =>
@@ -49,6 +50,21 @@ const db = new MetaStub({ platform: { [KEY]: 'platform-brand', [SHADOWS]: 'false
   ws: { workspace_sale: JSON.stringify({ sellerSiteId: 'seller-off', ownerUserId: '7' }) },
   'sold-site': { [KEY]: 'pro', workspace_sale: JSON.stringify({ sellerSiteId: 'seller-off', ownerUserId: '7' }) } });
 const probe = new AppearanceProbe({ db, hooks: { call: vi.fn() } } as any, {} as any);
+
+describe("a setting as the owner of a host sees it", () => {
+  const LOCALE = SystemConstants.META_KEY.ADMIN_DEFAULT_LOCALE;
+  const reader = new AppearanceProbe({ db: new MetaStub({ platform: { [LOCALE]: 'en' }, berlin: { [LOCALE]: 'de' }, bare: {} }), hooks: { call: vi.fn() } } as any, {} as any);
+
+  it("is the site's own row, which only a connection bound to it can see", async () => {
+    expect(await reader.owner(LOCALE, 'berlin')).toBe('de');
+  });
+
+  it("is the platform's where the site has none, or '' when it does not inherit", async () => {
+    expect(await reader.owner(LOCALE, 'bare')).toBe('en');
+    expect(await reader.owner(LOCALE, 'bare', false)).toBe('');
+    expect(await reader.owner(LOCALE, null)).toBe('en');
+  });
+});
 
 describe('the appearance of the bound scope', () => {
   it("is a site's own admin_appearance setting, read on that site's scope", async () => {

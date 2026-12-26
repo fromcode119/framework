@@ -1,17 +1,17 @@
 {
   "frontend": {
     "overviewPanel": {
-      "accountSettings": "Configurações da conta",
-      "manageYourProfileSecurityAnd": "Gerencie seu perfil, a segurança e as sessões."
+      "accountSettings": "Definições da conta",
+      "manageYourProfileSecurityAnd": "Gerir o seu perfil, a segurança e as sessões."
     },
     "profileCard": {
       "profile": "Perfil",
       "name": "Nome:",
-      "email": "E-mail:"
+      "email": "Email:"
     },
     "securityCard": {
       "security": "Segurança",
-      "manageYourPasswordAndAccount": "Gerencie sua senha e a segurança da conta."
+      "manageYourPasswordAndAccount": "Gerir a sua palavra-passe e a segurança da conta."
     },
     "sessionCard": {
       "activeSessions": "Sessões ativas",
@@ -19,73 +19,73 @@
       "noActiveSessions": "Nenhuma sessão ativa."
     },
     "twoFactorCard": {
-      "twoFactorAuthentication": "Autenticação em duas etapas",
+      "twoFactorAuthentication": "Autenticação em dois passos",
       "enabled": "Ativada",
       "disabled": "Desativada"
     },
     "dashboard": {
-      "myAccount": "Minha conta"
+      "myAccount": "A minha conta"
     },
     "dashboardHero": {
-      "myAccount": "Minha conta"
+      "myAccount": "A minha conta"
     },
     "maintenanceScreen": {
       "systemMaintenance": "Manutenção do sistema",
-      "weAreCurrentlyPerformingScheduled": "Estamos realizando uma manutenção programada para melhorar nossos serviços. O portal voltará a funcionar em breve."
+      "weAreCurrentlyPerformingScheduled": "Estamos a fazer uma manutenção programada para melhorar os nossos serviços. O portal volta a estar disponível em breve."
     },
     "starterHero": {
       "logoAlt": "Fromcode Framework",
-      "doesnTGetInYour": "não fica no seu caminho",
-      "atlantisIsTheOpenSource": "O Fromcode Framework é a plataforma full-stack de código aberto para equipes que querem criar aplicações de nível profissional — com rapidez, de forma modular e do seu jeito.",
+      "doesnTGetInYour": "não se mete no seu caminho",
+      "atlantisIsTheOpenSource": "O Fromcode Framework é a plataforma full-stack de código aberto para equipas que querem criar aplicações de nível profissional: rápida, modular e à maneira de cada equipa.",
       "openAdmin": "Abrir o painel →",
       "fromcode": "Fromcode",
       "theFrameworkThat": "O framework que",
       "builtBy": "Criado por",
-      "publishHomepageContent": "— Publique o conteúdo da página inicial pelo painel para substituir esta página."
+      "publishHomepageContent": "Publique o conteúdo da página inicial no painel para substituir esta página."
     },
     "starterHeroPillars": {
-      "fullStackInOneRepo": "Full-stack em um só repositório",
-      "adminPanelRestApiAnd": "Painel, API REST e frontend são entregues juntos. Sem código de ligação, sem burocracia — só o seu produto.",
+      "fullStackInOneRepo": "Full-stack num só repositório",
+      "adminPanelRestApiAnd": "Painel, API REST e frontend são entregues juntos. Sem código de ligação, sem cerimónias: só o seu produto.",
       "isolatedPluginSystem": "Sistema de plugins isolados",
-      "everyPluginIsASealed": "Cada plugin é um módulo fechado. Eles se comunicam por um barramento de eventos tipado, sem interferir uns nos outros.",
-      "themeSwappableUi": "Interface trocável por tema",
-      "replaceTheEntireVisualLayer": "Troque toda a camada visual em tempo de execução. Layouts, estilos e componentes — tudo pertence ao tema."
+      "everyPluginIsASealed": "Cada plugin é um módulo fechado. Comunicam entre si através de um barramento de eventos tipado, sem interferirem uns com os outros.",
+      "themeSwappableUi": "Interface que muda com o tema",
+      "replaceTheEntireVisualLayer": "Substitua toda a camada visual durante a execução. Layouts, estilos e componentes: tudo pertence ao tema."
     },
     "siteBanner": {
-      "previewTitle": "Não publicado — só você pode ver isto.",
+      "previewTitle": "Não publicado. Mais ninguém vê isto.",
       "previewNote": "Os visitantes veem uma página provisória.",
-      "contentPreviewTitle": "Pré-visualização — você vê esta página como administrador.",
-      "contentPreviewNote": "Os visitantes podem não vê-la neste endereço.",
-      "nonProductionTitle": "Site de teste — nada sai daqui.",
-      "nonProductionNote": "Nenhum e-mail, pagamento, envio ou tarefa agendada será enviado."
+      "contentPreviewTitle": "Pré-visualização: está a ver esta página como administrador.",
+      "contentPreviewNote": "Os visitantes podem não a ver neste endereço.",
+      "nonProductionTitle": "Site de teste: nada sai daqui.",
+      "nonProductionNote": "Nenhum email, pagamento, envio ou tarefa agendada será enviado."
     },
     "frameworkPages": {
       "login": {
-        "title": "Entrar"
+        "title": "Iniciar sessão"
       },
       "register": {
         "title": "Criar conta"
       },
       "forgotPassword": {
-        "title": "Esqueci a senha"
+        "title": "Recuperar palavra-passe"
       },
       "resetPassword": {
-        "title": "Nova senha"
+        "title": "Nova palavra-passe"
       },
       "verifyEmail": {
-        "title": "Confirmar e-mail"
+        "title": "Confirmar email"
       },
       "account": {
-        "title": "Minha conta"
+        "title": "A minha conta"
       },
       "verifyEmailChange": {
-        "title": "Confirmar alteração de e-mail"
+        "title": "Confirmar alteração de email"
       },
       "emailPreferences": {
-        "title": "Preferências de e-mail"
+        "title": "Preferências de email"
       },
       "fileShare": {
-        "title": "Arquivos compartilhados"
+        "title": "Ficheiros partilhados"
       }
     }
   }
