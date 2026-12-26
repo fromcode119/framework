@@ -22,10 +22,11 @@ export class CollectionWriteCompatibilityService extends BaseService {
     collection: ICollectionQueryInterface,
     candidates: string[],
     data: Record<string, any>,
-    options?: IUpsertByCandidatesOptions & { targetKey?: string; maxAttempts?: number },
+    options?: IUpsertByCandidatesOptions & { targetKey?: string; maxAttempts?: number; keepExisting?: boolean },
   ): Promise<{ record: any; created: boolean }> {
     const targetKey = this.resolveTargetKey(collection, options?.targetKey);
     const existing = await this.collectionService.findByCandidates(collection, candidates, options);
+    if (existing && options?.keepExisting) return { record: existing, created: false };
     let attempts = 0;
     let nextPayload = this.cloneWithoutUnsupportedFields(targetKey, data);
     const maxAttempts = options?.maxAttempts ?? CollectionWriteCompatibilityService.DEFAULT_MAX_ATTEMPTS;
@@ -56,6 +57,7 @@ export class CollectionWriteCompatibilityService extends BaseService {
             fields: options?.fields,
             scanLimit: Math.max(options?.scanLimit ?? 2000, 5000),
           });
+          if (retryExisting && options?.keepExisting) return { record: retryExisting, created: false };
           if (retryExisting) {
             const where =
               (typeof options?.updateWhere === 'function' && options.updateWhere(retryExisting)) ||

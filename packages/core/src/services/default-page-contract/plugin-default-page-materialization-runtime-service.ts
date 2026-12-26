@@ -155,6 +155,7 @@ export class PluginDefaultPageMaterializationRuntimeService extends BaseService 
         targetKey: collection.slug,
         fields: ['slug', 'customPermalink'],
         scanLimit: 5000,
+        keepExisting: true, // a page filled since the plan was made keeps its content
       },
     );
 

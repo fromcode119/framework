@@ -60,6 +60,18 @@ describe('CollectionWriteCompatibilityService', () => {
     expect(collection.insert).not.toHaveBeenCalled();
   });
 
+  it('leaves a found record as it is when asked to keep it, also when it appears during the insert', async () => {
+    const filled = { id: 4, slug: 'contact', content: [{ id: 'form' }] };
+    const collection = { slug: 'pages', update: vi.fn(), insert: vi.fn().mockRejectedValue(new Error('duplicate key')) };
+
+    const find = vi.spyOn(collectionService, 'findByCandidates').mockResolvedValue(filled);
+    expect(await service.findAndUpsert(collection as any, ['contact'], { content: [] }, { keepExisting: true })).toEqual({ record: filled, created: false });
+
+    find.mockResolvedValueOnce(null).mockResolvedValueOnce(filled);
+    expect(await service.findAndUpsert(collection as any, ['contact'], { content: [] }, { keepExisting: true })).toEqual({ record: filled, created: false });
+    expect(collection.update).not.toHaveBeenCalled();
+  });
+
   it('retries raw db insert after removing unsupported field', async () => {
     const db = {
       insert: vi
