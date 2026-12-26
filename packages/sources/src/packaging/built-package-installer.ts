@@ -24,6 +24,8 @@ export class BuiltPackageInstaller {
    * operator put back on purpose is never replaced behind their back.
    */
   static readonly WAITING_FOR_CORE = 'Waiting for a newer core — installs by itself once the core is updated. ';
+  /** The same for a build that ended while the platform was being updated, when nothing may be installed. */
+  static readonly WAITING_FOR_PLATFORM = 'Waiting for the platform update to finish — installs by itself after it.';
 
   private readonly logger = new Logger({ namespace: 'sources:install' });
 
@@ -84,6 +86,11 @@ export class BuiltPackageInstaller {
         await this.recordFailure(row, BuiltPackageInstaller.WAITING_FOR_CORE + message).catch(() => undefined);
         return;
       }
+      if (err?.code === 'platform_updating') {
+        this.logger.info(`${identity.key} waits for the platform update to finish.`);
+        await this.recordFailure(row, BuiltPackageInstaller.WAITING_FOR_PLATFORM).catch(() => undefined);
+        return;
+      }
       const message = BuildErrorRedactionService.redact(err?.message || String(err));
       this.logger.error(`Install failed for ${identity.key}: ${message}`);
       await this.recordFailure(row, message).catch(() => undefined);
@@ -109,6 +116,11 @@ export class BuiltPackageInstaller {
 
     if (!artifact.stagedDir) throw new Error('The build recorded no package directory.');
     await this.installer!.installExtensionDirectory(artifact.stagedDir, type as never, { enable: true });
+  }
+
+  /** Whether a source's row says its build waits: for a newer core, or for a platform update to end. */
+  static isWaiting(note: string): boolean {
+    return note.startsWith(BuiltPackageInstaller.WAITING_FOR_CORE) || note.startsWith(BuiltPackageInstaller.WAITING_FOR_PLATFORM);
   }
 
   /** A stored boolean, however the driver returned it. */
