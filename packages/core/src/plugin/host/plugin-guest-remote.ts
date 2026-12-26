@@ -3,6 +3,7 @@ import { PluginPeerUnavailableError } from '@core/plugin/host/plugin-peer-unavai
 import { AsyncLocalStorage } from 'async_hooks';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { CopyOnChange } from '@core/plugin/host/copy-on-change';
+import { PluginPortableValue } from '@core/plugin/host/plugin-portable-value';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
 import { IPluginRemoteCall } from '@core/plugin/host/interfaces/plugin-remote-call.interface';
 import { PluginChannelMessage } from '@core/plugin/host/enums/plugin-channel-message.enum';
@@ -189,46 +190,12 @@ export class PluginGuestRemote {
    * which call lost what.
    */
   static portable(args: unknown[], dropped: string[] = [], keep: ((handler: (...args: any[]) => unknown) => string) | null = null): unknown[] {
-    return args.map((arg, index) => PluginGuestRemote.portableValue(arg, 0, `arg${index}`, dropped, keep));
+    return args.map((arg, index) => PluginPortableValue.of(arg, 0, `arg${index}`, dropped, keep));
   }
 
   /** One value (a handler's result) made portable the same way. */
   portableResult(value: unknown): unknown {
     return PluginGuestRemote.portable([value], [], this.keep)[0];
-  }
-
-  /** Own enumerable statics of a class — the repo models data shapes as classes (`static readonly slug = …`). */
-  private static statics(value: (...args: unknown[]) => unknown): Record<string, unknown> | null {
-    const keys = Object.getOwnPropertyNames(value).filter((key) => !['length', 'name', 'prototype', 'caller', 'arguments'].includes(key));
-    if (keys.length === 0) return null;
-    const out: Record<string, unknown> = {};
-    for (const key of keys) out[key] = (value as unknown as Record<string, unknown>)[key];
-    return out;
-  }
-
-  private static portableValue(value: unknown, depth: number, at: string, dropped: string[], keep: ((handler: (...args: any[]) => unknown) => string) | null): unknown {
-    if (typeof value === 'function') {
-      // A class carrying static fields IS data (a collection definition); a bare function is not.
-      const statics = PluginGuestRemote.statics(value as (...args: unknown[]) => unknown);
-      if (statics) return PluginGuestRemote.portableValue(statics, depth, at, dropped, keep);
-      if (keep) return { $fcCallback: keep(value as (...args: any[]) => unknown) };
-      dropped.push(at);
-      return undefined;
-    }
-    if (value instanceof Error) return { name: value.name, message: value.message, stack: value.stack };
-    if (depth > 8 || value === null || typeof value !== 'object') return value;
-    if (Array.isArray(value)) return value.map((entry, index) => PluginGuestRemote.portableValue(entry, depth + 1, `${at}[${index}]`, dropped, keep));
-    if (Buffer.isBuffer(value) || value instanceof Date || value instanceof Map || value instanceof Set) return value;
-    // A reactor Enum crosses as its value; the host revives it where the contract expects one.
-    if (typeof (value as any).value === 'string' && (value as any).constructor && (value as any).constructor !== Object && Object.keys(value as object).length <= 2) {
-      return (value as any).value;
-    }
-    const out: Record<string, unknown> = {};
-    for (const [key, entry] of Object.entries(value as Record<string, unknown>)) {
-      if (typeof entry === 'function' && !keep) { dropped.push(`${at}.${key}`); continue; }
-      out[key] = PluginGuestRemote.portableValue(entry, depth + 1, `${at}.${key}`, dropped, keep);
-    }
-    return out;
   }
 
   /**

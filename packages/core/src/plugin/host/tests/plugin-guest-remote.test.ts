@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { Enum } from '@fromcode119/react-class-components/lang';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 import { PluginJsonRows } from '@core/plugin/host/plugin-json-rows';
@@ -62,6 +63,16 @@ describe('PluginGuestRemote', () => {
   it('flattens a reactor Enum to its value', () => {
     class FakeEnum { constructor(readonly value: string) {} }
     expect(PluginGuestRemote.portable([{ role: new FakeEnum('measure') }])).toEqual([{ role: 'measure' }]);
+  });
+
+  it('flattens an Enum member that carries facts of its own, and leaves other objects with a value alone', () => {
+    class Stage extends Enum {
+      static readonly OPEN = new Stage('open', 'Open', true, false);
+      private constructor(value: string, readonly label: string, readonly isEditable: boolean, readonly isFinal: boolean) { super(value); }
+    }
+    class Reading { constructor(readonly value: string, readonly unit: string, readonly takenAt: string) {} }
+    expect(PluginGuestRemote.portable([{ id: 1, status: Stage.OPEN, status_in: [Stage.OPEN] }])).toEqual([{ id: 1, status: 'open', status_in: ['open'] }]);
+    expect(PluginGuestRemote.portable([new Reading('12', 'kg', 'now')])).toEqual([{ value: '12', unit: 'kg', takenAt: 'now' }]);
   });
 
   it('hands back a plain answer as it arrived — rows are not copied to find nothing to revive', async () => {

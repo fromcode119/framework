@@ -10,8 +10,13 @@ import { CookieConstants } from '@core/constants/cookie.constants';
  *
  * Compressing a response is unsafe when it mixes a SECRET with attacker-reflected request input, and the
  * attacker can make the victim's browser repeat the request with that secret attached. Two guards:
- *  - A request carrying a SESSION COOKIE is never compressed: a browser attaches cookies to cross-site
- *    requests by itself. The CSRF cookie is not a session credential and does not disable compression.
+ *  - A request carrying a SESSION COOKIE is compressed only when the page's OWN script made it: a browser
+ *    attaches cookies to cross-site requests by itself. The browser says who asked in `Sec-Fetch-Site`
+ *    and `Sec-Fetch-Dest`, which no script can set: `same-origin` and `empty` is a fetch by this origin's
+ *    own code, which reads the answer anyway. Another site's request, a link, a form or a picture is
+ *    not, and neither is a browser that says nothing. The console lives on such requests, and excluding
+ *    them sent it several hundred kilobytes uncompressed on every page.
+ *    The CSRF cookie is not a session credential and does not disable compression.
  *  - A response whose body CONTAINS one of the request's secrets (a cookie value, or the bearer token)
  *    is never compressed — the actual BREACH precondition, checked directly.
  *
@@ -33,12 +38,18 @@ export class ResponseCompressionPolicy {
     CookieConstants.ADMIN_EXPORT_AUTH_TOKEN,
   ];
 
-  /** A GET from a client that accepts gzip and carries no session cookie. */
+  /** A GET from a client that accepts gzip, and with a session cookie only from the page's own script. */
   static mayCompress(req: IncomingMessage): boolean {
     if (req.method !== 'GET') return false;
     if (!String(req.headers['accept-encoding'] || '').toLowerCase().includes('gzip')) return false;
+    if (ResponseCompressionPolicy.isOwnScript(req)) return true;
     const cookies = ResponseCompressionPolicy.parseCookies(req);
     return !ResponseCompressionPolicy.SESSION_COOKIES.some((name) => Boolean(cookies.get(name)));
+  }
+
+  /** Fetched by a script of the very origin that answers, in the browser's own words. */
+  private static isOwnScript(req: IncomingMessage): boolean {
+    return req.headers['sec-fetch-site'] === 'same-origin' && req.headers['sec-fetch-dest'] === 'empty';
   }
 
   /** Every non-trivial secret the request carries — what a BREACH oracle would be hunting for. */

@@ -22,6 +22,16 @@ describe('ResponseCompressionPolicy', () => {
     expect(ResponseCompressionPolicy.mayCompress(request({ cookie: `${CookieConstants.AUTH_TOKEN}=session-value` }))).toBe(false);
   });
 
+  it('compresses a session request only when the page\'s own script made it', () => {
+    const cookie = `${CookieConstants.AUTH_TOKEN}=session-value`;
+    const from = (site: string, dest: string) => ResponseCompressionPolicy.mayCompress(request({ cookie, 'sec-fetch-site': site, 'sec-fetch-dest': dest }));
+    expect(from('same-origin', 'empty')).toBe(true);
+    expect(from('cross-site', 'empty')).toBe(false);
+    expect(from('same-site', 'empty')).toBe(false);
+    expect(from('same-origin', 'image')).toBe(false);
+    expect(from('none', 'document')).toBe(false);
+  });
+
   it('treats a cleared session cookie as absent', () => {
     expect(ResponseCompressionPolicy.mayCompress(request({ cookie: `${CookieConstants.AUTH_TOKEN}=` }))).toBe(true);
   });
