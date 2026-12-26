@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.937] - 2026-12-26
+
+### Added
+
+- A site can be shown under a path of another site's address (`example.com/de`): "Public address" on the site's form. Links, forms, cookies, redirects, the sitemap and emails all carry the path. Both sites have to be in the same circle.
+- One customers' console can serve every site of a circle: a site without one of its own uses the circle's, in the language and currency of the site that sold the workspace.
+- A page can name the same page on other sites (`hreflang`), for a site that exists once per country.
+
+### Fixed
+
+- Signing out of the console also ends the sign-in on the site it was opened from.
+- Someone a selling site has shut out can no longer open a workspace through that site's console.
+- The sign-in and account texts keep one tone in German, Spanish and Italian.
+
 ## [0.2.936] - 2026-12-26
 
 ### Changed
