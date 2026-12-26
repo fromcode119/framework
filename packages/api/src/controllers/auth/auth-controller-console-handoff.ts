@@ -90,8 +90,8 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const person = await this.consoleAccountOf(userId);
     const grants = new WorkspacePlanGrants(this.db);
     // Their own workspace first; else one its buyer invited them into, which is theirs to open as well.
-    let [workspaceId] = await grants.soldTo(site, person);
-    if (!workspaceId) [workspaceId] = await grants.memberOfSoldBy(site, person);
+    const [own, open] = await Promise.all([grants.soldTo(site, person), grants.memberOfSoldBy(site, person)]);
+    let workspaceId = own.find((id) => open.includes(id)) ?? open[0];
     // Then one another site of the same console sold them: they only signed in on the wrong one.
     if (!workspaceId) [workspaceId] = await grants.memberOfSoldBy(sellers, person);
     if (!workspaceId && (await this.settleOwedWorkspace(req, site, userId))) {

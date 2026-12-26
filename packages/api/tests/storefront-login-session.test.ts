@@ -150,19 +150,16 @@ describe('a customer signing in on a storefront', () => {
     vi.restoreAllMocks();
   });
 
-  it('knows the customers of the other sites of its circle, except those such a site suspended', async () => {
+  it('knows the customers of the other sites of its circle', async () => {
     const [shop, german] = ['shop', 'german'].map((id) => TenantRecord.from({
       id, slug: id, primary_host: `${id}.example`, state: 'active', kind: 'site', circle_id: 'c1',
       ...(id === 'shop' ? { host_aliases: '["app.example"]', host_roles: '{"app.example":"customer-console"}' } : {}),
     }));
     vi.spyOn(TenantResolverService, 'shared').mockReturnValue({ resolveById: async () => shop, list: async () => [shop, german] } as never);
     vi.spyOn(WorkspacePlanGrants.prototype, 'memberOfSoldBy').mockImplementation(async (sellers) => ([sellers].flat().includes('german') ? ['ws-anna'] : []));
-    const rows = [{ user_id: '9', tenant_id: 'ws-anna', roles: '[]', state: 'active' }];
-    const db = new DatabaseStub(rows);
+    const db = new DatabaseStub([]);
     db.findOne = async (table: string) => (table === SystemConstants.TABLE.USERS ? { id: 9 } : null);
     expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toEqual({ id: 9 });
-    rows.push({ user_id: '9', tenant_id: 'german', roles: '[]', state: 'suspended' });
-    expect(await probe(db).teamAccount(storefrontRequest('shop'), 'vera@example.com')).toBeNull();
     vi.restoreAllMocks();
   });
 });

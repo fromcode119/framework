@@ -48,6 +48,13 @@ describe('a site shown under a path of another site', () => {
     expect(seen.url).toBe('/');
   });
 
+  it('hands on its own cookie where the host\'s own site has one of the same name', async () => {
+    await ask('/de/preise', { cookie: 'seen=/preise; a=1; seen=/other; b=x=y' });
+    expect(seen.headers.cookie).toBe('seen=/preise; a=1; b=x=y');
+    await ask('/preise', { cookie: 'seen=1; seen=2' });
+    expect(seen.headers.cookie).toBe('seen=1; seen=2');
+  });
+
   it('keeps a page of another site on the same host a stranger', async () => {
     await ask('/de/api/orders', { origin: 'https://example.com', referer: 'https://example.com/shop', 'sec-fetch-site': 'same-origin' });
     expect(seen.headers).toMatchObject({ origin: 'https://example.com', referer: 'https://example.com/shop', 'sec-fetch-site': 'same-site' });
