@@ -4,6 +4,7 @@ import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { TenantThemeAccess } from '@core/theme/tenant-theme-access';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
 
 /**
@@ -46,6 +47,18 @@ export class TenantRegistryService {
       const owner = taken.get(host);
       if (owner) throw new Error(`Host "${host}" already routes to tenant "${owner}".`);
     }
+    TenantRegistryService.assertPublicAddress(identity, others);
+  }
+
+  /** A public address is a free path on a host ANOTHER site is shown on: anywhere else it would never be reached. */
+  private static assertPublicAddress(identity: TenantIdentity, others: readonly TenantRecord[]): void {
+    const address = SitePublicAddress.read(identity.publicAddress);
+    if (!address) return;
+    const parent = others.find((tenant) => tenant.storefrontHosts().includes(address.host));
+    if (!parent || parent.publicAddress) throw new Error(`Public address "${address}" needs another site that is shown on ${address.host}.`);
+    if (parent.consolePath === address.path || parent.consolePath.startsWith(`${address.path}/`)) throw new Error(`Public address "${address}" is where the console of "${parent.slug}" opens; choose another path.`);
+    const taken = others.find((tenant) => tenant.publicAddress?.toString() === address.toString());
+    if (taken) throw new Error(`Public address "${address}" already belongs to "${taken.slug}".`);
   }
 
   async create(identity: TenantIdentity): Promise<TenantRecord> {
@@ -64,6 +77,7 @@ export class TenantRegistryService {
       environment: String(identity.environment.value),
       appearance: identity.appearance,
       console_path: identity.consolePath || null,
+      public_address: identity.publicAddress || null,
       created_at: new Date(),
       updated_at: new Date(),
     });
@@ -77,7 +91,7 @@ export class TenantRegistryService {
    * The identity a tenant would have after this patch, validated, without writing anything: what
    * `update` writes, and what a caller checks a rule against before any of its own writes.
    */
-  static identityAfter(current: TenantRecord, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): TenantIdentity {
+  static identityAfter(current: TenantRecord, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown; publicAddress?: unknown }): TenantIdentity {
     return TenantIdentity.from({
       id: current.id,
       slug: patch.slug ?? current.slug,
@@ -97,11 +111,13 @@ export class TenantRegistryService {
       hostPlugins: patch.hostPlugins ?? current.hostPlugins,
       // Unstated means UNCHANGED; an explicit '' clears it.
       consolePath: patch.consolePath ?? current.consolePath,
+      // Unstated means UNCHANGED; an explicit '' puts the site back on its own host.
+      publicAddress: patch.publicAddress ?? current.publicAddress?.toString(),
     });
   }
 
   /** The kind never changes after creation (it decides routing and login); the appearance of a workspace may. */
-  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): Promise<TenantRecord> {
+  async update(id: string, patch: { slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown; publicAddress?: unknown }): Promise<TenantRecord> {
     const current = await this.get(id);
     if (!current) throw new Error(`Tenant "${id}" does not exist.`);
     const identity = TenantRegistryService.identityAfter(current, patch);
@@ -126,6 +142,7 @@ export class TenantRegistryService {
       environment: String(identity.environment.value),
       appearance: identity.appearance,
       console_path: identity.consolePath || null,
+      public_address: identity.publicAddress || null,
       updated_at: new Date(),
     });
     this.invalidate(current.id);

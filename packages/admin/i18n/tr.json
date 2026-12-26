@@ -4295,6 +4295,8 @@
     "consolePath": "Konsol yolu",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "İsteğe bağlı. Bu sitenin konsolunu, sitenin kendi alan adında bu yolda da açar — {{example}}. Küçük harf, rakam ve tire kullanın; konsolun kendi kullandığı bir yolu (ör. /settings) seçmeyin. Platform konsolu da çalışmaya devam eder. Kullanmak istemiyorsanız boş bırakın.",
+    "publicAddress": "Genel adres",
+    "publicAddressHint": "İsteğe bağlı. Bu siteyi başka bir sitenin alan adındaki bir yolda gösterir, örneğin example.com/de, ve {{host}} ziyaretçilerini oraya gönderir. Boş bırakılırsa kendi alan adında kalır.",
     "noThemeTheSiteRenders": "Tema yok — bir tema etkinleştirilene kadar site yalın görüntülenir",
     "noPluginsAreInstalledOn": "Platformda yüklü eklenti yok.",
     "nowAnswers503": "{{host}} artık 503 yanıtı veriyor.",

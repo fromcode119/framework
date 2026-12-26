@@ -4295,6 +4295,8 @@
     "consolePath": "Console path",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Optional. Also opens this site's console on the site's own domain, at this path — {{example}}. Lowercase letters, digits and dashes; don't pick a path the console itself uses, such as /settings. The platform console keeps working as well. Leave blank for none.",
+    "publicAddress": "Public address",
+    "publicAddressHint": "Optional. Shows this site under a path of another site's domain, such as example.com/de, and sends visitors of {{host}} there. Leave blank to show it on its own domain.",
     "noThemeTheSiteRenders": "No theme — the site renders bare until one is activated",
     "noPluginsAreInstalledOn": "No plugins are installed on the platform.",
     "nowAnswers503": "{{host}} now answers 503.",

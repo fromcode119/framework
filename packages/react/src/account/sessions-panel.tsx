@@ -1,7 +1,7 @@
 import { IAccountSessionsPanelState } from '@react/account/interfaces/account-sessions-panel-state.interface';
 import { ReactNode } from 'react';
 import { Platform, state } from '@fromcode119/react-class-components';
-import { RouteConstants } from '@fromcode119/core/client';
+import { RouteConstants, SitePathUtils } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountSessionDeviceService } from '@react/account/session-device-service';
@@ -62,7 +62,7 @@ export class AccountSessionsPanel extends PluginComponent {
       const path = String(RouteConstants.SEGMENTS.SESSIONS_ID_REVOKE).replace(':id', encodeURIComponent(id));
       const res = await AccountAuthClient.of(this.api).post(path, {});
       // Revoking the current session signs this device out — send the user back to a clean state.
-      if (res?.revokedCurrent && Platform.isBrowser) { window.location.href = '/'; return; }
+      if (res?.revokedCurrent && Platform.isBrowser) { window.location.href = SitePathUtils.href('/'); return; }
       await this.load();
       if (this.mounted) this.setState({ revokingId: '' });
     } catch (error: any) {

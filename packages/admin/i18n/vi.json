@@ -4295,6 +4295,8 @@
     "consolePath": "Đường dẫn bảng điều khiển",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Tùy chọn. Mở thêm bảng điều khiển của trang này trên chính tên miền của trang, tại đường dẫn này — {{example}}. Chỉ dùng chữ thường, chữ số và dấu gạch ngang; không chọn đường dẫn mà bảng điều khiển đã dùng, chẳng hạn /settings. Bảng điều khiển nền tảng vẫn hoạt động bình thường. Để trống nếu không dùng.",
+    "publicAddress": "Địa chỉ công khai",
+    "publicAddressHint": "Không bắt buộc. Hiển thị trang này dưới một đường dẫn trên tên miền của trang khác, ví dụ example.com/de, và chuyển khách của {{host}} đến đó. Để trống để giữ tên miền riêng.",
     "noThemeTheSiteRenders": "Không có giao diện — trang hiển thị trống cho đến khi kích hoạt một giao diện",
     "noPluginsAreInstalledOn": "Chưa có plugin nào được cài đặt trên nền tảng.",
     "nowAnswers503": "{{host}} hiện trả về 503.",

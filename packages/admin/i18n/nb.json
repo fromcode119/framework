@@ -4295,6 +4295,8 @@
     "consolePath": "Konsollbane",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Valgfritt. Åpner også konsollen for dette nettstedet på nettstedets eget domene, på denne banen – {{example}}. Små bokstaver, sifre og bindestreker; ikke velg en bane som konsollen selv bruker, for eksempel /settings. Plattformkonsollen fortsetter også å fungere. La stå tomt for ingen.",
+    "publicAddress": "Offentlig adresse",
+    "publicAddressHint": "Valgfritt. Viser dette nettstedet under en sti på et annet nettsteds domene, f.eks. example.com/de, og sender besøkende på {{host}} dit. Tomt: nettstedet vises på sitt eget domene.",
     "noThemeTheSiteRenders": "Ingen tema – nettstedet vises uten utforming til et tema aktiveres",
     "noPluginsAreInstalledOn": "Ingen programtillegg er installert på plattformen.",
     "nowAnswers503": "{{host}} svarer nå med 503.",

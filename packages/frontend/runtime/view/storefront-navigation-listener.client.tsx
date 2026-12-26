@@ -1,3 +1,4 @@
+import { SitePathUtils } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
 import { Reactor, bound } from '@fromcode119/react-class-components';
 
@@ -22,10 +23,10 @@ export class StorefrontNavigationListener extends Reactor {
     if (!href || href.startsWith('http') || !href.startsWith('/')) return;
 
     if (detail?.replace) {
-      window.location.replace(href);
+      window.location.replace(SitePathUtils.href(href));
       return;
     }
-    window.location.assign(href);
+    window.location.assign(SitePathUtils.href(href));
   }
 
   render(): ReactNode {

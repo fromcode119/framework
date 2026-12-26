@@ -1,3 +1,4 @@
+import { SitePathLinks } from '@/runtime/site-path-links';
 import { SystemIconProvider } from '@/lib/system-icon-provider';
 
 /**
@@ -16,5 +17,6 @@ export class StorefrontRuntimeGlobals {
     // Explicit, ordered registration — this used to happen as a side effect of importing `lib/icons`,
     // so it ran at whatever point the module graph happened to reach that file.
     SystemIconProvider.register();
+    SitePathLinks.install();
   }
 }

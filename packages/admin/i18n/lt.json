@@ -4295,6 +4295,8 @@
     "consolePath": "Konsolės kelias",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Neprivaloma. Šios svetainės konsolė taip pat atidaroma pačios svetainės domene šiuo keliu — {{example}}. Mažosios raidės, skaitmenys ir brūkšneliai; nesirinkite kelio, kurį naudoja pati konsolė, pvz., /settings. Platformos konsolė taip pat veiks toliau. Palikite tuščią, jei nereikia.",
+    "publicAddress": "Viešas adresas",
+    "publicAddressHint": "Neprivaloma. Rodo šią svetainę kitos svetainės domeno kelyje, pvz., example.com/de, ir ten nukreipia {{host}} lankytojus. Tuščia: svetainė lieka savo domene.",
     "noThemeTheSiteRenders": "Be temos — svetainė rodoma be apipavidalinimo, kol nebus aktyvuota tema",
     "noPluginsAreInstalledOn": "Platformoje neįdiegta jokių papildinių.",
     "nowAnswers503": "{{host}} dabar atsako 503.",

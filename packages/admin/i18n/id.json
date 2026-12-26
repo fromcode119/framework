@@ -4295,6 +4295,8 @@
     "consolePath": "Path konsol",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Opsional. Juga membuka konsol situs ini di domain situs itu sendiri, pada path ini — {{example}}. Gunakan huruf kecil, angka, dan tanda hubung; jangan memilih path yang sudah digunakan konsol, seperti /settings. Konsol platform tetap berfungsi. Biarkan kosong jika tidak diperlukan.",
+    "publicAddress": "Alamat publik",
+    "publicAddressHint": "Opsional. Menampilkan situs ini di bawah jalur domain situs lain, seperti example.com/de, dan mengarahkan pengunjung {{host}} ke sana. Kosongkan agar tetap di domainnya sendiri.",
     "noThemeTheSiteRenders": "Tanpa tema — situs ditampilkan polos sampai ada tema yang diaktifkan",
     "noPluginsAreInstalledOn": "Tidak ada plugin yang terpasang di platform.",
     "nowAnswers503": "{{host}} sekarang merespons 503.",

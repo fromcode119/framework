@@ -3,6 +3,7 @@ import { CoercionUtils } from '@core/utils/coercion-utils';
 import { TenantKind } from '@core/tenant/tenant-kind';
 import { TenantHostRole } from '@core/tenant/tenant-host-role';
 import { TenantHostPlugins } from '@core/tenant/tenant-host-plugins';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantVisibility } from '@core/enums/tenant-visibility.enum';
 import { TenantEnvironment } from '@core/enums/tenant-environment.enum';
 import { ApiVersionUtils } from '@core/api-version';
@@ -54,6 +55,8 @@ export class TenantIdentity {
      * `''` for nowhere: the console is then reached only on the hosts whose role says so.
      */
     readonly consolePath: string,
+    /** Where the site is shown under a path of another site (`example.com/de`), or `''`: on its own hosts. */
+    readonly publicAddress: string,
   ) {}
 
   /** Every host this tenant answers on, primary first, deduped. A workspace with no address of its own has none. */
@@ -80,7 +83,7 @@ export class TenantIdentity {
     return id;
   }
 
-  static from(input: { id?: unknown; slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; kind?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown }): TenantIdentity {
+  static from(input: { id?: unknown; slug?: unknown; primaryHost?: unknown; hostAliases?: unknown; state?: unknown; kind?: unknown; visibility?: unknown; environment?: unknown; appearance?: unknown; hostRoles?: unknown; hostPlugins?: unknown; consolePath?: unknown; publicAddress?: unknown }): TenantIdentity {
     const slug = CoercionUtils.toKey(input.slug);
     if (!TenantIdentity.SLUG.test(slug)) {
       throw new Error(`Tenant slug "${slug}" must be lowercase letters, digits and dashes, starting with a letter or digit.`);
@@ -115,7 +118,9 @@ export class TenantIdentity {
     const consolePath = TenantIdentity.consolePathFor(input.consolePath);
     // A workspace's hosts already ARE its console; a path on them would name nothing.
     if (consolePath && kind.isWorkspace) throw new Error('A workspace is served as a console on its own hosts, so it takes no console path.');
-    return new TenantIdentity(id, slug, primaryHost, aliases, state, kind, visibility, environment, appearance, hostRoles, hostPlugins, consolePath);
+    const publicAddress = SitePublicAddress.validated(input.publicAddress);
+    if (publicAddress && kind.isWorkspace) throw new Error('A workspace is a console on its own hosts, so it takes no public address.');
+    return new TenantIdentity(id, slug, primaryHost, aliases, state, kind, visibility, environment, appearance, hostRoles, hostPlugins, consolePath, publicAddress);
   }
 
   /**

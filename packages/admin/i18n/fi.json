@@ -4295,6 +4295,8 @@
     "consolePath": "Konsolin polku",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Valinnainen. Avaa tämän sivuston konsolin myös sivuston omassa verkkotunnuksessa tässä polussa — {{example}}. Pieniä kirjaimia, numeroita ja yhdysmerkkejä; älä valitse polkua, jota konsoli itse käyttää, kuten /settings. Alustan konsoli toimii edelleen. Jätä tyhjäksi, jos et halua polkua.",
+    "publicAddress": "Julkinen osoite",
+    "publicAddressHint": "Valinnainen. Näyttää tämän sivuston toisen sivuston verkkotunnuksen polussa, esim. example.com/de, ja ohjaa osoitteen {{host}} kävijät sinne. Tyhjä: sivusto näkyy omassa verkkotunnuksessaan.",
     "noThemeTheSiteRenders": "Ei teemaa — sivusto näytetään pelkistettynä, kunnes teema aktivoidaan",
     "noPluginsAreInstalledOn": "Alustalle ei ole asennettu lisäosia.",
     "nowAnswers503": "{{host}} vastaa nyt koodilla 503.",

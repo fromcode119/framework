@@ -4295,6 +4295,8 @@
     "consolePath": "Ruta de la consola",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Opcional. También abre la consola de este sitio en el propio dominio del sitio, en esta ruta — {{example}}. Letras minúsculas, dígitos y guiones; no elija una ruta que use la propia consola, como /settings. La consola de la plataforma sigue funcionando igualmente. Déjelo en blanco para no usar ninguna.",
+    "publicAddress": "Dirección pública",
+    "publicAddressHint": "Opcional. Muestra este sitio en una ruta del dominio de otro sitio, como example.com/de, y envía allí a los visitantes de {{host}}. Vacío: se muestra en su propio dominio.",
     "noThemeTheSiteRenders": "Sin tema — el sitio se muestra sin estilo hasta que se active uno",
     "noPluginsAreInstalledOn": "No hay plugins instalados en la plataforma.",
     "nowAnswers503": "{{host}} responde ahora con 503.",

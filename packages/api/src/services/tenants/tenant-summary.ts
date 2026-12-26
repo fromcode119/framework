@@ -92,6 +92,8 @@ export class TenantSummary {
       hostPlugins: tenant.hostPlugins,
       // Where the site's storefront hosts also serve its console (`/admin`); '' for nowhere.
       consolePath: tenant.consolePath,
+      // Where the site is shown under a path of another site (`example.com/de`); '' for its own hosts.
+      publicAddress: String(tenant.publicAddress ?? ''),
       state: tenant.state, isActive: tenant.isActive, kind: tenant.kind.value,
       // Both the stored value and what it MEANS. The admin shows a badge and a banner from these, and
       // deriving "is this site hidden" from the string at three call sites is how they drift apart.

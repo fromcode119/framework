@@ -15,6 +15,7 @@ import { RoutingMapClient } from '@cli/services/routing-map-client';
 import { GatewayEdgeCheck } from '@cli/services/gateway/challenge/gateway-edge-check';
 import { GatewayApiHostPath } from '@cli/services/gateway/gateway-api-host-path';
 import { GatewayConsoleMount } from '@cli/services/gateway/gateway-console-mount';
+import { GatewaySitePath } from '@cli/services/gateway/site-path/gateway-site-path';
 import { GatewayHostRedirect } from '@cli/services/gateway/gateway-host-redirect';
 import { GatewayRouteRules } from '@cli/services/gateway/gateway-route-rules';
 import { GatewayAccessLog } from '@cli/services/gateway/gateway-access-log';
@@ -28,15 +29,12 @@ import { GatewayTunnel } from '@cli/services/gateway/control/gateway-tunnel';
  * Routes by HOST from the tenant table (via RoutingMapClient): a site's hosts → frontend, a
  * workspace's hosts → admin, any `api.` alias → api, the platform's own hosts as configured. NONE of
  * that is decided here — `TenantRouteMap.build` owns every one of those rules, including the `api.`
- * alias, and this class only looks up the answer. Reading it as gateway behaviour sends you hunting
- * for alias handling in this file that was never in it.
+ * alias, and this class only looks up the answer.
  *
  * A host nobody owns is answered 404 here — fail-closed, the same rule the api applies, and it is the
- * gateway's 404 rather than the api's: the request never reaches the api at all, though both use the
- * same `{"error":"unknown_host"}` body, so check WHICH process answered before concluding the api
- * refused something. When no routing map is configured (no internal secret) it routes by PATH within
- * one domain, exactly as the single-domain gateway always did, so an existing deployment behaves as
- * before — meaning which component serves `/api` is NOT the same in both modes.
+ * gateway's 404: the request never reaches the api, though both use the same
+ * `{"error":"unknown_host"}` body. When no routing map is configured (no internal secret) it routes by PATH within
+ * one domain, so which component serves `/api` is NOT the same in both modes.
  *
  * The original Host header is kept and repeated as `X-Forwarded-Host`, which is what the apps'
  * tenancy reads first. WebSockets route the same way.
@@ -53,9 +51,8 @@ export class PlatformGateway {
   static readonly STOP_GRACE_MS = 25_000;
 
   /**
-   * One pooled connection set to each app instead of a fresh socket per request. Without it every
-   * proxied call opened and closed its own connection, and a burst from ONE page load answered
-   * `Parse Error: Data after 'Connection: close'`.
+   * One pooled connection set to each app instead of a fresh socket per request, which made a burst from
+   * ONE page load answer `Parse Error: Data after 'Connection: close'`.
    */
   private readonly addresses = new RefusedAddressLookup();
   private readonly agent = new http.Agent({ keepAlive: true, maxSockets: 256, maxFreeSockets: 32, lookup: this.addresses.lookup } as http.AgentOptions);
@@ -65,6 +62,7 @@ export class PlatformGateway {
   private readonly abandoned = new GatewayAbandonedResponse();
   private readonly targetOf = new WeakMap<http.IncomingMessage, string>(); // where a retry goes
   private readonly mountOf = new WeakMap<http.IncomingMessage, string>(); // a console on a site path
+  private readonly sitePath = new GatewaySitePath(); // a site shown under a path of another site
   // Health and the reload push are internal calls a watchdog makes every few seconds — not traffic.
   // Kept apart from `targetOf`: that one also arms the retry in the proxy error handler, which re-sends an HTTP
   // request and must never be handed an upgrade's socket.
@@ -105,7 +103,7 @@ export class PlatformGateway {
       const target = this.targetOf.get(req);
       this.addresses.noteRefused(error as NodeJS.ErrnoException);
       if (target && this.retries.allows(error as NodeJS.ErrnoException, req, res)) {
-        this.proxy.web(req, res as http.ServerResponse, { target });
+        this.forward(req, res as http.ServerResponse, target);
         return;
       }
       console.error('[platform-gateway] proxy error:', error.message);
@@ -119,10 +117,11 @@ export class PlatformGateway {
       // writing into a finished response.
       res.destroy();
     });
-    this.proxy.on('proxyRes', (proxyRes, req) => {
+    this.proxy.on('proxyRes', (proxyRes, req, res) => {
       const mount = this.mountOf.get(req);
       if (mount && proxyRes.headers.location) proxyRes.headers.location = GatewayConsoleMount.rewriteLocation(proxyRes.headers.location, mount, PlatformGateway.hostOf(req));
       GatewayHttp2Adapter.toHttp2(proxyRes, req);
+      if (this.sitePath.owns(req)) void this.sitePath.answer(proxyRes, req, res as http.ServerResponse);
     });
     // What the upstream answered a WebSocket upgrade with, for the access log: 101, or the code it declined with.
     this.proxy.on('proxyReqWs', (proxyReq, req) => {
@@ -228,7 +227,7 @@ export class PlatformGateway {
 
   private forward(req: http.IncomingMessage, res: http.ServerResponse, target: string): void {
     this.targetOf.set(req, target);
-    this.proxy.web(req, res, { target });
+    this.proxy.web(req, res, { target, selfHandleResponse: this.sitePath.owns(req) });
   }
 
   /**
@@ -237,6 +236,7 @@ export class PlatformGateway {
    */
   async targetFor(req: http.IncomingMessage): Promise<string | null> {
     const map = await this.routing.resolveMap();
+    this.sitePath.enter(map, PlatformGateway.hostOf(req), req);
     const host = PlatformGateway.hostOf(req);
     req.url = GatewayApiHostPath.upstream(map, host, req.url || '/');
     const mounted = GatewayConsoleMount.resolve(map, host, req.url);

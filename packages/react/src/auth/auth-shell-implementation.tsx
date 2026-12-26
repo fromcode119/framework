@@ -1,6 +1,6 @@
 import { ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
-import { LocalPathUtils, RouteConstants, SdkClient, SignupPageMediaList, SystemConstants } from '@fromcode119/core/client';
+import { LocalPathUtils, RouteConstants, SdkClient, SignupPageMediaList, SystemConstants, SitePathUtils } from '@fromcode119/core/client';
 import { AuthAside } from '@react/auth/auth-aside';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { AuthLoginForm } from '@react/auth/auth-login-form';
@@ -44,7 +44,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
 
   static readModeFromUrl(): AuthMode {
     if (!Platform.isBrowser) return AuthMode.LOGIN;
-    return AuthMode.fromPath(window.location.pathname || '');
+    return AuthMode.fromPath(SitePathUtils.pathname());
   }
 
   componentDidMount(): void {

@@ -4295,6 +4295,8 @@
     "consolePath": "Putanja konzole",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Neobavezno. Otvara konzolu ove stranice i na vlastitoj domeni stranice, na ovoj putanji — {{example}}. Mala slova, brojke i crtice; ne birajte putanju koju koristi sama konzola, poput /settings. Konzola platforme i dalje radi. Ostavite prazno ako je ne želite.",
+    "publicAddress": "Javna adresa",
+    "publicAddressHint": "Neobavezno. Prikazuje ovu stranicu na putanji domene druge stranice, npr. example.com/de, i onamo šalje posjetitelje {{host}}. Prazno: stranica ostaje na vlastitoj domeni.",
     "noThemeTheSiteRenders": "Bez teme — stranica se prikazuje bez oblikovanja dok se tema ne aktivira",
     "noPluginsAreInstalledOn": "Na platformi nema instaliranih dodataka.",
     "nowAnswers503": "{{host}} sada odgovara s 503.",

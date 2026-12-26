@@ -4295,6 +4295,8 @@
     "consolePath": "Consolepad",
     "consolePathPlaceholder": "/admin",
     "consolePathHint": "Optioneel. Opent de console van deze site ook op het eigen domein van de site, op dit pad — {{example}}. Kleine letters, cijfers en streepjes; kies geen pad dat de console zelf gebruikt, zoals /settings. De platformconsole blijft ook werken. Laat leeg voor geen.",
+    "publicAddress": "Openbaar adres",
+    "publicAddressHint": "Optioneel. Toont deze site onder een pad op het domein van een andere site, zoals example.com/de, en stuurt bezoekers van {{host}} daarheen. Leeg: de site blijft op het eigen domein.",
     "noThemeTheSiteRenders": "Geen thema — de site wordt kaal weergegeven totdat er een is geactiveerd",
     "noPluginsAreInstalledOn": "Er zijn geen plugins op het platform geïnstalleerd.",
     "nowAnswers503": "{{host}} antwoordt nu met 503.",

@@ -2,7 +2,7 @@ import { FormEvent, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { Platform } from '@fromcode119/react-class-components';
-import { RouteConstants } from '@fromcode119/core/client';
+import { RouteConstants, SitePathUtils } from '@fromcode119/core/client';
 import { AuthFormBase } from '@react/auth/auth-form-base';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthResetFormState } from '@react/auth/interfaces/auth-reset-form-state.interface';
@@ -36,7 +36,7 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
       await this.systemAuth.resetPassword({ token, newPassword: password }, { silent: true, noDedupe: true });
       this.setState({ done: true });
       if (Platform.isBrowser) {
-        setTimeout(() => window.location.assign(RouteConstants.SEGMENTS.LOGIN), 2500);
+        setTimeout(() => window.location.assign(SitePathUtils.href(RouteConstants.SEGMENTS.LOGIN)), 2500);
       }
     } catch (error: any) {
       const body = error?.response?.data || error?.data || error?.body || error?.payload || {};

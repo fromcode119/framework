@@ -1,4 +1,4 @@
-import { ApplicationUrlUtils, EnvUtils } from '@fromcode119/core/client';
+import { ApplicationUrlUtils, EnvUtils, SitePathUtils } from '@fromcode119/core/client';
 
 export class FrontendApiBaseUrl {
   /**
@@ -16,7 +16,7 @@ export class FrontendApiBaseUrl {
   static resolveFrontendApiBaseUrl(explicit?: string): string {
       if (EnvUtils.isBrowser()) {
         const origin = FrontendApiBaseUrl.trimTrailingSlashes(String((window as any)?.location?.origin || ''));
-        if (origin) return origin;
+        if (origin) return `${origin}${SitePathUtils.current()}`;
       }
 
       const fromExplicit = FrontendApiBaseUrl.normalizeCandidate(String(explicit || ''));

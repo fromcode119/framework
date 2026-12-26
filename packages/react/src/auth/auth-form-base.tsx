@@ -1,6 +1,6 @@
 import { MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { Platform } from '@fromcode119/react-class-components';
-import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants, SystemConstants } from '@fromcode119/core/client';
+import { SdkClient, BrowserStateClient, LocalPathUtils, RouteConstants, SystemConstants, SitePathUtils } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import { PasswordInput } from '@react/auth/password-input';
@@ -95,7 +95,7 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
   protected goToLogin(event: ReactMouseEvent): void {
     if (!Platform.isBrowser) return;
     event.preventDefault();
-    window.location.assign(this.loginHref);
+    window.location.assign(SitePathUtils.href(this.loginHref));
   }
 
   /** `path` with {@link requestedNext} carried on, when there is one. */
@@ -107,7 +107,7 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
   /** After a successful sign-in, go to {@link afterAuthPath}. */
   protected navigateAfterAuth(): void {
     if (!Platform.isBrowser) return;
-    window.location.assign(this.afterAuthPath);
+    window.location.assign(SitePathUtils.href(this.afterAuthPath));
   }
 
   /** Neutral labelled text/password/email field used by every form. */

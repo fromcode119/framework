@@ -2,7 +2,7 @@ import { IAccountAuthGateState } from '@react/account/interfaces/account-auth-ga
 import { AuthGateState } from '@react/account/enums/auth-gate-state.enum';
 import { ReactNode } from 'react';
 import { Platform, prop, state } from '@fromcode119/react-class-components';
-import { AccountRouteUtils, RouteConstants, SdkClient } from '@fromcode119/core/client';
+import { AccountRouteUtils, RouteConstants, SdkClient, SitePathUtils } from '@fromcode119/core/client';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountPageRecords } from '@react/account/account-page-records';
@@ -103,14 +103,14 @@ export class AccountAuthGate extends PluginComponent {
       return true;
     }
     // The console holds the account too: a section other than the front page opens there, as itself.
-    const section = AccountAuthGate.isFrontPage(window.location.pathname) ? '' : AccountRouteUtils.currentSection();
+    const section = AccountAuthGate.isFrontPage(SitePathUtils.pathname()) ? '' : AccountRouteUtils.currentSection();
     const target = answer.console
       ? (answer.url ? `${answer.url}${section ? `&section=${encodeURIComponent(section)}` : ''}` : answer.console)
-      : (AccountAuthGate.isFrontPage(window.location.pathname) ? answer.url : '');
+      : (AccountAuthGate.isFrontPage(SitePathUtils.pathname()) ? answer.url : '');
     if (!target || !this.mounted) return false;
     // Replaced, not pushed: this page only passes the person on, and kept in the history it would be where
     // Back lands — a page that has already decided, showing its placeholder for good.
-    window.location.replace(target);
+    window.location.replace(SitePathUtils.href(target));
     return true;
   }
 
@@ -127,8 +127,8 @@ export class AccountAuthGate extends PluginComponent {
     }
     const query = new URLSearchParams(window.location.search);
     query.set(AccountAuthGate.PROVE, '1');
-    const next = encodeURIComponent(`${window.location.pathname}?${query.toString()}`);
-    window.location.replace(`${RouteConstants.SEGMENTS.LOGIN}?next=${next}`);
+    const next = encodeURIComponent(`${SitePathUtils.pathname()}?${query.toString()}`);
+    window.location.replace(SitePathUtils.href(`${RouteConstants.SEGMENTS.LOGIN}?next=${next}`));
   }
 
   private retry = (): void => {
@@ -138,9 +138,9 @@ export class AccountAuthGate extends PluginComponent {
   private redirectToLogin(): void {
     // A gate that has been unmounted no longer speaks for the page: a remounted twin owns the decision.
     if (!Platform.isBrowser || !this.mounted) return;
-    const next = encodeURIComponent(window.location.pathname + window.location.search);
+    const next = encodeURIComponent(SitePathUtils.pathname() + window.location.search);
     // Framework-owned login path (RouteConstants), not a hardcoded literal.
-    window.location.replace(`${RouteConstants.SEGMENTS.LOGIN}?next=${next}`);
+    window.location.replace(SitePathUtils.href(`${RouteConstants.SEGMENTS.LOGIN}?next=${next}`));
   }
 
   render(): ReactNode {
