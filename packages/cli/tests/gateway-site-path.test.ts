@@ -2,12 +2,13 @@ import http from 'http';
 import { AddressInfo } from 'net';
 import zlib from 'zlib';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
-import { TenantRecord, TenantRouteMap } from '@fromcode119/core';
+import { EdgeProtection, TenantRecord, TenantRoute, TenantRouteMap, GatewayTarget } from '@fromcode119/core';
 import { PlatformGateway } from '@cli/services/platform-gateway';
 
 const main = TenantRecord.from({ id: 'main', slug: 'main', primary_host: 'example.com', state: 'active', kind: 'site' });
 const german = TenantRecord.from({ id: 'de', slug: 'de', primary_host: 'de.example.com', state: 'active', kind: 'site', public_address: 'example.com/de' });
-const map = TenantRouteMap.fromJson(TenantRouteMap.build([main, german], {}).toJSON());
+const plain = TenantRouteMap.fromJson(TenantRouteMap.build([main, german], {}).toJSON());
+let map = plain;
 const PAGE = '<!DOCTYPE html><html lang="de"><head><link rel="canonical" href="https://de.example.com/preise"><style>a{background:url(/uploads/a.png)}</style>'
   + '<script src="/fc-runtime/r.js"></script></head><body><a href="/preise">x</a><a href="/">h</a><a href="https://other.test/a">o</a><img src="/uploads/b.png" srcset="/uploads/b.png 1x, /uploads/c.png 2x"></body></html>';
 
@@ -33,7 +34,7 @@ describe('a site shown under a path of another site', () => {
     }).listen(0);
     const target = `http://127.0.0.1:${(app.address() as AddressInfo).port}`;
     Object.assign(process.env, { PORT: '0', FRONTEND_TARGET_URL: target, API_TARGET_URL: target });
-    gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => map, resolveMap: async () => map, current: map, enabled: true, ageMs: 0 } as any);
+    gateway = new PlatformGateway({ watch: () => undefined, unwatch: () => undefined, refresh: async () => map, resolveMap: async () => map, current: plain, enabled: true, ageMs: 0 } as any);
     gateway.start();
     await gateway.listener!.listening;
   });
@@ -45,6 +46,30 @@ describe('a site shown under a path of another site', () => {
     expect(seen.headers).toMatchObject({ host: 'de.example.com', 'x-forwarded-host': 'de.example.com', origin: 'https://de.example.com', referer: 'https://de.example.com/start?x=1' });
     await ask('/de');
     expect(seen.url).toBe('/');
+  });
+
+  it('keeps a page of another site on the same host a stranger', async () => {
+    await ask('/de/api/orders', { origin: 'https://example.com', referer: 'https://example.com/shop', 'sec-fetch-site': 'same-origin' });
+    expect(seen.headers).toMatchObject({ origin: 'https://example.com', referer: 'https://example.com/shop', 'sec-fetch-site': 'same-site' });
+    await ask('/de/api/orders', { origin: 'https://example.com', 'sec-fetch-site': 'same-origin' });
+    expect(seen.headers).toMatchObject({ origin: 'https://example.com', 'sec-fetch-site': 'same-site' });
+  });
+
+  it('applies the shown site\'s own protection, to its own addresses', async () => {
+    map = plain.withProtection(EdgeProtection.fromJson({ underAttack: ['de'], clearanceMinutes: 30, exemptPaths: ['/api/'], blockAttackPatterns: true, blockedPaths: ['/.env'] }));
+    seen = { headers: {} };
+    await ask('/de/preise');
+    expect(seen.url).toBeUndefined();
+    expect((await ask('/de/.env')).status).toBe(403);
+    await ask('/de/api/health');
+    expect(seen.url).toBe('/api/health');
+    expect((await ask('/preise')).body.toString()).toBe(PAGE);
+    map = plain;
+  });
+
+  it('never stands in front of a console on the same host', () => {
+    const routes = new TenantRouteMap([new TenantRoute('example.com', GatewayTarget.FRONTEND, 'main', '/de'), new TenantRoute('de.example.com', GatewayTarget.FRONTEND, 'de', '', '', '', false, 'example.com/de')]);
+    expect(routes.siteAt('example.com', '/de/x')).toBeNull();
   });
 
   it('puts the path back in front of every address the page names, and only those of this site', async () => {

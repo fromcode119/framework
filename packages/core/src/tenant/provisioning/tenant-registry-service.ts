@@ -1,4 +1,5 @@
 import { CoercionUtils } from '@core/utils/coercion-utils';
+import { ApplicationUrlUtils } from '@core/utils/application-url-utils';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { TenantThemeAccess } from '@core/theme/tenant-theme-access';
@@ -47,18 +48,34 @@ export class TenantRegistryService {
       const owner = taken.get(host);
       if (owner) throw new Error(`Host "${host}" already routes to tenant "${owner}".`);
     }
-    TenantRegistryService.assertPublicAddress(identity, others);
+    const circleId = exceptId ? (await this.get(exceptId))?.circleId ?? '' : '';
+    TenantRegistryService.assertPublicAddress(identity, others, circleId);
+    const covered = others.find((tenant) => tenant.publicAddress?.covers(identity.consolePath) && identity.hosts.includes(tenant.publicAddress.host));
+    if (covered) throw new Error(`Console path "${identity.consolePath}" is where the site "${covered.slug}" is shown; choose another path.`);
   }
 
-  /** A public address is a free path on a host ANOTHER site is shown on: anywhere else it would never be reached. */
-  private static assertPublicAddress(identity: TenantIdentity, others: readonly TenantRecord[]): void {
+  /**
+   * A public address is a free path on a host ANOTHER site is shown on: anywhere else it would never be
+   * reached. The two share one origin in the browser, where neither can be kept from reading the other, so
+   * only sites of one circle may.
+   */
+  private static assertPublicAddress(identity: TenantIdentity, others: readonly TenantRecord[], circleId: string): void {
     const address = SitePublicAddress.read(identity.publicAddress);
     if (!address) return;
     const parent = others.find((tenant) => tenant.storefrontHosts().includes(address.host));
     if (!parent || parent.publicAddress) throw new Error(`Public address "${address}" needs another site that is shown on ${address.host}.`);
-    if (parent.consolePath === address.path || parent.consolePath.startsWith(`${address.path}/`)) throw new Error(`Public address "${address}" is where the console of "${parent.slug}" opens; choose another path.`);
+    if (!circleId || parent.circleId !== circleId) throw new Error(`Public address "${address}" is on the domain of "${parent.slug}": put both sites in one circle first.`);
+    if (address.covers(parent.consolePath) || address.covers(TenantRegistryService.platformConsoleOn(address.host))) throw new Error(`Public address "${address}" is where a console opens on ${address.host}; choose another path.`);
     const taken = others.find((tenant) => tenant.publicAddress?.toString() === address.toString());
     if (taken) throw new Error(`Public address "${address}" already belongs to "${taken.slug}".`);
+  }
+
+  /** The path the platform's own console opens at on this host, '' when it is on another host. */
+  private static platformConsoleOn(host: string): string {
+    try {
+      const url = new URL(ApplicationUrlUtils.readAppBaseUrlFromEnvironment(ApplicationUrlUtils.ADMIN_APP));
+      return url.hostname.toLowerCase() === host ? url.pathname.replace(/\/+$/, '') : '';
+    } catch { return ''; }
   }
 
   async create(identity: TenantIdentity): Promise<TenantRecord> {

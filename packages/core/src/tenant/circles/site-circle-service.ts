@@ -52,6 +52,7 @@ export class SiteCircleService {
     const circle = await this.require(id);
     const { name, sites } = await this.validate(id, input);
     const signIn = CircleSignInSettings.fromInput(input, circle.signIn, sites.map((site) => site.id));
+    await this.keepShown(id, sites);
     const accounts = await this.planAccounts(id, sites);
     await this.admins.ensureMayJoinSites(id, sites.map((site) => site.id));
     await this.db.update(SystemConstants.TABLE.SITE_CIRCLES, { id }, { name, ...signIn.toRow(), updated_at: new Date() });
@@ -64,6 +65,7 @@ export class SiteCircleService {
   /** The circle goes; each of its sites is on its own again. */
   async remove(id: string): Promise<SiteCircle> {
     const circle = await this.require(id);
+    await this.keepShown(id, []);
     const accounts = await this.planAccounts(id, []);
     await this.admins.removeAll(id);
     await this.sessions.removeCircle(id);
@@ -99,6 +101,16 @@ export class SiteCircleService {
       return site;
     });
     return { name, sites };
+  }
+
+  /** A site shown under another's domain shares its circle; neither may leave while it is shown there. */
+  private async keepShown(circleId: string, sites: TenantRecord[]): Promise<void> {
+    const staying = new Set(sites.map((site) => site.id));
+    const all = (await this.tenants.list()).filter((site) => site.circleId === circleId);
+    for (const site of all.filter((entry) => entry.publicAddress)) {
+      const parent = all.find((entry) => entry.storefrontHosts().includes(site.publicAddress!.host));
+      if (!staying.has(site.id) || (parent && !staying.has(parent.id))) throw new SiteCircleError(`Site "${site.slug}" is shown at ${site.publicAddress}: clear its public address first.`, 409);
+    }
   }
 
   /** Where every account will belong once `circleId` holds exactly `sites`; refused if two would share a name. */

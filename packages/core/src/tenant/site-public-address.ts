@@ -44,6 +44,11 @@ export class SitePublicAddress {
     return url.startsWith(`${this.path}?`) ? `/${url.slice(this.path.length)}` : null;
   }
 
+  /** Whether this path is, or leads to, a console opened at `consolePath` of the same host. */
+  covers(consolePath: string | null | undefined): boolean {
+    return Boolean(consolePath) && this.inner(String(consolePath)) !== null;
+  }
+
   /** The site's own root-relative address as a visitor reaches it. */
   outer(url: string): string {
     if (!url.startsWith('/') || url.startsWith('//') || this.inner(url) !== null) return url;

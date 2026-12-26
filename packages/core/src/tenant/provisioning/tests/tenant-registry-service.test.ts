@@ -53,6 +53,20 @@ describe('TenantRegistryService', () => {
     await expect(service.update('t1', { hostAliases: ['globex.test'] })).rejects.toThrow(/already routes to tenant "globex"/);
   });
 
+  it('shows a site under a path only of a site in the same circle, and never over a console', async () => {
+    const parent = { ...EXISTING, kind: 'site', circle_id: 'c1', console_path: '/admin' };
+    const child = { id: 't2', slug: 'german', primary_host: 'de.acme.test', host_aliases: [], state: 'active', kind: 'site', circle_id: null as string | null };
+    const db = fakeDb([parent, child]);
+    const service = new TenantRegistryService(db, new TenantResolverService(db));
+    await expect(service.update('t2', { publicAddress: 'acme.test/de' })).rejects.toThrow(/one circle/);
+    child.circle_id = 'c1';
+    await expect(service.update('t2', { publicAddress: 'acme.test/admin' })).rejects.toThrow(/console opens/);
+    await expect(service.update('t2', { publicAddress: 'nobody.test/de' })).rejects.toThrow(/needs another site/);
+    expect(String((await service.update('t2', { publicAddress: 'https://ACME.test/de/' })).publicAddress)).toBe('acme.test/de');
+    await expect(service.update('t1', { consolePath: '/de' })).rejects.toThrow(/is shown/);
+    expect((await service.update('t2', { publicAddress: '' })).publicAddress).toBeNull();
+  });
+
   it('remove() clears the tenant\'s configuration rows and the registry row', async () => {
     const db = fakeDb([{ ...EXISTING }]);
     await new TenantRegistryService(db, new TenantResolverService(db)).remove('t1');

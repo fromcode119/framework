@@ -175,7 +175,9 @@ export class TenantRouteMap {
   /** The site shown at this path of this host, or null when the path is the host's own. */
   siteAt(host: string, url: string): { address: SitePublicAddress; siteHost: string } | null {
     const name = String(host ?? '').trim().toLowerCase().replace(/:\d+$/, '');
-    return this.shownUnder.get(name)?.find((entry) => entry.address.inner(url) !== null) ?? null;
+    const found = this.shownUnder.get(name)?.find((entry) => entry.address.inner(url) !== null);
+    // The console of the host itself always wins over a site shown under the same path.
+    return found && !found.address.covers(this.byHost.get(name)?.consolePath) ? found : null;
   }
 
   get size(): number {

@@ -31,8 +31,7 @@ export class GatewaySitePath {
     req.url = found.address.inner(url) ?? url;
     req.headers.host = site.siteHost;
     req.headers['x-forwarded-host'] = site.siteHost;
-    GatewaySitePath.asOwnPage(req, 'origin', site);
-    GatewaySitePath.asOwnPage(req, 'referer', site);
+    GatewaySitePath.nameSender(req, site);
     // The answer is read here, so it is asked for plain and compressed for the visitor afterwards.
     this.encodings.set(req, String(req.headers['accept-encoding'] || ''));
     req.headers['accept-encoding'] = 'identity';
@@ -96,15 +95,24 @@ export class GatewaySitePath {
     return headers;
   }
 
-  /** `https://example.com/de/prices` is the site's own page: named so, it is same-site for the api's checks. */
-  private static asOwnPage(req: http.IncomingMessage, header: 'origin' | 'referer', site: IShownSite): void {
-    const value = String(req.headers[header] || '');
-    try {
-      const url = new URL(value);
-      if (url.host.toLowerCase() !== site.publicHost) return;
-      if (header === 'referer' && site.address.inner(url.pathname) === null) return;
-      const path = header === 'referer' ? site.address.inner(`${url.pathname}${url.search}`) ?? '' : '';
-      req.headers[header] = `${url.protocol}//${site.siteHost}${path}`;
-    } catch { /* absent, or `null`: nothing to name */ }
+  /**
+   * Who sent the request, in the site's own terms. A browser sees ONE origin for every site on this host,
+   * so only the page's address tells them apart: a page under the path is this site's own, and any other
+   * page of the host stays what it is, another site, for the api's own checks.
+   */
+  private static nameSender(req: http.IncomingMessage, site: IShownSite): void {
+    const page = GatewaySitePath.urlOf(req.headers.referer);
+    const inner = page?.host.toLowerCase() === site.publicHost ? site.address.inner(`${page.pathname}${page.search}`) : null;
+    if (page && inner !== null) {
+      const own = `${page.protocol}//${site.siteHost}`;
+      req.headers.referer = `${own}${inner}`;
+      if (GatewaySitePath.urlOf(req.headers.origin)?.host.toLowerCase() === site.publicHost) req.headers.origin = own;
+    } else if (req.headers['sec-fetch-site'] === 'same-origin') {
+      req.headers['sec-fetch-site'] = 'same-site';
+    }
+  }
+
+  private static urlOf(value: unknown): URL | null {
+    try { return new URL(String(value || '')); } catch { return null; }
   }
 }

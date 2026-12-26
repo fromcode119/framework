@@ -25,11 +25,11 @@ export class GatewayAttackFilter {
   ];
 
   /** The category a request is refused for, or null when it may pass. */
-  static reasonFor(req: http.IncomingMessage, protection: EdgeProtection): string | null {
+  static reasonFor(req: http.IncomingMessage, protection: EdgeProtection, url = req.url || '/'): string | null {
     if (!protection.blockAttackPatterns) return null;
     const agent = String(req.headers['user-agent'] || '').toLowerCase();
     if (agent && protection.blockedAgents.some((tool) => agent.includes(tool.toLowerCase()))) return 'blocked_tool';
-    const address = GatewayAttackFilter.decoded(req.url || '/');
+    const address = GatewayAttackFilter.decoded(url);
     const path = address.split('?')[0].toLowerCase();
     if (protection.blockedPaths.some((prefix) => path.startsWith(prefix.toLowerCase()))) return 'blocked_path';
     return GatewayAttackFilter.PATTERNS.find(({ pattern }) => pattern.test(address))?.category ?? null;

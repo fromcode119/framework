@@ -12,7 +12,7 @@ import { GatewayEdgeReporter } from '@cli/services/gateway/challenge/gateway-edg
 
 /**
  * Settings → Security → Edge protection, applied by the gateway before it routes: the request's
- * host names its site, and a site under attack mode checks the browser first (`GatewayChallenge`).
+ * host names its site (or the path, for a site shown under a path of another), and a site under attack mode checks the browser first (`GatewayChallenge`).
  * A host the routing map does not know is left to the gateway's own 404.
  */
 export class GatewayEdgeCheck {
@@ -48,7 +48,7 @@ export class GatewayEdgeCheck {
       return true;
     }
     const visitor = this.visitors.verdict(req, protection.rulesFor(site.tenantId));
-    const probe = visitor.action === GatewayVisitorRules.REFUSE ? null : GatewayAttackFilter.reasonFor(req, protection);
+    const probe = visitor.action === GatewayVisitorRules.REFUSE ? null : GatewayAttackFilter.reasonFor(req, protection, site.url);
     const attack = visitor.action === GatewayVisitorRules.REFUSE ? visitor.reason : probe;
     if (attack) {
       this.refusals.record(req, attack);
@@ -72,7 +72,7 @@ export class GatewayEdgeCheck {
       }
       return true;
     }
-    return this.challenge.handle(req, res, protection, site.tenantId, visitor.action === GatewayVisitorRules.CHECK);
+    return this.challenge.handle(req, res, protection, site.tenantId, visitor.action === GatewayVisitorRules.CHECK, site.url);
   }
 
   /** Whether a WebSocket upgrade may pass. */
@@ -81,8 +81,8 @@ export class GatewayEdgeCheck {
     if (site === null) return true;
     if (this.scanners.isBanned(req.socket.remoteAddress)) return false;
     const visitor = this.visitors.verdict(req, site.map.protection.rulesFor(site.tenantId));
-    return visitor.action !== GatewayVisitorRules.REFUSE && !GatewayAttackFilter.reasonFor(req, site.map.protection)
-      && this.challenge.allowsUpgrade(req, site.map.protection, site.tenantId, visitor.action === GatewayVisitorRules.CHECK);
+    return visitor.action !== GatewayVisitorRules.REFUSE && !GatewayAttackFilter.reasonFor(req, site.map.protection, site.url)
+      && this.challenge.allowsUpgrade(req, site.map.protection, site.tenantId, visitor.action === GatewayVisitorRules.CHECK, site.url);
   }
 
   /**
@@ -102,7 +102,10 @@ export class GatewayEdgeCheck {
       this.synced = map;
       this.scanners.sync(map.stops, map.released);
     }
-    const route = map?.resolve(this.hostOf(req));
-    return map && route ? { map, tenantId: route.tenantId } : null;
+    const url = req.url || '/';
+    const shown = map?.siteAt(this.hostOf(req), url);
+    const route = map?.resolve(shown?.siteHost ?? this.hostOf(req));
+    // `url` is the address as the site itself knows it, so its rules read the same wherever it is shown.
+    return map && route ? { map, tenantId: route.tenantId, url: shown?.address.inner(url) ?? url } : null;
   }
 }
