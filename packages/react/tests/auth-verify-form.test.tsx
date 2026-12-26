@@ -1,3 +1,4 @@
+import { RuntimeBootHintConstants } from '@fromcode119/core/client';
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, vi } from 'vitest';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
@@ -37,6 +38,17 @@ describe('AuthVerifyForm', () => {
     expect(screen.getByRole('link', { name: 'Вход' }).getAttribute('href')).toBe('/login');
     expect(screen.queryByRole('textbox')).toBeNull();
     expect(screen.queryByText('Изпрати нова връзка')).toBeNull();
+  });
+
+  it('asks the page to start at once while the link is being confirmed, and no longer', async () => {
+    window.history.replaceState({}, '', '/verify-email?token=tok-now');
+    let answer: (value: unknown) => void = () => undefined;
+    const { container } = mount({ post: vi.fn(() => new Promise((resolve) => { answer = resolve; })) });
+    const waiting = () => container.querySelector(`[${RuntimeBootHintConstants.ATTRIBUTE}]`);
+    expect(waiting()).not.toBeNull();
+    answer({ success: true });
+    await screen.findByText('Имейлът ви е потвърден');
+    expect(waiting()).toBeNull();
   });
 
   it('sends a person whose sign-up made a workspace to ONE sign-in here, not to a second one there', async () => {

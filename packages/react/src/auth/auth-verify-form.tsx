@@ -108,8 +108,9 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
     const { status, error } = this.state;
     if (this.state.sentTo) return this.renderSent();
     if (status === AuthVerifyStatus.VERIFYING) {
+      // Nothing here is for the visitor to press: the link is redeemed as soon as the runtime runs, so it must not wait for them.
       return (
-        <div className="fc-auth__card" data-auth-view={AuthView.VERIFYING.value}>
+        <div className="fc-auth__card" data-auth-view={AuthView.VERIFYING.value} {...this.bootNowAttributes}>
           <h1 className="fc-auth__title">{this.tr('auth.verify.title', 'Confirm your email')}</h1>
           <p className="fc-auth__subtitle">{this.tr('auth.verify.verifying', 'Confirming your email…')}</p>
         </div>
