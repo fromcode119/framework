@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.943] - 2026-12-27
+
+### Fixed
+
+- On a site shown under a path of another site's address, the browser calls that site's own api everywhere. The social
+  sign-in buttons and the visit counter used to reach the site at the root of the address once the page had started.
+
 ## [0.2.942] - 2026-12-27
 
 ### Added
