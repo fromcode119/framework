@@ -72,7 +72,7 @@ export class RecordPanelStack extends AdminComponent {
   }
 
   @bound private onKeyDown(event: Event): void {
-    if ((event as KeyboardEvent).key !== 'Escape' || !this.entries.length || this.asked) return;
+    if ((event as KeyboardEvent).key !== 'Escape' || event.defaultPrevented || !this.entries.length || this.asked) return;
     if (document.querySelector('.fc-sheet:not(.fc-sheet--record), .fc-dialog, .fc-focus, .fc-palette, .fc-dropdown__panel, [role="menu"], [role="listbox"]')) return;
     this.back();
   }

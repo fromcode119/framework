@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} è obbligatorio.",
       "fieldNotUnique": "{{label}} è già usato da un altro record.",
       "recordNotSaved": "Il record non è stato salvato. Le modifiche sono ancora sullo schermo.",
+      "changedMeanwhile": "“{{label}}” è stato modificato durante la tua modifica, quindi non è stato salvato nulla. Ricarica la pagina per vedere la versione più recente, poi ripeti la modifica.",
       "hardRestoreConfirm": "Vuoi davvero ripristinare DEFINITIVAMENTE il record attivo alla versione {{version}}? Il database verrà aggiornato immediatamente.",
       "hardRestored": "Record ripristinato definitivamente alla versione {{version}}",
       "restoreFailed": "Impossibile ripristinare il record",

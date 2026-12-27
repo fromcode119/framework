@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}}は必須です。",
       "fieldNotUnique": "{{label}}は別のレコードで既に使われています。",
       "recordNotSaved": "レコードは保存されませんでした。変更内容は画面に残っています。",
+      "changedMeanwhile": "編集中に「{{label}}」が変更されたため、何も保存されていません。ページを再読み込みして最新の内容を確認し、もう一度変更してください。",
       "hardRestoreConfirm": "公開中のレコードをバージョン {{version}} に完全に復元してもよろしいですか?データベースは直ちに更新されます。",
       "hardRestored": "レコードをバージョン {{version}} に完全に復元しました",
       "restoreFailed": "レコードを復元できませんでした",

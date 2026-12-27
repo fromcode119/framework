@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
 import { DropdownDirection } from '@/components/ui/enums/dropdown-direction.enum';
 import { Fragment } from 'react';
@@ -46,9 +47,11 @@ export class Dropdown extends DropdownPositioning {
     if (!this.positioned) this.positioned = true;
   }
 
+  private layer = new OverlayLayer();
+
   /** Escape closes the menu and gives the focus back to what opened it. */
   @bound private closeOnEscape(event: KeyboardEvent): void {
-    if (event.key !== 'Escape' || !this.isOpen) return;
+    if (!this.isOpen || !this.layer.answers(event)) return;
     this.isOpen = false;
     this.triggerRef.current?.querySelector<HTMLElement>('button, a[href]')?.focus();
   }
@@ -107,6 +110,7 @@ export class Dropdown extends DropdownPositioning {
   render(): ReactNode {
     const { trigger, items, header, panel, footer } = this;
     const { isOpen, coords } = this;
+    const layer = this.layer.mark(isOpen);
 
     return (
     <>
@@ -124,6 +128,7 @@ export class Dropdown extends DropdownPositioning {
         <RootFramework>
           <div
             ref={this.menuRef}
+            data-fc-layer={layer}
             style={{
               position: 'fixed',
               top: coords.top,

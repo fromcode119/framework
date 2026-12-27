@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} on pakollinen.",
       "fieldNotUnique": "{{label}} on jo käytössä toisessa tietueessa.",
       "recordNotSaved": "Tietuetta ei tallennettu. Muutoksesi ovat yhä näytöllä.",
+      "changedMeanwhile": "”{{label}}” muuttui muokkauksesi aikana, joten mitään ei tallennettu. Lataa sivu uudelleen nähdäksesi viimeisimmän tilanteen ja tee muutoksesi uudelleen.",
       "hardRestoreConfirm": "Haluatko varmasti palauttaa julkaistun tietueen PYSYVÄSTI versioon {{version}}? Tietokanta päivitetään välittömästi.",
       "hardRestored": "Tietue palautettiin pysyvästi versioon {{version}}",
       "restoreFailed": "Tietueen palauttaminen epäonnistui",

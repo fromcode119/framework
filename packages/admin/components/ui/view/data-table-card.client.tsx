@@ -8,7 +8,7 @@ import { Column } from '@/components/ui/column';
  * the title, every other column reads under it with its heading, and the row's actions sit at the bottom.
  */
 export class DataTableCard<T extends { id: any }> extends PureReactor {
-  declare props: Pick<DataTableCard<T>, 'row' | 'columns' | 'selectable' | 'selected' | 'onToggleOne' | 'onRowClick' | 'actions'>;
+  declare props: Pick<DataTableCard<T>, 'row' | 'columns' | 'selectable' | 'selected' | 'onToggleOne' | 'onRowClick' | 'actions' | 'className'>;
 
   @prop declare row: T;
   @prop declare columns: Column<T>[];
@@ -17,6 +17,8 @@ export class DataTableCard<T extends { id: any }> extends PureReactor {
   @prop declare onToggleOne?: (id: string, event: MouseEvent) => void;
   @prop declare onRowClick?: (row: T) => void;
   @prop declare actions?: (row: T) => ReactNode;
+  /** The row's own extra classes, the same ones it carries as a table row. */
+  @prop declare className?: string;
 
   @bound private open(): void {
     this.onRowClick?.(this.row);
@@ -63,7 +65,7 @@ export class DataTableCard<T extends { id: any }> extends PureReactor {
     const actions = this.actions?.(this.row);
     return (
       <div
-        className={`flex gap-3 ps-3 pe-4 py-3 border-t fc-tone-line first:border-t-0 ${this.onRowClick ? 'cursor-pointer' : ''} ${this.selected ? 'fc-tone-brand-soft' : ''}`}
+        className={`flex gap-3 ps-3 pe-4 py-3 border-t fc-tone-line first:border-t-0 ${this.onRowClick ? 'cursor-pointer' : ''} ${this.selected ? 'fc-tone-brand-soft' : ''} ${this.className ?? ''}`}
         onClick={this.open}
       >
         {this.selectable ? (
@@ -71,12 +73,12 @@ export class DataTableCard<T extends { id: any }> extends PureReactor {
             <Checkbox checked={this.selected} presentational />
           </button>
         ) : null}
-        <div className="flex-1 min-w-0">
+        <div className="fc-dt-card__body flex-1 min-w-0">
           {titleColumn ? (
             <div className="min-w-0 fc-size-md font-medium leading-snug fc-tone-text">{this.value(titleColumn)}</div>
           ) : null}
           {this.renderDetails(rest)}
-          {actions ? <div className="mt-2 flex flex-wrap items-center justify-end gap-2" onClick={this.stop}>{actions}</div> : null}
+          {actions ? <div className="fc-dt-card__actions mt-2 flex flex-wrap items-center justify-end gap-2" onClick={this.stop}>{actions}</div> : null}
         </div>
       </div>
     );

@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { OverlayPresence } from '@/components/ui/overlay-presence';
 import { Kbd } from '@/components/ui/view/kbd.client';
 import { ReactNode } from 'react';
@@ -48,8 +49,10 @@ export class FocusModal extends PureReactor {
     if (Platform.isBrowser) document.removeEventListener('keydown', this.onKeyDown);
   }
 
+  private layer = new OverlayLayer();
+
   @bound private onKeyDown(event: KeyboardEvent): void {
-    if (this.isOpen && event.key === 'Escape' && !this.saving) this.onClose();
+    if (this.isOpen && this.layer.answers(event) && !this.saving) this.onClose();
   }
 
   @bound private close(): void {
@@ -61,13 +64,14 @@ export class FocusModal extends PureReactor {
 
   render(): ReactNode {
     const shown = Platform.isBrowser ? this.presence.state(this.isOpen) : null;
+    const layer = this.layer.mark(shown === 'open');
     if (!shown) return null;
     const focus = AdminClass.of('focus');
     const tabs = this.tabs ?? [];
     // Through a portal, onto `body`: a fixed overlay drawn inside a card obeys the card's stacking
     // context, not the page, and the navigation then draws over it.
     return this.portal(
-      <div className={focus} data-state={shown} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-modal="true" aria-label={this.label}>
+      <div className={focus} data-state={shown} data-fc-layer={layer} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-modal="true" aria-label={this.label}>
         <div className={`${focus}__backdrop`} onClick={this.close} />
         <div className={`${focus}__panel`}>
           <div className={`${focus}__head`}>

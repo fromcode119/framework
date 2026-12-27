@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} is required.",
       "fieldNotUnique": "“{{label}}” is already used by another record.",
       "recordNotSaved": "The record was not saved. Your changes are still on the screen.",
+      "changedMeanwhile": "“{{label}}” was changed while you were editing, so nothing was saved. Reload the page to see the latest, then make your change again.",
       "hardRestoreConfirm": "Are you sure you want to PERMANENTLY restore the live record to version {{version}}? This will update the database immediately.",
       "hardRestored": "Record permanently restored to version {{version}}",
       "restoreFailed": "Failed to restore record",

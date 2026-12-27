@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} je obvezno polje.",
       "fieldNotUnique": "{{label}} že uporablja drug zapis.",
       "recordNotSaved": "Zapis ni bil shranjen. Vaše spremembe so še na zaslonu.",
+      "changedMeanwhile": "»{{label}}« se je med vašim urejanjem spremenilo, zato ni bilo nič shranjeno. Znova naložite stran, da vidite najnovejše stanje, in ponovite spremembo.",
       "hardRestoreConfirm": "Ali ste prepričani, da želite živi zapis TRAJNO obnoviti na različico {{version}}? Zbirka podatkov bo takoj posodobljena.",
       "hardRestored": "Zapis je bil trajno obnovljen na različico {{version}}",
       "restoreFailed": "Zapisa ni bilo mogoče obnoviti",

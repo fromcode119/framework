@@ -227,6 +227,7 @@
       "fieldRequired": "Pole {{label}} jest wymagane.",
       "fieldNotUnique": "{{label}} jest już używane w innym rekordzie.",
       "recordNotSaved": "Rekord nie został zapisany. Zmiany są nadal na ekranie.",
+      "changedMeanwhile": "„{{label}}” zmieniło się podczas edycji, więc nic nie zapisano. Odśwież stronę, aby zobaczyć aktualny stan, i wprowadź zmianę ponownie.",
       "hardRestoreConfirm": "Czy na pewno chcesz TRWALE przywrócić aktywny rekord do wersji {{version}}? Baza danych zostanie zaktualizowana natychmiast.",
       "hardRestored": "Rekord trwale przywrócono do wersji {{version}}",
       "restoreFailed": "Nie udało się przywrócić rekordu",

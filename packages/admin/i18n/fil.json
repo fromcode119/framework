@@ -227,6 +227,7 @@
       "fieldRequired": "Kinakailangan ang {{label}}.",
       "fieldNotUnique": "Ginagamit na ng ibang tala ang {{label}}.",
       "recordNotSaved": "Hindi na-save ang tala. Nasa screen pa rin ang mga pagbabago mo.",
+      "changedMeanwhile": "Nabago ang “{{label}}” habang nag-e-edit ka, kaya walang na-save. I-reload ang page para makita ang pinakabago, pagkatapos ay gawin ulit ang pagbabago mo.",
       "hardRestoreConfirm": "Sigurado ka bang gusto mong PERMANENTENG ibalik ang live na record sa bersyon {{version}}? Agad nitong ia-update ang database.",
       "hardRestored": "Permanenteng naibalik ang record sa bersyon {{version}}",
       "restoreFailed": "Nabigong ibalik ang record",

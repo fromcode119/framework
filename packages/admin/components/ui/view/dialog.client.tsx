@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { OverlayPresence } from '@/components/ui/overlay-presence';
 import { ReactNode } from 'react';
 import { PureReactor, prop, bound, Platform } from '@fromcode119/react-class-components';
@@ -62,8 +63,10 @@ export class Dialog extends PureReactor {
     document.body.style.overflow = this.isOpen ? 'hidden' : 'unset';
   }
 
+  private layer = new OverlayLayer();
+
   @bound private onKeyDown(event: KeyboardEvent): void {
-    if (this.isOpen && event.key === 'Escape' && event.timeStamp > this.openedAt) this.close();
+    if (this.isOpen && event.timeStamp > this.openedAt && this.layer.answers(event)) this.close();
   }
 
   @bound private close(): void {
@@ -75,10 +78,11 @@ export class Dialog extends PureReactor {
 
   render(): ReactNode {
     const shown = Platform.isBrowser ? this.presence.state(this.isOpen) : null;
+    const layer = this.layer.mark(shown === 'open');
     if (!shown) return null;
     return (
       <RootFramework>
-        <div className="fc-dialog" data-state={shown} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-modal="true" aria-label={this.title}>
+        <div className="fc-dialog" data-state={shown} data-fc-layer={layer} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-modal="true" aria-label={this.title}>
           <div className="fc-dialog__backdrop" onClick={this.close} />
           <div className={`fc-dialog__panel${this.wide ? ' fc-dialog__panel--wide' : ''}`}>
             <div className="fc-dialog__head">

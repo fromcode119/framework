@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.944] - 2026-12-27
+
+### Added
+
+- The console's table can stand inside a record's card: it reaches the card's edges, carries its own search above the
+  rows, and turns into cards only when it is really narrow.
+
+### Fixed
+
+- A row a list marks as switched off is also marked on a phone, where the rows are cards.
+- A record saves when something else on it moved while its page was open, a stock figure after a sale for one. It was
+  refused with "Unlock confirmation is required". The save now stops only when the very value being edited was changed
+  meanwhile, says which one, and never writes over that change.
+- Escape closes only what was opened last. A sheet over a sheet, or a menu in one, used to take the one below with it,
+  and what was typed there.
+
 ## [0.2.943] - 2026-12-27
 
 ### Fixed

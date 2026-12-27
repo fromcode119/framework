@@ -11,7 +11,7 @@ import { DataTableSection } from '@/components/ui/data-table-section';
 /** Generic paginated, sortable, selectable data table. Pure presentational class. */
 export class DataTable<T extends { id: any }> extends PureReactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<DataTable<T>, 'columns' | 'data' | 'loading' | 'totalDocs' | 'limit' | 'page' | 'onPageChange' | 'onSort' | 'currentSort' | 'onRowClick' | 'actions' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onSelectionChange' | 'groupBy' | 'stickyColumnIds' | 'stickyActions' | 'cards' | 'rowClassName' | 'sections' | 'sectionClassName' | 'onSectionToggle' | 'detail' | 'totals' | 'dense'>;
+  declare props: Pick<DataTable<T>, 'columns' | 'data' | 'loading' | 'totalDocs' | 'limit' | 'page' | 'onPageChange' | 'onSort' | 'currentSort' | 'onRowClick' | 'actions' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onSelectionChange' | 'groupBy' | 'stickyColumnIds' | 'stickyActions' | 'cards' | 'rowClassName' | 'sections' | 'sectionClassName' | 'onSectionToggle' | 'detail' | 'totals' | 'dense' | 'embedded' | 'tools'>;
 
   @prop declare columns: Column<T>[];
   @prop declare data: T[];
@@ -57,6 +57,14 @@ export class DataTable<T extends { id: any }> extends PureReactor {
   @prop declare totals?: Readonly<Record<string, ReactNode>>;
   /** Close rows and narrow cells, for many short figures side by side. */
   @prop declare dense?: boolean;
+  /**
+   * The table is one part of a record, not a page's list: it reaches the edges of the record's card (in
+   * the drawer that edits the record it has a frame), and with the few columns such a table has it stays
+   * a table down to 448px of its own width.
+   */
+  @prop declare embedded?: boolean;
+  /** What works on the table, usually its `SearchField`: a line above the head, at its end. */
+  @prop declare tools?: ReactNode;
   /** Extra classes per section heading. */
   @prop declare sectionClassName?: (section: DataTableSection<T>) => string;
 
@@ -151,7 +159,8 @@ export class DataTable<T extends { id: any }> extends PureReactor {
     const selectedIds = this.selectedIds ?? [];
 
     return (
-      <div className={`flex flex-col w-full h-full transition-all duration-300 ${this.cards !== false ? 'fc-data-table' : ''} ${this.loading ? 'opacity-60 pointer-events-none' : ''}`}>
+      <div className={`flex flex-col w-full h-full transition-all duration-300 ${this.cards !== false ? 'fc-data-table' : ''} ${this.embedded ? 'fc-data-table--embedded' : ''} ${this.loading ? 'opacity-60 pointer-events-none' : ''}`}>
+        {this.tools ? <div className="fc-dt-tools">{this.tools}</div> : null}
         {this.cards !== false ? (
           <div className="fc-data-table-cards">
             <DataTableCards
@@ -169,6 +178,7 @@ export class DataTable<T extends { id: any }> extends PureReactor {
               onSectionToggle={this.onSectionToggle}
               detail={this.detail}
               totals={this.totals}
+              rowClassName={this.rowClassName}
             />
           </div>
         ) : null}

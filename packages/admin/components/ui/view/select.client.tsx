@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
@@ -56,8 +57,7 @@ export class Select extends Reactor {
    * Every select whose options come from a request needs this, and six plugin fields were already
    * passing `isLoading` to a component that did not declare it — React dropped the prop silently, so
    * each of those fields rendered as an ordinary EMPTY select while its request was in flight, which
-   * reads as "there is nothing to choose" rather than "not yet". Spelled and rendered like
-   * `Button.isLoading`: the control is inert and a spinner stands where the affordance would be.
+   * reads as "there is nothing to choose" rather than "not yet". Rendered like `Button.isLoading`.
    */
   @prop declare isLoading?: boolean;
   /**
@@ -95,9 +95,7 @@ export class Select extends Reactor {
       const margin = 8;
       const filteredCount = this.getFilteredOptions().length;
       // Estimate decides only WHICH SIDE the menu opens on. It must never place the flipped menu:
-      // positioning a flip by `rect.top - estimatedHeight` floated the menu a detached gap above its
-      // trigger whenever the estimate overshot the real height. A flipped menu instead anchors its
-      // BOTTOM to the trigger, so its actual rendered height is irrelevant.
+      // an overshot estimate left a gap above the trigger. A flipped menu anchors its BOTTOM to it.
       const estimatedHeight = Math.min(filteredCount * 40 + (this.offersSearch ? 58 : 8) + 8, 300);
       const opensUp = rect.bottom + margin + estimatedHeight > window.innerHeight && rect.top > window.innerHeight - rect.bottom;
 
@@ -115,6 +113,11 @@ export class Select extends Reactor {
     this.onCreateOption?.(label);
     this.isOpen = false;
   }
+
+  private layer = new OverlayLayer();
+
+  /** Escape with the focus still on the field, where a list without a search box leaves it. */
+  @bound private onKeyDown(event: KeyboardEvent): void { if (this.isOpen && this.layer.answers(event)) this.handleEscape(); }
 
   // Escape closes the list and gives the focus back to the field, as any console menu does.
   @bound handleEscape(): void { this.clearSearch(); this.isOpen = false; this.triggerRef.current?.querySelector('button')?.focus(); }
@@ -155,6 +158,7 @@ export class Select extends Reactor {
 
   componentDidMount(): void {
     document.addEventListener('mousedown', this.handleClickOutside);
+    document.addEventListener('keydown', this.onKeyDown);
     if (this.isOpen) this.addPositionListeners();
   }
 
@@ -174,6 +178,7 @@ export class Select extends Reactor {
 
   componentWillUnmount(): void {
     document.removeEventListener('mousedown', this.handleClickOutside);
+    document.removeEventListener('keydown', this.onKeyDown);
     this.removePositionListeners();
   }
 
@@ -206,7 +211,7 @@ export class Select extends Reactor {
     <div className={`fc-field-stack w-full ${className}`}>
       {/* The label focuses the field like a native one; wrapping would forward option clicks to the trigger. */}
       {label && <label className={UiFieldUtils.TEXT.LABEL} onClick={() => this.triggerRef.current?.querySelector('button')?.focus()}>{label}</label>}
-      <div className="relative w-full" ref={this.triggerRef}>
+      <div className="relative w-full" ref={this.triggerRef} data-fc-layer={this.layer.mark(isOpen)}>
         <button
           type="button"
           disabled={disabled}
@@ -223,10 +228,7 @@ export class Select extends Reactor {
              </div>
           </span>
 
-          {/* The chevron keeps its place at the right edge; the clear button sits to its LEFT. This
-              span used to gain `pr-5` when clearable, which shifted the chevron 20px inward — onto
-              exactly the `right-8` slot the clear button occupies, so the two drew on top of each
-              other. Padding moved the wrong element. */}
+          {/* The chevron keeps its place at the right edge; the clear button sits to its LEFT. */}
           <span className="relative z-10 ms-2 flex flex-shrink-0 items-center">
             {isLoading ? (
               <Spinner small className="fc-spinner--muted" />
@@ -240,11 +242,8 @@ export class Select extends Reactor {
         </button>
 
         {/*
-          A SIBLING of the trigger, not a child of it. This lived inside the trigger `<button>`, and a
-          `<button>` inside a `<button>` is invalid HTML: React logged a hydration error on every page
-          carrying a clearable Select, and what the browser does with the nested element is its own
-          choice, not ours. Overlaid on the trigger's reserved right padding so it lands in the same
-          place it always did.
+          A SIBLING of the trigger, not a child of it: a `<button>` inside a `<button>` is invalid HTML.
+          Overlaid on the trigger's reserved right padding.
         */}
         {canClear ? (
           <button
