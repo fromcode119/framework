@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { SitePathConstants } from '@core/constants/site-path.constants';
 import { RuntimeBridge } from '@core/runtime-bridge';
 
 describe('RuntimeBridge', () => {
@@ -27,6 +28,13 @@ describe('RuntimeBridge', () => {
     });
 
     expect(RuntimeBridge.resolveApiBaseUrl()).toBe('http://admin.framework.local');
+  });
+
+  it("calls the site's own api on a site shown under a path of another site's address", () => {
+    vi.stubGlobal('document', { documentElement: { getAttribute: (name: string) => (name === SitePathConstants.ATTRIBUTE ? '/de' : null) } });
+    vi.stubGlobal('window', { location: { origin: 'https://example.com', pathname: '/de/login' } });
+
+    expect(RuntimeBridge.resolveApiBaseUrl()).toBe('https://example.com/de');
   });
 
   it('resolves the internal api service on the SERVER, never a domain from the environment', () => {

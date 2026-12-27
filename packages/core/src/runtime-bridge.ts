@@ -5,6 +5,7 @@ import { RuntimeConstants } from '@core/constants/runtime.constants';
 import { IFrontendRuntimeMetadata } from '@core/interfaces/frontend-runtime-metadata.interface';
 import { EnvUtils } from '@core/utils/env-utils';
 import { RenderLocationUtils } from '@core/utils/render-location-utils';
+import { SitePathUtils } from '@core/utils/site-path-utils';
 
 /**
  * Utilities for accessing the Fromcode framework's shared browser runtime.
@@ -32,6 +33,9 @@ export class RuntimeBridge {
    * with the Host intact, which is what makes same-origin correct rather than merely convenient — it
    * is also how the storefront has worked since the equivalent fix there.
    *
+   * A site shown under a path of another site's address (`example.com/de`) calls the api under that path:
+   * the bare origin there is the OTHER site, with its accounts and its cookies.
+   *
    * SERVER-side is unchanged: SSR and the `/api` proxy still resolve the deployment's internal api address
    * (`INTERNAL_API_URL`, else the container service), because a server has no origin to speak of.
    */
@@ -48,8 +52,8 @@ export class RuntimeBridge {
         || fallbackBaseUrl;
     }
 
-    return ApplicationUrlUtils.normalizeBaseUrlCandidate((window as any)?.location?.origin || '')
-      || fallbackBaseUrl;
+    const origin = ApplicationUrlUtils.normalizeBaseUrlCandidate((window as any)?.location?.origin || '');
+    return origin ? `${origin}${SitePathUtils.current()}` : fallbackBaseUrl;
   }
 
   /**
