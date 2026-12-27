@@ -17,6 +17,7 @@
 //! at once: a signed-in visitor's pages are never kept, so that visitor would wait for it.
 
 use crate::compression::Encoding;
+use crate::document_cache::is_under;
 use crate::last_drawn::LastDrawn;
 use crate::native_page::{Native, Visit};
 use crate::warm;
@@ -37,7 +38,7 @@ const RESTLESS: Duration = Duration::from_secs(5 * 60);
 const FULL_CHECK: Duration = Duration::from_secs(60);
 const REVISIONS_TIMEOUT: Duration = Duration::from_secs(5);
 /// How many pages of a site are kept ready, and of how many sites.
-const PAGES: usize = 24;
+const PAGES: usize = 64;
 const SITES: usize = 64;
 /// How many pages of all sites are left for the server that starts after this one (`open_pages`).
 const SAVED: usize = 400;
@@ -76,6 +77,20 @@ fn clock() -> u64 {
     SystemTime::now().duration_since(UNIX_EPOCH).map(|since| since.as_secs()).unwrap_or(0)
 }
 
+/// The address a page is asked for again under: the visitor's without what its key leaves out (an advertisement's marks,
+/// which are that visitor's own). None when the key's query does not read as one.
+fn address_kept(visit: &Visit<'_>, key: &str) -> Option<String> {
+    if !visit.path_and_query.contains('?') {
+        return Some(visit.path_and_query.to_string());
+    }
+    // The key's parts from its end: fingerprint, revision, encoding, language, query.
+    match key.rsplit('|').nth(4)? {
+        "" => Some(visit.path.to_string()),
+        query if query.bytes().all(|b| b.is_ascii_alphanumeric() || b"=&_-".contains(&b)) => Some(format!("{}?{query}", visit.path)),
+        _ => None,
+    }
+}
+
 impl Page {
     fn visit(&self) -> Visit<'_> {
         Visit { path_and_query: &self.path_and_query, path: &self.path, headers: &self.headers, peer: None, head: false, fresh: false, refresh: true }
@@ -111,7 +126,7 @@ impl Revisions {
 
     /// The content revision of each site by the name it is asked under, a name of no site having none; and how many times
     /// a theme or a plugin was installed.
-    async fn of(&self, names: &[&str]) -> Result<(HashMap<String, String>, u64), String> {
+    pub async fn of(&self, names: &[&str]) -> Result<(HashMap<String, String>, u64), String> {
         let (status, body) = warm::get(&self.address(names), &self.headers, REVISIONS_TIMEOUT).await?;
         let answer = warm::json_of(status, &body)?;
         let revisions = answer.get("revisions").and_then(Value::as_object).ok_or("the answer has no revisions")?;
@@ -145,8 +160,9 @@ impl ReadyPages {
         }
         let pages = &mut sites.entry(name).or_default().pages;
         let accept = HeaderValue::from_static(encoding.canonical());
+        let Some(address) = address_kept(visit, key) else { return };
         let now = Instant::now();
-        if let Some(page) = pages.iter_mut().find(|p| p.path_and_query == visit.path_and_query && p.headers.get(ACCEPT_ENCODING) == Some(&accept)) {
+        if let Some(page) = pages.iter_mut().find(|p| p.path_and_query == address && p.headers.get(ACCEPT_ENCODING) == Some(&accept)) {
             (page.visits, page.seen, page.key) = (page.visits + 1, now, key.into());
             return;
         }
@@ -158,7 +174,7 @@ impl ReadyPages {
         }
         let mut headers: HeaderMap = KEPT.iter().filter_map(|name| Some((hyper::header::HeaderName::from_static(name), visit.headers.get(*name)?.clone()))).collect();
         headers.insert(ACCEPT_ENCODING, accept);
-        pages.push(Page { path_and_query: visit.path_and_query.into(), path: visit.path.into(), headers, visits: 1, seen: now, key: key.into() });
+        pages.push(Page { path_and_query: address, path: visit.path.into(), headers, visits: 1, seen: now, key: key.into() });
     }
 
     /// The pages to leave for the next server, the most opened first.
@@ -304,7 +320,7 @@ impl Native {
         let mut drawn = 0;
         for (name, page) in &pages {
             let left = deadline.saturating_duration_since(Instant::now());
-            match tokio::time::timeout(left, self.redraw(&page.visit())).await {
+            match tokio::time::timeout(left, self.redraw(&page.visit(), false)).await {
                 Ok(Ok(Some(key))) => {
                     self.ready.kept(name, page, key);
                     drawn += 1;
@@ -342,6 +358,9 @@ impl Native {
                 self.ready.forget(&name, &first.path_and_query);
                 continue;
             };
+            if !is_under(&key, revision) {
+                continue;
+            }
             if self.ready.is_ready(&name, &first.path_and_query, &key) {
                 self.ready.found_ready(&name, revision, Instant::now());
                 pages.retain(|page| !self.cache.holds(&page.key));
@@ -355,7 +374,7 @@ impl Native {
             let mut whole = true;
             for page in &pages {
                 let begun = Instant::now();
-                match self.redraw(&page.visit()).await {
+                match self.redraw(&page.visit(), false).await {
                     Ok(Some(key)) => self.ready.kept(&name, page, key),
                     Ok(None) => self.ready.forget(&name, &page.path_and_query),
                     Err(_) => whole = false,
@@ -388,6 +407,15 @@ mod tests {
         let mut kept: Vec<&str> = pages[0].headers.keys().map(|n| n.as_str()).collect();
         kept.sort();
         assert_eq!(kept, ["accept", "accept-encoding", "host"]);
+    }
+
+    #[test]
+    fn a_page_opened_from_an_advertisement_is_kept_ready_under_its_own_address() {
+        let headers = HeaderMap::new();
+        let kept = |path_and_query: &str, query: &str| address_kept(&Visit { path_and_query, path: "/a", headers: &headers, peer: None, head: false, fresh: false, refresh: false }, &format!("https://shop.x|/a|{query}||br|r1|f1"));
+        assert_eq!(kept("/a?utm_source=x&fbclid=Marta", "").as_deref(), Some("/a"));
+        assert_eq!(kept("/a?lang=bg&fbclid=Marta", "lang=bg").as_deref(), Some("/a?lang=bg"));
+        assert_eq!(kept("/a?lang=%20", "lang= "), None);
     }
 
     #[test]

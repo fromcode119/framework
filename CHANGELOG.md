@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.938] - 2026-12-27
+
+### Changed
+
+- Every public page in a site's sitemap is made ahead, seconds after the site changes or the server restarts. Until now a page nobody had opened since the last change was made while its first visitor waited. Pages people open come first, and at most 500 of each site are made ahead, only while there is room for them.
+- A link with an advertisement's own parameters (`utm_source`, `fbclid`, `gclid` and the like) opens the page that is already made instead of making it again. The address in the browser and the redirects keep the parameters.
+- A robot that tries one missing address after another gets its answers one at a time, so it no longer slows down the pages people open.
+
+### Fixed
+
+- After a change, the pages kept ready could stay unmade for up to a minute when the change was noticed the moment it happened.
+
 ## [0.2.937] - 2026-12-26
 
 ### Added

@@ -25,6 +25,7 @@ use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
 use crate::document_cache::{DocumentCache, Stored};
 use crate::last_drawn::LastDrawn;
+use crate::missing_pages::MissingPages;
 use crate::openings::Openings;
 use crate::ready_pages::ReadyPages;
 use crate::plan::{document_status, Dictionary, Planned, Program};
@@ -82,6 +83,8 @@ pub struct Native {
     pub openings: Openings,
     /// The public pages drawn again when their site changes.
     pub ready: ReadyPages,
+    /// Who asks for page after page that is not there.
+    pub missing: MissingPages,
     /// This build's document assets, laid over every plan.
     pub assets: DocumentAssets,
     /// What the native renderer did for each site, for the console.
@@ -144,6 +147,8 @@ impl Native {
         // Negotiated once, here.
         let encoding = Encoding::negotiate(visit.accept());
         let relay = |answer: crate::visitor_answer::VisitorAnswer| answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, visit.accept(), visit.head);
+        // The page is made in this very call; any other asks for its turn once it is known not to be kept.
+        let mut turn = if visit.fresh || visit.may_be_planned_at_once() { self.missing.turn(visit).await } else { None };
         // What is said about this request first, which is cheap: whether a cache may serve it and the site's security
         // headers. A request no copy may serve comes back planned already, in the same call.
         let outcome = match visit.fresh {
@@ -185,6 +190,9 @@ impl Native {
                     let format = if stored.markdown { Format::Markdown } else { Format::Html };
                     return Ok(answer(stored.status, stored.body, stored.encoding, format, &headers, "hit", visit, rules));
                 }
+                if turn.is_none() {
+                    turn = self.missing.turn(visit).await;
+                }
                 self.ahead(visit);
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
                     ApiOutcome::Document(planned) => (key, planned),
@@ -198,7 +206,13 @@ impl Native {
         if let Some(kept) = key.as_deref().and_then(|key| self.meanwhile(&planned, key, encoding, visit)) {
             return Ok(answer(kept.status, kept.body, kept.encoding, Format::Html, &planned.headers, "stale", visit, rules));
         }
-        Ok(self.document(planned, key, encoding, visit, rules).await)
+        let missing = document_status(&planned.plan) == StatusCode::NOT_FOUND;
+        let answer = self.document(planned, key, encoding, visit, rules).await;
+        if missing {
+            self.missing.missed(visit);
+        }
+        drop(turn);
+        Ok(answer)
     }
 
     /// The page as it was last drawn, while the program that will draw it is being made: an installed theme or plugin
@@ -235,10 +249,11 @@ impl Native {
 
     /// The page drawn and kept, unless it is kept already: the key it is kept under. None when it is no page a copy may
     /// serve any more.
-    pub async fn redraw(&self, visit: &Visit<'_>) -> Result<Option<String>, String> {
+    /// `ahead`: nobody asked for it yet, so it is drawn only where the cache has room.
+    pub async fn redraw(&self, visit: &Visit<'_>, ahead: bool) -> Result<Option<String>, String> {
         let encoding = Encoding::negotiate(visit.accept());
         let Some(key) = self.kept_under(visit).await? else { return Ok(None) };
-        if self.cache.get(&key, encoding).is_some() {
+        if self.cache.get(&key, encoding).is_some() || (ahead && !self.cache.has_room_ahead(&key)) {
             return Ok(Some(key));
         }
         let ApiOutcome::Document(planned) = self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? else { return Ok(None) };

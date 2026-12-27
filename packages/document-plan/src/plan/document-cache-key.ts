@@ -1,13 +1,15 @@
 import { ImpersonalVisitor } from '../impersonal-visitor';
 import { FrameworkSitePage } from '../resolution/framework-site-page';
 import { PayloadFingerprint } from '../resolution/payload-fingerprint';
+import { AdvertisingParams } from './advertising-params';
 
 /**
  * Which storefront documents may be kept for anonymous visitors, and the key each is kept under — decided the same
  * way wherever the document is drawn, so the storefront and the native front keep a page under one key.
  *
  * The key carries the site's content revision (`/system/frontend` → `contentRevision`), a fingerprint of that whole
- * payload, the origin (scheme AND host), the path, the query, the locale cookie and the response encoding. Nothing in
+ * payload, the origin (scheme AND host), the path, the query without what an advertisement added to it
+ * (`AdvertisingParams`), the locale cookie and the response encoding. Nothing in
  * it is time-based: an entry goes stale when the site changes, never when a clock says so.
  */
 export class DocumentCacheKey {
@@ -17,7 +19,7 @@ export class DocumentCacheKey {
   /** A request whose document may be read from, and written to, the cache. */
   static cacheable(method: string, cookieNames: Iterable<string>, searchParams: URLSearchParams): boolean {
     if (!DocumentCacheKey.impersonal(method, cookieNames)) return false;
-    for (const key of searchParams.keys()) if (!DocumentCacheKey.NEUTRAL_PARAMS.has(key)) return false;
+    for (const key of searchParams.keys()) if (!DocumentCacheKey.NEUTRAL_PARAMS.has(key) && !AdvertisingParams.has(key)) return false;
     return true;
   }
 
@@ -41,7 +43,7 @@ export class DocumentCacheKey {
     const revision = String(args.frontend?.contentRevision ?? '');
     if (!revision) return null;
     const fingerprint = PayloadFingerprint.of(args.frontend as Record<string, unknown>);
-    const query = [...args.searchParams.entries()].sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('&');
+    const query = [...args.searchParams.entries()].filter(([name]) => !AdvertisingParams.has(name)).sort(([a], [b]) => a.localeCompare(b)).map(([k, v]) => `${k}=${v}`).join('&');
     return [args.origin.toLowerCase(), args.pathname, query, args.locale, args.encoding, revision, fingerprint].join('|');
   }
 

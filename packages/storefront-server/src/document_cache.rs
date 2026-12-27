@@ -15,6 +15,10 @@ use std::sync::Mutex;
 const MAX_BYTES: usize = 48 * 1024 * 1024;
 /// The largest document worth keeping.
 const MAX_DOCUMENT: usize = 1536 * 1024;
+/// How much of the room not-found pages may take: every address that is not there has one of its own.
+const MAX_MISSING_BYTES: usize = 4 * 1024 * 1024;
+/// Past this a page nobody asked for is not drawn ahead (`listed_pages`).
+const AHEAD_BYTES: usize = MAX_BYTES / 4 * 3;
 
 #[derive(Clone)]
 pub struct Stored {
@@ -35,12 +39,17 @@ struct Inner {
     /// Least recently used first.
     order: VecDeque<String>,
     bytes: usize,
+    /// How many of them are not-found pages'.
+    missing_bytes: usize,
 }
 
 impl Inner {
     fn remove(&mut self, key: &str) {
         if let Some(removed) = self.entries.remove(key) {
             self.bytes -= removed.body.len();
+            if removed.status == StatusCode::NOT_FOUND {
+                self.missing_bytes -= removed.body.len();
+            }
             self.order.retain(|k| k != key);
             self.pages.remove(&page_of(key));
         }
@@ -57,10 +66,21 @@ fn page_of(key: &str) -> String {
     format!("{page}|{markdown}")
 }
 
+/// What a key says of the site alone: its content revision and fingerprint, the last two parts.
+pub fn state_of(key: &str) -> &str {
+    key.rmatch_indices('|').nth(1).map_or(key, |(at, _)| &key[at + 1..])
+}
+
 /// The site's content revision in a key: the last part but one.
 fn revision_of(key: &str) -> Option<&str> {
     let html = key.strip_suffix(agent_markdown::CONTENT_TYPE).and_then(|k| k.strip_suffix('|')).unwrap_or(key);
     html.rsplitn(3, '|').nth(1)
+}
+
+/// Whether a key belongs to the content revision the api names for the site (None: it names none). For a moment after a
+/// change the api already names the new one and still answers with the keys of the old.
+pub fn is_under(key: &str, revision: Option<&String>) -> bool {
+    revision.is_none_or(|named| revision_of(key) == Some(named.as_str()))
 }
 
 #[derive(Default)]
@@ -89,6 +109,13 @@ impl DocumentCache {
         self.inner.lock().unwrap().entries.contains_key(key)
     }
 
+    /// Whether this page may be drawn before anyone asked: there is room beside the pages people opened, or it takes its
+    /// own old copy's.
+    pub fn has_room_ahead(&self, key: &str) -> bool {
+        let inner = self.inner.lock().unwrap();
+        inner.bytes < AHEAD_BYTES || inner.pages.contains_key(&page_of(key))
+    }
+
     /// Kept only if it is a plain 200 or 404 and small enough to be worth a share of the bound.
     pub fn put(&self, key: &str, stored: Stored) {
         if (stored.status != StatusCode::OK && stored.status != StatusCode::NOT_FOUND) || stored.body.len() > MAX_DOCUMENT {
@@ -101,8 +128,15 @@ impl DocumentCache {
         }
         inner.pages.insert(page, key.to_string());
         inner.bytes += stored.body.len();
+        if stored.status == StatusCode::NOT_FOUND {
+            inner.missing_bytes += stored.body.len();
+        }
         inner.entries.insert(key.to_string(), stored);
         inner.order.push_back(key.to_string());
+        while inner.missing_bytes > MAX_MISSING_BYTES {
+            let Some(oldest) = inner.order.iter().find(|key| inner.entries[*key].status == StatusCode::NOT_FOUND).cloned() else { break };
+            inner.remove(&oldest);
+        }
         while inner.bytes > MAX_BYTES {
             let Some(oldest) = inner.order.front().cloned() else { break };
             inner.remove(&oldest);
@@ -116,6 +150,13 @@ mod tests {
 
     fn doc(status: StatusCode, size: usize) -> Stored {
         Stored { status, encoding: Encoding::Identity, body: Bytes::from(vec![b'x'; size]), markdown: false }
+    }
+
+    #[test]
+    fn a_key_of_the_revision_before_is_told_from_one_of_the_revision_named() {
+        let named = "r2".to_string();
+        assert!(is_under("https://shop.x|/a|||br|r2|f", Some(&named)) && !is_under("https://shop.x|/a|||br|r1|f", Some(&named)));
+        assert!(is_under("https://shop.x|/a|||br|r1|f", None));
     }
 
     #[test]
@@ -136,6 +177,31 @@ mod tests {
         assert!(cache.get("k0", Encoding::Identity).is_some() && cache.get("last", Encoding::Identity).is_some());
         cache.put("k0", doc(StatusCode::OK, 5));
         assert_eq!(cache.get("k0", Encoding::Identity).unwrap().body.len(), 5, "a key written again is replaced");
+    }
+
+    #[test]
+    fn not_found_pages_push_out_only_each_other() {
+        let cache = DocumentCache::default();
+        cache.put("a|/||en|br|1|f", doc(StatusCode::OK, 10));
+        for i in 0..9 {
+            cache.put(&format!("a|/{i}||en|br|1|f"), doc(StatusCode::NOT_FOUND, MAX_MISSING_BYTES / 4));
+        }
+        assert!(cache.holds("a|/||en|br|1|f") && cache.holds("a|/8||en|br|1|f") && !cache.holds("a|/4||en|br|1|f"));
+        let inner = cache.inner.lock().unwrap();
+        assert_eq!((inner.entries.len(), inner.missing_bytes, inner.bytes), (5, MAX_MISSING_BYTES, MAX_MISSING_BYTES + 10));
+    }
+
+    #[test]
+    fn a_page_is_drawn_ahead_only_where_it_pushes_nothing_out() {
+        let cache = DocumentCache::default();
+        let key = |i: usize, revision: &str| format!("a|/{i}||en|br|{revision}|f");
+        for i in 0..AHEAD_BYTES / MAX_DOCUMENT {
+            assert!(cache.has_room_ahead(&key(i, "1")));
+            cache.put(&key(i, "1"), doc(StatusCode::OK, MAX_DOCUMENT));
+        }
+        assert!(!cache.has_room_ahead(&key(99, "1")));
+        assert!(cache.has_room_ahead(&key(0, "2")), "in place of its old copy");
+        assert_eq!(state_of(&key(0, "2")), "2|f");
     }
 
     #[test]

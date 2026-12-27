@@ -9,6 +9,7 @@ import { DynamicPageResolver } from '../resolution/dynamic-page-resolver';
 import { FrameworkSitePage } from '../resolution/framework-site-page';
 import { HomePageResolver } from '../resolution/home-page-resolver';
 import { QueryParamUtils } from '../resolution/query-param-utils';
+import { AdvertisingParams } from './advertising-params';
 import { DocumentRenderTiming } from './document/document-render-timing';
 import { SiteVisibilityVerdict } from './document/site-visibility-verdict';
 import { DocumentRoute } from './document-route';
@@ -61,7 +62,7 @@ export class StorefrontDocumentRouting {
       const home = await timing.measure('resolve', HomePageResolver.resolve(request.searchParams, pathLocale));
       if (!home.content && !home.forcedLayout) return StorefrontDocumentRouting.notFoundDocument(request, locale);
       return DocumentRoute.document({
-        content: home.content, resolutionType: home.resolution?.type, resolutionPlugin: home.resolution?.plugin, url: '/', requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: home.forcedLayout || '', contentPreview: home.resolution?.preview === true,
+        content: home.content, resolutionType: home.resolution?.type, resolutionPlugin: home.resolution?.plugin, url: '/', requestPath: request.pathname, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: home.forcedLayout || '', contentPreview: home.resolution?.preview === true,
         pageKind: StorefrontPageKind.HOME, locale,
       });
     }
@@ -82,7 +83,7 @@ export class StorefrontDocumentRouting {
       });
       if (canonicalTarget) throw new DocumentRedirect(canonicalTarget, true);
       return DocumentRoute.document({
-        content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', contentPreview: resolution.preview === true,
+        content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: '', contentPreview: resolution.preview === true,
         pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,
       });
     }
@@ -98,7 +99,7 @@ export class StorefrontDocumentRouting {
       const signUp = await FrameworkSitePage.signUpElsewhere(frameworkPage);
       if (signUp) throw new DocumentRedirect(`${signUp}${request.search}`, false);
       return DocumentRoute.document({
-        content: frameworkPage, resolutionType: undefined, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: request.search, layoutName: '',
+        content: frameworkPage, resolutionType: undefined, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: '',
         pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,
       });
     }
@@ -124,7 +125,7 @@ export class StorefrontDocumentRouting {
    */
   private static notFoundDocument(request: IDocumentRouteRequest, locale: string, status = 404): DocumentRoute {
     return DocumentRoute.document({
-      content: null, resolutionType: undefined, url: request.pathname, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: request.search, layoutName: '', pageKind: StorefrontPageKind.NOT_FOUND,
+      content: null, resolutionType: undefined, url: request.pathname, requestPath: request.pathname, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: '', pageKind: StorefrontPageKind.NOT_FOUND,
       locale, status, notFoundPath: request.pathname,
     });
   }

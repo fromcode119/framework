@@ -70,6 +70,10 @@ mod build;
 #[cfg(target_os = "linux")]
 mod last_drawn;
 #[cfg(target_os = "linux")]
+mod listed_pages;
+#[cfg(target_os = "linux")]
+mod missing_pages;
+#[cfg(target_os = "linux")]
 mod open_pages;
 mod openings;
 #[cfg(target_os = "linux")]
@@ -275,6 +279,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         cache: document_cache::DocumentCache::default(),
         openings: openings::Openings::default(),
         ready: ready_pages::ReadyPages::default(),
+        missing: missing_pages::MissingPages::default(),
         assets: assets.clone(),
         report: report.clone(),
     });
@@ -292,6 +297,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
 
     let internal_headers = vec![(hyper::header::HeaderName::from_static(internal::HEADER), secret_header)];
     let revisions = ready_pages::Revisions::new(config.url(config::REVISIONS_PATH), internal_headers.clone());
+    let mut listed = listed_pages::ListedPages::new(config.url(config::ROUTING_PATH), internal_headers.clone());
     let open_pages = open_pages::OpenPages::new(config.url(config::OPEN_PAGES_PATH), internal_headers.clone());
     // The sites are warmed through this front on a private address before the public one is taken, so a new container
     // refuses visitors until then and a rolling deploy keeps sending them to the old one meanwhile.
@@ -322,6 +328,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         loop {
             tokio::time::sleep(ready_pages::TICK).await;
             native.make_ready(&revisions).await;
+            listed.turn(&native, &revisions).await;
         }
     });
     let native = front.native.clone();

@@ -44,6 +44,8 @@ pub struct WarmUp {
 pub struct Site {
     pub tenant: String,
     pub host: String,
+    /// The address it is shown at instead of its own host (`example.com/de`), empty for its own.
+    pub shown_at: String,
 }
 
 impl WarmUp {
@@ -131,7 +133,8 @@ pub fn sites_of(map: &Value) -> Vec<Site> {
         if tenant.is_empty() || host.is_empty() || redirect || route.get("target").and_then(Value::as_str) != Some("frontend") || sites.iter().any(|s| s.tenant == tenant) {
             continue;
         }
-        sites.push(Site { tenant: tenant.to_string(), host });
+        let shown_at = route.get("publicAddress").and_then(Value::as_str).unwrap_or("").trim_end_matches('/').to_ascii_lowercase();
+        sites.push(Site { tenant: tenant.to_string(), host, shown_at });
     }
     sites
 }
@@ -192,9 +195,9 @@ mod tests {
             {"host": "Shop.X", "target": "frontend", "tenantId": "s1"},
             {"host": "www.shop.x", "target": "frontend", "tenantId": "s1"},
             {"host": "api.shop.x", "target": "api", "tenantId": "s2"},
-            {"host": "two.x", "target": "frontend", "tenantId": "s2"},
+            {"host": "two.x", "target": "frontend", "tenantId": "s2", "publicAddress": "shop.x/de"},
         ]});
-        assert_eq!(sites_of(&map), vec![Site { tenant: "s1".into(), host: "shop.x".into() }, Site { tenant: "s2".into(), host: "two.x".into() }]);
+        assert_eq!(sites_of(&map), vec![Site { tenant: "s1".into(), host: "shop.x".into(), shown_at: String::new() }, Site { tenant: "s2".into(), host: "two.x".into(), shown_at: "shop.x/de".into() }]);
         assert!(sites_of(&json!({})).is_empty());
     }
 
