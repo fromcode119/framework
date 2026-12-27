@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.947] - 2026-12-27
+
+### Fixed
+
+- Somebody signed in on a site shown under a path of another site's address (`example.com/de`) is known on the other
+  sites of its circle too. Browsers refused the one-time cookie that carries the sign-in across, so every site asked
+  again, and a first visit left `fc_circle=1` in the address.
+
 ## [0.2.946] - 2026-12-27
 
 ### Added
