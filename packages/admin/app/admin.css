@@ -4414,6 +4414,12 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-link { color: var(--fc-text); text-decoration: underline; text-underline-offset: 2px; text-decoration-color: var(--fc-border-strong); }
 .fc-link:hover { text-decoration-color: currentColor; }
 
+/* Six figures that belong together: one line of six, then three and three, then pairs; never five and one. */
+.fc-stat-strip--six { grid-template-columns: repeat(6, minmax(0, 1fr)); }
+.fc-stat-strip--six .fc-stat__bottom { flex-wrap: wrap; }
+.fc-stat-strip--six .fc-stat__value, .fc-stat-strip--six .fc-stat__trend { white-space: nowrap; }
+@media (max-width: 1400px) { .fc-stat-strip--six { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .fc-stat-strip--six { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .fc-stat-strip--tight { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; }
 @media (max-width: 640px) { .fc-stat-strip--tight { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 /* A file named in passing: a small picture and its name, in one chip. */
