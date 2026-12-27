@@ -35,7 +35,7 @@ export class GatewaySitePath {
     req.headers.host = site.siteHost;
     req.headers['x-forwarded-host'] = site.siteHost;
     GatewaySitePath.nameSender(req, site);
-    GatewaySitePath.ownCookies(req);
+    GatewaySitePath.ownCookies(req, site);
     // The answer is read here, so it is asked for plain and compressed for the visitor afterwards.
     this.encodings.set(req, String(req.headers['accept-encoding'] || ''));
     req.headers['accept-encoding'] = 'identity';
@@ -103,12 +103,13 @@ export class GatewaySitePath {
    * A browser sends the cookies of the host's own site along with this site's, under the same names, the
    * longest path first. Only the first of a name is this site's; readers differ on which one they take.
    */
-  private static ownCookies(req: http.IncomingMessage): void {
+  private static ownCookies(req: http.IncomingMessage, site: IShownSite): void {
     if (!req.headers.cookie) return;
     const own = new Map<string, string>();
     for (const part of req.headers.cookie.split(';')) {
-      const name = part.split('=')[0].trim();
-      if (name && !own.has(name)) own.set(name, part.trim());
+      const sent = part.split('=')[0].trim();
+      const name = SitePathMarkup.ownName(sent, site);
+      if (name && !own.has(name)) own.set(name, `${name}${part.trim().slice(sent.length)}`);
     }
     req.headers.cookie = [...own.values()].join('; ');
   }

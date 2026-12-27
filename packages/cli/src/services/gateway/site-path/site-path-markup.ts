@@ -8,6 +8,9 @@ export class SitePathMarkup {
   private static readonly STYLES = /(url\((?:["']|&quot;|&#x27;)?)(\/(?!\/)[^)"'&]*)/gi;
   private static readonly MANIFEST = /("(?:start_url|scope|src|id|url|action)"\s*:\s*")(\/(?!\/)[^"]*)/g;
 
+  /** A browser keeps a cookie so named only with `Path=/`, so it is told apart by its name and not by the path. */
+  private static readonly HOST_ONLY = '__Host-';
+
   static html(html: string, site: IShownSite): string {
     return SitePathMarkup.absolute(html, site)
       .replace(SitePathMarkup.ATTRIBUTES, (_all, name: string, quote: string, url: string) => `${name}${quote}${SitePathMarkup.outer(url, site)}${quote}`)
@@ -32,7 +35,20 @@ export class SitePathMarkup {
 
   /** The site's cookies stay the site's: neither the host's own site nor its neighbours read them. */
   static cookie(cookie: string, site: IShownSite): string {
+    if (cookie.startsWith(SitePathMarkup.HOST_ONLY)) return cookie.replace('=', `${SitePathMarkup.mark(site)}=`);
     return cookie.replace(/;\s*domain=[^;]*/i, '').replace(/;\s*path=(\/[^;]*)/i, (_all, path: string) => `; Path=${site.address.outer(path.trim())}`);
+  }
+
+  /** The name the site itself gave a cookie the browser sends, or null for one that is another site's of this host. */
+  static ownName(name: string, site: IShownSite): string | null {
+    if (!name.startsWith(SitePathMarkup.HOST_ONLY)) return name;
+    const mark = SitePathMarkup.mark(site);
+    return name.endsWith(mark) ? name.slice(0, -mark.length) : null;
+  }
+
+  /** `/de/shop` as the end of a cookie's name. */
+  private static mark(site: IShownSite): string {
+    return site.address.path.replace(/\//g, '~');
   }
 
   private static outer(url: string, site: IShownSite): string {
