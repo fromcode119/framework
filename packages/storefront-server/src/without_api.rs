@@ -62,12 +62,16 @@ impl WithoutApi {
         let Some((origin, _)) = key.split_once('|') else { return };
         let (name, state) = (asked(visit), state_of(key));
         let mut sites = self.sites.lock().unwrap();
+        // The site has changed, under its other names too: what it was is no longer known to be so.
+        if sites.get(&name).is_some_and(|site| site.state != state) {
+            Self::forget(&mut sites, &name);
+        }
         if sites.len() >= NAMES && !sites.contains_key(&name) {
             sites.clear();
         }
         let site = sites.entry(name).or_insert_with(|| Site { origin: origin.into(), state: state.into(), said: Instant::now(), pages: HashMap::new() });
-        if site.state != state || site.origin != origin || site.pages.len() >= PAGES {
-            (site.origin, site.state) = (origin.into(), state.into());
+        if site.origin != origin || site.pages.len() >= PAGES {
+            site.origin = origin.into();
             site.pages.clear();
         }
         site.said = Instant::now();
@@ -171,6 +175,21 @@ mod tests {
         assert!(!known("/", &shop) && !known("/", &www) && known("/", &other));
         sites.refused(&visit("/", &other));
         assert!(!known("/", &other));
+    }
+
+    #[test]
+    fn a_site_that_changed_and_then_closed_is_not_answered_for_under_its_other_name() {
+        let sites = WithoutApi::default();
+        let (shop, www) = (headers(&[("host", "shop.x")]), headers(&[("host", "www.shop.x")]));
+        for by in [&shop, &www] {
+            sites.described(&visit("/", by), "https://s.x|/|||br|r1|f1", &HeaderMap::new());
+        }
+        // Closing it moves its state first; only then does the api say that it is closed.
+        sites.described(&visit("/", &shop), "https://s.x|/|||br|r2|f2", &HeaderMap::new());
+        sites.no_page(&visit("/", &shop), StatusCode::SERVICE_UNAVAILABLE);
+        for by in [&shop, &www] {
+            assert!(sites.keys(&visit("/", by), Encoding::Brotli).is_none());
+        }
     }
 
     #[test]
