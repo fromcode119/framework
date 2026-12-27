@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.942] - 2026-12-27
+
+### Added
+
+- The console's table folds its groups and shows each group's own figures, opens a panel under a row, and ends with a totals line. On a phone the same groups, panels and totals now appear in the cards; before, the group names were missing there.
+- Figure cards can be picked and say whether a change is good news, tabs can stand at the side, and a button can read as a link.
+- Two new parts in the kit: a ranking with bars, and the button that removes one row of a list.
+
 ## [0.2.941] - 2026-12-27
 
 ### Added
