@@ -97,7 +97,7 @@ export class DependencyInstaller {
   static install(directory: string, options: { omitDev: boolean }): Promise<void> {
     const hasLockfile = fs.existsSync(path.join(directory, 'package-lock.json'));
     const command = process.platform === 'win32' ? 'npm.cmd' : 'npm';
-    return new Promise((resolve, reject) => {
+    return new Promise<void>((resolve, reject) => {
       const child = spawn(command, DependencyInstaller.argsFor({ omitDev: options.omitDev, hasLockfile }), {
         cwd: directory,
         stdio: 'inherit',
@@ -106,7 +106,7 @@ export class DependencyInstaller {
       BackgroundPriority.give(child);
       child.once('error', (error) => reject(new Error(`Dependency install failed for ${directory}: ${error.message}`)));
       child.once('close', (code) => (code === 0 ? resolve() : reject(new Error(`Dependency install failed for ${directory}`))));
-    });
+    }).finally(() => NpmCacheDirectory.discard(directory));
   }
 
 }

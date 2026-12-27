@@ -40,6 +40,6 @@ describe('pulling a source workspace', () => {
     expect(fs.existsSync(path.join(workspace, 'index.js'))).toBe(false);
     expect(fs.existsSync(path.join(workspace, 'src/ui/bundle.js'))).toBe(false);
     expect(fs.existsSync(path.join(workspace, 'node_modules/dep/index.js'))).toBe(true);
-    expect(fs.existsSync(path.join(workspace, '.npm-cache/entry'))).toBe(true);
+    expect(fs.existsSync(path.join(workspace, '.npm-cache'))).toBe(false);
   });
 });

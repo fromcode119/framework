@@ -12,6 +12,10 @@ import path from 'path';
  * is about to write `node_modules` there. One class rather than a line in each caller — the bug was
  * fixed in the plugin installer first and then found again, unchanged, in the theme compiler, which
  * spawns npm on its own.
+ *
+ * It lives only as long as the install: `node_modules` is the result, and nothing reads the cache again
+ * until the dependencies change. Kept, it cost as much disk as the packages themselves, once per extension
+ * and once more per build source, and grew with every version.
  */
 export class NpmCacheDirectory {
   private static readonly NAME = '.npm-cache';
@@ -25,5 +29,14 @@ export class NpmCacheDirectory {
     const cache = path.join(directory, NpmCacheDirectory.NAME);
     fs.mkdirSync(cache, { recursive: true });
     return cache;
+  }
+
+  /** Removes the cache once npm is done with it. A failure to clean up never fails the install. */
+  static discard(directory: string): void {
+    try {
+      fs.rmSync(path.join(directory, NpmCacheDirectory.NAME), { recursive: true, force: true, maxRetries: 3 });
+    } catch {
+      // Only disk space is at stake; the next install or boot removes it.
+    }
   }
 }

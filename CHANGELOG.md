@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.939] - 2026-12-27
+
+### Fixed
+
+- Installing an extension's dependencies no longer leaves npm's download cache on the disk. It stayed inside every
+  installed extension and every build source, often larger than the packages themselves. Caches left by earlier
+  installs are removed at the next start of an extension and the next pull of a source.
+- A half-made copy left by an install that was killed midway is removed by the next update of the same extension.
+- The api log no longer records the platform's own quick, successful calls to itself. Slow, refused and failed ones
+  are still written.
+
 ## [0.2.938] - 2026-12-27
 
 ### Changed
