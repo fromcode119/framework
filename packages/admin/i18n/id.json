@@ -3132,6 +3132,8 @@
       "accountDefense": "Pertahanan Akun",
       "loginSessionDurationMinutes": "Durasi Sesi Masuk (menit)",
       "howLongAUserStays": "Berapa lama pengguna tetap masuk sebelum harus mengautentikasi ulang. Berlaku untuk proses masuk berikutnya; sesi yang sudah diterbitkan tetap memakai masa berlaku yang diberikan.",
+      "appSessionDurationMinutes": "Durasi Sesi Aplikasi (menit)",
+      "appSessionDurationHelp": "Berapa lama seseorang tetap masuk di aplikasi seluler tanpa menggunakannya. Waktu dimulai lagi setiap kali aplikasi digunakan. Kosongkan untuk memakai durasi sesi masuk di atas.",
       "twoFactorSecurity": "Keamanan Dua Faktor",
       "addAnExtraLayerOf": "Tambahkan lapisan keamanan ekstra untuk akun administratif. Menonaktifkannya akan memblokir pendaftaran baru; pengguna yang sudah mendaftar tetap memiliki faktor kedua mereka.",
       "securityNotificationEmails": "Email Notifikasi Keamanan",

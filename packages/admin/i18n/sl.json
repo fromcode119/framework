@@ -3132,6 +3132,8 @@
       "accountDefense": "Zaščita računov",
       "loginSessionDurationMinutes": "Trajanje seje prijave (minute)",
       "howLongAUserStays": "Kako dolgo uporabnik ostane prijavljen, preden je potrebna ponovna prijava. Velja od naslednje prijave; že izdane seje ohranijo svojo življenjsko dobo.",
+      "appSessionDurationMinutes": "Trajanje seje v aplikaciji (minute)",
+      "appSessionDurationHelp": "Kako dolgo oseba ostane prijavljena v mobilni aplikaciji, ne da bi jo uporabljala. Čas začne teči znova ob vsaki uporabi aplikacije. Pustite prazno, da velja zgornje trajanje seje prijave.",
       "twoFactorSecurity": "Dvostopenjska zaščita",
       "addAnExtraLayerOf": "Dodajte skrbniškim računom dodatno raven zaščite. Izklop prepreči nove vpise; uporabniki, ki so se že vpisali, obdržijo drugi faktor.",
       "securityNotificationEmails": "Varnostna obvestila po e-pošti",

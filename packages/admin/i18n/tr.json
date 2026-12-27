@@ -3132,6 +3132,8 @@
       "accountDefense": "Hesap Savunması",
       "loginSessionDurationMinutes": "Oturum Süresi (dakika)",
       "howLongAUserStays": "Bir kullanıcının yeniden kimlik doğrulaması gerekmeden önce ne kadar süre oturumda kalacağı. Bir sonraki oturum açmada geçerli olur; önceden açılmış oturumlar kendilerine verilen süreyi korur.",
+      "appSessionDurationMinutes": "Uygulama Oturumu Süresi (dakika)",
+      "appSessionDurationHelp": "Bir kişinin mobil uygulamayı kullanmadan ne kadar süre oturumunun açık kalacağı. Süre, uygulama her kullanıldığında yeniden başlar. Yukarıdaki oturum süresinin geçerli olması için boş bırakın.",
       "twoFactorSecurity": "İki Faktörlü Güvenlik",
       "addAnExtraLayerOf": "Yönetici hesaplarına ek bir güvenlik katmanı ekleyin. Bunu kapatmak yeni kayıtları engeller; önceden kaydolan kullanıcılar ikinci faktörlerini korur.",
       "securityNotificationEmails": "Güvenlik Bildirimi E-postaları",

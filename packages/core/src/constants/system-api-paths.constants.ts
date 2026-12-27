@@ -94,6 +94,7 @@ export class SystemApiPaths {
       WORKSPACE_CONSOLE_OPEN: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.WORKSPACE_CONSOLE_OPEN),
       SESSIONS: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS),
       MY_SESSIONS: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_ME),
+      RENEW_SESSION: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_RENEW),
       REVOKE_SESSION: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_ID_REVOKE),
       REVOKE_OTHER_SESSIONS: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_REVOKE_OTHERS),
       KILL_SESSION: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SESSIONS_ID_KILL),

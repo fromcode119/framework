@@ -3132,6 +3132,8 @@
       "accountDefense": "Difiża tal-Kont",
       "loginSessionDurationMinutes": "Tul tas-Sessjoni tad-Dħul (minuti)",
       "howLongAUserStays": "Kemm jibqa' dieħel utent qabel ikun meħtieġ jerġa' jawtentika ruħu. Japplika għad-dħul li jmiss; is-sessjonijiet diġà maħruġa jżommu t-tul li ngħataw.",
+      "appSessionDurationMinutes": "Tul tas-Sessjoni fl-App (minuti)",
+      "appSessionDurationHelp": "Kemm iddum persuna mdaħħla fl-app tal-mowbajl mingħajr ma tużaha. Il-ħin jerġa' jibda kull darba li tintuża l-app. Ħallih vojt biex jintuża t-tul tas-sessjoni tad-dħul ta' hawn fuq.",
       "twoFactorSecurity": "Sigurtà b'Żewġ Fatturi",
       "addAnExtraLayerOf": "Żid saff ieħor ta' sigurtà mal-kontijiet amministrattivi. Jekk titfih, ma tkunx tista' ssir reġistrazzjoni ġdida; l-utenti diġà rreġistrati jżommu t-tieni fattur tagħhom.",
       "securityNotificationEmails": "Emails ta' Notifika tas-Sigurtà",

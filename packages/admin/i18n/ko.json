@@ -3132,6 +3132,8 @@
       "accountDefense": "계정 방어",
       "loginSessionDurationMinutes": "로그인 세션 유지 시간(분)",
       "howLongAUserStays": "재인증이 필요하기 전까지 사용자가 로그인 상태를 유지하는 시간입니다. 다음 로그인부터 적용되며, 이미 발급된 세션은 기존 유효 기간을 유지합니다.",
+      "appSessionDurationMinutes": "앱 세션 유지 시간(분)",
+      "appSessionDurationHelp": "모바일 앱을 사용하지 않아도 로그인 상태가 유지되는 시간입니다. 앱을 사용할 때마다 시간이 다시 시작됩니다. 비워 두면 위의 로그인 세션 유지 시간이 적용됩니다.",
       "twoFactorSecurity": "2단계 인증 보안",
       "addAnExtraLayerOf": "관리자 계정에 보안 계층을 추가합니다. 끄면 새 등록이 차단되며, 이미 등록한 사용자는 2단계 인증 수단을 유지합니다.",
       "securityNotificationEmails": "보안 알림 이메일",

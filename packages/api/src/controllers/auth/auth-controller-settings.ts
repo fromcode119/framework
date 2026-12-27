@@ -24,6 +24,13 @@ export class AuthControllerSettings extends AuthControllerAccountState {
     }
   }
 
+  /** How long an app's sign-in lasts unused: the site's own answer, or the login session duration while it has none. */
+  protected async getAppSessionDurationMinutes(): Promise<number> {
+    const parsed = Number.parseInt(String((await this.getMetaValue(SystemConstants.META_KEY.APP_SESSION_DURATION)) ?? ''), 10);
+    if (Number.isNaN(parsed)) return this.getSessionDurationMinutes();
+    return Math.min(this.maxAppSessionDurationMinutes, Math.max(this.minSessionDurationMinutes, parsed));
+  }
+
   protected async getSettingNumber(key: string, defaultValue: number, min: number, max: number): Promise<number> {
     const value = Number.parseInt(String((await this.getMetaValue(key)) || defaultValue), 10);
     if (Number.isNaN(value)) return defaultValue;

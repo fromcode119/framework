@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.946] - 2026-12-27
+
+### Added
+
+- An app keeps its people signed in while they use it: `POST /auth/sessions/renew` lets the app's own session last
+  longer. Signing out, signing out everywhere, a new password, an operator ending it and a deleted account still end
+  it at once. A website's or the console's session is never renewed.
+- Whoever signs in to an app is a customer there, an administrator too, as on the website, and an app's session never
+  opens the console, nor is it exchanged for one or for an API key.
+- Settings → Security → App Session Duration: how long a person stays signed in to an app without using it, up to a
+  year. Empty, it follows the login session duration.
+
 ## [0.2.945] - 2026-12-27
 
 ### Added

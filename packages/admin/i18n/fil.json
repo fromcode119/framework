@@ -3132,6 +3132,8 @@
       "accountDefense": "Depensa ng Account",
       "loginSessionDurationMinutes": "Tagal ng Login Session (minuto)",
       "howLongAUserStays": "Gaano katagal mananatiling naka-log in ang user bago kailanganing mag-authenticate muli. Para sa susunod na pag-sign in; pinananatili ng mga naibigay nang session ang haba ng buhay na ibinigay sa kanila.",
+      "appSessionDurationMinutes": "Tagal ng Session sa App (minuto)",
+      "appSessionDurationHelp": "Gaano katagal nananatiling naka-login ang isang tao sa mobile app nang hindi ito ginagamit. Nagsisimulang muli ang oras tuwing ginagamit ang app. Iwanang blangko para gamitin ang tagal ng login session sa itaas.",
       "twoFactorSecurity": "Two-Factor na Seguridad",
       "addAnExtraLayerOf": "Magdagdag ng karagdagang layer ng seguridad sa mga administrative account. Kapag in-off ito, haharangin ang bagong enrolment; mananatili sa mga naka-enroll na user ang kanilang pangalawang factor.",
       "securityNotificationEmails": "Mga Email ng Abiso sa Seguridad",

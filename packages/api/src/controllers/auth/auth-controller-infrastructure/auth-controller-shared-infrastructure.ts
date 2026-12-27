@@ -13,6 +13,7 @@ export class AuthControllerSharedInfrastructure extends BaseController {
   protected readonly defaultSessionDurationMinutes = 10080; // 7 days
   protected readonly minSessionDurationMinutes = 15;
   protected readonly maxSessionDurationMinutes = 43200; // 30 days
+  protected readonly maxAppSessionDurationMinutes = 525600; // a year
   protected readonly defaultPasswordResetExpiryMinutes = 30;
   protected readonly defaultEmailChangeExpiryMinutes = 60;
 
@@ -155,6 +156,12 @@ export class AuthControllerSharedInfrastructure extends BaseController {
 
   protected isAdminRequestContext(req: Request): boolean {
     return RequestSurfaceUtils.isAdminRequestContext(req);
+  }
+
+  /** An app the site serves, by the client it says it is; the console never is one, whatever a request says. */
+  protected isAppRequest(req: Request): boolean {
+    const client = String(req.headers?.[RequestSurfaceUtils.CLIENT_HEADER.toLowerCase()] ?? '').trim().toLowerCase();
+    return client === RequestSurfaceUtils.CLIENTS.APP && !this.isAdminRequestContext(req);
   }
 
   protected getSessionCookieName(req: Request): string {

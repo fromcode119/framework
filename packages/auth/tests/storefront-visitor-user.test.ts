@@ -37,6 +37,14 @@ describe('a storefront session', () => {
     expect((await signedIn(['admin'], { ...page, referer: 'https://shop.test/shop/x?preview=1' }, 'POST')).roles).not.toContain('admin');
   });
 
+  it('of an app is a customer, an administrator included, and never opens the console', async () => {
+    const app = { appSession: true };
+    const user = await signedIn(['admin', 'customer'], { authorization: 'Bearer TOKEN' }, 'GET', {}, app);
+    expect([user.roles, user.permissions]).toEqual([['customer'], []]);
+    expect((await signedIn(['admin'], { authorization: 'Bearer TOKEN', host: 'shop.test', referer: 'https://shop.test/x?preview=1' }, 'GET', {}, app)).roles).toEqual([]);
+    expect(await signedIn(['admin'], { cookie: 'fc_token=TOKEN', 'x-framework-client': 'admin-ui' }, 'GET', {}, app)).toBeUndefined();
+  });
+
   it('in a customers\' console\'s account, is the console session, bound to its workspace and never an administrator', async () => {
     const account = { consoleAccountSessionTenant: 'ws-ana' };
     const console = await signedIn(['admin'], { cookie: 'fc_token=TOKEN', host: 'app.shop.test', referer: 'https://app.shop.test/x?preview=1' }, 'GET', account, { tenantId: 'ws-ana' });

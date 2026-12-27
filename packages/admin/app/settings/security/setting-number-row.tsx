@@ -22,6 +22,8 @@ export class SettingNumberRow extends PureReactor {
   @prop declare description: ReactNode;
   @prop declare min: number;
   @prop declare max: number;
+  /** What an empty field stands for, when that is another setting's value. */
+  @prop declare placeholder?: string;
   @prop declare theme: ThemeMode;
   /** The scope the console is in; a setting that does not belong to it is not drawn at all. */
   @prop declare scope?: SettingsPageScope;
@@ -36,7 +38,7 @@ export class SettingNumberRow extends PureReactor {
     if (this.scope && !this.scope.shows(this.settingKey)) return null;
     return (
       <SettingRow settingKey={this.settingKey} theme={this.theme} title={this.title} description={this.description}>
-        <NumberStepper min={this.min} max={this.max} value={this.settings[this.settingKey] ?? ''} onChange={this.onChange} />
+        <NumberStepper min={this.min} max={this.max} placeholder={this.placeholder} value={this.settings[this.settingKey] ?? ''} onChange={this.onChange} />
       </SettingRow>
     );
   }

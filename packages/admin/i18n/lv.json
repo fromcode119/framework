@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontu aizsardzība",
       "loginSessionDurationMinutes": "Pieteikšanās sesijas ilgums (minūtes)",
       "howLongAUserStays": "Cik ilgi lietotājs paliek pieteicies, pirms nepieciešama atkārtota autentifikācija. Attiecas uz nākamo pieteikšanos; jau izsniegtās sesijas saglabā tām piešķirto ilgumu.",
+      "appSessionDurationMinutes": "Lietotnes sesijas ilgums (minūtes)",
+      "appSessionDurationHelp": "Cik ilgi cilvēks paliek pieteicies mobilajā lietotnē, to nelietojot. Laiks sākas no jauna katru reizi, kad lietotne tiek lietota. Atstājiet tukšu, lai izmantotu iepriekš norādīto pieteikšanās sesijas ilgumu.",
       "twoFactorSecurity": "Divfaktoru drošība",
       "addAnExtraLayerOf": "Pievienojiet administratoru kontiem papildu drošības slāni. Izslēdzot šo, tiek bloķēta jauna reģistrēšanās; lietotāji, kas jau reģistrējušies, saglabā savu otro faktoru.",
       "securityNotificationEmails": "Drošības paziņojumu e-pasti",

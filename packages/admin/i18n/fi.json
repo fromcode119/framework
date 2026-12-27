@@ -3132,6 +3132,8 @@
       "accountDefense": "Tilien suojaus",
       "loginSessionDurationMinutes": "Kirjautumisistunnon kesto (minuuttia)",
       "howLongAUserStays": "Kuinka kauan käyttäjä pysyy kirjautuneena ennen kuin uusi tunnistautuminen vaaditaan. Koskee seuraavaa kirjautumista; jo myönnetyt istunnot säilyttävät niille annetun keston.",
+      "appSessionDurationMinutes": "Sovellusistunnon kesto (minuuttia)",
+      "appSessionDurationHelp": "Kuinka kauan henkilö pysyy kirjautuneena mobiilisovellukseen käyttämättä sitä. Aika alkaa alusta aina, kun sovellusta käytetään. Jätä tyhjäksi, jos haluat käyttää yllä olevaa kirjautumisistunnon kestoa.",
       "twoFactorSecurity": "Kaksivaiheinen tunnistautuminen",
       "addAnExtraLayerOf": "Lisää ylläpitäjätileille ylimääräinen suojaustaso. Poistaminen käytöstä estää uudet käyttöönotot; jo käyttöön ottaneet käyttäjät säilyttävät toisen vaiheensa.",
       "securityNotificationEmails": "Tietoturvailmoitukset sähköpostitse",

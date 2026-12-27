@@ -31,6 +31,19 @@ export class AccountDefenseCard extends PureReactor {
           max={43200}
         />
 
+        <SettingNumberRow
+          theme={this.theme}
+          scope={this.scope}
+          settings={this.settings}
+          setSettings={this.setSettings}
+          settingKey={SystemConstants.META_KEY.APP_SESSION_DURATION}
+          title={AdminI18n.t('settings.security.appSessionDurationMinutes')}
+          description={AdminI18n.t('settings.security.appSessionDurationHelp')}
+          placeholder={this.settings[SystemConstants.META_KEY.AUTH_SESSION_DURATION] ?? ''}
+          min={15}
+          max={525600}
+        />
+
         <SettingSwitchRow
           theme={this.theme}
           scope={this.scope}

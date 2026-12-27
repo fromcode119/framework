@@ -3132,6 +3132,8 @@
       "accountDefense": "Ochrana účtů",
       "loginSessionDurationMinutes": "Délka přihlašovací relace (minuty)",
       "howLongAUserStays": "Jak dlouho zůstane uživatel přihlášen, než se musí znovu ověřit. Platí od příštího přihlášení; již vydané relace si ponechají svou původní platnost.",
+      "appSessionDurationMinutes": "Délka relace v aplikaci (minuty)",
+      "appSessionDurationHelp": "Jak dlouho zůstane člověk přihlášený v mobilní aplikaci, aniž by ji používal. Čas se počítá znovu při každém použití aplikace. Ponechte prázdné, aby platila délka přihlašovací relace výše.",
       "twoFactorSecurity": "Dvoufázové ověření",
       "addAnExtraLayerOf": "Přidá administrátorským účtům další vrstvu zabezpečení. Vypnutím se zablokuje nová registrace; uživatelé, kteří ji již mají, si druhý faktor ponechají.",
       "securityNotificationEmails": "Bezpečnostní oznámení e-mailem",

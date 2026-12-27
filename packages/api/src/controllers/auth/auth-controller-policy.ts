@@ -1,4 +1,4 @@
-import { InspectorAccess } from '@fromcode119/auth';
+import { InspectorAccess, StorefrontVisitorUser } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 import { Request, Response } from 'express';
@@ -64,7 +64,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
    * holding no membership row on this site in any state. A row of any state keeps the site's own rules: one the
    * site suspended stays shut out.
    */
-  private async onlyOnTeamOfSoldWorkspace(siteId: string, userId: string): Promise<boolean> {
+  protected async onlyOnTeamOfSoldWorkspace(siteId: string, userId: string): Promise<boolean> {
     const row = await this.db.withPlatformAdmin(() => this.db.findOne(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { user_id: userId, tenant_id: siteId }));
     if (row) return false;
     const tenants = TenantResolverService.shared(this.db);
@@ -117,7 +117,9 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
       // An account an app started without one: the app offers to add an email or a provider to it.
       anonymous: await this.isAnonymousAccount(Number(user.id)),
     };
-    const sessionDurationMinutes = await this.getSessionDurationMinutes();
+    // Said by the token itself, so only a sign-in an app made can be renewed (AuthControllerAppSession).
+    const appSession = this.isAppRequest(req);
+    const sessionDurationMinutes = await (appSession ? this.getAppSessionDurationMinutes() : this.getSessionDurationMinutes());
     const maxAgeMs = sessionDurationMinutes * 60 * 1000;
     // Which tenants may this account enter, and which is it entering now?
     //
@@ -174,7 +176,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
       : await this.scopeSessionToTenant(String(user.id), selectedTenantId, { roles, permissions });
     userResponse.roles = scoped.roles;
     userResponse.permissions = scoped.permissions;
-    const token = await this.auth.generateToken(userResponse, {
+    const token = await this.auth.generateToken(appSession ? StorefrontVisitorUser.inApp({ ...userResponse, appSession }) : userResponse, {
       expiresIn: `${sessionDurationMinutes}m`,
       tenantId: selectedTenantId,
     });

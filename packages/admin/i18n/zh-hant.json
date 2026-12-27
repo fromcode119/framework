@@ -3132,6 +3132,8 @@
       "accountDefense": "帳號防護",
       "loginSessionDurationMinutes": "登入工作階段時間（分鐘）",
       "howLongAUserStays": "使用者保持登入多久後須重新驗證。自下次登入起套用；已核發的工作階段維持原有效期。",
+      "appSessionDurationMinutes": "應用程式工作階段時間（分鐘）",
+      "appSessionDurationHelp": "使用者未使用行動應用程式時仍保持登入的時間。每次使用應用程式都會重新計時。留空則使用上方的登入工作階段時間。",
       "twoFactorSecurity": "雙重驗證安全性",
       "addAnExtraLayerOf": "為管理帳號增加一層額外的安全保護。關閉後將無法新增註冊；已註冊的使用者會保留其第二重驗證。",
       "securityNotificationEmails": "安全性通知郵件",

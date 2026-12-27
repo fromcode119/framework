@@ -3132,6 +3132,8 @@
       "accountDefense": "Paskyrų apsauga",
       "loginSessionDurationMinutes": "Prisijungimo sesijos trukmė (min.)",
       "howLongAUserStays": "Kiek laiko naudotojas lieka prisijungęs, kol reikia vėl patvirtinti tapatybę. Taikoma kitam prisijungimui; jau išduotos sesijos išlaiko joms suteiktą trukmę.",
+      "appSessionDurationMinutes": "Programėlės sesijos trukmė (min.)",
+      "appSessionDurationHelp": "Kiek laiko žmogus lieka prisijungęs mobiliojoje programėlėje jos nenaudodamas. Laikas prasideda iš naujo kaskart naudojant programėlę. Palikite tuščią, kad galiotų aukščiau nurodyta prisijungimo sesijos trukmė.",
       "twoFactorSecurity": "Dviejų veiksnių apsauga",
       "addAnExtraLayerOf": "Papildomas administratorių paskyrų apsaugos sluoksnis. Išjungus blokuojamas naujas registravimas; jau užsiregistravę naudotojai išlaiko antrą veiksnį.",
       "securityNotificationEmails": "Saugos pranešimų laiškai",

@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontobeskyttelse",
       "loginSessionDurationMinutes": "Varighet for påloggingsøkt (minutter)",
       "howLongAUserStays": "Hvor lenge en bruker forblir pålogget før ny autentisering kreves. Gjelder fra neste pålogging; økter som allerede er utstedt, beholder levetiden de fikk.",
+      "appSessionDurationMinutes": "Varighet for appøkt (minutter)",
+      "appSessionDurationHelp": "Hvor lenge en person forblir pålogget i mobilappen uten å bruke den. Tiden starter på nytt hver gang appen brukes. La stå tomt for å bruke varigheten for påloggingsøkten ovenfor.",
       "twoFactorSecurity": "Tofaktorsikkerhet",
       "addAnExtraLayerOf": "Legg til et ekstra sikkerhetslag for administratorkontoer. Slås dette av, blokkeres nye registreringer; brukere som allerede er registrert, beholder sin andre faktor.",
       "securityNotificationEmails": "Sikkerhetsvarsler på e-post",

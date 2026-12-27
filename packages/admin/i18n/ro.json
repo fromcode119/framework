@@ -3132,6 +3132,8 @@
       "accountDefense": "Protecția conturilor",
       "loginSessionDurationMinutes": "Durata sesiunii de autentificare (minute)",
       "howLongAUserStays": "Cât timp rămâne un utilizator autentificat înainte de a fi necesară reautentificarea. Se aplică la următoarea autentificare; sesiunile deja emise își păstrează durata primită.",
+      "appSessionDurationMinutes": "Durata sesiunii în aplicație (minute)",
+      "appSessionDurationHelp": "Cât timp rămâne o persoană autentificată în aplicația mobilă fără să o folosească. Timpul o ia de la capăt la fiecare utilizare a aplicației. Lăsați gol pentru a folosi durata sesiunii de autentificare de mai sus.",
       "twoFactorSecurity": "Securitate în doi pași",
       "addAnExtraLayerOf": "Adăugați un nivel suplimentar de securitate conturilor administrative. Dezactivarea blochează înrolările noi; utilizatorii deja înrolați își păstrează al doilea factor.",
       "securityNotificationEmails": "E-mailuri de notificare de securitate",

@@ -110,9 +110,13 @@ export class AuthRequestGate {
           const page = PluginPageSession.of(req, isAdminCtx);
           const user = PluginPageSession.assertAccount(page, await this.verifyToken(t, PluginPageSession.expected(page, req.consoleAccountSessionTenant, tenantId)));
           if (user) {
+            // An app's session can last far longer than the console allows, so it is never one of the console's.
+            if (user.appSession && isAdminCtx) throw new Error('An app session does not open the console');
             const signedIn = PluginPageSession.onPageSite(page, await this.applyTenantRoles(user, tenantId), tenantId);
             // The storefront's own cookie: the site is seen as a visitor sees it (`StorefrontVisitorUser`).
-            req.user = !isAdminCtx && t !== bearer ? StorefrontVisitorUser.of(signedIn, req) : signedIn;
+            // An app is the same: whoever signs in to it, an administrator too, is a customer there.
+            if (user.appSession) req.user = StorefrontVisitorUser.inApp(signedIn);
+            else req.user = !isAdminCtx && t !== bearer ? StorefrontVisitorUser.of(signedIn, req) : signedIn;
             this.logger.debug(`Session validated for ${req.url || 'unknown'}`);
             break;
           }

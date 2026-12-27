@@ -3132,6 +3132,8 @@
       "accountDefense": "アカウント保護",
       "loginSessionDurationMinutes": "ログインセッションの有効期間（分）",
       "howLongAUserStays": "再認証が必要になるまでユーザーがログイン状態を維持できる時間です。次回のサインインから適用され、発行済みのセッションは元の有効期間のままです。",
+      "appSessionDurationMinutes": "アプリセッションの有効期間（分）",
+      "appSessionDurationHelp": "モバイルアプリを使わないまま、サインイン状態が保たれる時間です。アプリを使うたびに数え直されます。空欄にすると、上のログインセッションの有効期間が使われます。",
       "twoFactorSecurity": "2段階認証",
       "addAnExtraLayerOf": "管理者アカウントのセキュリティをさらに強化します。オフにすると新規登録ができなくなりますが、登録済みのユーザーは2つ目の認証要素を引き続き使用できます。",
       "securityNotificationEmails": "セキュリティ通知メール",

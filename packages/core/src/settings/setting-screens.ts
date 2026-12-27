@@ -35,7 +35,7 @@ export class SettingScreens {
       auth_lockout_window_minutes: 'failedLoginWindowMinutes', auth_lockout_duration_minutes: 'lockoutDurationMinutes',
       auth_lockout_address_threshold: 'failedLoginsPerAddress', auth_password_reset_limit: 'passwordResetLimit',
       auth_captcha_enabled: 'requireCaptchaAfterRepeatedFailures', auth_captcha_threshold: 'failedLoginsBeforeCaptcha',
-      auth_session_duration_minutes: 'loginSessionDurationMinutes', two_factor_enabled: 'twoFactorSecurity',
+      auth_session_duration_minutes: 'loginSessionDurationMinutes', app_session_duration_minutes: 'appSessionDurationMinutes', two_factor_enabled: 'twoFactorSecurity',
       auth_security_notifications: 'securityNotificationEmails', rate_limit_max: 'rateLimitMaxRequests',
       rate_limit_max_authenticated: 'rateLimitSignedInRequests', rate_limit_max_internal: 'rateLimitInternalServiceRequests',
       rate_limit_internal_clients: 'internalServiceClients', trusted_relays: 'trustedRelays', rate_limit_window: 'rateLimitWindowMilliseconds',

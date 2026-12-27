@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontoschutz",
       "loginSessionDurationMinutes": "Sitzungsdauer (Minuten)",
       "howLongAUserStays": "Wie lange ein Benutzer angemeldet bleibt, bevor eine erneute Anmeldung erforderlich ist. Gilt ab der nächsten Anmeldung; bereits ausgestellte Sitzungen behalten ihre ursprüngliche Laufzeit.",
+      "appSessionDurationMinutes": "Sitzungsdauer in der App (Minuten)",
+      "appSessionDurationHelp": "Wie lange jemand in der mobilen App angemeldet bleibt, ohne sie zu nutzen. Die Zeit beginnt bei jeder Nutzung der App neu. Leer lassen, damit die Sitzungsdauer oben gilt.",
       "twoFactorSecurity": "Zwei-Faktor-Sicherheit",
       "addAnExtraLayerOf": "Zusätzliche Sicherheitsebene für Administratorkonten. Beim Deaktivieren sind keine neuen Einrichtungen mehr möglich; Benutzer, die bereits eingerichtet sind, behalten ihren zweiten Faktor.",
       "securityNotificationEmails": "Sicherheitsbenachrichtigungen per E-Mail",
