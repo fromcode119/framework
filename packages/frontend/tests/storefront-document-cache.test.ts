@@ -95,7 +95,7 @@ describe('StorefrontDocumentCache: storing and serving', () => {
 
   it('shares site-wide payloads with a request that has a query, but never with a session or preview', () => {
     expect(DocumentCacheKey.impersonal('GET', [])).toBe(true);
-    expect(DocumentCacheKey.cacheable('GET', [], new URLSearchParams('fbclid=x'))).toBe(false);
+    expect(DocumentCacheKey.cacheable('GET', [], new URLSearchParams('booking=42'))).toBe(false);
     for (const name of [...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]) {
       expect(DocumentCacheKey.impersonal('GET', [name]), name).toBe(false);
     }

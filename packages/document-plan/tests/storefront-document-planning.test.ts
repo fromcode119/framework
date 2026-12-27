@@ -155,7 +155,10 @@ describe('StorefrontDocumentPlanning', () => {
     expect(keyed?.headers).toEqual({ 'x-frame-options': 'DENY', 'content-security-policy': "default-src 'self'" });
     expect(keyed?.markdown).toBe(false);
     expect(keyed?.cacheKey).toBe(DocumentCacheKey.key({ origin: 'http://shop.test', pathname: '/shop', searchParams: new URLSearchParams('lang=bg'), locale: 'bg', encoding: 'gzip', frontend: { contentRevision: 'r1' } }));
-    expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x')))?.document?.cacheKey).toBeNull();
+    const plain = (await StorefrontDocumentPlanning.key(visitor('/shop')))?.document?.cacheKey;
+    expect(plain).toBeTruthy();
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop?utm_source=x&fbclid=y')))?.document?.cacheKey).toBe(plain);
+    expect((await StorefrontDocumentPlanning.key(visitor('/shop?find=x')))?.document?.cacheKey).toBeNull();
     expect((await StorefrontDocumentPlanning.key(visitor('/shop', { host: 'shop.test', cookie: `${CookieConstants.SITE_PREVIEW}=t` })))?.document?.cacheKey).toBeNull();
     expect(await StorefrontDocumentPlanning.key(visitor('/shop/'))).toBeNull();
     expect(routed).not.toHaveBeenCalled();
@@ -167,7 +170,7 @@ describe('StorefrontDocumentPlanning', () => {
     vi.spyOn(DocumentPlanAnswer, 'of').mockResolvedValue({ plan, render: null });
     vi.spyOn(DocumentResponseHeaders, 'forSite').mockResolvedValue({});
     vi.spyOn(FrontendConfigCache, 'read').mockResolvedValue({ contentRevision: 'r1' });
-    const drawn = (await StorefrontDocumentPlanning.keyOrPlan(visitor('/shop?utm_source=x'), copy))?.document;
+    const drawn = (await StorefrontDocumentPlanning.keyOrPlan(visitor('/shop?find=x'), copy))?.document;
     expect(drawn && 'answer' in drawn ? drawn.answer.plan : null).toEqual({ status: 200, locale: 'en' });
     expect(decide).toHaveBeenCalledTimes(1);
     const kept = (await StorefrontDocumentPlanning.keyOrPlan(visitor('/shop'), copy))?.document;

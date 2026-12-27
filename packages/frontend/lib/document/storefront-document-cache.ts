@@ -18,7 +18,7 @@ import { IStoredDocument } from '@/lib/interfaces/stored-document.interface';
  *    were the LCP image on https pages.
  *
  * WHO IS NEVER SERVED FROM IT: anyone holding a session or preview cookie, any request with a query
- * beyond the locale parameters (editor sessions, previews and plugin-specific links arrive that way),
+ * beyond the locale parameters and what an advertisement adds to a link (editor sessions, previews and plugin-specific links arrive that way),
  * and any response that is not a plain 200 or 404 document — redirects, holding pages and errors are
  * rendered every time. What a visitor does after the page loads (a cart, a checkout, a booking
  * calendar, a login) happens in the browser against the api and never passes through here.
