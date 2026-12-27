@@ -12,6 +12,7 @@ import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { RepeatRow } from '@/components/ui/view/repeat-row.client';
 import { RepeatRowGrip } from '@/components/ui/view/repeat-row-grip.client';
+import { RepeatRowRemove } from '@/components/ui/view/repeat-row-remove.client';
 
 /**
  * A menu built row by row: each item is a RepeatRow moved in by its depth. Its handle drags it, or moves
@@ -151,9 +152,7 @@ export class VisualMenuField extends PureReactor {
     const deleteLabel = AdminI18n.t('common.delete');
     return (
       <>
-        <button type="button" className="fc-repeat__tool" onClick={() => this.handleRemoveItem(index)} title={deleteLabel} aria-label={deleteLabel}>
-          <FrameworkIcons.Close size={14} />
-        </button>
+        <RepeatRowRemove label={deleteLabel} onRemove={() => this.handleRemoveItem(index)} />
         <RepeatRowGrip
           label={AdminI18n.t('ui.menuField.reorder')}
           onMove={(key: string) => this.move(index, key)}

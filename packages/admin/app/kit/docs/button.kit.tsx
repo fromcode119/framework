@@ -82,6 +82,7 @@ export class ButtonKit {
           ),
           code: '<Button variant={ButtonVariant.SECONDARY}>Cancel</Button>\n<Button variant={ButtonVariant.PRIMARY}>Save</Button>',
         },
+        { title: KitCopy.t('docs.button.insideText'), text: KitCopy.t('docs.button.insideTextText'), demo: <span className="fc-kitdoc__inline">{KitCopy.t('docs.button.insideTextLine')} <Button variant={ButtonVariant.LINK}>{KitCopy.t('docs.button.insideTextAction')}</Button></span>, code: '<Button variant={ButtonVariant.LINK}>Use another line</Button>' },
       ],
       options: [
         { name: 'variant', type: 'ButtonVariant', initial: 'SECONDARY', does: KitCopy.t('docs.button.primarySecondaryGhostOrDanger') },

@@ -97,7 +97,11 @@
       "saving": "Saving",
       "backToTheKit": "Back to the kit",
       "cancel": "Cancel",
-      "save": "Save"
+      "save": "Save",
+      "insideText": "Inside a line of text",
+      "insideTextText": "`LINK` takes the size of the text around it.",
+      "insideTextLine": "Kept in Translations.",
+      "insideTextAction": "Use another line"
     },
     "checkbox": {
       "forms": "Forms",
@@ -589,7 +593,18 @@
       "createShipment": "Create shipment",
       "thePanelSBody": "The panel’s body.",
       "notes": "Notes",
-      "whatHasBeenSentFor": "What has been sent for this order."
+      "whatHasBeenSentFor": "What has been sent for this order.",
+      "oneOfThemChosen": "One of them chosen",
+      "oneOfThemChosenText": "`onClick` with `selected`: the tiles choose what the page below shows.",
+      "thisTileIsChosen": "This tile is the chosen one; goes with `onClick`.",
+      "barListIntro": "A short ranking: a name, its figure, and a bar as long as the figure is against the top one.",
+      "barListPlain": "Pressed to filter",
+      "barListItems": "The lines; `size` is the bar, 0 to 100.",
+      "barListPick": "Makes each line press.",
+      "barListPickLabel": "What pressing a line does, as its tooltip.",
+      "barListLoading": "Dims the lines while newer figures load.",
+      "visitors": "Visitors",
+      "time": "Time"
     },
     "radio-group": {
       "forms": "Forms",
@@ -940,7 +955,15 @@
       "kristianExampleCom": "kristian@example.com",
       "thePluginFailedToStart": "The plugin failed to start.",
       "upload": "Upload",
-      "itMayHaveBeenDeleted": "It may have been deleted, or the address is wrong."
+      "itMayHaveBeenDeleted": "It may have been deleted, or the address is wrong.",
+      "figuresOnHeadings": "Headings with figures, rows that open, totals",
+      "figuresOnHeadingsText": "A section may carry its own figures (`cells`, by column id) and fold with `onSectionToggle`. `detail` is what opens under a row; `totals` is the last line.",
+      "dense": "Many short figures",
+      "denseText": "`dense` draws close rows and narrow cells.",
+      "whatOpensUnderARow": "What opens under a row, or null while it is closed.",
+      "theLastLineByColumn": "The last line, by column id.",
+      "aHeadingFoldsItsRows": "Makes a section heading fold; the caller keeps `collapsed` on the section.",
+      "closeRowsNarrowCells": "Close rows and narrow cells."
     },
     "switch": {
       "forms": "Forms",
@@ -1000,7 +1023,9 @@
       "details": "Details",
       "organize": "Organize",
       "variants": "Variants",
-      "inventory": "Inventory"
+      "inventory": "Inventory",
+      "besideTheContent": "Beside what they choose",
+      "besideTheContentText": "`variant=\"side\"` stands a long set of names one under another; on a narrow page they are an ordinary row."
     },
     "text-area": {
       "forms": "Forms",

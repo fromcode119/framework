@@ -97,6 +97,8 @@ export * from '@/components/ui/view/code-editor.client';
 export * from '@/components/ui/view/visual-menu-field.client';
 export * from '@/components/ui/view/repeat-row.client';
 export * from '@/components/ui/view/repeat-row-grip.client';
+export * from '@/components/ui/view/repeat-row-remove.client';
+export * from '@/components/ui/view/bar-list.client';
 export * from '@/components/ui/view/repeat-row-add.client';
 export * from '@/components/ui/view/value-row.client';
 /** A conversation on a whole screen, and a change shown before it is made. */

@@ -23,11 +23,12 @@ export class TabsKit {
           { title: KitCopy.t('docs.tabs.withIconsAndADisabled'), demo: TabsKit.tabs({ label: KitCopy.t('docs.tabs.part'), tabs: [{ id: 'a', label: KitCopy.t('docs.tabs.general'), icon: <FrameworkIcons.Settings size={14} /> }, { id: 'b', label: KitCopy.t('docs.tabs.media'), icon: <FrameworkIcons.Image size={14} /> }, { id: 'c', label: KitCopy.t('docs.tabs.history'), disabled: true }] }, 'a'), code: "tabs={[{ id: 'a', label: 'General', icon: <FrameworkIcons.Settings size={14} /> }, { id: 'c', label: 'History', disabled: true }]}" },
           { title: KitCopy.t('docs.tabs.headingAPage'), flush: true, text: KitCopy.t('docs.tabs.variantBarIsTheRow'), demo: TabsKit.tabs({ label: KitCopy.t('docs.tabs.page'), variant: 'bar', tabs: [...plain.slice(0, 2), { id: 'security', label: KitCopy.t('docs.tabs.security'), end: true }, { id: 'limits', label: KitCopy.t('docs.tabs.resourceLimits'), end: true }] }, 'settings'), code: "<Tabs variant=\"bar\" value={tab} onChange={setTab}\n  tabs={[…, { id: 'security', label: 'Security', end: true }]} />" },
           { title: KitCopy.t('docs.tabs.twoLevels'), flush: true, text: KitCopy.t('docs.tabs.theSecondLevelIsVariant'), demo: <div className="fc-tabstack">{TabsKit.tabs({ label: KitCopy.t('docs.tabs.page'), variant: 'bar', tabs: plain }, 'settings')}{TabsKit.tabs({ label: KitCopy.t('docs.tabs.section'), variant: 'second', tabs: ['General', 'Taxes', 'Wallets', 'Exchange rates', 'Invoices'].map((label) => ({ id: label, label })) }, 'General')}</div>, code: '<Tabs variant="bar" … />\n<Tabs variant="second" … />' },
+          { title: KitCopy.t('docs.tabs.besideTheContent'), text: KitCopy.t('docs.tabs.besideTheContentText'), demo: TabsKit.tabs({ label: KitCopy.t('docs.tabs.part'), variant: 'side', tabs: plain }, 'overview'), code: '<Tabs variant="side" tabs={areas} value={area} onChange={setArea} />' },
         ],
         options: [
           { name: 'tabs', type: '{ id, label, count?, icon?, disabled?, end? }[]', does: KitCopy.t('docs.tabs.theTabsEndSendsA') },
           { name: 'value, onChange', type: 'string, (id) => void', does: KitCopy.t('docs.tabs.theOpenTabAndWhat') },
-          { name: 'variant', type: "bar · second", initial: 'plain', does: KitCopy.t('docs.tabs.thePageSOwnRow') },
+          { name: 'variant', type: "bar · second · side", initial: 'plain', does: KitCopy.t('docs.tabs.thePageSOwnRow') },
           { name: 'label', type: 'string', does: KitCopy.t('docs.tabs.theAccessibleNameOfThe') },
         ],
       },

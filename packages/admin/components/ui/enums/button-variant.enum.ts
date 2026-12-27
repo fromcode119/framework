@@ -7,6 +7,8 @@ export class ButtonVariant extends Enum {
   static readonly DANGER = new ButtonVariant('danger');
   static readonly GHOST = new ButtonVariant('ghost');
   static readonly OUTLINE = new ButtonVariant('outline');
+  /** An action inside a line of text, drawn as a link in the text's own size. */
+  static readonly LINK = new ButtonVariant('link');
 
   private constructor(value: string) {
     super(value);

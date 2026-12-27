@@ -66,6 +66,7 @@ export class Button extends PureReactor {
     danger: 'fc-btn--danger',
     ghost: 'fc-btn--ghost',
     outline: '',
+    link: 'fc-btn--link',
   };
 
   // One height for a button, the control height — not four. The `size` keys stay so no caller has to

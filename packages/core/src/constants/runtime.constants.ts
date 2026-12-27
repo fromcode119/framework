@@ -69,7 +69,7 @@ export class RuntimeConstants {
     // pair that used to live here proved it by shipping a hardcoded currency list nothing configured.
     // A domain control belongs to the plugin that owns the domain, which registers its own component
     // and is selected by name through a field's `admin.component`.
-    'CodeEditor', 'VisualMenuField', 'RepeatRow', 'RepeatRowGrip', 'RepeatRowAdd', 'ValueRow', 'Crumbs',
+    'CodeEditor', 'VisualMenuField', 'RepeatRow', 'RepeatRowGrip', 'RepeatRowAdd', 'RepeatRowRemove', 'BarList', 'ValueRow', 'Crumbs',
     'ChatFrame', 'ChatThreadList', 'ChatMessage', 'ChatText', 'ChatComposer', 'ChatSuggestions', 'ChangeCard', 'PagePane',
     'Icon', 'ThemeContext', 'ThemeProvider',
     'PluginPageHeader', 'PluginOverviewCard', 'PluginStatsList',
