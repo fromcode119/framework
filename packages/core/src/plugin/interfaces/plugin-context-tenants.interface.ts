@@ -1,6 +1,7 @@
 import { IOwnCopyAnswer } from '@core/tenant/own-copy/interfaces/own-copy-answer.interface';
 import { IOwnCopyExtension } from '@core/tenant/own-copy/interfaces/own-copy-extension.interface';
 import { IOwnCopyOrder } from '@core/tenant/own-copy/interfaces/own-copy-order.interface';
+import { ISharedAddress } from '@core/tenant/shown-site/interfaces/shared-address.interface';
 import { ISiteOpening } from '@core/tenant/interfaces/site-opening.interface';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 
@@ -99,6 +100,22 @@ export interface IPluginContextTenants {
    * workspace may ask; the workspace and its buyer are read from the sale, never taken from the caller.
    */
   askSeller(topic: string, payload?: Record<string, unknown>): Promise<unknown>;
+
+  /**
+   * This site's part of an address it shares: `path` is `/de` for a site shown at `example.com/de` and '' for a
+   * site on its own, `shows` the paths of the sites shown under THIS site's address. An outside service that
+   * holds one entry per address answers the site that owns it: mark what you send with `path`, and there hand
+   * an answer that is another path's on with {@link askShownSite}.
+   */
+  sharedAddress(): Promise<ISharedAddress>;
+
+  /**
+   * On the site that owns an address: hands something that arrived there to the site shown at `path` of it and
+   * returns that site's answer. Its plugins answer on the hook `tenants:shown-site:<topic>`, run in that site's own
+   * scope with `{ fromSiteId, payload, answer }`: a handler returns the same object with `answer` set. Null when
+   * no site is shown there or nothing on it answered.
+   */
+  askShownSite(path: string, topic: string, payload?: Record<string, unknown>): Promise<unknown>;
 
   /** On a selling site: what a workspace it sold runs, to issue a key for. Refused for any other workspace. */
   ownCopyExtensions(workspaceId: string): Promise<IOwnCopyExtension[]>;

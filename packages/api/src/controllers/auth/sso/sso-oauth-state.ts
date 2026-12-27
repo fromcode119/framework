@@ -26,13 +26,20 @@ export class SsoOauthState {
 
   static readonly WORKSPACE_NAME_MAX = 120;
 
-  static begin(returnTo: string, errorTo: string, redirectUri: string, workspaceName = ''): SsoOauthState {
-    return new SsoOauthState(randomBytes(24).toString('base64url'), randomBytes(48).toString('base64url'), returnTo, errorTo, redirectUri, SsoOauthState.cleanName(workspaceName));
+  /** `sitePath` is the path of a site shown under another one's address, whose registered callback the answer comes to. */
+  static begin(returnTo: string, errorTo: string, redirectUri: string, workspaceName = '', sitePath = ''): SsoOauthState {
+    return new SsoOauthState(`${randomBytes(24).toString('base64url')}${sitePath.replace('/', '.')}`, randomBytes(48).toString('base64url'), returnTo, errorTo, redirectUri, SsoOauthState.cleanName(workspaceName));
   }
 
   /** A workspace name as sign-up accepts it: trimmed and at most WORKSPACE_NAME_MAX characters. */
   static cleanName(value: unknown): string {
     return String(value ?? '').trim().slice(0, SsoOauthState.WORKSPACE_NAME_MAX);
+  }
+
+  /** The site path a returned `state` was started for (`/de`), or '' for the site the callback belongs to. */
+  static sitePathOf(returned: unknown): string {
+    const [, path] = String(returned ?? '').split('.');
+    return path ? `/${path}` : '';
   }
 
   /** The PKCE `code_challenge` (S256) sent to the provider. */

@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.941] - 2026-12-27
+
+### Added
+
+- Sites shown under paths of one address (`example.com`, `example.com/de`) share what an outside service knows by its
+  address. Social sign-in uses the one return address registered for `example.com` and brings the visitor back to the
+  site they started from, so a new site under a path needs nothing added at the provider.
+- `context.tenants.sharedAddress()` tells a plugin its site's path on such an address and the paths shown under it, and
+  `context.tenants.askShownSite(path, topic, payload)` hands something that arrived at the address to the site it is for.
+
+### Fixed
+
+- A cookie a site under a path keeps for one of its own addresses, such as a sign-in that has just started, is sent back
+  to that address instead of being lost.
+
 ## [0.2.940] - 2026-12-27
 
 ### Changed
