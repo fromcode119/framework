@@ -1,4 +1,4 @@
-import { Logger, RequestServerTiming, RouteConstants } from '@fromcode119/core';
+import { ApiPathUtils, Logger, RequestServerTiming, RouteConstants } from '@fromcode119/core';
 import { Request, Response, NextFunction } from 'express';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
 import { ApiConfig } from '@api/config/api-config';
@@ -25,13 +25,13 @@ export class RequestLoggerMiddleware extends BaseMiddleware {
   static readonly SLOW_MS = 1000;
 
   handle(req: Request, res: Response, next: NextFunction): void {
-    if (this.isProbe(req.originalUrl)) return next();
+    const path = req.originalUrl.split('?')[0];
+    if (this.isProbe(path)) return next();
     const start = process.hrtime.bigint();
     res.on('finish', () => {
       const ms = Number((process.hrtime.bigint() - start) / 1_000_000n);
-      if (ms < RequestLoggerMiddleware.SLOW_MS && res.statusCode < 400 && this.isInternal(req.originalUrl)) return;
+      if (ms < RequestLoggerMiddleware.SLOW_MS && res.statusCode < 400 && this.isInternal(path)) return;
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '-');
-      const path = req.originalUrl.split('?')[0];
       const user = (req as any).user?.id;
       const timing = ms >= RequestLoggerMiddleware.SLOW_MS ? String(res.locals?.[RequestServerTiming.LOCALS_KEY] ?? '') : '';
       const line = `${host} ${req.method} ${path} ${res.statusCode} ${ms}ms user=${user ?? '-'}${timing ? ` timing=${timing}` : ''}`;
@@ -41,13 +41,16 @@ export class RequestLoggerMiddleware extends BaseMiddleware {
     next();
   }
 
-  private isInternal(url: string): boolean {
-    return url.includes(`${RouteConstants.SEGMENTS.INTERNAL}/`);
+  // Both compare the whole path, never a part of the address: a visitor could otherwise keep a request out of
+  // the log by writing one of these names into the query string or further down the path.
+  private isInternal(path: string): boolean {
+    return path.startsWith(`${ApiPathUtils.versioned(RouteConstants.SEGMENTS.INTERNAL)}/`);
   }
 
-  private isProbe(url: string): boolean {
+  private isProbe(path: string): boolean {
     const config = ApiConfig.getInstance();
-    return [config.probeRoutes.HEALTH, config.probeRoutes.READY, config.routes.system.HEALTH, config.routes.system.STATUS]
-      .some((route) => url.includes(route));
+    const { HEALTH, READY } = config.probeRoutes;
+    return [HEALTH, READY, config.routes.system.HEALTH, config.routes.system.STATUS]
+      .some((route) => path === route || path === `${config.prefixes.BASE}${route}` || path === `${config.prefixes.API}${route}`);
   }
 }

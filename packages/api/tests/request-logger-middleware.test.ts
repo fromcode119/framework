@@ -52,6 +52,12 @@ describe('RequestLoggerMiddleware — the api access log', () => {
     expect(run('/api/internal/document-plan', 500).warn).toBe(1);
   });
 
+  it('writes a request that only mentions a left-out path', () => {
+    for (const url of ['/api/collections/orders?x=/internal/', '/api/collections/orders?x=/health', '/api/collections/internal/orders', '/api/collections/health/1']) {
+      expect(run(url, 200).lines).toHaveLength(1);
+    }
+  });
+
   const timed = (elapsedMs: number) => {
     const info = vi.spyOn(Logger.prototype, 'info').mockImplementation(() => {});
     const clock = vi.spyOn(process.hrtime, 'bigint').mockReturnValueOnce(0n).mockReturnValueOnce(BigInt(elapsedMs) * 1_000_000n);
