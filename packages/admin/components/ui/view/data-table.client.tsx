@@ -1,21 +1,17 @@
-import { Fragment } from 'react';
 import { MouseEvent, ReactNode } from 'react';
 import { PureReactor, prop, state, bound } from '@fromcode119/react-class-components';
-import { FrameworkIcons } from '@fromcode119/react';
 import { DataTablePagination } from '@/components/ui/view/data-table-pagination.client';
 import { DataTableHead } from '@/components/ui/view/data-table-head.client';
-import { DataTableRow } from '@/components/ui/view/data-table-row.client';
+import { DataTableBody } from '@/components/ui/view/data-table-body.client';
 import { DataTableCards } from '@/components/ui/view/data-table-cards.client';
 import { StickyColumnLayout } from '@/components/ui/sticky-column-layout';
 import { Column } from '@/components/ui/column';
 import { DataTableSection } from '@/components/ui/data-table-section';
-import { AdminI18n } from '@/lib/i18n/admin-i18n';
-import { EmptyState } from '@/components/ui/view/empty-state.client';
 
 /** Generic paginated, sortable, selectable data table. Pure presentational class. */
 export class DataTable<T extends { id: any }> extends PureReactor {
   /** JSX props — the declared @prop fields, so call sites are type-checked without a <Props> generic. */
-  declare props: Pick<DataTable<T>, 'columns' | 'data' | 'loading' | 'totalDocs' | 'limit' | 'page' | 'onPageChange' | 'onSort' | 'currentSort' | 'onRowClick' | 'actions' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onSelectionChange' | 'groupBy' | 'stickyColumnIds' | 'stickyActions' | 'cards' | 'rowClassName' | 'sections' | 'sectionClassName'>;
+  declare props: Pick<DataTable<T>, 'columns' | 'data' | 'loading' | 'totalDocs' | 'limit' | 'page' | 'onPageChange' | 'onSort' | 'currentSort' | 'onRowClick' | 'actions' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onSelectionChange' | 'groupBy' | 'stickyColumnIds' | 'stickyActions' | 'cards' | 'rowClassName' | 'sections' | 'sectionClassName' | 'onSectionToggle' | 'detail' | 'totals' | 'dense'>;
 
   @prop declare columns: Column<T>[];
   @prop declare data: T[];
@@ -53,6 +49,14 @@ export class DataTable<T extends { id: any }> extends PureReactor {
    * shows its heading (count 0). Each heading carries `data-row-id={section.id}`.
    */
   @prop declare sections?: readonly DataTableSection<T>[];
+  /** A section heading is pressed to fold or open it; the caller keeps `collapsed` on the section. */
+  @prop declare onSectionToggle?: (section: DataTableSection<T>) => void;
+  /** What opens under a row, across the whole table; null while the row is closed. */
+  @prop declare detail?: (row: T) => ReactNode;
+  /** The last line of the table, by column id: the sums or averages of what is above. */
+  @prop declare totals?: Readonly<Record<string, ReactNode>>;
+  /** Close rows and narrow cells, for many short figures side by side. */
+  @prop declare dense?: boolean;
   /** Extra classes per section heading. */
   @prop declare sectionClassName?: (section: DataTableSection<T>) => string;
 
@@ -140,81 +144,11 @@ export class DataTable<T extends { id: any }> extends PureReactor {
     onSort(this.currentSort === `-${columnId}` ? columnId : `-${columnId}`);
   }
 
-  private renderEmpty(totalColumns: number): ReactNode {
-    return (
-      <tr>
-        <td colSpan={totalColumns}>
-          <EmptyState icon={<FrameworkIcons.Search size={22} />} title={this.emptyMessage ?? AdminI18n.t('ui.table.empty')} />
-        </td>
-      </tr>
-    );
-  }
-
-  private renderHeading(key: string, id: string | undefined, label: string, count: number, totalColumns: number, className = ''): ReactNode {
-    return (
-      <tr key={`heading:${key}`} data-row-id={id} className={`fc-list-group ${className}`}>
-        <td colSpan={totalColumns} className="fc-list-group__cell">
-          <span className="fc-list-group__label">{label}</span>
-          <span className="fc-list-group__count">{count}</span>
-        </td>
-      </tr>
-    );
-  }
-
-  private renderRow(row: T, index: number, columns: Column<T>[], totalColumns: number, selectedIds: string[]): ReactNode {
-    const rowKey = String(row.id || (row as any).key || (row as any).slug || index);
-    return (
-      <Fragment key={rowKey}>
-        <DataTableRow
-          row={row}
-          columns={columns}
-          selectable={this.selectable}
-          selected={selectedIds.includes(String(row.id))}
-          onToggleOne={this.toggleOne}
-          onRowClick={this.onRowClick}
-          actions={this.actions}
-          stickyCount={this.pinnedCount}
-          stickyOffsets={this.stickyOffsets}
-          stickyActions={this.isActionsPinned}
-          className={this.rowClassName?.(row)}
-        />
-      </Fragment>
-    );
-  }
-
-  private renderBody(data: T[], columns: Column<T>[], totalColumns: number, selectedIds: string[]): ReactNode {
-    const sections = this.sections;
-    if (sections) {
-      if (!sections.length && !this.loading) return this.renderEmpty(totalColumns);
-      return sections.map((section) => (
-        <Fragment key={`section:${section.id}`}>
-          {this.renderHeading(section.id, section.id, section.label, section.rows.length, totalColumns, this.sectionClassName?.(section))}
-          {section.rows.map((row, index) => this.renderRow(row, index, columns, totalColumns, selectedIds))}
-        </Fragment>
-      ));
-    }
-    if (data.length === 0 && !this.loading) return this.renderEmpty(totalColumns);
-    const groupBy = this.groupBy;
-    const groupCounts: Record<string, number> = {};
-    if (groupBy) for (const row of data) { const key = groupBy(row) || '—'; groupCounts[key] = (groupCounts[key] || 0) + 1; }
-    return data.map((row, index) => {
-      const groupKey = groupBy ? (groupBy(row) || '—') : null;
-      const showGroupHeader = groupKey !== null && (index === 0 || groupKey !== (groupBy!(data[index - 1]) || '—'));
-      return (
-        <Fragment key={`row:${String(row.id || index)}`}>
-          {showGroupHeader && this.renderHeading(groupKey!, undefined, groupKey!, groupCounts[groupKey!], totalColumns)}
-          {this.renderRow(row, index, columns, totalColumns, selectedIds)}
-        </Fragment>
-      );
-    });
-  }
-
   render(): ReactNode {
     const data = this.sections ? this.sections.flatMap((section) => section.rows) : this.data;
     const columns = this.orderedColumns;
     const selectable = this.selectable;
     const selectedIds = this.selectedIds ?? [];
-    const totalColumns = columns.length + (this.actions ? 1 : 0) + (selectable ? 1 : 0);
 
     return (
       <div className={`flex flex-col w-full h-full transition-all duration-300 ${this.cards !== false ? 'fc-data-table' : ''} ${this.loading ? 'opacity-60 pointer-events-none' : ''}`}>
@@ -231,11 +165,15 @@ export class DataTable<T extends { id: any }> extends PureReactor {
               onRowClick={this.onRowClick}
               actions={this.actions}
               groupBy={this.groupBy}
+              sections={this.sections}
+              onSectionToggle={this.onSectionToggle}
+              detail={this.detail}
+              totals={this.totals}
             />
           </div>
         ) : null}
         <div className="overflow-x-auto fc-data-table-rows" ref={this.scroller}>
-          <table className="fc-dt">
+          <table className={`fc-dt ${this.dense ? 'fc-dt--dense' : ''}`}>
             <DataTableHead
               columns={columns}
               rowRef={this.headRow}
@@ -250,9 +188,28 @@ export class DataTable<T extends { id: any }> extends PureReactor {
               stickyOffsets={this.stickyOffsets}
               stickyActions={this.isActionsPinned}
             />
-            <tbody>
-              {this.renderBody(data, columns, totalColumns, selectedIds)}
-            </tbody>
+            <DataTableBody
+              columns={columns}
+              data={data}
+              sections={this.sections}
+              sectionClassName={this.sectionClassName}
+              onSectionToggle={this.onSectionToggle}
+              groupBy={this.groupBy}
+              detail={this.detail}
+              totals={this.totals}
+              loading={this.loading}
+              emptyMessage={this.emptyMessage}
+              selectable={selectable}
+              selectedIds={selectedIds}
+              onToggleOne={this.toggleOne}
+              onRowClick={this.onRowClick}
+              actions={this.actions}
+              rowClassName={this.rowClassName}
+              stickyCount={this.pinnedCount}
+              stickyOffsets={this.stickyOffsets}
+              stickyActions={this.isActionsPinned}
+              viewportWidth={this.viewportWidth}
+            />
           </table>
         </div>
 

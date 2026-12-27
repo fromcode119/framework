@@ -8,6 +8,7 @@ import { ListCard } from '@/components/ui/view/list-card.client';
 import { ListRow } from '@/components/ui/view/list-row.client';
 import { PageBar } from '@/components/ui/view/page-bar.client';
 import { StatePage } from '@/components/ui/view/state-page.client';
+import { Input } from '@/components/ui/view/input.client';
 import { DataTable } from '@/components/ui/view/data-table.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
@@ -91,6 +92,8 @@ export class SurfacesKit {
           { title: KitCopy.t('docs.surfaces.rowsThatOpenWithActions'), flush: true, text: KitCopy.t('docs.surfaces.onrowclickMakesTheWholeRow'), demo: <ListShell><DataTable columns={SurfacesKit.COLUMNS} data={SurfacesKit.ROWS} onRowClick={() => undefined} actions={() => <span className="fc-record-card__menu"><FrameworkIcons.More size={15} /></span>} /></ListShell>, code: '<DataTable onRowClick={(row) => open(row)} actions={(row) => <Dropdown … />} … />' },
           { title: KitCopy.t('docs.surfaces.sortingAndPages'), flush: true, text: KitCopy.t('docs.surfaces.aColumnWithSortableGets'), demo: <KitPlay initial={1}>{(value, set) => <ListShell><DataTable columns={SurfacesKit.COLUMNS} data={SurfacesKit.ROWS} currentSort="name" onSort={() => undefined} totalDocs={42} limit={3} page={value} onPageChange={set} /></ListShell>}</KitPlay>, code: '<DataTable currentSort={sort} onSort={setSort}\n  totalDocs={42} limit={20} page={page} onPageChange={setPage} … />' },
           { title: KitCopy.t('docs.surfaces.inSections'), flush: true, demo: <ListShell><DataTable columns={SurfacesKit.COLUMNS} data={SurfacesKit.ROWS} groupBy={(row: any) => row.who} /></ListShell>, code: '<DataTable groupBy={(row) => row.owner} … />' },
+          { title: KitCopy.t('docs.surfaces.figuresOnHeadings'), flush: true, text: KitCopy.t('docs.surfaces.figuresOnHeadingsText'), demo: <KitPlay initial={{ folded: false, open: '1' }}>{(value, set) => <ListShell><DataTable columns={SurfacesKit.COLUMNS} data={[]} sections={[{ id: 'all', label: KitCopy.t('docs.surfaces.plain'), rows: SurfacesKit.ROWS, collapsed: value.folded, cells: { [SurfacesKit.COLUMNS[1].id]: SurfacesKit.ROWS.length } }]} onSectionToggle={() => set({ ...value, folded: !value.folded })} onRowClick={(row: any) => set({ ...value, open: value.open === row.id ? '' : row.id })} detail={(row: any) => (row.id === value.open ? <Input value={row.name} onChange={() => undefined} /> : null)} totals={{ [SurfacesKit.COLUMNS[0].id]: SurfacesKit.ROWS.length }} /></ListShell>}</KitPlay>, code: "<DataTable\n  sections={[{ id: 'anna', label: 'Anna', rows, cells: { score: '80%' }, collapsed: false }]}\n  onSectionToggle={fold}\n  detail={(row) => (row.id === open ? <Lessons row={row} /> : null)}\n  totals={{ name: 'Total', score: '74%' }} … />" },
+          { title: KitCopy.t('docs.surfaces.dense'), flush: true, text: KitCopy.t('docs.surfaces.denseText'), demo: <ListShell><DataTable dense columns={SurfacesKit.COLUMNS} data={SurfacesKit.ROWS} /></ListShell>, code: '<DataTable dense … />' },
           { title: KitCopy.t('docs.surfaces.emptyAndLoading'), flush: true, demo: <ListShell><DataTable columns={SurfacesKit.COLUMNS} data={[]} emptyMessage="No products yet" /></ListShell>, code: '<DataTable data={[]} emptyMessage="No products yet" … />' },
         ],
         options: [
@@ -102,6 +105,10 @@ export class SurfacesKit {
           { name: 'currentSort, onSort', type: 'string, (sort) => void', does: KitCopy.t('docs.surfaces.sortingByASortableColumn') },
           { name: 'totalDocs, limit, page, onPageChange', type: 'numbers, (page) => void', does: KitCopy.t('docs.surfaces.theFootTheCountAnd') },
           { name: 'groupBy / sections', type: '(row) => string / section[]', does: KitCopy.t('docs.surfaces.rowsUnderHeadings') },
+          { name: 'onSectionToggle', type: '(section) => void', does: KitCopy.t('docs.surfaces.aHeadingFoldsItsRows') },
+          { name: 'detail', type: '(row) => ReactNode', does: KitCopy.t('docs.surfaces.whatOpensUnderARow') },
+          { name: 'totals', type: '{ [columnId]: ReactNode }', does: KitCopy.t('docs.surfaces.theLastLineByColumn') },
+          { name: 'dense', type: 'boolean', initial: 'false', does: KitCopy.t('docs.surfaces.closeRowsNarrowCells') },
           { name: 'emptyMessage', type: 'string', does: KitCopy.t('docs.surfaces.whatItSaysWithNo') },
           { name: 'stickyColumnIds, stickyActions', type: 'string[], boolean', does: KitCopy.t('docs.surfaces.columnsAndActionsThatStay') },
           { name: 'cards', type: 'boolean', initial: 'true', does: KitCopy.t('docs.surfaces.rowsBecomeCardsWhenThe') },

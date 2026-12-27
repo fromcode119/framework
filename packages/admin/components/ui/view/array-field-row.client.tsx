@@ -3,6 +3,7 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { RepeatRow } from '@/components/ui/view/repeat-row.client';
 import { RepeatRowGrip } from '@/components/ui/view/repeat-row-grip.client';
+import { RepeatRowRemove } from '@/components/ui/view/repeat-row-remove.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class ArrayFieldRow extends PureReactor {
@@ -32,9 +33,7 @@ export class ArrayFieldRow extends PureReactor {
     const deleteLabel = AdminI18n.t('common.delete');
     return (
       <>
-        <button type="button" className="fc-repeat__tool" onClick={() => this.onRemove(this.index)} title={deleteLabel} aria-label={deleteLabel}>
-          <FrameworkIcons.Close size={14} />
-        </button>
+        <RepeatRowRemove label={deleteLabel} onRemove={() => this.onRemove(this.index)} />
         {this.itemsLength > 1 ? (
           <RepeatRowGrip
             label={AdminI18n.t('ui.array.reorder')}

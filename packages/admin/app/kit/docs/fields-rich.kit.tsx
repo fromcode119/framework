@@ -11,6 +11,7 @@ import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { RepeatRow } from '@/components/ui/view/repeat-row.client';
 import { RepeatRowGrip } from '@/components/ui/view/repeat-row-grip.client';
+import { RepeatRowRemove } from '@/components/ui/view/repeat-row-remove.client';
 import { RepeatRowAdd } from '@/components/ui/view/repeat-row-add.client';
 import { Input } from '@/components/ui/view/input.client';
 import { VisualMenuField } from '@/components/ui/view/visual-menu-field.client';
@@ -107,7 +108,7 @@ export class FieldsRichKit {
       {
         slug: 'repeat-row', name: 'RepeatRow and VisualMenuField', group: KitCopy.t('docs.fields-rich.forms'),
         intro: KitCopy.t('docs.fields-rich.oneRowOfAGroup'),
-        from: "import { RepeatRow, RepeatRowAdd, RepeatRowGrip, VisualMenuField } from '@fromcode119/sdk/admin';",
+        from: "import { RepeatRow, RepeatRowAdd, RepeatRowGrip, RepeatRowRemove, VisualMenuField } from '@fromcode119/sdk/admin';",
         examples: [
           {
             title: KitCopy.t('docs.fields-rich.rowsInAList'),
@@ -139,7 +140,7 @@ export class FieldsRichKit {
                                   { key: 'price', label: KitCopy.t('docs.fields-rich.unitPrice'), control: <NumberStepper value={row.price} onChange={(price) => patch(at, { price })} /> },
                                 ]}
                                 tools={<>
-                                  <button type="button" className="fc-repeat__tool" aria-label={KitCopy.t('docs.fields-rich.delete')} title={KitCopy.t('docs.fields-rich.delete')} onClick={() => set(rows.filter((_, i) => i !== at))}><FrameworkIcons.Close size={14} /></button>
+                                  <RepeatRowRemove label={KitCopy.t('docs.fields-rich.delete')} onRemove={() => set(rows.filter((_, i) => i !== at))} />
                                   {rows.length > 1 ? <RepeatRowGrip label={KitCopy.t('docs.fields-rich.dragToMoveOrUse')} onMove={(key: string) => move(at, key)} /> : null}
                                 </>}
                               />
@@ -154,7 +155,7 @@ export class FieldsRichKit {
                 </KitPlay>
               </div>
             ),
-            code: '<div className="fc-repeat-titled">\n<span className="fc-field-label">Quantity pricing</span>\n<div className="fc-repeat">\n<ul className="fc-repeat__rows">\n  <RepeatRow\n    fields={[{ key: \'from\', label: \'From quantity\', control: <NumberStepper … /> }]}\n    tools={<>\n      <button className="fc-repeat__tool" aria-label="Delete">…</button>\n      <RepeatRowGrip label="…" onMove={(key: string) => newIndexOrNull} />\n    </>} />\n</ul>\n<RepeatRowAdd label="Add" onAdd={addRow} />\n</div>\n</div>',
+            code: '<div className="fc-repeat-titled">\n<span className="fc-field-label">Quantity pricing</span>\n<div className="fc-repeat">\n<ul className="fc-repeat__rows">\n  <RepeatRow\n    fields={[{ key: \'from\', label: \'From quantity\', control: <NumberStepper … /> }]}\n    tools={<>\n      <RepeatRowRemove label="Delete" onRemove={…} />\n      <RepeatRowGrip label="…" onMove={(key: string) => newIndexOrNull} />\n    </>} />\n</ul>\n<RepeatRowAdd label="Add" onAdd={addRow} />\n</div>\n</div>',
           },
           {
             title: KitCopy.t('docs.fields-rich.aRowWithoutWords'),
@@ -162,7 +163,7 @@ export class FieldsRichKit {
             demo: (
               <ul className="fc-kitdoc__cell--wide fc-repeat__rows">
                 <RepeatRow fields={[{ key: 'line', control: <Input value="Free returns for 30 days" onChange={() => undefined} /> }]}
-                  tools={<button type="button" className="fc-repeat__tool" aria-label={KitCopy.t('docs.fields-rich.delete')} title={KitCopy.t('docs.fields-rich.delete')}><FrameworkIcons.Close size={14} /></button>} />
+                  tools={<RepeatRowRemove label={KitCopy.t('docs.fields-rich.delete')} onRemove={() => undefined} />} />
               </ul>
             ),
             code: "<RepeatRow fields={[{ key: 'line', control: <Input … /> }]} tools={…} />",

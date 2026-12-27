@@ -12,8 +12,8 @@ import { AdminClass } from '@/lib/admin-class';
 export class Tabs extends PureReactor {
   /** `count` prints a number after the name; `icon` a glyph before it; `end` starts the tabs that stand at the far end of the row. */
   @prop declare tabs: Array<{ id: string; label: ReactNode; disabled?: boolean; count?: number; icon?: ReactNode; end?: boolean }>;
-  /** `bar` heads a page, with a line under it; `second` is the level under a bar. More tabs than fit go to a second line. */
-  @prop declare variant?: 'bar' | 'second';
+  /** `bar` heads a page, with a line under it; `second` is the level under a bar. More tabs than fit go to a second line. `side` stands them one under another beside what they choose, for a long set of names. */
+  @prop declare variant?: 'bar' | 'second' | 'side';
   @prop declare value: string;
   @prop declare onChange: (id: string) => void;
   @prop declare className?: string;
@@ -21,12 +21,14 @@ export class Tabs extends PureReactor {
   @prop declare label?: string;
 
   @bound private onKeyDown(event: KeyboardEvent<HTMLDivElement>): void {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    const forward = event.key === 'ArrowRight' || (this.variant === 'side' && event.key === 'ArrowDown');
+    const back = event.key === 'ArrowLeft' || (this.variant === 'side' && event.key === 'ArrowUp');
+    if (!forward && !back) return;
     const usable = this.tabs.filter((tab) => !tab.disabled);
     const at = usable.findIndex((tab) => tab.id === this.value);
     if (at < 0 || usable.length < 2) return;
     event.preventDefault();
-    const step = event.key === 'ArrowRight' ? 1 : -1;
+    const step = forward ? 1 : -1;
     const next = usable[(at + step + usable.length) % usable.length];
     this.onChange(next.id);
     const buttons = event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="tab"]:not(:disabled)');
@@ -35,8 +37,10 @@ export class Tabs extends PureReactor {
 
   render(): ReactNode {
     const tab = AdminClass.of('tab');
+    const looks = { bar: ` ${AdminClass.of('tabbar')}`, second: ` ${AdminClass.of('tabbar')} ${AdminClass.of('tabbar--second')}`, side: ` ${AdminClass.of('tabs--side')}` };
+    const look = this.variant ? looks[this.variant] : '';
     return (
-      <div className={`${AdminClass.of('tabs')}${this.variant ? ` ${AdminClass.of('tabbar')}` : ''}${this.variant === 'second' ? ` ${AdminClass.of('tabbar--second')}` : ''} ${this.className ?? ''}`} role="tablist" aria-label={this.label} onKeyDown={this.onKeyDown}>
+      <div className={`${AdminClass.of('tabs')}${look} ${this.className ?? ''}`} role="tablist" aria-orientation={this.variant === 'side' ? 'vertical' : undefined} aria-label={this.label} onKeyDown={this.onKeyDown}>
         {this.tabs.map((item) => {
           const on = item.id === this.value;
           return (
