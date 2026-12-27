@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { ReactNode } from 'react';
 import {Reactor, prop, state, bound, Platform} from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
@@ -28,9 +29,11 @@ export class Lightbox extends Reactor {
     onNavigate((currentIndex + 1) % images.length);
   }
 
+  private layer = new OverlayLayer();
+
   @bound private handleKeyDown(e: KeyboardEvent): void {
     if (!this.isOpen) return;
-    if (e.key === 'Escape') this.onClose();
+    if (this.layer.answers(e)) this.onClose();
     if (e.key === 'ArrowLeft') this.handlePrev();
     if (e.key === 'ArrowRight') this.handleNext();
   }
@@ -62,12 +65,13 @@ export class Lightbox extends Reactor {
    */
   render(): ReactNode {
     const { images, currentIndex, isOpen, onClose, title } = this;
+    const layer = this.layer.mark(isOpen);
     if (!isOpen || !this.mounted) return null;
     const many = images.length > 1;
     const stop = (e: { stopPropagation(): void }) => e.stopPropagation();
 
     return this.portal(
-      <div className="fc-lightbox" role="dialog" aria-modal="true" aria-label={title || AdminI18n.t('ui.lightbox.title')} onClick={onClose}>
+      <div className="fc-lightbox" data-fc-layer={layer} role="dialog" aria-modal="true" aria-label={title || AdminI18n.t('ui.lightbox.title')} onClick={onClose}>
         <div className="fc-lightbox__bar" onClick={stop}>
           <span className="fc-lightbox__title">{title || AdminI18n.t('ui.lightbox.title')}</span>
           {many ? <span className="fc-lightbox__count">{AdminI18n.t('ui.lightbox.image', { number: currentIndex + 1 })} / {images.length}</span> : null}

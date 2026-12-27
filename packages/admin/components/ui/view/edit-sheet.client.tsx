@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { OverlayPresence } from '@/components/ui/overlay-presence';
 import { Kbd } from '@/components/ui/view/kbd.client';
 import { ReactNode } from 'react';
@@ -56,8 +57,10 @@ export class EditSheet extends PureReactor {
     if (Platform.isBrowser) document.removeEventListener('keydown', this.onKeyDown);
   }
 
+  private layer = new OverlayLayer();
+
   @bound private onKeyDown(event: KeyboardEvent): void {
-    if (this.isOpen && event.key === 'Escape' && !this.busy) this.onClose();
+    if (this.isOpen && this.layer.answers(event) && !this.busy) this.onClose();
   }
 
   private get busy(): boolean {
@@ -100,6 +103,7 @@ export class EditSheet extends PureReactor {
 
   render(): ReactNode {
     const shown = Platform.isBrowser ? this.presence.state(this.isOpen) : null;
+    const layer = this.layer.mark(shown === 'open');
     if (!shown) return null;
     const sheet = AdminClass.of('sheet');
     /*
@@ -112,7 +116,7 @@ export class EditSheet extends PureReactor {
      * lose to.
      */
     return this.portal(
-      <div className={sheet} data-state={shown} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-label={this.title}>
+      <div className={sheet} data-state={shown} data-fc-layer={layer} aria-hidden={shown === 'closed' || undefined} role={shown === 'open' ? 'dialog' : undefined} aria-label={this.title}>
         <div className={`${sheet}__backdrop`} onClick={this.close} />
         <div className={`${sheet}__panel`} ref={this.keepPanel}>
           <div className={`${sheet}__head`}>

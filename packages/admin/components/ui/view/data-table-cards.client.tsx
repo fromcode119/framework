@@ -14,7 +14,7 @@ import { EmptyState } from '@/components/ui/view/empty-state.client';
  * cards. This gives those screens the same cards, with no change at the call site.
  */
 export class DataTableCards<T extends { id: any }> extends PureReactor {
-  declare props: Pick<DataTableCards<T>, 'columns' | 'data' | 'loading' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onToggleOne' | 'onRowClick' | 'actions' | 'groupBy' | 'sections' | 'onSectionToggle' | 'detail' | 'totals'>;
+  declare props: Pick<DataTableCards<T>, 'columns' | 'data' | 'loading' | 'emptyMessage' | 'selectable' | 'selectedIds' | 'onToggleOne' | 'onRowClick' | 'actions' | 'groupBy' | 'sections' | 'onSectionToggle' | 'detail' | 'totals' | 'rowClassName'>;
 
   @prop declare columns: Column<T>[];
   @prop declare data: T[];
@@ -30,6 +30,7 @@ export class DataTableCards<T extends { id: any }> extends PureReactor {
   @prop declare onSectionToggle?: (section: DataTableSection<T>) => void;
   @prop declare detail?: (row: T) => ReactNode;
   @prop declare totals?: Readonly<Record<string, ReactNode>>;
+  @prop declare rowClassName?: (row: T) => string;
 
   private renderEmpty(): ReactNode {
     return (
@@ -49,6 +50,7 @@ export class DataTableCards<T extends { id: any }> extends PureReactor {
           onToggleOne={this.onToggleOne}
           onRowClick={this.onRowClick}
           actions={this.actions}
+          className={this.rowClassName?.(row)}
         />
         {detail ? <div className="fc-dt-detail__body">{detail}</div> : null}
       </Fragment>

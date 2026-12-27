@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} er påkrævet.",
       "fieldNotUnique": "{{label}} bruges allerede af en anden post.",
       "recordNotSaved": "Posten blev ikke gemt. Dine ændringer er stadig på skærmen.",
+      "changedMeanwhile": "“{{label}}” blev ændret, mens du redigerede, så intet blev gemt. Genindlæs siden for at se det seneste, og foretag din ændring igen.",
       "hardRestoreConfirm": "Er du sikker på, at du vil gendanne den aktive post PERMANENT til version {{version}}? Databasen opdateres med det samme.",
       "hardRestored": "Posten er gendannet permanent til version {{version}}",
       "restoreFailed": "Posten kunne ikke gendannes",

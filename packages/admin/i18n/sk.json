@@ -227,6 +227,7 @@
       "fieldRequired": "Pole {{label}} je povinné.",
       "fieldNotUnique": "{{label}} už používa iný záznam.",
       "recordNotSaved": "Záznam sa neuložil. Vaše zmeny sú stále na obrazovke.",
+      "changedMeanwhile": "„{{label}}“ sa počas vašich úprav zmenilo, preto sa nič neuložilo. Načítajte stránku znova, aby ste videli aktuálny stav, a zmenu urobte znova.",
       "hardRestoreConfirm": "Naozaj chcete NATRVALO obnoviť živý záznam na verziu {{version}}? Databáza sa okamžite aktualizuje.",
       "hardRestored": "Záznam bol natrvalo obnovený na verziu {{version}}",
       "restoreFailed": "Záznam sa nepodarilo obnoviť",

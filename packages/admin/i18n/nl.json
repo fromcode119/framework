@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} is verplicht.",
       "fieldNotUnique": "{{label}} wordt al door een ander record gebruikt.",
       "recordNotSaved": "Het record is niet opgeslagen. Uw wijzigingen staan nog op het scherm.",
+      "changedMeanwhile": "‘{{label}}’ is gewijzigd terwijl je aan het bewerken was, dus er is niets opgeslagen. Laad de pagina opnieuw om de laatste stand te zien en voer je wijziging opnieuw in.",
       "hardRestoreConfirm": "Weet u zeker dat u het live record DEFINITIEF wilt herstellen naar versie {{version}}? De database wordt direct bijgewerkt.",
       "hardRestored": "Record definitief hersteld naar versie {{version}}",
       "restoreFailed": "Herstellen van record mislukt",

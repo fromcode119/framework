@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}}為必填。",
       "fieldNotUnique": "{{label}}已被另一筆記錄使用。",
       "recordNotSaved": "記錄未儲存。您的變更仍在畫面上。",
+      "changedMeanwhile": "您編輯期間「{{label}}」已被變更，因此未儲存任何內容。請重新載入頁面查看最新內容，然後重新進行變更。",
       "hardRestoreConfirm": "確定要將正式紀錄「永久」還原至版本 {{version}} 嗎？資料庫將立即更新。",
       "hardRestored": "紀錄已永久還原至版本 {{version}}",
       "restoreFailed": "無法還原紀錄",

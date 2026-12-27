@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} yra privalomas.",
       "fieldNotUnique": "{{label}} jau naudojama kitame įraše.",
       "recordNotSaved": "Įrašas neišsaugotas. Jūsų pakeitimai tebėra ekrane.",
+      "changedMeanwhile": "„{{label}}“ pasikeitė jums redaguojant, todėl niekas neįrašyta. Įkelkite puslapį iš naujo, kad matytumėte naujausią būseną, ir pakartokite pakeitimą.",
       "hardRestoreConfirm": "Ar tikrai norite VISAM LAIKUI atkurti veikiantį įrašą į versiją {{version}}? Duomenų bazė bus atnaujinta nedelsiant.",
       "hardRestored": "Įrašas visam laikui atkurtas į versiją {{version}}",
       "restoreFailed": "Nepavyko atkurti įrašo",

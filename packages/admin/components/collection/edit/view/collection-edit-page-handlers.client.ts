@@ -8,6 +8,7 @@ import { CollectionEditUtils } from '@/components/collection/collection-edit-uti
 import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { CollectionEditSubmitError } from '@/components/collection/edit/view/collection-edit-submit-error';
+import { CollectionEditSaveMerge } from '@/components/collection/edit/view/collection-edit-save-merge';
 import { VersionChangeSummary } from '@fromcode119/core/client';
 
 /**
@@ -86,10 +87,9 @@ export class CollectionEditPageHandlers {
   }
 
   /**
-   * A save started by a button or a shortcut, nobody awaiting it. A refused save is already on screen —
-   * the message in the save bar, each field's own error — so its rejection is not left unhandled (it was
-   * logged a second time as "Uncaught (in promise)"). A caller that needs to know, the section sheet that
-   * stays open on a refusal, awaits {@link handleSubmit} itself.
+   * A save started by a button or a shortcut, nobody awaiting it. A refused save is already on screen,
+   * so its rejection is not left unhandled. A caller that needs to know, the section sheet that stays
+   * open on a refusal, awaits {@link handleSubmit} itself.
    */
   static submit(self: any, e?: any, summary?: string): void {
     CollectionEditPageHandlers.handleSubmit(self, e, summary).catch(() => undefined);
@@ -103,7 +103,8 @@ export class CollectionEditPageHandlers {
       const base = AdminConstants.ENDPOINTS.COLLECTIONS.BASE;
       const url = isNew ? `${base}/${resolvedSlug}` : `${base}/${resolvedSlug}/${self.state.formData.id}`;
       const submitMetadata = CollectionEditPageHandlers.getReadOnlyOverrideSubmitMetadata(self);
-      const payloadBase = { ...self.state.formData, ...(submitMetadata || {}) };
+      const formData = isNew ? self.state.formData : await CollectionEditSaveMerge.overCurrent(self.state, collection, () => CollectionEditPageHandlers.reloadSaved(collection, `${url}?locale_mode=raw`));
+      const payloadBase = { ...formData, ...(submitMetadata || {}) };
       const normalized = AdminServices.getInstance().entityFormData.normalizeSubmitPayload(collection, payloadBase, { isNew });
       const payload = summary ? { ...normalized, _change_summary: summary } : normalized;
       const result = await (isNew ? AdminApi.post(url, payload) : AdminApi.put(url, payload));

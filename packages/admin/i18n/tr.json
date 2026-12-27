@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} zorunludur.",
       "fieldNotUnique": "{{label}} başka bir kayıtta zaten kullanılıyor.",
       "recordNotSaved": "Kayıt kaydedilmedi. Değişiklikleriniz hâlâ ekranda.",
+      "changedMeanwhile": "Siz düzenlerken “{{label}}” değişti, bu yüzden hiçbir şey kaydedilmedi. En son hâlini görmek için sayfayı yeniden yükleyin ve değişikliğinizi tekrar yapın.",
       "hardRestoreConfirm": "Canlı kaydı KALICI olarak {{version}} sürümüne geri yüklemek istediğinizden emin misiniz? Veritabanı hemen güncellenecektir.",
       "hardRestored": "Kayıt kalıcı olarak {{version}} sürümüne geri yüklendi",
       "restoreFailed": "Kayıt geri yüklenemedi",

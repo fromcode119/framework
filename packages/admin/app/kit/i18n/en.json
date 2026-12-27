@@ -963,7 +963,11 @@
       "whatOpensUnderARow": "What opens under a row, or null while it is closed.",
       "theLastLineByColumn": "The last line, by column id.",
       "aHeadingFoldsItsRows": "Makes a section heading fold; the caller keeps `collapsed` on the section.",
-      "closeRowsNarrowCells": "Close rows and narrow cells."
+      "closeRowsNarrowCells": "Close rows and narrow cells.",
+      "embedded": "Inside a record's card",
+      "embeddedText": "`embedded` takes the table to the card's edges; `tools` holds its search.",
+      "partOfARecordCard": "One part of a record's card: edge to edge, and a table down to 448px.",
+      "aLineAboveTheHead": "What works on the table, in a line above the head."
     },
     "switch": {
       "forms": "Forms",

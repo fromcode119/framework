@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { ReactNode } from 'react';
 import { PureReactor, prop, state, bound, Platform } from '@fromcode119/react-class-components';
 import { AdminClass } from '@/lib/admin-class';
@@ -50,17 +51,20 @@ export class Popover extends PureReactor {
     if (this.root.current && !this.root.current.contains(event.target as Node)) this.close();
   }
 
+  private layer = new OverlayLayer();
+
   @bound private onKey(event: KeyboardEvent): void {
-    if (event.key === 'Escape') this.close();
+    if (this.layer.answers(event)) this.close();
   }
 
   render(): ReactNode {
     const name = AdminClass.of('popover');
+    const layer = this.layer.mark(this.open);
     return (
       <span ref={this.root} className={`${name} ${this.className ?? ''}`}>
         <button type="button" className={`${name}__trigger`} aria-haspopup="dialog" aria-expanded={this.open} onClick={this.toggle}>{this.trigger}</button>
         {this.open ? (
-          <div role="dialog" aria-label={this.label} className={`${name}__panel`} data-align={this.align ?? 'start'} data-side={this.side ?? 'bottom'}>{this.children}</div>
+          <div role="dialog" data-fc-layer={layer} aria-label={this.label} className={`${name}__panel`} data-align={this.align ?? 'start'} data-side={this.side ?? 'bottom'}>{this.children}</div>
         ) : null}
       </span>
     );

@@ -227,6 +227,7 @@
       "fieldRequired": "{{label}} on kohustuslik.",
       "fieldNotUnique": "{{label}} on juba kasutusel teises kirjes.",
       "recordNotSaved": "Kirjet ei salvestatud. Teie muudatused on endiselt ekraanil.",
+      "changedMeanwhile": "„{{label}}“ muutus teie redigeerimise ajal, seega ei salvestatud midagi. Laadige leht uuesti, et näha viimast seisu, ja tehke muudatus uuesti.",
       "hardRestoreConfirm": "Kas soovite tõesti JÄÄDAVALT taastada aktiivse kirje versioonile {{version}}? Andmebaasi uuendatakse kohe.",
       "hardRestored": "Kirje taastati jäädavalt versioonile {{version}}",
       "restoreFailed": "Kirje taastamine ebaõnnestus",

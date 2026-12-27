@@ -1,3 +1,4 @@
+import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { TimePart } from '@/components/ui/date-time-picker/enums/time-part.enum';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ReactNode } from 'react';
@@ -109,6 +110,13 @@ export class DateTimePicker extends AdminComponent {
     }
   }
 
+  private layer = new OverlayLayer();
+
+  /** Escape closes the calendar, not the sheet it was opened in. */
+  @bound private onKeyDown(event: KeyboardEvent): void {
+    if (this.isOpen && this.layer.answers(event)) this.isOpen = false;
+  }
+
   private addPositionListeners(): void {
     this.updatePosition();
     window.addEventListener('scroll', this.updatePosition, true);
@@ -122,6 +130,7 @@ export class DateTimePicker extends AdminComponent {
 
   componentDidMount(): void {
     this.listen(document, 'mousedown', this.handleClickOutside as EventListener);
+    this.listen(document, 'keydown', this.onKeyDown as EventListener);
     if (this.isOpen) this.addPositionListeners();
   }
 
@@ -220,7 +229,7 @@ export class DateTimePicker extends AdminComponent {
     const size = this.size ?? FieldSize.MD;
 
     return (
-    <div className={`fc-field-root relative w-full ${className}`} ref={this.containerRef}>
+    <div className={`fc-field-root relative w-full ${className}`} ref={this.containerRef} data-fc-layer={this.layer.mark(this.isOpen)}>
       <DateTimePickerTrigger
         granularity={this.resolvedGranularity}
         size={size}
