@@ -10,6 +10,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 
 ### Added
 
+- **admin**: why records were kept is worded in the reader's language too
 - **admin**: an extension's screen can name the platform itself
 - **admin**: personal data says which plugin declared it, by name, and why a choice is not in force (0.2.945)
 
