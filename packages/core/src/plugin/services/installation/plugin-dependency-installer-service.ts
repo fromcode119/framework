@@ -3,6 +3,7 @@ import path from 'path';
 import crypto from 'crypto';
 import { Logger } from '@core/logging';
 import { DependencyInstaller } from '@core/plugin/services/installation/dependency-installer';
+import { NpmCacheDirectory } from '@core/plugin/services/installation/npm-cache-directory';
 
 export class PluginDependencyInstallerService {
   private logger = new Logger({ namespace: 'plugin-dependency-installer' });
@@ -34,6 +35,8 @@ export class PluginDependencyInstallerService {
     try {
       const fingerprint = this.createFingerprint(pluginPath);
       if (!this.shouldInstall(pluginPath, fingerprint)) {
+        // An install made before the cache was temporary, or one killed midway, left it behind.
+        NpmCacheDirectory.discard(pluginPath);
         return;
       }
 

@@ -38,6 +38,16 @@ describe('ExtensionDirectorySwap', () => {
     expect(fs.readdirSync(root)).toEqual(['shop']);
   });
 
+  it('removes its own staging directory that a killed install left, and nothing else', async () => {
+    const twoDaysAgo = new Date(Date.now() - 48 * 60 * 60 * 1000);
+    for (const name of ['.shop.incoming-dead', '.shop.incoming-busy', '.shop.previous-dead', '.other.incoming-dead']) {
+      fs.mkdirSync(path.join(root, name));
+      if (!name.endsWith('busy')) fs.utimesSync(path.join(root, name), twoDaysAgo, twoDaysAgo);
+    }
+    await ExtensionDirectorySwap.replace(target(), async (staging) => { fs.writeFileSync(path.join(staging, 'manifest.json'), 'new'); });
+    expect(fs.readdirSync(root).sort()).toEqual(['.other.incoming-dead', '.shop.incoming-busy', '.shop.previous-dead', 'shop']);
+  });
+
   it('installs a plugin that was not there before', async () => {
     await ExtensionDirectorySwap.replace(target(), async (staging) => { fs.writeFileSync(path.join(staging, 'manifest.json'), 'new'); });
     expect(fs.readFileSync(path.join(target(), 'manifest.json'), 'utf8')).toBe('new');

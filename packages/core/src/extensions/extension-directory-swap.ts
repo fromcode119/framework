@@ -14,6 +14,9 @@ import { randomBytes } from 'crypto';
  * in by rename on the same filesystem. A reader sees the complete old directory or the complete new one.
  */
 export class ExtensionDirectorySwap {
+  /** Far longer than any install takes, so a swap another process is still filling is never touched. */
+  private static readonly ABANDONED_AFTER_MS = 24 * 60 * 60 * 1000;
+
   static async replace(targetDir: string, fill: (stagingDir: string) => Promise<void>): Promise<void> {
     const swap = ExtensionDirectorySwap.stage(targetDir);
     try {
@@ -49,10 +52,26 @@ export class ExtensionDirectorySwap {
   private static stage(targetDir: string): { staging: string; previous: string } {
     const parent = path.dirname(targetDir);
     const name = path.basename(targetDir);
+    ExtensionDirectorySwap.discardAbandoned(parent, name);
     const tag = randomBytes(4).toString('hex');
     const staging = path.join(parent, `.${name}.incoming-${tag}`);
     fs.mkdirSync(staging, { recursive: true });
     return { staging, previous: path.join(parent, `.${name}.previous-${tag}`) };
+  }
+
+  /**
+   * Removes the staging directories of this extension that a killed process left behind. Only `incoming`
+   * ones: a `previous` directory can be the only copy of an extension whose swap was cut short.
+   */
+  private static discardAbandoned(parent: string, name: string): void {
+    const prefix = `.${name}.incoming-`;
+    const before = Date.now() - ExtensionDirectorySwap.ABANDONED_AFTER_MS;
+    for (const entry of fs.existsSync(parent) ? fs.readdirSync(parent) : []) {
+      if (!entry.startsWith(prefix)) continue;
+      const abandoned = path.join(parent, entry);
+      const stat = fs.statSync(abandoned, { throwIfNoEntry: false });
+      if (stat && stat.mtimeMs < before) ExtensionDirectorySwap.discard(abandoned);
+    }
   }
 
   private static commit(targetDir: string, swap: { staging: string; previous: string }): void {

@@ -42,7 +42,10 @@ describe('installing a stamped plugin\'s dependencies at boot', () => {
     const service = new PluginDependencyInstallerService(dir);
     fs.mkdirSync(path.join(dir, 'node_modules'));
     await service.ensureInstalled(dir);
+    // A cache from an older install is cleared at the next boot, though nothing needs installing.
+    fs.mkdirSync(path.join(dir, '.npm-cache'));
     await service.ensureInstalled(dir);
+    expect(fs.existsSync(path.join(dir, '.npm-cache'))).toBe(false);
     expect(DependencyInstaller.install).toHaveBeenCalledTimes(1);
     expect(fs.readFileSync(path.join(dir, 'package.json'), 'utf8')).toBe(text);
 

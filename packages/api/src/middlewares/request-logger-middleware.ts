@@ -1,4 +1,4 @@
-import { Logger, RequestServerTiming } from '@fromcode119/core';
+import { Logger, RequestServerTiming, RouteConstants } from '@fromcode119/core';
 import { Request, Response, NextFunction } from 'express';
 import { BaseMiddleware } from '@api/middlewares/base-middleware';
 import { ApiConfig } from '@api/config/api-config';
@@ -16,7 +16,9 @@ import { ApiConfig } from '@api/config/api-config';
  *
  * Deliberately left out: the query string (tokens, emails and search terms travel there), the user's email
  * (the id identifies them without putting personal data in the log), and liveness/readiness/status probes,
- * which a watchdog calls every few seconds and would bury every real request.
+ * which a watchdog calls every few seconds and would bury every real request. The platform's calls to itself
+ * (`/api/internal/…`) are left out too while they are quick and succeed: there are several per page view. A slow
+ * or refused one is written like any other.
  */
 export class RequestLoggerMiddleware extends BaseMiddleware {
   private static readonly logger = new Logger({ namespace: 'http' });
@@ -27,6 +29,7 @@ export class RequestLoggerMiddleware extends BaseMiddleware {
     const start = process.hrtime.bigint();
     res.on('finish', () => {
       const ms = Number((process.hrtime.bigint() - start) / 1_000_000n);
+      if (ms < RequestLoggerMiddleware.SLOW_MS && res.statusCode < 400 && this.isInternal(req.originalUrl)) return;
       const host = String(req.headers['x-forwarded-host'] || req.headers.host || '-');
       const path = req.originalUrl.split('?')[0];
       const user = (req as any).user?.id;
@@ -36,6 +39,10 @@ export class RequestLoggerMiddleware extends BaseMiddleware {
       else RequestLoggerMiddleware.logger.info(line);
     });
     next();
+  }
+
+  private isInternal(url: string): boolean {
+    return url.includes(`${RouteConstants.SEGMENTS.INTERNAL}/`);
   }
 
   private isProbe(url: string): boolean {

@@ -45,6 +45,20 @@ describe('DependencyInstaller.install', () => {
     expect(ticks).toBeGreaterThan(0);
   }, 60_000);
 
+  it('leaves no npm cache behind, whether npm succeeds or fails', async () => {
+    const dir = packageDir({});
+    const cache = path.join(dir, '.npm-cache');
+    try {
+      await DependencyInstaller.install(dir, { omitDev: true });
+      expect(fs.existsSync(cache)).toBe(false);
+      fs.writeFileSync(path.join(dir, 'package.json'), '{ not json');
+      await expect(DependencyInstaller.install(dir, { omitDev: true })).rejects.toThrow();
+      expect(fs.existsSync(cache)).toBe(false);
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true });
+    }
+  }, 60_000);
+
   it('rejects naming the directory when npm fails', async () => {
     const dir = packageDir({});
     fs.writeFileSync(path.join(dir, 'package.json'), '{ not json');
