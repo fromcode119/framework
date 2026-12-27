@@ -3132,6 +3132,8 @@
       "accountDefense": "Defensa de cuentas",
       "loginSessionDurationMinutes": "Duración de la sesión (minutos)",
       "howLongAUserStays": "Cuánto tiempo permanece un usuario con la sesión iniciada antes de tener que volver a autenticarse. Se aplica al siguiente inicio de sesión; las sesiones ya emitidas conservan la duración que se les asignó.",
+      "appSessionDurationMinutes": "Duración de la sesión en la aplicación (minutos)",
+      "appSessionDurationHelp": "Cuánto tiempo permanece una persona conectada en la aplicación móvil sin usarla. El tiempo vuelve a empezar cada vez que se usa la aplicación. Déjelo vacío para usar la duración de la sesión indicada arriba.",
       "twoFactorSecurity": "Seguridad en dos pasos",
       "addAnExtraLayerOf": "Añada una capa adicional de seguridad a las cuentas de administración. Al desactivarlo se bloquean los nuevos registros; los usuarios que ya lo configuraron conservan su segundo factor.",
       "securityNotificationEmails": "Correos de notificación de seguridad",

@@ -1,14 +1,14 @@
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { Response } from 'express';
 import { NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
-import { AuthControllerSession } from '@api/controllers/auth/auth-controller-session';
+import { AuthControllerAppSession } from '@api/controllers/auth/auth-controller-app-session';
 import { CoercionUtils } from '@fromcode119/core';
 import { PersonalDataErasureService } from '@fromcode119/core';
 import { ReadOnlyOverrideGrantUtils } from '@api/utils/read-only-override-grant-utils';
 import { SecurityNotificationEvent } from '@api/controllers/auth/enums/security-notification-event.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
 
-export class AuthControllerAccount extends AuthControllerSession {
+export class AuthControllerAccount extends AuthControllerAppSession {
   async verifyPassword(req: any, res: Response) {
     const userId = this.parseUserId(req.user?.id);
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });

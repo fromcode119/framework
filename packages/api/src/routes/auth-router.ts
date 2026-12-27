@@ -1,3 +1,4 @@
+import { NotAppSessionRoute } from '@api/utils/not-app-session-route';
 import { BaseRouter } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { PluginManager } from '@fromcode119/core';
@@ -74,11 +75,11 @@ export class AuthRouter extends BaseRouter {
     // A sign-in link a plugin emailed: public, the visitor is signing in.
     this.get(RouteConstants.SEGMENTS.SIGN_IN_LINK, this.controller.signInWithLink);
     // Signed in on the site that sold a workspace: a key into that workspace's console, spent on its own host.
-    this.post(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.workspaceConsole);
+    this.post(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), NotAppSessionRoute.guard, this.controller.workspaceConsole);
     // Whether the account stays on this site; only asks, where the post above hands over a key.
     this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE, this.auth.guard(), this.controller.accountStays);
     // The same, as a link: signed in on the selling site, the browser goes straight into the console.
-    this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_OPEN, this.controller.openWorkspaceConsole);
+    this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_OPEN, NotAppSessionRoute.guard, this.controller.openWorkspaceConsole);
     this.get(RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER, this.controller.enterConsole);
     
     // A circle's shared sign-in: browser redirects between its sites' own hosts. Public: each step
@@ -99,8 +100,8 @@ export class AuthRouter extends BaseRouter {
     // and switching re-mints your session.
     this.get(RouteConstants.SEGMENTS.HOST_INFO, this.controller.hostInfo);
     this.get(RouteConstants.SEGMENTS.TENANTS_AVAILABLE, this.auth.guard(), this.controller.availableTenants);
-    this.post(RouteConstants.SEGMENTS.TENANTS_SELECT, this.auth.guard(), this.controller.selectTenant);
-    this.post(RouteConstants.SEGMENTS.TENANTS_LEAVE, this.auth.guard(), this.controller.leaveTenant);
+    this.post(RouteConstants.SEGMENTS.TENANTS_SELECT, this.auth.guard(), NotAppSessionRoute.guard, this.controller.selectTenant);
+    this.post(RouteConstants.SEGMENTS.TENANTS_LEAVE, this.auth.guard(), NotAppSessionRoute.guard, this.controller.leaveTenant);
 
     // User security (requires authentication)
     this.get(RouteConstants.SEGMENTS.SECURITY, this.auth.guard(), this.controller.getMySecurityState);
@@ -124,12 +125,13 @@ export class AuthRouter extends BaseRouter {
 
     // Session management (user)
     this.get(RouteConstants.SEGMENTS.SESSIONS_ME, this.auth.guard(), this.controller.getMySessions);
+    this.post(RouteConstants.SEGMENTS.SESSIONS_RENEW, this.auth.guard(), this.controller.renewAppSession);
     this.post(RouteConstants.SEGMENTS.SESSIONS_ID_REVOKE, this.auth.guard(), this.controller.revokeMySession);
     this.post(RouteConstants.SEGMENTS.SESSIONS_REVOKE_OTHERS, this.auth.guard(), this.controller.revokeOtherSessions);
 
     // API token management (user)
     this.get(RouteConstants.SEGMENTS.API_TOKENS, this.auth.guard(), this.controller.listMyApiTokens);
-    this.post(RouteConstants.SEGMENTS.API_TOKENS, this.auth.guard(), this.controller.createMyApiToken);
+    this.post(RouteConstants.SEGMENTS.API_TOKENS, this.auth.guard(), NotAppSessionRoute.guard, this.controller.createMyApiToken);
     this.delete(RouteConstants.SEGMENTS.API_TOKENS_ID, this.auth.guard(), this.controller.revokeMyApiToken);
 
     // Admin-only endpoints

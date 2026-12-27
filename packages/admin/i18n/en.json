@@ -3132,6 +3132,8 @@
       "accountDefense": "Account Defense",
       "loginSessionDurationMinutes": "Login Session Duration (minutes)",
       "howLongAUserStays": "How long a user stays logged in before re-authentication is required. Applies to the next sign-in; sessions already issued keep the lifetime they were given.",
+      "appSessionDurationMinutes": "App Session Duration (minutes)",
+      "appSessionDurationHelp": "How long a person stays signed in to the mobile app without using it. The time starts again whenever the app is used. Leave empty to use the login session duration above.",
       "twoFactorSecurity": "Two-Factor Security",
       "addAnExtraLayerOf": "Add an extra layer of security to administrative accounts. Turning this off blocks new enrolment; users who already enrolled keep their second factor.",
       "securityNotificationEmails": "Security Notification Emails",

@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontobeskyttelse",
       "loginSessionDurationMinutes": "Varighed af loginsession (minutter)",
       "howLongAUserStays": "Hvor længe en bruger forbliver logget ind, før der kræves fornyet godkendelse. Gælder fra næste login; allerede udstedte sessioner beholder deres levetid.",
+      "appSessionDurationMinutes": "Varighed af appsession (minutter)",
+      "appSessionDurationHelp": "Hvor længe en person forbliver logget ind i mobilappen uden at bruge den. Tiden starter forfra, hver gang appen bruges. Lad feltet være tomt for at bruge varigheden af loginsessionen ovenfor.",
       "twoFactorSecurity": "Totrinsgodkendelse",
       "addAnExtraLayerOf": "Tilføj et ekstra sikkerhedslag til administratorkonti. Slås det fra, blokeres ny tilmelding; brugere, der allerede er tilmeldt, beholder deres ekstra trin.",
       "securityNotificationEmails": "Sikkerhedsmeddelelser via e-mail",

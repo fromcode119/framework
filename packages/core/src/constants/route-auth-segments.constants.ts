@@ -11,7 +11,7 @@ export class RouteAuthSegments {
   ENABLE: '/enable',
   DISABLE: '/disable',
   SESSIONS: '/sessions',
-  SESSIONS_ME: '/sessions/me',
+  SESSIONS_ME: '/sessions/me', SESSIONS_RENEW: '/sessions/renew',
   API_TOKENS: '/api-tokens',
   KILL: '/kill',
   SETUP: '/setup',

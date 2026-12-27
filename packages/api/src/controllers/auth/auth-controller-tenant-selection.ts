@@ -91,8 +91,8 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
     // is supplied, so a `tenantId` carried over from the token being replaced would survive
     // `tenantId: undefined` untouched. Stepping out of a site would then re-mint the site you were
     // already in — which is exactly what it did until this line.
-    const { exp, iat, nbf, workspaceMode: previousMode, leftTenantId: previousLeft, tenantId: previousTenantId, ...identity } = user as Record<string, unknown>;
-    void exp; void iat; void nbf; void previousMode; void previousLeft; void previousTenantId;
+    const { exp, iat, nbf, workspaceMode: previousMode, leftTenantId: previousLeft, tenantId: previousTenantId, appSession, ...identity } = user as Record<string, unknown>;
+    void exp; void iat; void nbf; void previousMode; void previousLeft; void previousTenantId; void appSession;
     // Re-resolve from the ACCOUNT, never from the token being replaced: that token's roles are already
     // scoped to whichever site the session was in, and narrowing a narrowed set would let one site's
     // roles decide what the next site grants.
@@ -287,9 +287,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
     // same reason selecting a different site is refused there.
     if (WorkspaceHostService.of(req) || WorkspaceHostService.customerConsoleOf(req)) return res.status(403).json({ error: 'workspace_host_locks_tenant' });
 
-    // Checked HERE rather than as a route guard, matching `selectTenant` beside it: both answer
-    // "may this account go there", and one place per question beats a guard that can be forgotten
-    // on the next route added to this router.
+    // Checked HERE rather than as a route guard, like `selectTenant` beside it: a guard can be forgotten on the next route.
     if (!(await new TenantMembershipService(this.db).isPlatformAdminAccount(String(user.id)))) {
       return res.status(403).json({ error: 'platform_admin_required' });
     }

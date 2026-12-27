@@ -3132,6 +3132,8 @@
       "accountDefense": "Mbrojtja e llogarive",
       "loginSessionDurationMinutes": "Kohëzgjatja e sesionit të hyrjes (minuta)",
       "howLongAUserStays": "Sa gjatë mbetet i identifikuar një përdorues para se të kërkohet rivërtetimi. Vlen për hyrjen e radhës; sesionet ekzistuese ruajnë kohëzgjatjen që u është dhënë.",
+      "appSessionDurationMinutes": "Kohëzgjatja e sesionit në aplikacion (minuta)",
+      "appSessionDurationHelp": "Sa kohë qëndron një person i identifikuar në aplikacionin celular pa e përdorur. Koha fillon nga e para sa herë përdoret aplikacioni. Lëreni bosh që të vlejë kohëzgjatja e sesionit të hyrjes më sipër.",
       "twoFactorSecurity": "Siguria me dy faktorë",
       "addAnExtraLayerOf": "Shtoni një shtresë shtesë sigurie për llogaritë administrative. Çaktivizimi bllokon regjistrimet e reja; përdoruesit që janë regjistruar e ruajnë faktorin e dytë.",
       "securityNotificationEmails": "Email-et e njoftimeve të sigurisë",

@@ -43,7 +43,8 @@ export class AuthControllerCircleSupport extends AuthControllerConsoleHandoff {
     const token = CoercionUtils.toString(req.cookies?.[CookieConstants.CLIENT_AUTH_TOKEN]);
     if (!token) return null;
     try {
-      const claims = await this.auth.verifyToken(token, { tenantId: ctx.site.id }) as unknown as { jti?: string };
+      const claims = await this.auth.verifyToken(token, { tenantId: ctx.site.id }) as unknown as { jti?: string; appSession?: boolean };
+      if (claims.appSession) return null; // an app's sign-in is the app's: it signs nobody in to a sister site
       return await this.sessionByTokenId(CoercionUtils.toString(claims.jti));
     } catch {
       return null;

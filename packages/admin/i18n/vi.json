@@ -3132,6 +3132,8 @@
       "accountDefense": "Bảo vệ tài khoản",
       "loginSessionDurationMinutes": "Thời lượng phiên đăng nhập (phút)",
       "howLongAUserStays": "Thời gian người dùng duy trì đăng nhập trước khi phải xác thực lại. Áp dụng cho lần đăng nhập tiếp theo; các phiên đã cấp giữ nguyên thời hạn ban đầu.",
+      "appSessionDurationMinutes": "Thời lượng phiên trong ứng dụng (phút)",
+      "appSessionDurationHelp": "Thời gian một người vẫn đăng nhập trong ứng dụng di động khi không sử dụng. Thời gian được tính lại mỗi khi ứng dụng được sử dụng. Để trống để dùng thời lượng phiên đăng nhập ở trên.",
       "twoFactorSecurity": "Bảo mật hai lớp",
       "addAnExtraLayerOf": "Thêm một lớp bảo mật cho tài khoản quản trị. Tắt tùy chọn này sẽ chặn đăng ký mới; người dùng đã đăng ký vẫn giữ lớp xác thực thứ hai.",
       "securityNotificationEmails": "Email thông báo bảo mật",

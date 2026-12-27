@@ -3132,6 +3132,8 @@
       "accountDefense": "Accountbeveiliging",
       "loginSessionDurationMinutes": "Duur van aanmeldsessie (minuten)",
       "howLongAUserStays": "Hoe lang een gebruiker aangemeld blijft voordat opnieuw verifiëren nodig is. Geldt vanaf de volgende aanmelding; reeds uitgegeven sessies behouden hun oorspronkelijke levensduur.",
+      "appSessionDurationMinutes": "Duur van app-sessie (minuten)",
+      "appSessionDurationHelp": "Hoe lang iemand aangemeld blijft in de mobiele app zonder die te gebruiken. De tijd begint opnieuw telkens als de app wordt gebruikt. Laat leeg om de duur van de aanmeldsessie hierboven te gebruiken.",
       "twoFactorSecurity": "Tweestapsverificatie",
       "addAnExtraLayerOf": "Voeg een extra beveiligingslaag toe aan beheerdersaccounts. Uitschakelen blokkeert nieuwe registraties; gebruikers die al zijn ingeschreven behouden hun tweede factor.",
       "securityNotificationEmails": "Beveiligingsmeldingen per e-mail",

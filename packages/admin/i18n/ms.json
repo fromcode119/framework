@@ -3132,6 +3132,8 @@
       "accountDefense": "Pertahanan Akaun",
       "loginSessionDurationMinutes": "Tempoh Sesi Log Masuk (minit)",
       "howLongAUserStays": "Tempoh pengguna kekal log masuk sebelum perlu mengesahkan semula. Terpakai pada log masuk seterusnya; sesi yang telah dikeluarkan mengekalkan jangka hayat asalnya.",
+      "appSessionDurationMinutes": "Tempoh Sesi Aplikasi (minit)",
+      "appSessionDurationHelp": "Berapa lama seseorang kekal log masuk dalam aplikasi mudah alih tanpa menggunakannya. Masa bermula semula setiap kali aplikasi digunakan. Biarkan kosong untuk menggunakan tempoh sesi log masuk di atas.",
       "twoFactorSecurity": "Keselamatan Dua Faktor",
       "addAnExtraLayerOf": "Tambah lapisan keselamatan tambahan pada akaun pentadbir. Mematikannya menyekat pendaftaran baharu; pengguna yang sudah mendaftar mengekalkan faktor kedua mereka.",
       "securityNotificationEmails": "E-mel Pemberitahuan Keselamatan",

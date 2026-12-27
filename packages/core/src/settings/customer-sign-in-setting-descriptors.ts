@@ -49,6 +49,11 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: true, exposed: true,
       seed: { value: 'false', description: "Let apps start people without an account (they can add one later).", group: "security" },
     },
+    // An app renews its own sign-in while it is used, so this is how long one lasts unused.
+    [SystemConstants.META_KEY.APP_SESSION_DURATION]: {
+      scope: SettingScope.SITE, writable: true, exposed: true,
+      seed: { value: '', description: "Minutes an app's sign-in lasts without the app being used (blank = the login session duration).", group: "security" },
+    },
     // The order of the customer account menu: section keys (the `/account/<key>` address), comma
     // separated. Blank keeps every section where its plugin placed it; a listed key moves to the front.
     [SystemConstants.META_KEY.ACCOUNT_SECTION_ORDER]: {

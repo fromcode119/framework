@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontode kaitse",
       "loginSessionDurationMinutes": "Sisselogimisseansi kestus (minutites)",
       "howLongAUserStays": "Kui kaua kasutaja jääb sisselogituks, enne kui on vaja uuesti autentida. Kehtib järgmisest sisselogimisest; juba väljastatud seansid säilitavad neile antud kestuse.",
+      "appSessionDurationMinutes": "Rakenduse seansi kestus (minutites)",
+      "appSessionDurationHelp": "Kui kaua jääb inimene mobiilirakendusse sisselogituks ilma seda kasutamata. Aeg algab uuesti iga kord, kui rakendust kasutatakse. Jätke tühjaks, et kehtiks ülal olev sisselogimisseansi kestus.",
       "twoFactorSecurity": "Kaheastmeline turvalisus",
       "addAnExtraLayerOf": "Lisage administraatorikontodele täiendav turvakiht. Väljalülitamine blokeerib uued registreerimised; juba registreerunud kasutajad säilitavad oma teise teguri.",
       "securityNotificationEmails": "Turvateavituste e-kirjad",

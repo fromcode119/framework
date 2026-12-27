@@ -3132,6 +3132,8 @@
       "accountDefense": "账户防护",
       "loginSessionDurationMinutes": "登录会话时长（分钟）",
       "howLongAUserStays": "用户保持登录状态多长时间后需要重新验证。适用于下次登录；已签发的会话保持原有有效期。",
+      "appSessionDurationMinutes": "应用会话时长（分钟）",
+      "appSessionDurationHelp": "用户不使用移动应用时仍保持登录的时长。每次使用应用都会重新计时。留空则使用上方的登录会话时长。",
       "twoFactorSecurity": "双重验证安全",
       "addAnExtraLayerOf": "为管理账户增加一层额外的安全保护。关闭后将阻止新的注册；已注册的用户保留其第二重验证。",
       "securityNotificationEmails": "安全通知邮件",

@@ -3132,6 +3132,8 @@
       "accountDefense": "Kontoskydd",
       "loginSessionDurationMinutes": "Sessionslängd för inloggning (minuter)",
       "howLongAUserStays": "Hur länge en användare förblir inloggad innan ny autentisering krävs. Gäller nästa inloggning; redan utfärdade sessioner behåller sin livslängd.",
+      "appSessionDurationMinutes": "Sessionslängd i appen (minuter)",
+      "appSessionDurationHelp": "Hur länge en person förblir inloggad i mobilappen utan att använda den. Tiden börjar om varje gång appen används. Lämna tomt för att använda sessionslängden för inloggning ovan.",
       "twoFactorSecurity": "Tvåfaktorsskydd",
       "addAnExtraLayerOf": "Lägg till ett extra säkerhetslager för administratörskonton. Om du stänger av detta blockeras ny registrering; användare som redan registrerat sig behåller sin andra faktor.",
       "securityNotificationEmails": "Säkerhetsaviseringar via e-post",

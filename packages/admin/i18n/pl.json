@@ -3132,6 +3132,8 @@
       "accountDefense": "Ochrona kont",
       "loginSessionDurationMinutes": "Czas trwania sesji logowania (minuty)",
       "howLongAUserStays": "Jak długo użytkownik pozostaje zalogowany, zanim będzie wymagane ponowne uwierzytelnienie. Dotyczy następnego logowania; już wydane sesje zachowują przyznany czas ważności.",
+      "appSessionDurationMinutes": "Czas trwania sesji w aplikacji (minuty)",
+      "appSessionDurationHelp": "Jak długo osoba pozostaje zalogowana w aplikacji mobilnej, nie korzystając z niej. Czas liczy się od nowa przy każdym użyciu aplikacji. Pozostaw puste, aby obowiązywał czas trwania sesji logowania powyżej.",
       "twoFactorSecurity": "Uwierzytelnianie dwuskładnikowe",
       "addAnExtraLayerOf": "Dodaj dodatkową warstwę zabezpieczeń kont administracyjnych. Wyłączenie blokuje nowe rejestracje; użytkownicy, którzy już je skonfigurowali, zachowują drugi składnik.",
       "securityNotificationEmails": "Powiadomienia e-mail o bezpieczeństwie",

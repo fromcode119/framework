@@ -3132,6 +3132,8 @@
       "accountDefense": "Fiókvédelem",
       "loginSessionDurationMinutes": "Bejelentkezési munkamenet időtartama (perc)",
       "howLongAUserStays": "Mennyi ideig marad bejelentkezve a felhasználó, mielőtt újra hitelesítenie kell magát. A következő bejelentkezéstől érvényes; a már kiadott munkamenetek megtartják eredeti élettartamukat.",
+      "appSessionDurationMinutes": "Alkalmazás-munkamenet időtartama (perc)",
+      "appSessionDurationHelp": "Mennyi ideig marad valaki bejelentkezve a mobilalkalmazásba annak használata nélkül. Az idő az alkalmazás minden használatakor újraindul. Hagyja üresen, ha a fenti bejelentkezési munkamenet időtartamát szeretné használni.",
       "twoFactorSecurity": "Kétlépcsős biztonság",
       "addAnExtraLayerOf": "További biztonsági réteg az adminisztrátori fiókok számára. Kikapcsolása megakadályozza az új regisztrációt; a már regisztrált felhasználók megtartják második tényezőjüket.",
       "securityNotificationEmails": "Biztonsági értesítő e-mailek",

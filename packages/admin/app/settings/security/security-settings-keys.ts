@@ -19,6 +19,7 @@ export class SecuritySettingsKeys {
     SystemConstants.META_KEY.TWO_FACTOR_ENABLED,
     SystemConstants.META_KEY.CONTACT_DETAIL_PROTECTION,
     SystemConstants.META_KEY.AUTH_SESSION_DURATION,
+    SystemConstants.META_KEY.APP_SESSION_DURATION,
     SystemConstants.META_KEY.AUTH_SECURITY_NOTIFICATIONS,
     SystemConstants.META_KEY.RATE_LIMIT_MAX,
     SystemConstants.META_KEY.RATE_LIMIT_MAX_AUTHENTICATED,

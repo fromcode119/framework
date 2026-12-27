@@ -21,6 +21,11 @@ export class StorefrontVisitorUser {
     return { ...user, roles: roles.filter((role) => role !== StorefrontVisitorUser.ADMIN_ROLE), permissions: [] };
   }
 
+  /** The person of an app's session: always the visitor, with nothing of the console's, however long the session lasts. */
+  static inApp<T extends { roles?: unknown; permissions?: unknown }>(user: T): T {
+    return { ...StorefrontVisitorUser.of(user), platformAdmin: false, siteAdmin: false };
+  }
+
   /** The request came from a page of this same host opened with `?preview=1`. */
   private static fromPreviewPage(req?: { method?: string; headers?: Record<string, unknown> }): boolean {
     if (!StorefrontVisitorUser.READ_METHODS.includes(String(req?.method ?? '').toUpperCase())) return false;

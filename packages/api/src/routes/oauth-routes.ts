@@ -10,6 +10,7 @@ import { OAuthMetadataController } from '@api/controllers/oauth/oauth-metadata-c
 import { OAuthScopeCatalog } from '@api/controllers/oauth/oauth-scope-catalog';
 import { OAuthTokenExchange } from '@api/controllers/oauth/oauth-token-exchange';
 import { SessionOnlyRoute } from '@api/utils/session-only-route';
+import { NotAppSessionRoute } from '@api/utils/not-app-session-route';
 import { IOAuthRoutesContext } from '@api/routes/interfaces/oauth-routes-context.interface';
 
 /**
@@ -39,7 +40,7 @@ export class OAuthRouter {
     // The consent is a PERSON's decision, by anyone signed in: the key can never do more than that
     // person's own account (every call checks it again), so an administrator connects more than a
     // customer. A KEY may not decide — it could grant itself a wider sibling.
-    const person = [SessionOnlyRoute.guard, context.auth.guard()];
+    const person = [SessionOnlyRoute.guard, context.auth.guard(), NotAppSessionRoute.guard];
     const { AUTHORIZE, TOKEN, REGISTER, CONNECTIONS } = OAuthPathConstants.API;
 
     router.get(AUTHORIZE, person, OAuthRouter.limit('authorize', OAuthRouter.AUTHORIZE_PER_MINUTE), (req, res) => controller.describe(req, res));

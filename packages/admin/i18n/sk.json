@@ -3132,6 +3132,8 @@
       "accountDefense": "Ochrana účtov",
       "loginSessionDurationMinutes": "Trvanie prihlásenia (minúty)",
       "howLongAUserStays": "Ako dlho zostane používateľ prihlásený, kým sa vyžaduje opätovné overenie. Platí od ďalšieho prihlásenia; už vydané relácie si ponechajú pôvodnú platnosť.",
+      "appSessionDurationMinutes": "Trvanie relácie v aplikácii (minúty)",
+      "appSessionDurationHelp": "Ako dlho zostane človek prihlásený v mobilnej aplikácii bez jej používania. Čas sa začne počítať odznova pri každom použití aplikácie. Nechajte prázdne, aby platilo trvanie prihlásenia uvedené vyššie.",
       "twoFactorSecurity": "Dvojfaktorové zabezpečenie",
       "addAnExtraLayerOf": "Pridá ďalšiu vrstvu zabezpečenia administrátorským účtom. Vypnutím sa zablokuje nová registrácia; používatelia, ktorí ho už majú, si druhý faktor ponechajú.",
       "securityNotificationEmails": "Bezpečnostné e-mailové upozornenia",

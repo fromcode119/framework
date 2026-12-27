@@ -3132,6 +3132,8 @@
       "accountDefense": "Cosaint Cuntas",
       "loginSessionDurationMinutes": "Fad an tSeisiúin Logála Isteach (nóiméid)",
       "howLongAUserStays": "Cé chomh fada a fhanann úsáideoir logáilte isteach sula n-éilítear athfhíordheimhniú. Bíonn feidhm aige ar an gcéad síniú isteach eile; coinníonn seisiúin atá eisithe cheana an saolré a tugadh dóibh.",
+      "appSessionDurationMinutes": "Fad Sheisiún na hAipe (nóiméid)",
+      "appSessionDurationHelp": "Cá fhad a fhanann duine logáilte isteach san aip mhóibíleach gan í a úsáid. Tosaíonn an t-am arís gach uair a úsáidtear an aip. Fág folamh é chun fad an tseisiúin logála isteach thuas a úsáid.",
       "twoFactorSecurity": "Slándáil Dhá Fhachtóir",
       "addAnExtraLayerOf": "Cuir sraith bhreise slándála le cuntais riaracháin. Má mhúchtar é seo cuirtear bac ar chlárú nua; coinníonn úsáideoirí atá cláraithe cheana an dara fachtóir.",
       "securityNotificationEmails": "Ríomhphoist Fógra Slándála",

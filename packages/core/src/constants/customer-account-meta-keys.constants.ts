@@ -17,6 +17,8 @@ export class CustomerAccountMetaKeys {
     APP_AUTH_ENABLED: 'app_auth_enabled',
     APP_REGISTRATION_ENABLED: 'app_registration_enabled',
     APP_ANONYMOUS_ENABLED: 'app_anonymous_enabled',
+    /** How many minutes an app's sign-in lasts without the app being used. Blank = the login session duration. */
+    APP_SESSION_DURATION: 'app_session_duration_minutes',
     /** The customer account menu order: section keys (the `/account/<key>` address), comma separated. */
     ACCOUNT_SECTION_ORDER: 'account_section_order',
     /** The customer account sections this site does not offer: section keys, comma separated. */
