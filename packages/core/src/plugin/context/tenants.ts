@@ -12,6 +12,9 @@ import { SiteKey } from '@core/tenant/site-key';
 import { OwnCopyContextProxy } from '@core/plugin/context/own-copy';
 import { WorkspaceSale } from '@core/tenant/workspace-sale';
 import { SoldWorkspaceRequest } from '@core/tenant/sold-workspace-request';
+import { ShownSiteRequest } from '@core/tenant/shown-site/shown-site-request';
+import { ShownSites } from '@core/tenant/shown-site/shown-sites';
+import { ISharedAddress } from '@core/tenant/shown-site/interfaces/shared-address.interface';
 import { WorkspacePlanGrants } from '@core/tenant/workspace-plan-grants';
 import { IWorkspacePlanGrant } from '@core/tenant/interfaces/workspace-plan-grant.interface';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
@@ -143,6 +146,14 @@ export class TenantsContextProxy {
       /** Called in a SOLD workspace: a request to the site that sold it, answered by that site's plugins. */
       askSeller: async (topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
         new SoldWorkspaceRequest(manager.db, manager.hooks).ask(topic, payload),
+      /** This site's path on an address it shares, and the paths of the sites shown under its own. */
+      sharedAddress: async (): Promise<ISharedAddress> => {
+        const tenantId = RequestContextUtils.getTenantId();
+        return tenantId ? new ShownSites(manager.db).addressOf(tenantId) : { path: '', shows: [] };
+      },
+      /** Called on the site that OWNS an address: hands something to the site shown at one of its paths. */
+      askShownSite: async (path: string, topic: string, payload: Record<string, unknown> = {}): Promise<unknown> =>
+        new ShownSiteRequest(manager.db, manager.hooks).ask(path, topic, payload),
       ...OwnCopyContextProxy.create(manager, security),
     };
   }

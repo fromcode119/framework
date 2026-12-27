@@ -593,6 +593,7 @@ export * from '@core/tenant/provisioning/enums/tenant-import-id-mode.enum';
 export * from '@core/tenant/provisioning/interfaces/nested-field-reference.interface';
 export * from '@core/tenant/provisioning/interfaces/single-site-label.interface';
 export * from '@core/tenant/provisioning/interfaces/tenant-import-id-decision.interface';
+export * from '@core/tenant/shown-site/interfaces/shared-address.interface';
 export * from '@core/theme/enums/platform-feature.enum';
 export * from '@core/theme/enums/theme-state.enum';
 export * from '@core/theme/interfaces/scaffold-theme-input.interface';

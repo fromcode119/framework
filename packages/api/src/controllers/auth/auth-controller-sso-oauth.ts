@@ -1,5 +1,5 @@
 import { Request, Response } from 'express';
-import { ApiPathUtils, CoercionUtils, CookieConstants, RequestContextUtils, RouteConstants, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
+import { ApiPathUtils, ApplicationUrlUtils, CoercionUtils, CookieConstants, RequestContextUtils, RouteConstants, ShownSites, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthControllerAnonymous } from '@api/controllers/auth/auth-controller-anonymous';
@@ -19,7 +19,8 @@ import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-acce
  *
  * The address a site registers with a provider is `<site>/api/auth/sso/<provider>/callback`, or the same
  * endpoint on the site's api host when the provider's settings ask for it. Apple answers with a form
- * POST instead of a redirect; both arrive at the same `callback`.
+ * POST instead of a redirect; both arrive at the same `callback`. A site shown under a path of another
+ * site's address (`example.com/de`) uses that site's registered address, which passes the answer on to it.
  */
 export class AuthControllerSsoOauth extends AuthControllerAnonymous {
   private static readonly HANDOFF_SECONDS = 60;
@@ -34,7 +35,9 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     if (!provider || !client) return this.refuse(res, errorTo, SsoSignInError.NOT_ENABLED);
 
     const returnTo = SsoOauthState.localPath(CoercionUtils.toString(req.query?.returnTo)) || RouteConstants.SEGMENTS.ACCOUNT;
-    const state = SsoOauthState.begin(returnTo, errorTo, await this.ssoRedirectUri(req, provider, client.returnsOnApiHost), CoercionUtils.toString(req.query?.workspaceName));
+    const shown = await this.shownSites().addressOf(String(RequestContextUtils.getTenantId() ?? ''));
+    const redirectUri = await this.ssoRedirectUri(req, provider, client.returnsOnApiHost);
+    const state = SsoOauthState.begin(returnTo, errorTo, redirectUri, CoercionUtils.toString(req.query?.workspaceName), shown.path);
     const grant = await this.auth.generateGrantToken(
       { userId: provider.value, purpose: SsoOauthState.PURPOSE, scope: state.scope(provider.value, RequestContextUtils.getTenantId() ?? null) },
       { expiresIn: SsoOauthState.TTL_SECONDS },
@@ -47,7 +50,7 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     const provider = SsoOauthProvider.resolve(CoercionUtils.toString(req.params?.provider));
     // The state cookie and the session belong to the website. An answer that arrives on the api host is
     // passed on to it unchanged; 307 keeps Apple's POST and its form.
-    const onwards = provider ? await this.websiteCallback(req, provider) : '';
+    const onwards = provider ? await this.shownSiteCallback(req, provider) || await this.websiteCallback(req, provider) : '';
     if (onwards) return res.redirect(307, onwards);
     const parsed = SsoOauthState.parse(req.cookies?.[CookieConstants.SSO_STATE]);
     if (provider) res.clearCookie(CookieConstants.SSO_STATE, { ...this.stateCookieOptions(req, provider), maxAge: undefined });
@@ -111,8 +114,28 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
   /** The callback address registered with the provider: on this site's storefront host, or its api host. */
   protected async ssoRedirectUri(req: Request, provider: SsoOauthProvider, onApiHost: boolean): Promise<string> {
     const path = AuthControllerSsoOauth.callbackPath(provider);
-    const apiAddress = onApiHost ? await SiteBaseUrl.apiHostUrl(String(RequestContextUtils.getTenantId() ?? ''), path) : '';
-    return apiAddress || `${await this.getFrontendBaseUrl(req)}${path}`;
+    const siteId = String(RequestContextUtils.getTenantId() ?? '');
+    const owner = await this.shownSites().ownerOf(siteId);
+    const apiAddress = onApiHost ? await SiteBaseUrl.apiHostUrl(owner?.id ?? siteId, path) : '';
+    if (apiAddress) return apiAddress;
+    const ownerAddress = owner ? await SiteBaseUrl.forSite(owner.id, ApplicationUrlUtils.FRONTEND_APP) : '';
+    return `${ownerAddress || await this.getFrontendBaseUrl(req)}${path}`;
+  }
+
+  /** The callback of the site under this one's address that started the sign-in; '' when it was this site. */
+  private async shownSiteCallback(req: Request, provider: SsoOauthProvider): Promise<string> {
+    const answer = AuthControllerSsoOauth.providerAnswer(req);
+    const path = SsoOauthState.sitePathOf(answer.state);
+    const site = path ? await this.shownSites().at(String(RequestContextUtils.getTenantId() ?? ''), path) : null;
+    const address = site ? await SiteBaseUrl.forSite(site.id, ApplicationUrlUtils.FRONTEND_APP) : '';
+    if (!address) return '';
+    const onwards = new URL(`${address}${AuthControllerSsoOauth.callbackPath(provider)}`);
+    onwards.search = new URL(req.originalUrl || '/', address).search;
+    return onwards.toString();
+  }
+
+  private shownSites(): ShownSites {
+    return new ShownSites(this.db);
   }
 
   /** The website's own callback for an answer that arrived on the site's api host; '' for any other host. */

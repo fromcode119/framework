@@ -32,7 +32,7 @@ export class SitePathMarkup {
 
   /** The site's cookies stay the site's: neither the host's own site nor its neighbours read them. */
   static cookie(cookie: string, site: IShownSite): string {
-    return cookie.replace(/;\s*domain=[^;]*/i, '').replace(/;\s*path=\/(?=;|$)/i, `; Path=${site.address.path}`);
+    return cookie.replace(/;\s*domain=[^;]*/i, '').replace(/;\s*path=(\/[^;]*)/i, (_all, path: string) => `; Path=${site.address.outer(path.trim())}`);
   }
 
   private static outer(url: string, site: IShownSite): string {

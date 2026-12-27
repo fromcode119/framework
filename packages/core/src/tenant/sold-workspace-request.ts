@@ -25,14 +25,20 @@ export class SoldWorkspaceRequest {
   async ask(topic: string, payload: Record<string, unknown>): Promise<unknown> {
     const workspaceId = RequestContextUtils.getTenantId();
     if (!workspaceId) return null;
-    if (!SoldWorkspaceRequest.TOPIC.test(CoercionUtils.toString(topic))) throw new Error(`"${topic}" is not a request topic: use lowercase words joined by dots or dashes.`);
-    const body = CoercionUtils.toObject(payload);
-    if (JSON.stringify(body).length > SoldWorkspaceRequest.PAYLOAD_MAX) throw new Error('The request to the selling site is too large.');
+    const body = SoldWorkspaceRequest.checked(topic, payload);
     const sale = await WorkspaceSale.read(this.db, workspaceId);
     if (!sale || sale.sellerSiteId === workspaceId) return null;
     const request = { workspaceId, buyerUserId: sale.buyerUserId, payload: body, answer: null as unknown };
     const answered = await RequestContextUtils.storage.run({ tenantId: sale.sellerSiteId }, () =>
       this.db.withTenant(sale.sellerSiteId, () => this.hooks.call(`${SoldWorkspaceRequest.HOOK_PREFIX}${topic}`, request)));
     return (answered as { answer?: unknown } | undefined)?.answer ?? null;
+  }
+
+  /** The payload of a request from one site to another, refused when the topic or its size is not one. */
+  static checked(topic: string, payload: Record<string, unknown>): Record<string, unknown> {
+    if (!SoldWorkspaceRequest.TOPIC.test(CoercionUtils.toString(topic))) throw new Error(`"${topic}" is not a request topic: use lowercase words joined by dots or dashes.`);
+    const body = CoercionUtils.toObject(payload);
+    if (JSON.stringify(body).length > SoldWorkspaceRequest.PAYLOAD_MAX) throw new Error('The request to the other site is too large.');
+    return body;
   }
 }

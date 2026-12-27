@@ -232,6 +232,7 @@ export { AppearanceWorkspaceDeclarationReader } from '@core/appearance/appearanc
 export { GatewayTarget } from '@core/tenant/gateway-target';
 export { TenantRoute } from '@core/tenant/tenant-route';
 export { SitePublicAddress } from '@core/tenant/site-public-address';
+export { ShownSites } from '@core/tenant/shown-site/shown-sites';
 export { WorkspaceConsoleAddresses } from '@core/tenant/workspace-console-addresses';
 export { TenantRouteMap } from '@core/tenant/tenant-route-map';
 export { ExtensionShortPaths } from '@core/tenant/extension-short-paths';
