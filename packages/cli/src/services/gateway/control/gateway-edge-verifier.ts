@@ -21,7 +21,7 @@ import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control
  */
 export class GatewayEdgeVerifier {
   static readonly CACHE_MS = 10_000;
-  static readonly OUTAGE_MS = 60 * 60_000;
+  static readonly OUTAGE_MS = 15 * 60_000;
   /** How long a connection of an edge already vouched for waits for the api before it is let in without it. */
   static readonly PATIENCE_MS = 500;
   private readonly known = new Map<string, { edge: { id: string; name: string }; at: number }>();

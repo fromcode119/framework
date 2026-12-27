@@ -19,7 +19,7 @@
 //! none, or a page cannot be made, the visitor is told so with a 503 no cache may keep.
 
 use crate::agent_markdown;
-use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
+use crate::api_plan::{ApiOutcome, ApiPlans, Failed, Keyed};
 use crate::rules::HeaderRules;
 use crate::compression::{self, Encoding};
 use crate::document_assets::DocumentAssets;
@@ -144,7 +144,11 @@ impl Native {
     pub async fn page(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Response<Body> {
         match self.answered(visit, rules, files).await {
             Ok(answer) => answer,
-            Err(error) => match self.as_it_was(visit, rules) {
+            Err(Failed::Refused(error)) => {
+                self.without_api.refused(visit);
+                unavailable(&format!("the api did not plan this page: {error}"), visit, rules)
+            }
+            Err(Failed::Away(error)) => match self.as_it_was(visit, rules) {
                 Some(answer) => {
                     eprintln!("[storefront-server] {} answered as it was kept: the api did not plan this page: {error}", visit.path);
                     answer
@@ -162,16 +166,8 @@ impl Native {
         Some(answer(kept.status, kept.body, kept.encoding, Format::Html, &headers, "stale", visit, rules))
     }
 
-    /// What the api said of an address no page is drawn for: a page kept for it is of a site that has changed since.
-    fn no_page(&self, visit: &Visit<'_>) {
-        let encoding = Encoding::negotiate(visit.accept());
-        if self.without_api.keys(visit, encoding).is_some_and(|(keys, _)| keys.iter().any(|key| self.cache.holds(key))) {
-            self.without_api.forget(visit);
-        }
-    }
-
     /// Err when the api could not say.
-    async fn answered(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Result<Response<Body>, String> {
+    async fn answered(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Result<Response<Body>, Failed> {
         // Negotiated once, here.
         let encoding = Encoding::negotiate(visit.accept());
         let relay = |answer: crate::visitor_answer::VisitorAnswer| answer.with_public_file(|file| files.read(file)).respond(visit.path, rules, visit.accept(), visit.head);
@@ -228,14 +224,14 @@ impl Native {
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
                     ApiOutcome::Document(planned) => (key, planned),
                     ApiOutcome::Answer(answer) => {
-                        self.no_page(visit);
+                        self.without_api.no_page(visit, answer.status);
                         return Ok(relay(answer));
                     }
                     ApiOutcome::Declined => return Ok(not_found(visit, rules)),
                 }
             }
             ApiOutcome::Answer(answer) => {
-                self.no_page(visit);
+                self.without_api.no_page(visit, answer.status);
                 return Ok(relay(answer));
             }
             ApiOutcome::Declined => return Ok(not_found(visit, rules)),
@@ -285,8 +281,8 @@ impl Native {
                 }
                 key
             }
-            ApiOutcome::Answer(_) => {
-                self.no_page(visit);
+            ApiOutcome::Answer(answer) => {
+                self.without_api.no_page(visit, answer.status);
                 None
             }
             _ => None,
