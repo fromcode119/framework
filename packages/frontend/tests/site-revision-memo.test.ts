@@ -53,6 +53,21 @@ describe('SiteRevisionMemo', () => {
     expect(calls).toBe(1);
   });
 
+  it('holds an answer several addresses were given once, until the last of them lets it go', async () => {
+    const dictionary = SiteRevisionMemo.memo(async () => ({ hello: 'Hello' }), undefined, '', true);
+    const at = (origin: string): Promise<{ hello: string }> => RequestScope.run(() => dictionary(), { shareKey: origin });
+    const shared = (SiteRevisionMemo as unknown as { shared: { size: number } }).shared;
+    for (const origin of ['http://a', 'https://a', 'https://www.a']) { await at(origin); }
+    await new Promise((resolve) => setTimeout(resolve, 0));
+    expect(await at('https://a')).toBe(await at('http://a'));
+    expect(shared.size).toBe(1);
+    config.current = { contentRevision: 'r2', site: { id: 1 } };
+    await RequestScope.run(async () => { await SiteRevisionMemo.memo(async () => 'x')(); }, { shareKey: 'http://a' });
+    expect(shared.size).toBe(1);
+    for (const origin of ['https://a', 'https://www.a']) await RequestScope.run(async () => { await SiteRevisionMemo.memo(async () => 'x')(); }, { shareKey: origin });
+    expect(shared.size).toBe(0);
+  });
+
   it('never shares with a personal request, another origin, or a payload without a revision', async () => {
     let calls = 0;
     const read = SiteRevisionMemo.memo(async () => { calls += 1; return calls; });

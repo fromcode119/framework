@@ -19,7 +19,9 @@ export class SocketMessagePort implements IMessagePort {
   private static readonly MAX_FRAME_BYTES = 512 * 1024 * 1024;
   private static readonly HEADER_BYTES = 4;
 
-  private buffer: Buffer = Buffer.alloc(0);
+  private static readonly NOTHING = Buffer.alloc(0);
+
+  private buffer: Buffer = SocketMessagePort.NOTHING;
   private closed = false;
   private readonly messageListeners = new Set<(message: unknown) => void>();
   private readonly disconnectListeners = new Set<() => void>();
@@ -106,7 +108,10 @@ export class SocketMessagePort implements IMessagePort {
       }
       if (this.buffer.length < SocketMessagePort.HEADER_BYTES + length) return;
       const frame = this.buffer.subarray(SocketMessagePort.HEADER_BYTES, SocketMessagePort.HEADER_BYTES + length);
-      this.buffer = this.buffer.subarray(SocketMessagePort.HEADER_BYTES + length);
+      // What is left is copied out: a view, even an empty one, keeps the whole message it was cut from in
+      // memory until the next one comes, and a quiet guest's last message was megabytes.
+      const rest = this.buffer.subarray(SocketMessagePort.HEADER_BYTES + length);
+      this.buffer = rest.length ? Buffer.from(rest) : SocketMessagePort.NOTHING;
       let message: unknown;
       try {
         message = v8.deserialize(frame);

@@ -33,4 +33,45 @@ describe('GatewayEdgeVerifier', () => {
     expect(asked).toBe(0);
     expect(await verifier.edgeOf(socket(true, 'URI:spiffe://platform.test/edge/e2'))).toBeNull();
   });
+
+  it('lets a vouched-for edge in while the api is away, until it refuses or the outage runs long', async () => {
+    let now = 0;
+    let status = 200;
+    const api = { post: async () => ({ status, body: status === 200 ? { edge: { id: 'e1', name: 'Relay' } } : {} }) } as unknown as GatewayControlApi;
+    const verifier = new GatewayEdgeVerifier(api, () => now);
+    status = 0;
+    expect(await verifier.edgeOf(socket())).toBeNull();
+    status = 200;
+    expect(await verifier.edgeOf(socket())).not.toBeNull();
+    for (const away of [0, 503]) {
+      status = away;
+      now += GatewayEdgeVerifier.CACHE_MS + 1;
+      expect(await verifier.edgeOf(socket())).toEqual({ id: 'e1', name: 'Relay' });
+    }
+    status = 403;
+    expect(await verifier.edgeOf(socket())).toBeNull();
+    status = 0;
+    expect(await verifier.edgeOf(socket())).toBeNull();
+    status = 200;
+    await verifier.edgeOf(socket());
+    status = 0;
+    now += GatewayEdgeVerifier.OUTAGE_MS;
+    expect(await verifier.edgeOf(socket())).toBeNull();
+  });
+
+  it('does not make visitors wait for an api that hangs, and asks it once', async () => {
+    let now = 0;
+    let asked = 0;
+    let hang = false;
+    const api = { post: () => { asked += 1; return hang ? new Promise(() => undefined) : Promise.resolve({ status: 200, body: { edge: { id: 'e1', name: '' } } }); } } as unknown as GatewayControlApi;
+    const verifier = new GatewayEdgeVerifier(api, () => now);
+    await verifier.edgeOf(socket());
+    hang = true;
+    now += GatewayEdgeVerifier.CACHE_MS + 1;
+    const started = Date.now();
+    const answers = await Promise.all([1, 2, 3].map(() => verifier.edgeOf(socket())));
+    expect(answers.every((edge) => edge?.id === 'e1')).toBe(true);
+    expect(Date.now() - started).toBeLessThan(2_000);
+    expect(asked).toBe(2);
+  });
 });

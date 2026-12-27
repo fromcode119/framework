@@ -39,7 +39,15 @@ export class EdgeIdentityInternalRouter {
   private async verify(req: express.Request, res: express.Response): Promise<void> {
     if (!this.authorized(req, res)) return;
     const body = (req.body ?? {}) as Record<string, unknown>;
-    const edge = await this.identity.enrollment.verify(CoercionUtils.toString(body.serial)).catch(() => null);
+    let edge: Awaited<ReturnType<EdgeIdentity['enrollment']['verify']>>;
+    try {
+      edge = await this.identity.enrollment.verify(CoercionUtils.toString(body.serial));
+    } catch (error: any) {
+      // Not knowing is not a refusal: the gateway turns every site's visitors away on one.
+      this.logger.error(`Could not look up an edge's certificate: ${error?.message || error}`);
+      res.status(503).json({ error: 'not_checked' });
+      return;
+    }
     if (!edge) { res.status(403).json({ error: 'refused' }); return; }
     await this.identity.enrollment.seen(edge.id, EdgeIdentityInternalRouter.seen(body)).catch(() => undefined);
     res.json({ edge: { id: edge.id, name: edge.name } });

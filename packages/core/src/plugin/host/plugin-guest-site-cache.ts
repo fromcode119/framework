@@ -1,3 +1,4 @@
+import { KeptAnswer } from '@core/process/kept-answer';
 import { PluginGuestRemote } from '@core/plugin/host/plugin-guest-remote';
 
 /**
@@ -14,7 +15,7 @@ export class PluginGuestSiteCache {
   /** Few entries are kept: one per site and key under the current revision. */
   private static readonly MAX_KEPT = 512;
 
-  private readonly kept = new Map<string, { read: Promise<unknown>; at: number }>();
+  private readonly kept = new Map<string, { answer: KeptAnswer<unknown>; at: number }>();
 
   /** `compute`'s answer for `key`, kept for this site and revision when the invocation allows it. */
   read(key: string, compute: () => unknown): Promise<unknown> {
@@ -24,12 +25,13 @@ export class PluginGuestSiteCache {
     const keptKey = `${PluginGuestSiteCache.site(invocation.tenantId)}${invocation.revision}\u0000${key}`;
     const now = Date.now();
     const kept = this.kept.get(keptKey);
-    if (kept && now - kept.at < maxAgeMs) return kept.read;
+    if (kept && now - kept.at < maxAgeMs) return kept.answer.read();
     const read = Promise.resolve().then(compute);
     if (this.kept.size >= PluginGuestSiteCache.MAX_KEPT) this.kept.delete(this.kept.keys().next().value as string);
-    this.kept.set(keptKey, { read, at: now });
+    const entry = { answer: new KeptAnswer(read), at: now };
+    this.kept.set(keptKey, entry);
     // A failed read is not an answer: the next caller asks again.
-    read.catch(() => { if (this.kept.get(keptKey)?.read === read) this.kept.delete(keptKey); });
+    read.catch(() => { if (this.kept.get(keptKey) === entry) this.kept.delete(keptKey); });
     return read;
   }
 

@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.940] - 2026-12-27
+
+### Changed
+
+- The api takes much less memory: what it keeps between visitors no longer holds on to the whole request that asked for it first, with the site's dictionary in it. The same answer given at several addresses of a site is kept once, and a message from a plugin's process is let go as soon as it is read.
+
+### Fixed
+
+- Public pages stay open while the api restarts or does not answer. Until now every site answered with an error for as long as that took, although its pages were ready. A site closed before that stays closed.
+
 ## [0.2.939] - 2026-12-27
 
 ### Fixed

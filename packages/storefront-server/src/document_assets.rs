@@ -12,6 +12,11 @@ pub const FILE: &str = "dist-direct/document-assets.json";
 pub struct DocumentAssets(Map<String, Value>);
 
 impl DocumentAssets {
+    #[cfg(test)]
+    pub fn none() -> DocumentAssets {
+        DocumentAssets(Map::new())
+    }
+
     /// The build's assets under the storefront directory `app`. Err when the file is absent or is not a complete set:
     /// the front then draws only plans that carry the assets themselves.
     pub fn load(app: &Path) -> Result<DocumentAssets, String> {

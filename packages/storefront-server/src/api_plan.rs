@@ -66,6 +66,40 @@ pub struct Opened {
     held: Vec<Dictionary>,
 }
 
+/// Why a call brought nothing.
+#[derive(Debug)]
+pub enum Failed {
+    /// The api could not be reached, gave no answer in time or failed itself.
+    Away(String),
+    /// It is there, and its answer is no page of this site.
+    Refused(String),
+}
+
+impl From<String> for Failed {
+    fn from(why: String) -> Failed {
+        Failed::Refused(why)
+    }
+}
+
+impl From<&str> for Failed {
+    fn from(why: &str) -> Failed {
+        Failed::Refused(why.into())
+    }
+}
+
+impl From<Failed> for String {
+    fn from(failed: Failed) -> String {
+        failed.to_string()
+    }
+}
+
+impl std::fmt::Display for Failed {
+    fn fmt(&self, to: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        let (Failed::Away(why) | Failed::Refused(why)) = self;
+        to.write_str(why)
+    }
+}
+
 /// What a call comes back with first.
 enum Said {
     Whole(ApiOutcome<(&'static str, Bytes)>),
@@ -102,7 +136,7 @@ impl ApiPlans {
 
     /// The key the document is kept under (None: never from a cache) and the headers it leaves with, or what the api
     /// answered instead. `opening`: a page no copy may serve may come back before its plan is ready (`Keyed::Opened`).
-    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding, opening: bool) -> Result<ApiOutcome<Keyed>, String> {
+    pub async fn cache_key(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding, opening: bool) -> Result<ApiOutcome<Keyed>, Failed> {
         let held = self.dictionaries.lock().unwrap().clone();
         let (mark, body) = match self.ask("key", visitor_path, visitor, peer, encoding, &held, opening).await? {
             Said::Whole(ApiOutcome::Document(document)) => document,
@@ -123,7 +157,7 @@ impl ApiPlans {
     }
 
     /// The page's plan, or what the api answered instead.
-    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, String> {
+    pub async fn fetch(&self, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding) -> Result<ApiOutcome<Planned>, Failed> {
         let held = self.dictionaries.lock().unwrap().clone();
         let (_, body) = match self.ask("plan", visitor_path, visitor, peer, encoding, &held, false).await? {
             Said::Whole(ApiOutcome::Document(document)) => document,
@@ -175,7 +209,7 @@ impl ApiPlans {
     /// One call: the document's mark and body if the api answered a document (for `key`, a key or the plan itself), the
     /// answer if it gave one, a decline, or an error.
     #[allow(clippy::too_many_arguments)]
-    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding, held: &[Dictionary], opening: bool) -> Result<Said, String> {
+    async fn ask(&self, kind: &str, visitor_path: &str, visitor: &HeaderMap, peer: Option<IpAddr>, encoding: Encoding, held: &[Dictionary], opening: bool) -> Result<Said, Failed> {
         if !visitor.contains_key(HOST) {
             return Err("plan api: the request names no host, so no site".into());
         }
@@ -188,13 +222,14 @@ impl ApiPlans {
             }
             request.body(Full::new(body.clone())).map_err(|e| e.to_string())
         };
-        let late = |_| format!("plan api: no answer in {} ms", TIMEOUT.as_millis());
+        let late = |_| Failed::Away(format!("plan api: no answer in {} ms", TIMEOUT.as_millis()));
+        let away = |e: String| Failed::Away(format!("plan api: {e}"));
         let deadline = tokio::time::Instant::now() + TIMEOUT;
-        let (head, reading) = tokio::time::timeout_at(deadline, self.connections.begin(request)).await.map_err(late)?.map_err(|e| format!("plan api: {e}"))?;
+        let (head, reading) = tokio::time::timeout_at(deadline, self.connections.begin(request)).await.map_err(late)?.map_err(away)?;
         if opening && head.status == StatusCode::OK && head.headers.get("x-fc-document-plan").is_some_and(|mark| mark == "opened") {
             return Ok(Said::Opened(opened_headers(&head.headers)?, reading));
         }
-        let bytes = tokio::time::timeout_at(deadline, self.connections.finish(reading)).await.map_err(late)?.map_err(|e| format!("plan api: {e}"))?;
+        let bytes = tokio::time::timeout_at(deadline, self.connections.finish(reading)).await.map_err(late)?.map_err(away)?;
         let marked = head.headers.get("x-fc-document-plan").and_then(|v| v.to_str().ok());
         let said = match head.status {
             StatusCode::NO_CONTENT => ApiOutcome::Declined,
@@ -204,7 +239,8 @@ impl ApiPlans {
                 let parsed: Value = serde_json::from_slice(&bytes).map_err(|e| format!("plan api: not JSON: {e}"))?;
                 ApiOutcome::Answer(VisitorAnswer::parse(parsed.get("answer").ok_or("plan api: the answer has no answer")?)?)
             }
-            status => return Err(format!("plan api: answered {status}")),
+            status if status.is_server_error() => return Err(Failed::Away(format!("plan api: answered {status}"))),
+            status => return Err(format!("plan api: answered {status}").into()),
         };
         Ok(Said::Whole(said))
     }
@@ -415,14 +451,14 @@ mod tests {
         }
         assert!(matches!(client.cache_key("/own-page", &visitor(), None, Encoding::Identity, false).await.unwrap(), ApiOutcome::Declined));
         assert!(matches!(client.fetch("/own-page", &visitor(), None, Encoding::Identity).await.unwrap(), ApiOutcome::Declined));
-        assert!(client.fetch("/bad-answer", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("no headers"));
-        assert!(client.fetch("/fails", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("500"));
-        assert!(client.fetch("/wrong-mark", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("200"));
-        assert!(client.fetch("/broken", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("no headers"));
+        assert!(client.fetch("/bad-answer", &visitor(), None, Encoding::Identity).await.unwrap_err().to_string().contains("no headers"));
+        assert!(client.fetch("/fails", &visitor(), None, Encoding::Identity).await.unwrap_err().to_string().contains("500"));
+        assert!(client.fetch("/wrong-mark", &visitor(), None, Encoding::Identity).await.unwrap_err().to_string().contains("200"));
+        assert!(client.fetch("/broken", &visitor(), None, Encoding::Identity).await.unwrap_err().to_string().contains("no headers"));
         let mut no_host = visitor();
         no_host.remove("host");
-        assert!(client.fetch("/", &no_host, None, Encoding::Identity).await.unwrap_err().contains("no host"));
-        assert!(plans("http://127.0.0.1:9/x").fetch("/", &visitor(), None, Encoding::Identity).await.unwrap_err().contains("unreachable"));
+        assert!(client.fetch("/", &no_host, None, Encoding::Identity).await.unwrap_err().to_string().contains("no host"));
+        assert!(plans("http://127.0.0.1:9/x").fetch("/", &visitor(), None, Encoding::Identity).await.unwrap_err().to_string().contains("unreachable"));
     }
 
     #[test]

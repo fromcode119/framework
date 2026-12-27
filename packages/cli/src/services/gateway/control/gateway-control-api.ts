@@ -2,7 +2,8 @@ import { ApiPathUtils, InternalServiceAuth } from '@fromcode119/core';
 
 /**
  * The gateway asking the api about edges, with the internal secret. Never throws: an api that cannot be
- * reached answers as `{ status: 0 }`, which every caller treats as a refusal — the channel fails closed.
+ * reached answers as `{ status: 0 }`, which every caller treats as a refusal — the channel fails closed —
+ * except for an edge it vouched for a short while ago ({@link GatewayEdgeVerifier}).
  */
 export class GatewayControlApi {
   private static readonly TIMEOUT_MS = 5_000;
