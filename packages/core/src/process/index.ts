@@ -16,6 +16,7 @@ export { ExtensionHostSocket } from '@core/process/extension-host/extension-host
 export { ProcessEntry } from '@core/process/process-entry';
 export { GuestEntryPort } from '@core/process/guest-entry-port';
 export { SocketMessagePort } from '@core/process/socket-message-port';
+export { KeptAnswer } from '@core/process/kept-answer';
 export { IpcMessagePort } from '@core/process/ipc-message-port';
 export { PluginGuestFreeMemory } from '@core/plugin/host/memory/plugin-guest-free-memory';
 export { PluginGuestIdleMemory } from '@core/plugin/host/memory/plugin-guest-idle-memory';

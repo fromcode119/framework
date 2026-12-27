@@ -1,3 +1,4 @@
+import { KeptAnswer } from '@fromcode119/core/process';
 import { ServerApiHost } from '../../server-api/server-api-host';
 import { ResponseDrain } from '../../server-api/response-drain';
 
@@ -13,13 +14,13 @@ import { ResponseDrain } from '../../server-api/response-drain';
  */
 export class ThemeAssetTextCache {
   private static readonly LIMIT = 32;
-  private static readonly entries = new Map<string, Promise<string | null>>();
+  private static readonly entries = new Map<string, KeptAnswer<string | null>>();
 
   /** The body of `url`, or null when it did not answer 200. */
   static async read(url: string, immutable: boolean): Promise<string | null> {
     if (!immutable) return (await ThemeAssetTextCache.fetchText(url)).text;
     const cached = ThemeAssetTextCache.entries.get(url);
-    if (cached) return cached;
+    if (cached) return cached.read();
     const pending = ThemeAssetTextCache.fetchText(url).then(({ text, missing }) => {
       // A failed fetch is not remembered: the next page asks again.
       if (text === null && !missing) ThemeAssetTextCache.entries.delete(url);
@@ -28,7 +29,7 @@ export class ThemeAssetTextCache {
       ThemeAssetTextCache.entries.delete(url);
       throw error;
     });
-    ThemeAssetTextCache.entries.set(url, pending);
+    ThemeAssetTextCache.entries.set(url, new KeptAnswer(pending));
     while (ThemeAssetTextCache.entries.size > ThemeAssetTextCache.LIMIT) {
       ThemeAssetTextCache.entries.delete(ThemeAssetTextCache.entries.keys().next().value as string);
     }

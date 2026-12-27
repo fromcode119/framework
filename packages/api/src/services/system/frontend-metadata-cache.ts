@@ -1,4 +1,5 @@
 import { ApiResponseCache, RequestContextUtils, SiteContentRevision } from '@fromcode119/core';
+import { KeptAnswer } from '@fromcode119/core/process';
 import { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend-metadata-parts.interface';
 
 /**
@@ -23,7 +24,7 @@ import { IFrontendMetadataParts } from '@api/services/system/interfaces/frontend
  *    with that setting off, nothing is kept.
  */
 export class FrontendMetadataCache {
-  private readonly kept = new Map<string, { key: string; at: number; parts: Promise<IFrontendMetadataParts> }>();
+  private readonly kept = new Map<string, { key: string; at: number; parts: KeptAnswer<IFrontendMetadataParts> }>();
 
   /** The current site's parts, computed by `compute` only when no usable kept entry exists. */
   get(signature: string, compute: () => Promise<IFrontendMetadataParts>): Promise<IFrontendMetadataParts> {
@@ -32,12 +33,13 @@ export class FrontendMetadataCache {
     const site = String(RequestContextUtils.getTenantId() ?? '');
     const key = `${SiteContentRevision.current(site || null)}|${signature}`;
     const kept = this.kept.get(site);
-    if (kept && kept.key === key && Date.now() - kept.at < maxAgeMs) return kept.parts;
+    if (kept && kept.key === key && Date.now() - kept.at < maxAgeMs) return kept.parts.read();
 
-    const entry = { key, at: Date.now(), parts: compute() };
+    const parts = compute();
+    const entry = { key, at: Date.now(), parts: new KeptAnswer(parts) };
     this.kept.set(site, entry);
     // A failed computation is not an answer: forget it, so the next request tries again.
-    entry.parts.catch(() => { if (this.kept.get(site) === entry) this.kept.delete(site); });
-    return entry.parts;
+    parts.catch(() => { if (this.kept.get(site) === entry) this.kept.delete(site); });
+    return parts;
   }
 }

@@ -54,6 +54,8 @@ mod spawner;
 #[allow(dead_code)]
 mod watchdog;
 #[cfg(target_os = "linux")]
+mod without_api;
+#[cfg(target_os = "linux")]
 #[allow(dead_code)]
 mod guests;
 #[cfg(target_os = "linux")]
@@ -279,6 +281,7 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
         cache: document_cache::DocumentCache::default(),
         openings: openings::Openings::default(),
         ready: ready_pages::ReadyPages::default(),
+        without_api: without_api::WithoutApi::default(),
         missing: missing_pages::MissingPages::default(),
         assets: assets.clone(),
         report: report.clone(),

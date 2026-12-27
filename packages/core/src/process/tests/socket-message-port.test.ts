@@ -45,6 +45,8 @@ describe('SocketMessagePort', () => {
     const message = await received;
     expect(message.text.length).toBe(big.text.length);
     expect(message.list[999]).toBe(999);
+    // Nothing of the message stays behind while the peer is quiet.
+    expect((hostPort as unknown as { buffer: Buffer }).buffer.buffer.byteLength).toBeLessThan(64 * 1024);
     guestPort.close();
     hostPort.close();
     fs.rmSync(dir, { recursive: true, force: true });

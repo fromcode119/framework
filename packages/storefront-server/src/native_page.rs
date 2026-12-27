@@ -15,8 +15,8 @@
 //! was last drawn if the site's content is the same (`meanwhile`), and any other is drawn by the program the site had until now (`stood_in`).
 //!
 //! A site with no theme, and a page no host could draw, get the document alone, with no markup in it, for the browser
-//! to draw. When even that cannot be made, or the api cannot be reached, the visitor is told so with a 503 no cache
-//! may keep.
+//! to draw. While the api cannot be reached a public page is answered as it is kept here (`without_api`). When there is
+//! none, or a page cannot be made, the visitor is told so with a 503 no cache may keep.
 
 use crate::agent_markdown;
 use crate::api_plan::{ApiOutcome, ApiPlans, Keyed};
@@ -32,6 +32,7 @@ use crate::plan::{document_status, Dictionary, Planned, Program};
 use crate::native_report::{Check, NativeReport};
 use crate::page_css;
 use crate::plan::Render;
+use crate::without_api::WithoutApi;
 use crate::program_host::{Kind, Programs};
 use serde_json::Value;
 use crate::{failure, full, method_answer, Body};
@@ -83,6 +84,8 @@ pub struct Native {
     pub openings: Openings,
     /// The public pages drawn again when their site changes.
     pub ready: ReadyPages,
+    /// Each site as the api last described it.
+    pub without_api: WithoutApi,
     /// Who asks for page after page that is not there.
     pub missing: MissingPages,
     /// This build's document assets, laid over every plan.
@@ -139,7 +142,32 @@ fn markdown_key(key: &str) -> String {
 impl Native {
     /// The visitor's answer, the site's header rules applied, a public file an answer names read from `files`.
     pub async fn page(self: &Arc<Self>, visit: &Visit<'_>, rules: &HeaderRules, files: &crate::static_files::StaticFiles) -> Response<Body> {
-        self.answered(visit, rules, files).await.unwrap_or_else(|error| unavailable(&format!("the api did not plan this page: {error}"), visit, rules))
+        match self.answered(visit, rules, files).await {
+            Ok(answer) => answer,
+            Err(error) => match self.as_it_was(visit, rules) {
+                Some(answer) => {
+                    eprintln!("[storefront-server] {} answered as it was kept: the api did not plan this page: {error}", visit.path);
+                    answer
+                }
+                None => unavailable(&format!("the api did not plan this page: {error}"), visit, rules),
+            },
+        }
+    }
+
+    /// The public page kept here, while the api cannot say whether it still is one.
+    fn as_it_was(&self, visit: &Visit<'_>, rules: &HeaderRules) -> Option<Response<Body>> {
+        let encoding = Encoding::negotiate(visit.accept());
+        let (keys, headers) = self.without_api.keys(visit, encoding)?;
+        let kept = keys.iter().find_map(|key| self.cache.get(key, encoding)).filter(|kept| kept.status == StatusCode::OK)?;
+        Some(answer(kept.status, kept.body, kept.encoding, Format::Html, &headers, "stale", visit, rules))
+    }
+
+    /// What the api said of an address no page is drawn for: a page kept for it is of a site that has changed since.
+    fn no_page(&self, visit: &Visit<'_>) {
+        let encoding = Encoding::negotiate(visit.accept());
+        if self.without_api.keys(visit, encoding).is_some_and(|(keys, _)| keys.iter().any(|key| self.cache.holds(key))) {
+            self.without_api.forget(visit);
+        }
     }
 
     /// Err when the api could not say.
@@ -181,6 +209,9 @@ impl Native {
             ApiOutcome::Document(Keyed::Planned(planned)) => (None, planned),
             ApiOutcome::Document(Keyed::Opened(_)) => return Err("the api opened a page nobody asked it to open".into()),
             ApiOutcome::Document(Keyed::Key { key, headers, markdown }) => {
+                if let Some(key) = &key {
+                    self.without_api.described(visit, key, &headers);
+                }
                 // A request for Markdown is kept under a key of its own, so a page kept for a browser never answers it.
                 let kept = key.as_deref().map(|key| if markdown { markdown_key(key) } else { key.to_string() });
                 if let Some((kept, stored)) = kept.as_deref().and_then(|key| Some((key, self.cache.get(key, encoding)?))) {
@@ -196,11 +227,17 @@ impl Native {
                 self.ahead(visit);
                 match self.api.fetch(visit.path_and_query, visit.headers, visit.peer, encoding).await? {
                     ApiOutcome::Document(planned) => (key, planned),
-                    ApiOutcome::Answer(answer) => return Ok(relay(answer)),
+                    ApiOutcome::Answer(answer) => {
+                        self.no_page(visit);
+                        return Ok(relay(answer));
+                    }
                     ApiOutcome::Declined => return Ok(not_found(visit, rules)),
                 }
             }
-            ApiOutcome::Answer(answer) => return Ok(relay(answer)),
+            ApiOutcome::Answer(answer) => {
+                self.no_page(visit);
+                return Ok(relay(answer));
+            }
             ApiOutcome::Declined => return Ok(not_found(visit, rules)),
         };
         if let Some(kept) = key.as_deref().and_then(|key| self.meanwhile(&planned, key, encoding, visit)) {
@@ -242,7 +279,16 @@ impl Native {
     pub async fn kept_under(&self, visit: &Visit<'_>) -> Result<Option<String>, String> {
         let encoding = Encoding::negotiate(visit.accept());
         Ok(match self.api.cache_key(visit.path_and_query, visit.headers, visit.peer, encoding, false).await? {
-            ApiOutcome::Document(Keyed::Key { key, markdown: false, .. }) => key,
+            ApiOutcome::Document(Keyed::Key { key, headers, markdown: false }) => {
+                if let Some(key) = &key {
+                    self.without_api.described(visit, key, &headers);
+                }
+                key
+            }
+            ApiOutcome::Answer(_) => {
+                self.no_page(visit);
+                None
+            }
             _ => None,
         })
     }

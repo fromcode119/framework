@@ -1,7 +1,9 @@
+import { KeptAnswer } from '@fromcode119/core/process';
 import { FrontendConfigCache } from './frontend-config-cache';
 import { ImpersonalVisitor } from '../impersonal-visitor';
 import { RequestScope } from '../request-scope';
 import { PayloadFingerprint } from './payload-fingerprint';
+import { SharedAnswers } from './shared-answers';
 
 /**
  * Site-wide payloads kept ACROSS requests while the site's content revision stays the same.
@@ -45,14 +47,16 @@ export class SiteRevisionMemo {
    */
   private static readonly MAX_ORIGINS = 128;
   /** Partition (function + site) → its entries, both in least-recently-used-first order. */
-  private static readonly partitions = new Map<string, Map<string, Promise<unknown>>>();
+  private static readonly partitions = new Map<string, Map<string, KeptAnswer<unknown>>>();
   /**
    * The weight of what is kept, not just its count: 256 dictionaries of one site at ~1 MB each are the
    * whole heap of the storefront's main process (~259 MB in its 512 MB container). Measured as the JSON
    * length of each answer once it is in; the oldest go first when the total passes the budget.
    */
   private static readonly MAX_BYTES = 12 * 1024 * 1024;
-  private static readonly weights = new WeakMap<Promise<unknown>, number>();
+  private static readonly weights = new WeakMap<KeptAnswer<unknown>, number>();
+  /** The site-wide answers (dictionaries, menus), one copy for all the addresses that were given the same one. */
+  private static readonly shared = new SharedAnswers();
   private static bytes = 0;
   private static size = 0;
   private static nextFunctionId = 0;
@@ -91,27 +95,28 @@ export class SiteRevisionMemo {
       const key = [revision, ...args.map((arg) => `${typeof arg}:${String(arg)}`)].join('\u0000');
       const partitionKey = `${id}\u0000${shareKey}`;
       const partition = SiteRevisionMemo.touch(partitionKey);
-      const kept = partition.get(key) as Promise<R> | undefined;
+      const kept = partition.get(key) as KeptAnswer<R> | undefined;
       if (kept) {
         partition.delete(key);
         partition.set(key, kept);
         note('hit');
-        return kept;
+        return kept.read();
       }
       note('miss');
       const pending = perRequest(...args);
-      partition.set(key, pending);
+      const entry = new KeptAnswer<R>(pending);
+      partition.set(key, entry);
       SiteRevisionMemo.size++;
       const drop = () => {
-        if (partition.get(key) !== pending) return;
-        SiteRevisionMemo.unweigh(pending);
+        if (partition.get(key) !== entry) return;
+        SiteRevisionMemo.unweigh(entry);
         partition.delete(key);
         SiteRevisionMemo.size--;
         if (!partition.size && SiteRevisionMemo.partitions.get(partitionKey) === partition) SiteRevisionMemo.partitions.delete(partitionKey);
       };
       pending.then((value) => {
         if (!keep(value)) return drop();
-        if (partition.get(key) === pending) SiteRevisionMemo.weigh(pending, value);
+        if (partition.get(key) === entry) SiteRevisionMemo.weigh(entry, value, siteWide);
       }, drop);
       SiteRevisionMemo.evict(partition);
       return pending;
@@ -134,39 +139,42 @@ export class SiteRevisionMemo {
   }
 
   /** Counts an answer's weight once it is in, then trims to the budget. */
-  private static weigh(pending: Promise<unknown>, value: unknown): void {
-    let weight = 0;
-    try { weight = JSON.stringify(value)?.length ?? 0; } catch { weight = 0; }
-    SiteRevisionMemo.weights.set(pending, weight);
+  private static weigh<R>(entry: KeptAnswer<R>, value: R, siteWide: boolean): void {
+    let json = '';
+    try { json = JSON.stringify(value) ?? ''; } catch { json = ''; }
+    const weight = json.length;
+    if (siteWide && json) entry.settle(SiteRevisionMemo.shared.hold(entry, json, value));
+    SiteRevisionMemo.weights.set(entry, weight);
     SiteRevisionMemo.bytes += weight;
     SiteRevisionMemo.trimToBudget();
   }
 
-  private static unweigh(pending: Promise<unknown> | undefined): void {
-    const weight = pending ? SiteRevisionMemo.weights.get(pending) : undefined;
-    if (!pending || weight === undefined) return;
-    SiteRevisionMemo.weights.delete(pending);
+  private static unweigh(entry: KeptAnswer<unknown> | undefined): void {
+    const weight = entry ? SiteRevisionMemo.weights.get(entry) : undefined;
+    if (!entry || weight === undefined) return;
+    SiteRevisionMemo.weights.delete(entry);
+    SiteRevisionMemo.shared.release(entry);
     SiteRevisionMemo.bytes -= weight;
   }
 
   /** A whole partition out: its count and its weight. Emptied too, so an entry of it still in flight finds nothing to drop. */
-  private static discard(partitionKey: string, partition: Map<string, Promise<unknown>>): void {
+  private static discard(partitionKey: string, partition: Map<string, KeptAnswer<unknown>>): void {
     SiteRevisionMemo.size -= partition.size;
-    for (const pending of partition.values()) SiteRevisionMemo.unweigh(pending);
+    for (const entry of partition.values()) SiteRevisionMemo.unweigh(entry);
     partition.clear();
     SiteRevisionMemo.partitions.delete(partitionKey);
   }
 
   /** The partition, moved to most recently used. */
-  private static touch(partitionKey: string): Map<string, Promise<unknown>> {
-    const partition = SiteRevisionMemo.partitions.get(partitionKey) ?? new Map<string, Promise<unknown>>();
+  private static touch(partitionKey: string): Map<string, KeptAnswer<unknown>> {
+    const partition = SiteRevisionMemo.partitions.get(partitionKey) ?? new Map<string, KeptAnswer<unknown>>();
     SiteRevisionMemo.partitions.delete(partitionKey);
     SiteRevisionMemo.partitions.set(partitionKey, partition);
     return partition;
   }
 
   /** Inside the partition past its own bound, then past the origin bound, then past the total. */
-  private static evict(partition: Map<string, Promise<unknown>>): void {
+  private static evict(partition: Map<string, KeptAnswer<unknown>>): void {
     while (partition.size > SiteRevisionMemo.MAX_PER_PARTITION) SiteRevisionMemo.dropOldest(partition);
     SiteRevisionMemo.trimOrigins();
     SiteRevisionMemo.trimToBudget();
@@ -208,7 +216,7 @@ export class SiteRevisionMemo {
         const origin = SiteRevisionMemo.originOf(partitionKey);
         const share = shares.get(origin) ?? { entries: 0, bytes: 0, oldest: partitionKey };
         share.entries += partition.size;
-        for (const pending of partition.values()) share.bytes += SiteRevisionMemo.weights.get(pending) ?? 0;
+        for (const entry of partition.values()) share.bytes += SiteRevisionMemo.weights.get(entry) ?? 0;
         shares.set(origin, share);
       }
       let victim: string | undefined;
@@ -224,7 +232,7 @@ export class SiteRevisionMemo {
     }
   }
 
-  private static dropOldest(partition: Map<string, Promise<unknown>>): void {
+  private static dropOldest(partition: Map<string, KeptAnswer<unknown>>): void {
     const oldest = partition.keys().next().value as string;
     SiteRevisionMemo.unweigh(partition.get(oldest));
     partition.delete(oldest);
@@ -253,6 +261,7 @@ export class SiteRevisionMemo {
   static reset(): void {
     SiteRevisionMemo.evicted = 0;
     SiteRevisionMemo.partitions.clear();
+    SiteRevisionMemo.shared.clear();
     SiteRevisionMemo.revisions.clear();
     SiteRevisionMemo.size = 0;
     SiteRevisionMemo.bytes = 0;

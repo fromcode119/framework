@@ -12,10 +12,21 @@ import { GatewayControlApi } from '@cli/services/gateway/control/gateway-control
  *
  * A positive answer is kept {@link CACHE_MS}, so a removed edge is cut off within that; a refusal is
  * never kept, so an edge added a moment ago is not refused from a stale answer.
+ *
+ * WHEN THE API DOES NOT ANSWER (it is restarting, or busy) an edge it vouched for within {@link OUTAGE_MS}
+ * is still let in. No answer is not a refusal: every visitor of every site comes through an edge, so taking
+ * it for one closed all the sites for as long as the api was away, the pages kept ready included. Removing an
+ * edge is done through the api, so nothing is removed meanwhile, and its first answer decides again. An edge
+ * it has not vouched for is refused, as before.
  */
 export class GatewayEdgeVerifier {
   static readonly CACHE_MS = 10_000;
+  static readonly OUTAGE_MS = 60 * 60_000;
+  /** How long a connection of an edge already vouched for waits for the api before it is let in without it. */
+  static readonly PATIENCE_MS = 500;
   private readonly known = new Map<string, { edge: { id: string; name: string }; at: number }>();
+  /** One question per certificate at a time: an edge opens many connections at once. */
+  private readonly asking = new Map<string, Promise<{ id: string; name: string } | null | undefined>>();
 
   constructor(private readonly api: GatewayControlApi, private readonly now: () => number = Date.now) {}
 
@@ -24,15 +35,40 @@ export class GatewayEdgeVerifier {
     const peer = socket.getPeerCertificate();
     const serial = String(peer?.serialNumber ?? '').toLowerCase();
     if (!serial) return null;
-    const cached = this.known.get(serial);
-    if (cached && this.now() - cached.at < GatewayEdgeVerifier.CACHE_MS) return cached.edge;
-    const answer = await this.api.post(RouteConstants.SEGMENTS.INTERNAL_EDGE_VERIFY, { serial, address: NetworkAddressUtils.normalize(socket.remoteAddress ?? ''), version });
-    const edge = answer.status === 200 ? answer.body.edge : null;
+    const kept = this.known.get(serial);
+    const age = kept ? this.now() - kept.at : Infinity;
+    if (kept && age < GatewayEdgeVerifier.CACHE_MS) return kept.edge;
     // The identity in the certificate must be the edge the api found for its serial.
     const uri = String(peer.subjectaltname ?? '').split(/,\s*/).find((name) => name.startsWith('URI:')) ?? '';
+    const question = this.ask(serial, uri, NetworkAddressUtils.normalize(socket.remoteAddress ?? ''), version);
+    if (!kept || age >= GatewayEdgeVerifier.OUTAGE_MS) return (await question) ?? null;
+    const answer = await GatewayEdgeVerifier.within(question);
+    return answer === undefined ? kept.edge : answer;
+  }
+
+  /** The api's answer: the edge, null when it refuses, undefined when it gave none. */
+  private ask(serial: string, uri: string, address: string, version: string): Promise<{ id: string; name: string } | null | undefined> {
+    const asked = this.asking.get(serial);
+    if (asked) return asked;
+    const question = this.put(serial, uri, address, version).finally(() => this.asking.delete(serial));
+    this.asking.set(serial, question);
+    return question;
+  }
+
+  private async put(serial: string, uri: string, address: string, version: string): Promise<{ id: string; name: string } | null | undefined> {
+    const answer = await this.api.post(RouteConstants.SEGMENTS.INTERNAL_EDGE_VERIFY, { serial, address, version });
+    if (answer.status === 0 || answer.status >= 500) return undefined;
+    const edge = answer.status === 200 ? answer.body.edge : null;
     if (!edge?.id || !uri.endsWith(`/edge/${edge.id}`)) { this.known.delete(serial); return null; }
     if (this.known.size > 1_000) this.known.clear();
-    this.known.set(serial, { edge: { id: String(edge.id), name: String(edge.name ?? '') }, at: this.now() });
-    return this.known.get(serial)!.edge;
+    const found = { id: String(edge.id), name: String(edge.name ?? '') };
+    this.known.set(serial, { edge: found, at: this.now() });
+    return found;
+  }
+
+  private static async within<T>(question: Promise<T>): Promise<T | undefined> {
+    let timer: NodeJS.Timeout | undefined;
+    const patience = new Promise<undefined>((resolve) => { timer = setTimeout(() => resolve(undefined), GatewayEdgeVerifier.PATIENCE_MS); });
+    try { return await Promise.race([question, patience]); } finally { clearTimeout(timer); }
   }
 }
