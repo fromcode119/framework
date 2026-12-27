@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "The saved choice “{{strategy}}” is no longer available for this data and was not applied. Choose again.",
         "noLegalBasis": "This data was set to be kept with no legal basis stated, so that was not applied. State the basis."
+      },
+      "reasons": {
+        "sharedAccount": "The account is shared with other sites and was kept. Only this site's data was erased."
       }
     }
   },

@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Lựa chọn đã lưu “{{strategy}}” không còn dùng được cho dữ liệu này và chưa được áp dụng. Hãy chọn lại.",
         "noLegalBasis": "Dữ liệu này được đặt để giữ lại mà không nêu cơ sở pháp lý nên chưa được áp dụng. Hãy nêu cơ sở pháp lý."
+      },
+      "reasons": {
+        "sharedAccount": "Tài khoản được dùng chung với các trang khác nên được giữ lại. Chỉ dữ liệu của trang này bị xóa."
       }
     }
   },

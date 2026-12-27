@@ -48,6 +48,7 @@ export class ClientLayout extends Reactor {
   private unsubscribeLocale: (() => void) | null = null;
 
   componentDidMount(): void {
+    AdminSharedWords.share(AdminI18n.locale);
     this.unsubscribeLocale = AdminI18n.subscribe((locale) => {
       AdminSharedWords.share(locale);
       this.locale = locale;

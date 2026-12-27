@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "A mentett választás („{{strategy}}”) már nem érhető el ezekhez az adatokhoz, ezért nem lett alkalmazva. Válasszon újra.",
         "noLegalBasis": "Ezeknél az adatoknál jogalap megadása nélkül lett kiválasztva a megőrzés, ezért nem lett alkalmazva. Adja meg a jogalapot."
+      },
+      "reasons": {
+        "sharedAccount": "A fiókot más webhelyek is használják, ezért megmaradt. Csak ennek a webhelynek az adatai lettek törölve."
       }
     }
   },

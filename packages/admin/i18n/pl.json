@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Zapisany wybór „{{strategy}}” nie jest już dostępny dla tych danych i nie został zastosowany. Wybierz ponownie.",
         "noLegalBasis": "Dla tych danych wybrano zachowanie bez podania podstawy prawnej, więc nie zostało zastosowane. Podaj podstawę."
+      },
+      "reasons": {
+        "sharedAccount": "Konto jest współdzielone z innymi witrynami i zostało zachowane. Usunięto tylko dane tej witryny."
       }
     }
   },

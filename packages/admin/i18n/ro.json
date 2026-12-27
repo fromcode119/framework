@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Opțiunea salvată „{{strategy}}” nu mai este disponibilă pentru aceste date și nu a fost aplicată. Alegeți din nou.",
         "noLegalBasis": "Pentru aceste date s-a ales păstrarea fără un temei legal, deci nu a fost aplicată. Indicați temeiul legal."
+      },
+      "reasons": {
+        "sharedAccount": "Contul este folosit și de alte site-uri și a fost păstrat. Au fost șterse doar datele acestui site."
       }
     }
   },

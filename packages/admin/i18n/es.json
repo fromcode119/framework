@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "La opción guardada «{{strategy}}» ya no está disponible para estos datos y no se ha aplicado. Elija de nuevo.",
         "noLegalBasis": "Se eligió conservar estos datos sin indicar una base legal, por lo que no se ha aplicado. Indique la base legal."
+      },
+      "reasons": {
+        "sharedAccount": "La cuenta se comparte con otros sitios y se ha conservado. Solo se han eliminado los datos de este sitio."
       }
     }
   },

@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Det gemte valg “{{strategy}}” er ikke længere tilgængeligt for disse data og blev ikke anvendt. Vælg igen.",
         "noLegalBasis": "Disse data var sat til at blive bevaret uden et angivet retsgrundlag, så det blev ikke anvendt. Angiv grundlaget."
+      },
+      "reasons": {
+        "sharedAccount": "Kontoen deles med andre websteder og blev bevaret. Kun dette websteds data blev slettet."
       }
     }
   },

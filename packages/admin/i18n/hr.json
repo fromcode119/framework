@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Spremljeni odabir „{{strategy}}“ više nije dostupan za ove podatke i nije primijenjen. Odaberite ponovno.",
         "noLegalBasis": "Za ove je podatke odabrano zadržavanje bez navedene pravne osnove pa nije primijenjeno. Navedite pravnu osnovu."
+      },
+      "reasons": {
+        "sharedAccount": "Račun dijele i druge stranice pa je zadržan. Izbrisani su samo podaci ove stranice."
       }
     }
   },

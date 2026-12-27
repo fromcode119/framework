@@ -74,6 +74,7 @@ export class PersonalDataEraser {
         strategy, erased: 0, anonymised: 0, retained: 1, remaining: 0,
         retainedReason: `The platform account is shared with ${elsewhere.length} other site(s) and was kept.`
           + ' Only this site\'s data was erased; each other site is a separate controller.',
+        retainedNote: { key: 'sharedAccount' },
       };
     }
 

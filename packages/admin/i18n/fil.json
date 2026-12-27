@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Hindi na available ang naka-save na piniling “{{strategy}}” para sa data na ito at hindi ito inilapat. Pumili muli.",
         "noLegalBasis": "Itinakdang panatilihin ang data na ito nang walang nakasaad na legal na batayan, kaya hindi ito inilapat. Ilagay ang batayan."
+      },
+      "reasons": {
+        "sharedAccount": "Ginagamit din ng ibang site ang account kaya pinanatili ito. Ang data lang ng site na ito ang binura."
       }
     }
   },

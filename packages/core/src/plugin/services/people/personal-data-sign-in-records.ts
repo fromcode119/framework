@@ -31,7 +31,7 @@ export class PersonalDataSignInRecords {
     if (strategy === PersonalDataStrategy.RETAIN.value) return outcome;
     const user = await this.reader.findUser(subject);
     if (user && await this.heldElsewhere(String(user.id))) {
-      return { ...outcome, retained: 1, retainedReason: 'The sign-in account is shared with another site and was kept.' };
+      return { ...outcome, retained: 1, retainedReason: 'The sign-in account is shared with another site and was kept.', retainedNote: { key: 'sharedAccount' } };
     }
     const userId = user ? String(user.id) : '';
     const addresses = [...new Set([subject.email, user?.email]

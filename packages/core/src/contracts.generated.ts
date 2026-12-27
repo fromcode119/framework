@@ -469,6 +469,7 @@ export * from '@core/plugin/services/interfaces/people-resolver-db.interface';
 export * from '@core/plugin/services/interfaces/personal-data-dataset.interface';
 export * from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
 export * from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+export * from '@core/plugin/services/interfaces/personal-data-kept-note.interface';
 export * from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
 export * from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
 export * from '@core/plugin/services/interfaces/personal-data-subject.interface';

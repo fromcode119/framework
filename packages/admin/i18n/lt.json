@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Išsaugotas pasirinkimas „{{strategy}}“ šiems duomenims nebegalimas ir nebuvo pritaikytas. Pasirinkite iš naujo.",
         "noLegalBasis": "Šiuos duomenis pasirinkta išsaugoti nenurodžius teisinio pagrindo, todėl tai nebuvo pritaikyta. Nurodykite pagrindą."
+      },
+      "reasons": {
+        "sharedAccount": "Paskyra bendra su kitomis svetainėmis, todėl išsaugota. Ištrinti tik šios svetainės duomenys."
       }
     }
   },

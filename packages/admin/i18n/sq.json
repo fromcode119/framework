@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "Zgjedhja e ruajtur “{{strategy}}” nuk ofrohet më për këto të dhëna dhe nuk u zbatua. Zgjidhni përsëri.",
         "noLegalBasis": "Për këto të dhëna u zgjodh ruajtja pa bazë ligjore, ndaj nuk u zbatua. Shënoni bazën ligjore."
+      },
+      "reasons": {
+        "sharedAccount": "Llogaria përdoret edhe nga faqe të tjera dhe u ruajt. U fshinë vetëm të dhënat e kësaj faqeje."
       }
     }
   },

@@ -3640,6 +3640,9 @@
       "problems": {
         "notOffered": "De opgeslagen keuze “{{strategy}}” is niet meer beschikbaar voor deze gegevens en is niet toegepast. Kies opnieuw.",
         "noLegalBasis": "Voor deze gegevens is bewaren gekozen zonder rechtsgrond, dus dat is niet toegepast. Vermeld de rechtsgrond."
+      },
+      "reasons": {
+        "sharedAccount": "Het account wordt ook door andere sites gebruikt en is bewaard. Alleen de gegevens van deze site zijn verwijderd."
       }
     }
   },
