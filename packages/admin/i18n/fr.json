@@ -3636,6 +3636,13 @@
         "subject": "objet",
         "html": "contenu HTML",
         "text": "texte"
+      },
+      "problems": {
+        "notOffered": "Le choix enregistré « {{strategy}} » n’est plus disponible pour ces données et n’a pas été appliqué. Choisissez à nouveau.",
+        "noLegalBasis": "La conservation de ces données a été choisie sans base légale, elle n’a donc pas été appliquée. Indiquez la base légale."
+      },
+      "reasons": {
+        "sharedAccount": "Le compte est partagé avec d’autres sites et a été conservé. Seules les données de ce site ont été supprimées."
       }
     }
   },

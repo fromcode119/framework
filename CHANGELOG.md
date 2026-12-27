@@ -6,706 +6,441 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.945] - 2026-12-27
+
+### Added
+
+- **admin**: why records were kept is worded in the reader's language too
+- **admin**: an extension's screen can name the platform itself
+- **admin**: personal data says which plugin declared it, by name, and why a choice is not in force (0.2.945)
+
 ## [0.2.944] - 2026-12-27
 
 ### Added
 
-- The console's table can stand inside a record's card: it reaches the card's edges, carries its own search above the
-  rows, and turns into cards only when it is really narrow.
-
-### Fixed
-
-- A row a list marks as switched off is also marked on a phone, where the rows are cards.
-- A record saves when something else on it moved while its page was open, a stock figure after a sale for one. It was
-  refused with "Unlock confirmation is required". The save now stops only when the very value being edited was changed
-  meanwhile, says which one, and never writes over that change.
-- Escape closes only what was opened last. A sheet over a sheet, or a menu in one, used to take the one below with it,
-  and what was typed there.
+- **admin**: a table inside a record's card, saves over the record as it is now, Escape closes one layer (0.2.944) ([#2256](https://github.com/fromcode119/framework/pull/2256))
 
 ## [0.2.943] - 2026-12-27
 
 ### Fixed
 
-- On a site shown under a path of another site's address, the browser calls that site's own api everywhere. The social
-  sign-in buttons and the visit counter used to reach the site at the root of the address once the page had started.
+- **sites**: the browser calls a site's own api under the site's path (0.2.943) ([#2255](https://github.com/fromcode119/framework/pull/2255))
 
 ## [0.2.942] - 2026-12-27
 
 ### Added
 
-- The console's table folds its groups and shows each group's own figures, opens a panel under a row, and ends with a totals line. On a phone the same groups, panels and totals now appear in the cards; before, the group names were missing there.
-- Figure cards can be picked and say whether a change is good news, tabs can stand at the side, and a button can read as a link.
-- Two new parts in the kit: a ranking with bars, and the button that removes one row of a list.
+- **admin**: the kit folds, ranks, totals and removes, so screens stop drawing their own (0.2.942) ([#2254](https://github.com/fromcode119/framework/pull/2254))
 
 ## [0.2.941] - 2026-12-27
 
 ### Added
 
-- Sites shown under paths of one address (`example.com`, `example.com/de`) share what an outside service knows by its
-  address. Social sign-in uses the one return address registered for `example.com` and brings the visitor back to the
-  site they started from, so a new site under a path needs nothing added at the provider.
-- `context.tenants.sharedAddress()` tells a plugin its site's path on such an address and the paths shown under it, and
-  `context.tenants.askShownSite(path, topic, payload)` hands something that arrived at the address to the site it is for.
-
-### Fixed
-
-- A cookie a site under a path keeps for one of its own addresses, such as a sign-in that has just started, is sent back
-  to that address instead of being lost.
+- **sites**: sites under one address share its sign-in return and its notices (0.2.941) ([#2253](https://github.com/fromcode119/framework/pull/2253))
 
 ## [0.2.940] - 2026-12-27
 
-### Changed
-
-- The api takes much less memory: what it keeps between visitors no longer holds on to the whole request that asked for it first, with the site's dictionary in it. The same answer given at several addresses of a site is kept once, and a message from a plugin's process is let go as soon as it is read.
-
 ### Fixed
 
-- Public pages stay open while the api restarts or does not answer. Until now every site answered with an error for as long as that took, although its pages were ready. A site closed before that stays closed.
+- **api**: kept answers let go of their request, and public pages open while the api is away (0.2.940) ([#2252](https://github.com/fromcode119/framework/pull/2252))
 
 ## [0.2.939] - 2026-12-27
 
 ### Fixed
 
-- Installing an extension's dependencies no longer leaves npm's download cache on the disk. It stayed inside every
-  installed extension and every build source, often larger than the packages themselves. Caches left by earlier
-  installs are removed at the next start of an extension and the next pull of a source.
-- A half-made copy left by an install that was killed midway is removed by the next update of the same extension.
-- The api log no longer records the platform's own quick, successful calls to itself. Slow, refused and failed ones
-  are still written.
+- **extensions**: installs leave no npm cache or half-made copies behind (0.2.939) ([#2251](https://github.com/fromcode119/framework/pull/2251))
 
 ## [0.2.938] - 2026-12-27
 
-### Changed
+### Performance
 
-- Every public page in a site's sitemap is made ahead, seconds after the site changes or the server restarts. Until now a page nobody had opened since the last change was made while its first visitor waited. Pages people open come first, and at most 500 of each site are made ahead, only while there is room for them.
-- A link with an advertisement's own parameters (`utm_source`, `fbclid`, `gclid` and the like) opens the page that is already made instead of making it again. The address in the browser and the redirects keep the parameters.
-- A robot that tries one missing address after another gets its answers one at a time, so it no longer slows down the pages people open.
-
-### Fixed
-
-- After a change, the pages kept ready could stay unmade for up to a minute when the change was noticed the moment it happened.
+- **storefront**: every public page is ready before its first visitor (0.2.938) ([#2250](https://github.com/fromcode119/framework/pull/2250))
 
 ## [0.2.937] - 2026-12-26
 
 ### Added
 
-- A site can be shown under a path of another site's address (`example.com/de`): "Public address" on the site's form. Links, forms, cookies, redirects, the sitemap and emails all carry the path. Both sites have to be in the same circle.
-- One customers' console can serve every site of a circle: a site without one of its own uses the circle's, in the language and currency of the site that sold the workspace.
-- A page can name the same page on other sites (`hreflang`), for a site that exists once per country.
+- **sites**: a site under a path of another site's address, one customers' console for a circle (0.2.937) ([#2248](https://github.com/fromcode119/framework/pull/2248))
 
 ### Fixed
 
-- Signing out of the console also ends the sign-in on the site it was opened from.
-- Someone a selling site has shut out can no longer open a workspace through that site's console.
-- The sign-in and account texts keep one tone in German, Spanish and Italian.
+- **sites**: a deployment that becomes several sites keeps finding its plugins' records ([#2249](https://github.com/fromcode119/framework/pull/2249))
 
 ## [0.2.936] - 2026-12-26
 
-### Changed
+### Performance
 
-- The public pages visitors open most are made before the storefront takes its first visitor after an update or a restart. Until now each page's first visitor waited for it to be made.
+- **storefront**: the pages people open are ready after a restart ([#2247](https://github.com/fromcode119/framework/pull/2247))
 
 ## [0.2.935] - 2026-12-26
 
-### Changed
+### Performance
 
-- A page for a guest carries only the styles it can use, about 40% less to download before anything shows. The theme's whole stylesheet loads right after, in the same place, so nothing looks different.
+- **storefront**: a guest page carries only the styles it can use ([#2246](https://github.com/fromcode119/framework/pull/2246))
 
 ## [0.2.934] - 2026-12-26
 
-### Changed
+### Fixed
 
-- After a theme or a plugin is installed, no visitor waits for the site's new program: a public page whose content has not changed is answered as it was last drawn, any other is drawn by the program the site had until then, and the new one is made at once.
-- Starting one site's program no longer holds up the pages of every other site.
-- The api leaves at least two minutes between two releases of unused memory, each of which holds up requests for a moment.
+- **storefront**: no visitor waits for a site's new program after an install (0.2.934) ([#2245](https://github.com/fromcode119/framework/pull/2245))
 
 ## [0.2.933] - 2026-12-26
 
 ### Fixed
 
-- A web address made from a name keeps every letter. "Tagdækning" gives tagdaekning, "Łódź" gives lodz and "Ørsted" gives orsted; æ, ø, ł, ß and the like were dropped before.
+- **core**: a web address keeps every letter of a name such as Tagdækning (0.2.933) ([#2243](https://github.com/fromcode119/framework/pull/2243))
 
 ## [0.2.932] - 2026-12-26
 
-### Changed
-
-- The pages visitors open most stay ready: drawn again once a site's changes stop, one at a time, and again when the cache had no room to keep them.
-- The storefront learns which sites changed in one question to the api, instead of one for each site every two seconds.
-- Building an extension or installing its dependencies runs at the lowest process priority, so it yields to the pages being served.
-
 ### Fixed
 
-- A page kept under a new key takes the place of its old copy, and the cache holds 48 MB instead of 12, so one busy site no longer pushes out the pages of the others.
+- **storefront**: kept pages stay ready, and a build yields to visitors ([#2244](https://github.com/fromcode119/framework/pull/2244))
 
 ## [0.2.931] - 2026-12-26
 
 ### Fixed
 
-- The api takes much less memory. The IP location database (120 MB) is read from disk a piece at a time; the api held all of it from its first lookup on.
-- The api gives back memory it no longer uses after starting and after heavy work, in a quiet moment, as the plugins' processes already did. Each time is in its log with what it took and gave back.
+- **api**: the api takes much less memory (0.2.931) ([#2242](https://github.com/fromcode119/framework/pull/2242))
 
 ## [0.2.930] - 2026-12-26
 
-### Added
-
-- Sign-in, the account and the shared site words in Dutch, Polish, Swedish, Danish, Norwegian and Finnish.
-
 ### Fixed
 
-- A page an extension asks a site to have no longer replaces one the site already filled. When both were made at the same moment, the finished page could be left empty.
+- **pages**: an extension's page never empties a filled one, and six more languages (0.2.930) ([#2241](https://github.com/fromcode119/framework/pull/2241))
 
 ## [0.2.929] - 2026-12-26
 
 ### Fixed
 
-- On MySQL a search over named columns works: the columns of a table were read as none, so every such search was refused.
-- On MySQL a search finds text in a JSON column whatever the case of its letters, as on Postgres. Erasing a person relies on it to find an address written in capitals.
+- **database**: a MySQL search finds its columns, and text in JSON in any case (0.2.929) ([#2240](https://github.com/fromcode119/framework/pull/2240))
 
 ## [0.2.928] - 2026-12-26
 
 ### Fixed
 
-- The console opens faster: the description of its screens is sent compressed, about five times smaller. A signed-in request that carries anything but a language, or that another site made, is still answered uncompressed.
-- A status with several properties, saved by an extension that runs in its own process, is stored as its word. It was stored as a whole object, so no list, filter or total found the record.
-- On a phone, a row of named views above a list breaks onto more lines. The last views stood outside the screen and could not be reached.
+- **console**: the console's own requests are compressed, statuses are stored as words and views wrap on a phone (0.2.928) ([#2239](https://github.com/fromcode119/framework/pull/2239))
 
 ## [0.2.927] - 2026-12-26
 
 ### Fixed
 
-- Erasing a person on a site with a long audit trail no longer stops the platform. The whole trail was read into memory, the api ran out of it, and the erasure was tried again after every restart. The database now finds the person's rows and they are handled a page at a time.
-- An erasure whose audit trail or system log could not be read is reported as failed and tried again, not as done.
+- **people**: erasing a person reads the audit trail in pages, not whole (0.2.927) ([#2238](https://github.com/fromcode119/framework/pull/2238))
 
 ## [0.2.926] - 2026-12-26
 
 ### Fixed
 
-- A site's console and its sign-in page open in the site's own language, and a site sold by another site takes over that site's language.
-- The page that confirms an email address starts at once, without waiting for a touch or for the page to go quiet.
-- The shared sign-in, account and storefront words in Portuguese are European Portuguese throughout; they mixed it with Brazilian.
+- **i18n**: a site's console and sign-in speak the site's language, and email confirmation starts at once (0.2.926) ([#2237](https://github.com/fromcode119/framework/pull/2237))
 
 ## [0.2.925] - 2026-12-26
 
 ### Fixed
 
-- An extension whose build from its repository ended while the platform was being updated is installed at the next check after the update. In 0.2.923 it was refused, noted as a failure and left until its next commit.
+- **sources**: a build that ends during a platform update is installed after it (0.2.925) ([#2235](https://github.com/fromcode119/framework/pull/2235))
 
 ## [0.2.924] - 2026-12-26
 
-### Changed
+### Performance
 
-- When a site changes, the pages its visitors open most are drawn again at once, so the next visitor is not the one who waits for them.
-- A page for a signed-in visitor names the theme's stylesheets, which the browser keeps, instead of carrying them inside: about half the size.
+- **storefront**: public pages are ready again right after their site changes (0.2.924) ([#2234](https://github.com/fromcode119/framework/pull/2234))
 
 ## [0.2.923] - 2026-12-26
 
 ### Added
 
-- Plugin updates and an update of the platform wait for each other. Plugins updated or installed from the marketplace while the platform is being updated are kept in a queue that survives the restart, and start by themselves once the update has finished, was undone or is held. An update of the platform waits for a plugin install that is running. The console says what waits for what.
-
-### Fixed
-
-- The hourly plugin check waits for an automatic update of the platform too, not only for one an operator asked for.
-- An update step that takes longer than five minutes no longer looks like an updater that stopped.
-- "Update all" pressed in two browsers at once runs one batch, which both of them follow.
+- **updates**: the platform's update and plugin updates wait for each other (0.2.923) ([#2233](https://github.com/fromcode119/framework/pull/2233))
 
 ## [0.2.922] - 2026-12-26
 
 ### Fixed
 
-- Version 0.2.921 has no images: the registry its base image comes from refused the build, and the second try asked the same one. The second try now takes every base image from another registry. This version carries everything 0.2.921 lists.
+- **release**: the image build's second try takes every base image from the other registry ([#2232](https://github.com/fromcode119/framework/pull/2232))
 
 ## [0.2.921] - 2026-12-26
 
 ### Fixed
 
-- A visitor who chose the dark scheme no longer sees a page half in light colours until they move the pointer or five seconds pass: their page starts its scripts at once.
+- **storefront**: a chosen dark scheme starts the page's scripts at once (0.2.921) ([#2231](https://github.com/fromcode119/framework/pull/2231))
 
-### Changed
+## [0.2.920] - 2026-12-25
 
-- The first visit to a personal page after a release begins as early as the later ones, with the stylesheets and fonts the site's last page asked for.
+### Performance
 
-## [0.2.920] - 2026-12-26
-
-### Changed
-
-- A signed-in visitor's session is confirmed together with the rest of the page's questions, so an account page begins sooner.
+- **account**: the session is confirmed with the request (0.2.920) ([#2230](https://github.com/fromcode119/framework/pull/2230))
 
 ## [0.2.919] - 2026-12-25
 
-### Changed
+### Performance
 
-- A signed-in visitor's page begins as soon as it is certain, with the addresses of the site's stylesheets and fonts, and the page itself follows when it is made. The browser reads them meanwhile, so the page is painted sooner.
-- After a quiet moment a page no longer waits for the site's visibility check before it asks for anything else. The check still decides first.
+- **storefront**: a signed-in visitor's page begins before it is made (0.2.919) ([#2229](https://github.com/fromcode119/framework/pull/2229))
 
 ## [0.2.918] - 2026-12-25
 
-### Changed
+### Performance
 
-- An account page asks for the person's records as soon as it is requested, not after the site's settings are read, so it opens sooner.
-- Whether an account stays on its site, and the state of its second factor, take fewer database reads.
+- **account**: ask for a person's records with the request, not after the site's settings (0.2.918) ([#2228](https://github.com/fromcode119/framework/pull/2228))
 
 ## [0.2.917] - 2026-12-25
 
-### Changed
+### Performance
 
-- A request that reads both a site's rows and the platform's keeps one database connection for all of it, instead of returning it and taking another at every step. A page drawn for one visitor is ready sooner.
-- A theme without a head script is asked for one once, not on every page, and a theme whose head script alone changed is seen as changed.
+- one database connection per request, and no request for a head script a theme lacks ([#2227](https://github.com/fromcode119/framework/pull/2227))
 
 ## [0.2.916] - 2026-12-25
 
 ### Fixed
 
-- Signing in holds when it switches the console to the reader's language; it could send the person back to sign in.
-- Signing out no longer reads as an expired session.
-- A notification says who sent it by name, not by its code.
+- **admin**: signing in holds when it changes the console's language (0.2.916) ([#2225](https://github.com/fromcode119/framework/pull/2225))
 
 ## [0.2.915] - 2026-12-25
 
-### Changed
+### Performance
 
-- A page that is drawn for one visitor opens faster: the site's dictionary of translations is sent once and named after that, instead of being written, sent and read again for every page.
-- The storefront's common stylesheet is a file the browser keeps, where a page used to carry it inside, on themes that link their stylesheets.
+- **storefront**: a page's plan names the site's dictionary instead of carrying it ([#2226](https://github.com/fromcode119/framework/pull/2226))
 
 ## [0.2.914] - 2026-12-25
 
-### Changed
+### Added
 
-- The signed-out screens (sign-in, two-step code, forgot and reset password, an outside app asking for access) use the console kit's own buttons, notices, labels and code boxes, so a button is as tall as the fields above it.
+- **cli**: put a site's keys into its Integrations from the folder they are kept in ([#2223](https://github.com/fromcode119/framework/pull/2223))
 
 ### Fixed
 
-- A field refused on sign-in shows its red ring.
-- A code a phone offers fills every box, not only the first.
-- The words in a closed select are no longer cut at the bottom.
-- In the dark scheme the primary button no longer has the colour of a field.
+- **console**: the signed-out screens use the kit's controls (0.2.914) ([#2224](https://github.com/fromcode119/framework/pull/2224))
 
 ## [0.2.913] - 2026-12-25
 
-### Changed
+### Performance
 
-- The program that draws a site's pages stays ready for ten minutes while a signed-in visitor is on the site, not one: no kept copy may answer them, so each of their pages after a minute's reading waited for it to start again.
+- **storefront**: a signed-in visitor's next page does not wait for its program to start (0.2.913) ([#2222](https://github.com/fromcode119/framework/pull/2222))
 
 ## [0.2.912] - 2026-12-25
 
-### Changed
+### Performance
 
-- Requests of one person that arrive together share one lookup of their session and of their roles on the site. Nothing is kept after the answer: a session that was ended is refused by the next request.
-- Whether a signed-in person's account is on this site is answered in fewer steps: what does not depend on each other is asked together, and the memberships are read once.
-- What sign-up on a site offers is read in one query instead of seven.
+- **auth**: requests that arrive together share one session lookup (0.2.912) ([#2221](https://github.com/fromcode119/framework/pull/2221))
 
 ## [0.2.911] - 2026-12-25
 
-### Security
+### Fixed
 
-- A document being printed can open no peer connection, no other window and no form, also from the code that lays it out.
-- A picture or a font of a document is read up to 20 MB, and its download stops when the printing does.
+- **core**: a printed document reaches nothing outside (0.2.911) ([#2220](https://github.com/fromcode119/framework/pull/2220))
 
 ## [0.2.910] - 2026-12-25
 
-### Changed
+### Performance
 
-- An account page links the theme's stylesheets instead of carrying them: about half the size, and the browser keeps them from one page to the next. Every other page still carries them inline.
-- "No page of its own here" is looked up once per site for an account address, not once per visitor. A page that does exist there is still read as the visitor, and so is a preview.
-- A theme stylesheet asked for under the digest of the files served now may be kept by the browser; it was checked again on every page.
+- **account**: an account page is half the size and asks less (0.2.910) ([#2219](https://github.com/fromcode119/framework/pull/2219))
 
 ## [0.2.909] - 2026-12-25
 
 ### Added
 
-- Extensions print a page they made as a PDF through the platform (`context.documents`), without network access or a browser of their own.
-- Settings, Integrations, PDF documents: the address and the token of the browser that prints, and the hosts a document may take fonts and pictures from. `PDF_RENDERER_URL` and `PDF_RENDERER_TOKEN` set it from the environment.
-
-### Changed
-
-- The PDF overlay (`deploy/docker-compose.pdf.yml`) hands the address and the token to the api by itself.
-
-### Security
-
-- A printed document runs no scripts and reads nothing from outside except the hosts the operator listed.
+- **core**: extensions print PDF documents through the platform (0.2.909) ([#2218](https://github.com/fromcode119/framework/pull/2218))
 
 ## [0.2.908] - 2026-12-25
 
-### Changed
+### Performance
 
-- A customer account page is prepared in fewer steps: who the visitor is, the page and their records are asked for together instead of one after another.
-- What an account page shares with every visitor (its head, the records its theme and plugins declare for a page) is kept at the site's revision instead of asked for again on every visit.
-
-### Fixed
-
-- A preview of a site that is not published yet reads its menus and words as the person previewing it.
+- **account**: an account page is prepared in fewer steps (0.2.908) ([#2215](https://github.com/fromcode119/framework/pull/2215))
 
 ## [0.2.907] - 2026-12-24
 
-### Added
-
-- An alert to the administrators can name the console page its bell entry opens (`notifyAdmins({ link })`).
-- Extensions can read the browser and the system out of a user agent (`UserAgentDeviceUtils` in the SDK, on the server and in the browser).
-
-### Changed
-
-- The button above a list says what it makes, in the words the new-record page uses.
-
 ### Fixed
 
-- An alert whose address was written before the console's address was known opens its page instead of printing it.
-- The button of an alert stays on the console: an address that only looks like a path (`//host`) is dropped.
+- **console**: lists name what they create and alerts open their page (0.2.907) ([#2217](https://github.com/fromcode119/framework/pull/2217))
 
 ## [0.2.906] - 2026-12-24
 
-### Added
-
-- A collection can name its new-record page in its own words (`admin.createTitle`).
-- A word typed in the menu can be looked for everywhere: the menu offers it as its last row, and Enter does the same.
-
-### Changed
-
-- The menu search also finds the further pages of a section, not only the ones the menu lists.
-- Search results put an exact and a starting match before a match somewhere inside a record.
-
 ### Fixed
 
-- Updating, approving or refreshing an extension no longer empties the cards and screens of every other one until the page is reloaded; one switched off and on again brings its screens back.
-- A console opened while the platform restarts asks for the extension screens again until the server hands them over.
-- The steps of a record that were reached stand in the order of their days.
+- **console**: extension screens survive a refresh, search finds more, clearer new-record titles (0.2.906) ([#2216](https://github.com/fromcode119/framework/pull/2216))
 
 ## [0.2.904] - 2026-12-24
 
-### Changed
+### Added
 
-- The assistant is one chat on the whole screen, at `/intelligence`; the earlier address leads there.
-- Beside the chat stands what it is about: the site's page with the changed places numbered on it, as it is now and as it will be, or the record, the list or the settings in the console.
-- All the changes of an answer are on one card with one answer to them. Any of them can be left out, nothing is saved before a person says so, and what was saved can be put back.
-- A place can be pointed at on the page instead of being described.
-- The kit has the parts of a chat, a card for changes and a pane for a page.
-
-### Fixed
-
-- The assistant works in any language: it finds text in every alphabet, and finds a record by the name a person says.
-- A setting it changes is saved the way the settings page saves it, with the same locks and the same record of who changed it.
-- It changes only settings a page of the console shows, and marks the row it means.
-- A conversation is open only to the person who had it, and the assistant reads declared settings only, never a credential.
+- **admin**: the assistant is one full-screen chat that finds, prepares and saves what is asked (0.2.904) ([#2203](https://github.com/fromcode119/framework/pull/2203))
 
 ## [0.2.903] - 2026-12-24
 
-### Added
+### Performance
 
-- A plugin can name the account sections its own data opens with (`ui.pagePrefetch` with `account`), read by the server with the signed-in person's session.
-
-### Changed
-
-- The customer account leaves the server with its real content in it, instead of an empty frame that waits for scripts and requests.
-- The site's words and menus are read once and shared for signed-in visitors too; nothing personal is ever shared.
-- An account page is never kept by the browser, so Back after signing out shows nothing.
-- The words "Day", "Month" and "Year" of a typed date come from the framework's own copy, so a form with one is drawn as fast as the rest.
-
-### Fixed
-
-- A page the browser rebuilds on arrival is no longer built twice, with every request asked again.
-- Counts in the account menu are asked for once each, not again when another plugin arrives.
-- The list of signed-in devices sends its dates as ISO text.
+- **account**: the customer account arrives with its content (0.2.903) ([#2214](https://github.com/fromcode119/framework/pull/2214))
 
 ## [0.2.902] - 2026-12-24
 
-### Added
-
-- The console shows the plugin updates the platform installs by itself: which one is being installed, how many remain, and how it ended.
-- A console that was closed or out of sight while the platform updated by itself says what was updated when it is looked at again.
-
 ### Fixed
 
-- An update that starts by itself, of the platform or of its plugins, appears in a console that is already open, without loading the page again.
-- The automatic plugin check leaves the updates alone while "Update all" is installing them.
+- **admin**: updates the platform starts by itself are seen in an open console (0.2.902) ([#2213](https://github.com/fromcode119/framework/pull/2213))
 
 ## [0.2.901] - 2026-12-24
 
-### Changed
-
-- Enter in the site search of the console opens the first site found.
-
 ### Fixed
 
-- The updates page says in the console's language what the last update did to the sites, instead of a line of the updater's log.
-- In a menu area shared by several plugins each row carries the name of its plugin; two plugins that open on an overview both read "Overview".
+- **admin**: a menu row carries its plugin's name, the last update is told in words (0.2.901) ([#2212](https://github.com/fromcode119/framework/pull/2212))
 
 ## [0.2.900] - 2026-12-24
 
 ### Added
 
-- Sources has one GitHub token for every source that has none of its own: paste it once, or take it from a source that already holds one.
-- "Use it for every source" moves the sources that token can read onto it, and names the ones that keep their own.
+- **sources**: one GitHub token for every source (0.2.900) ([#2210](https://github.com/fromcode119/framework/pull/2210))
 
 ## [0.2.899] - 2026-12-24
 
-### Added
-
-- A plugin component can wait for another plugin's client that is still loading (`whenPlugin`).
-
-### Changed
-
-- The dashboard names the next scheduled tasks in words, once per plugin, instead of showing their codes.
-- The memory a rolling deploy needs is said in the language of the console.
-- A field of tags asks to type and press Enter, short enough for a phone.
-- On a phone, the label of linked records stands above them, so a date and time stay on one line.
-
 ### Fixed
 
-- A page outside the appearance of a site names the site in the text too, not the appearance.
-- The dashboard names the plugin of each widget in the language of the console.
-- A site sees all of its own scheduled tasks, however many other sites have.
+- **admin**: plain words for scheduled tasks and deploy memory, a wait for plugins still loading (0.2.899) ([#2209](https://github.com/fromcode119/framework/pull/2209))
 
 ## [0.2.898] - 2026-12-24
 
-### Changed
-
-- A page that still shows a loading state, such as the account, fetches its scripts at once instead of waiting for every picture.
-- The translations sent to a site's visitor are compressed, also for a signed-in one, and leave out the console's wording.
-
 ### Fixed
 
-- A section opened from the account menu starts at its top; on a phone it used to open scrolled to the bottom.
+- **account**: sections open at their top and the account loads at once (0.2.898) ([#2208](https://github.com/fromcode119/framework/pull/2208))
 
 ## [0.2.897] - 2026-12-24
 
-### Added
-
-- The card of a running update can be closed; how the update ended is still shown.
-- System events on the dashboard say whose sign-in or account they are about.
-
-### Changed
-
-- A new record leaves out the fields only the platform fills in later.
-- The list of sites names each plugin instead of showing its code.
-
 ### Fixed
 
-- A record titled by a date shows it as a date, not as stored text.
-- Long collection names in a role are shown in full on a phone.
-- A page outside a site's console names the site, not its appearance.
+- **admin**: dates as titles, a closable update card, names instead of codes (0.2.897) ([#2207](https://github.com/fromcode119/framework/pull/2207))
 
 ## [0.2.896] - 2026-12-24
 
 ### Added
 
-- A site can leave sections out of the customer account from General settings.
-- Extensions can use the shared choice list and date field in the customer account.
-
-### Changed
-
-- The customer account has a new layout for its menu, cards, fields and buttons.
+- **account**: clearer customer account, sections a site can leave out, shared choice and date fields (0.2.896) ([#2206](https://github.com/fromcode119/framework/pull/2206))
 
 ## [0.2.895] - 2026-12-24
 
-### Changed
-
-- A visitor who goes over the requests-per-minute limit sees a page that opens the asked-for one by itself; its words are in Settings, Security.
-- The address of a plugin without a page of its own opens the first page in its menu.
-- A notification that mentions a page of the console opens it.
-- A list and a record show words instead of stored codes where a collection declares them, and a record link or step can depend on a value inside another field.
-
 ### Fixed
 
-- On a phone, buttons no longer lie over the title of a card, and why a button cannot be pressed has a line of its own.
-- The assistant, the activity list and the settings menu speak the language of the console.
-- The updates page no longer calls the platform up to date while it is updating.
+- **admin**: words instead of codes, buttons that fit a phone, a page for too many requests (0.2.895) ([#2205](https://github.com/fromcode119/framework/pull/2205))
 
 ## [0.2.894] - 2026-12-24
 
-### Changed
+### Added
 
-- Sign in, password reset and the other account pages show the logo and pictures the sign-up form already shows.
+- **auth**: sign in and password pages show the logo and pictures too (0.2.894) ([#2204](https://github.com/fromcode119/framework/pull/2204))
 
 ## [0.2.893] - 2026-12-24
 
-### Changed
+### Fixed
 
-- Beside the sign-up form the logo takes turns with the pictures, each on the whole panel.
+- **auth**: the sign-up logo takes turns with the pictures on the whole panel (0.2.893) ([#2202](https://github.com/fromcode119/framework/pull/2202))
 
 ## [0.2.892] - 2026-12-24
 
 ### Fixed
 
-- The assistant page answers again: what is typed appears, its panels open and close, and on a phone they open over the page one at a time.
-- A plugin that runs in its own process has its tables before its first start-up code runs.
-- While the server restarts or a plugin is being replaced, a page waits and asks again instead of showing an error.
-- The people list names where a person came from in the console's language, also when the open site does not run that plugin.
-- The email log fits a laptop's screen: the kind of email stands under its subject, and senders are named in the console's language.
-- The steps of a platform update, sign-in events and plugin events are worded in the console's language.
-- A field whose control is still loading says so, and gets it as soon as the plugin's part arrives.
+- **admin**: the assistant page answers, restarts wait instead of failing, one language across the console (0.2.892) ([#2201](https://github.com/fromcode119/framework/pull/2201))
 
 ## [0.2.891] - 2026-12-24
 
 ### Added
 
-- A site can ask for a phone number and a birth date on sign-up, optional or required.
-- A site can show its logo and pictures beside the sign-up form.
-
-### Changed
-
-- The sign-up form asks for the password once, and first and last name share one line.
+- **auth**: a site can add a phone, a birth date, a logo and pictures to sign-up (0.2.891) ([#2200](https://github.com/fromcode119/framework/pull/2200))
 
 ## [0.2.890] - 2026-12-24
 
 ### Fixed
 
-- A button beside a field is as tall as the field on every screen, not only in the rows that asked for it.
-- The space between a button's icon and its words is the same on every button.
-- A plugin turned on for the first time finds its tables ready, so what it sets up at the start is there without a restart.
+- **admin**: a button beside a field is as tall as the field on every screen (0.2.890) ([#2199](https://github.com/fromcode119/framework/pull/2199))
 
 ## [0.2.889] - 2026-12-24
 
-### Added
-
-- The installed plugins page updates every plugin at once.
-
 ### Fixed
 
-- An update of the plugins or of the platform shows its progress on every page of the console, and says how it ended until that is closed.
-- The Settings and Platform rows of the menu open and close in place, without loading a page.
-- A progress bar is visible on a dark console.
+- **admin**: updates stay visible on every page of the console (0.2.889) ([#2198](https://github.com/fromcode119/framework/pull/2198))
 
 ## [0.2.888] - 2026-12-24
 
 ### Added
 
-- A site can sell sites: the bought one is made in its seller's country and languages, stays closed while it is being built, says when it will be ready, and opens when the seller hands it over.
-- A sold site can close when its plan ends, and open again when it is paid.
-- A sold site can be taken to its owner's own server as one package, with a key for its own address and certificates that are obtained and renewed there by themselves.
-- Signing in with Facebook, beside the other providers.
-- A theme can draw the page shown until a site opens, and give a site its first appearance values.
-
-### Fixed
-
-- A sign-in through a provider never orders a site, and pressing Cancel there is not an error.
-- What is typed into a form before the page finishes loading reaches the form.
-- A page only an email leads to stays out of the sitemap.
-- The redirect to https is never stored by a cache.
-- Emails write times on the site's own clock and in its country's form.
+- **tenants**: a site can sell sites, from sign-up to its owner's own server (0.2.888) ([#2158](https://github.com/fromcode119/framework/pull/2158))
 
 ## [0.2.887] - 2026-12-24
 
 ### Fixed
 
-- The code editor is served by the console itself instead of a public CDN, so a code field opens wherever the console does, and says it is loading in the console's language.
+- **console**: the code editor comes from the console itself (0.2.887) ([#2197](https://github.com/fromcode119/framework/pull/2197))
 
 ## [0.2.886] - 2026-12-24
 
 ### Fixed
 
-- The sign-in page speaks the console's default language, and the first screen after signing in speaks the reader's own without a reload.
-- Number fields in settings show their whole default, and a row's explanation is no longer cut without a way to read the rest.
-- On a phone a card's title is not cut by the state beside it, and a list's explanation stops before its "Add" button.
-- A list setting that declares its values shows them by name instead of by their stored keys.
-- Recent activity on the roles page lists who signed in or registered, in the console's language, instead of technical entries.
+- **console**: the reader's language from the sign-in page on, and nothing cut (0.2.886) ([#2196](https://github.com/fromcode119/framework/pull/2196))
 
 ## [0.2.885] - 2026-12-24
 
 ### Fixed
 
-- The console speaks the operator's language in the places that stayed English: the permission list, role names, sign-in provider instructions, backup names. Dates follow the console's language, not the browser's.
-- The search on top finds a record by its number and every settings screen by its name.
-- A list never offers New, Import, Edit or Delete for an operation the collection's API has turned off, and the record page says so instead of showing a form that cannot be saved.
-- A person's birth date is one field, whatever added it.
-- Explanations in settings are read whole; a moment recorded by the platform is shown as a date.
+- **console**: the operator's language everywhere, and no action that cannot work (0.2.885) ([#2195](https://github.com/fromcode119/framework/pull/2195))
 
 ## [0.2.884] - 2026-12-23
 
 ### Fixed
 
-- **people**: a person and the account with the same email are linked when either is created, and "Create login account" links an account that already exists
-- **media**: Activity no longer says that everyone opened what they were sent when nothing was sent
-- **settings**: in Bulgarian the fallback site address is named as such, not as a second "site address"
+- **people**: a person and their account are linked, and two sentences that said the wrong thing (0.2.884) ([#2194](https://github.com/fromcode119/framework/pull/2194))
 
 ## [0.2.883] - 2026-12-23
 
-### Added
-
-- **collections**: a required field with a show condition is demanded only while its form shows it
-
 ### Fixed
 
-- **console**: a save the database refuses names the field and the reason, in the console's language, instead of the database's own words
-- **console**: inviting a teammate from the dashboard opens the new account form; the People page has the same button
-- **console**: an integration's provider choice starts at the one in use, and an unset type no longer reads as in use
-- **console**: an old failed update is not shown on an installation that has already passed that version
-- **roles**: the platform's roles count every account that holds them, the first administrator included
-- **console**: an empty required date is outlined like every other field, and the save bar of a record opened over a page stands inside it
-- **console**: the search in Emails has its own line on a phone, two buttons no longer cover a card's title there, and the bar over selected records shows every action
+- **console**: readable save refusals, conditional required fields, invitations and narrow screens (0.2.883) ([#2193](https://github.com/fromcode119/framework/pull/2193))
 
 ## [0.2.882] - 2026-12-23
 
 ### Fixed
 
-- **console**: a single value kept in a data field (a currency code) reads as a plain row of the record
-- **console**: the plugins page opens at once; it no longer runs the platform's start-up scan each time
+- the plugins page opens at once (0.2.882) ([#2192](https://github.com/fromcode119/framework/pull/2192))
 
 ## [0.2.881] - 2026-12-23
 
 ### Fixed
 
-- **seeds**: an extension's starter records can be written in the language of the site they are made for
-- **console**: the unhandled events are a list like the other plugin screens, say when they could not be loaded, and their tab and the store's are marked rightly
+- starter records in the site's language, the unhandled events screen (0.2.881) ([#2191](https://github.com/fromcode119/framework/pull/2191))
 
 ## [0.2.880] - 2026-12-23
 
 ### Fixed
 
-- **auth**: nobody is signed out when the database does not answer for a moment; the request is asked to come back
-- **console**: the whole tile opens it, not only its picture
-- **console**: a record is no longer listed among its own linked records, and addresses name the country
-- **console**: period buttons stay on one line, long titles wrap, and tables fit narrower screens
-- **notices**: the platform's own notices are written in the console's language
+- console wording and fit, sessions survive a database hiccup (0.2.880) ([#2190](https://github.com/fromcode119/framework/pull/2190))
 
 ## [0.2.879] - 2026-12-23
 
 ### Fixed
 
-- **console**: a form opened over a record starts filled with what that record handed it
-- **console**: dates and times of people and backups use the console's own picker, whose week starts on the day of the language
-- **console**: a card's buttons no longer crowd its title, and required fields carry their mark
-- **console**: where a person came from reads as the menu names it, and linked records show dates like the rest of the page
+- **console**: forms opened over a record start filled, dates and names read right (0.2.879) ([#2189](https://github.com/fromcode119/framework/pull/2189))
 
 ## [0.2.878] - 2026-12-23
 
 ### Added
 
-- **console**: the site you work in stands at the top of the menu; its list has search and the sites opened last
-- **console**: the platform's pages open under their own row, over the site, and the site's menu stays in place
-- **console**: signing in opens a site, by the address or the last one used, never the platform
-
-### Fixed
-
-- **console**: a console bound to one site no longer offers an update it cannot open
-- **console**: the big search opens from a collapsed menu, and Escape closes an open list
-- **console**: plugin settings, site exports and backups are saved with the scope of the page they are asked from
+- **console**: the site at the head of the menu, the platform's pages under it (0.2.878) ([#2188](https://github.com/fromcode119/framework/pull/2188))
 
 ## [0.2.877] - 2026-12-23
 
 ### Fixed
 
-- **console**: a field that points at another extension's record offers only existing ones, and never creates an empty one
-- **console**: a text field that points at a record stores the short name it asks for, so what reads it finds the record
+- **console**: a field that points at another record keeps its short name and never creates one (0.2.877) ([#2187](https://github.com/fromcode119/framework/pull/2187))
 
 ## [0.2.876] - 2026-12-23
 
 ### Fixed
 
-- **auth**: two-step sign in and account emails of a sold workspace carry the name of the site that sold it
+- **auth**: a sold workspace's two-step sign in carries its seller's name (0.2.876) ([#2186](https://github.com/fromcode119/framework/pull/2186))
 
 ## [0.2.875] - 2026-12-23
 
 ### Fixed
 
-- **console**: settings and explanations a plugin already translated are shown in the console's language
-- **console**: a refused save says which field and why in the save bar, and asks before discarding
-- **console**: a link can open one drawn section of a record for editing
-- **console**: the save bar fits a phone, and times are shown in 24-hour form
+- **console**: plugin texts follow the console language and the save bar fits a phone (0.2.875) ([#2185](https://github.com/fromcode119/framework/pull/2185))
 
 ## [0.2.874] - 2026-12-23
 
 ### Added
 
-- **console**: personal data is named in the console's language
+- **console**: personal data is named in the console's language (0.2.874) ([#2182](https://github.com/fromcode119/framework/pull/2182))
 
 ## [0.2.873] - 2026-12-23
 

@@ -23,7 +23,10 @@ export class AdminSchemaLocalization {
 
   /** The personal data plugins declare, worded for the person making the request. */
   static async personalData(manager: PluginManager, req?: object): Promise<AdminPersonalDataLocalizer> {
-    return new AdminPersonalDataLocalizer(AdminSchemaLocalization.lookup(manager, await AdminConsoleLocale.resolve(manager, req)));
+    return new AdminPersonalDataLocalizer(
+      AdminSchemaLocalization.lookup(manager, await AdminConsoleLocale.resolve(manager, req)),
+      (pluginSlug) => String(manager.plugins.get(pluginSlug)?.manifest?.name ?? ''),
+    );
   }
 
   /**

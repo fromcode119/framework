@@ -6,6 +6,7 @@ import { AccountRouteUtils, AdminGlobalClient, AdminResourceClient, AdminSdkClie
 import { ContextBridge } from '@react/context-bridge';
 import { PluginUiRegistrar } from '@react/plugin-ui-registrar';
 import { PluginDefaultStyle } from '@react/view/plugin-default-style';
+import { FrameworkTranslations } from '@react/i18n/framework-translations';
 import { PushDevice } from '@react/push/push-device';
 import { ContextHooks } from '@react/context-hooks/context-hooks';
 import { ThemeOverrideRegistrar } from '@react/theme-override-registrar';
@@ -122,6 +123,7 @@ export class BridgeObjectBuilder {
       PluginRuntimeProvider,
       PluginComponent,
       PluginDefaultStyle,
+      FrameworkTranslations,
       PushDevice,
     };
   }

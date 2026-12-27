@@ -1,3 +1,5 @@
+import { IPersonalDataPolicyProblem } from '@core/plugin/services/people/interfaces/personal-data-policy-problem.interface';
+
 /** How a dataset will be erased, and WHO decided that. */
 export interface IPersonalDataStrategyChoice {
   /** `pluginSlug:key` — the id every layer stores a choice against. */
@@ -17,4 +19,6 @@ export interface IPersonalDataStrategyChoice {
   provenance: string;
   /** Set when a stored choice could not be honoured, so the operator is told rather than overridden. */
   problem: string;
+  /** The same, one entry per choice that was not applied, for a screen to word itself. */
+  problems: IPersonalDataPolicyProblem[];
 }

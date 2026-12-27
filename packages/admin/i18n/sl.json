@@ -3636,6 +3636,13 @@
         "subject": "zadeva",
         "html": "vsebina HTML",
         "text": "besedilo"
+      },
+      "problems": {
+        "notOffered": "Shranjena izbira »{{strategy}}« za te podatke ni več na voljo in ni bila uporabljena. Izberite znova.",
+        "noLegalBasis": "Za te podatke je bila izbrana hramba brez navedene pravne podlage, zato ni bila uporabljena. Navedite podlago."
+      },
+      "reasons": {
+        "sharedAccount": "Račun uporabljajo tudi druga spletna mesta, zato je ohranjen. Izbrisani so samo podatki tega mesta."
       }
     }
   },

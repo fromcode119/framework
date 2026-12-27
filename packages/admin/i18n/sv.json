@@ -3636,6 +3636,13 @@
         "subject": "ämne",
         "html": "HTML-innehåll",
         "text": "text"
+      },
+      "problems": {
+        "notOffered": "Det sparade valet ”{{strategy}}” är inte längre tillgängligt för dessa uppgifter och tillämpades inte. Välj igen.",
+        "noLegalBasis": "Dessa uppgifter var inställda på att behållas utan angiven rättslig grund, så det tillämpades inte. Ange grunden."
+      },
+      "reasons": {
+        "sharedAccount": "Kontot delas med andra webbplatser och behölls. Endast den här webbplatsens uppgifter raderades."
       }
     }
   },

@@ -3636,6 +3636,13 @@
         "subject": "konu",
         "html": "HTML içeriği",
         "text": "metin"
+      },
+      "problems": {
+        "notOffered": "Kayıtlı “{{strategy}}” seçimi bu veriler için artık kullanılamıyor ve uygulanmadı. Yeniden seçin.",
+        "noLegalBasis": "Bu veriler hukuki dayanak belirtilmeden saklanacak şekilde ayarlanmış, bu nedenle uygulanmadı. Dayanağı belirtin."
+      },
+      "reasons": {
+        "sharedAccount": "Hesap başka sitelerle paylaşıldığı için saklandı. Yalnızca bu sitenin verileri silindi."
       }
     }
   },

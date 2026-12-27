@@ -3636,6 +3636,13 @@
         "subject": "temats",
         "html": "HTML saturs",
         "text": "teksts"
+      },
+      "problems": {
+        "notOffered": "Saglabātā izvēle “{{strategy}}” šiem datiem vairs nav pieejama un netika piemērota. Izvēlieties vēlreiz.",
+        "noLegalBasis": "Šiem datiem izvēlēta saglabāšana bez norādīta juridiskā pamata, tāpēc tā netika piemērota. Norādiet pamatu."
+      },
+      "reasons": {
+        "sharedAccount": "Konts ir kopīgs ar citām vietnēm, tāpēc tas saglabāts. Dzēsti tikai šīs vietnes dati."
       }
     }
   },

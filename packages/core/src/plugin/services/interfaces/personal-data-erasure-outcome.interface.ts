@@ -1,3 +1,4 @@
+import { IPersonalDataPolicyProblem } from '@core/plugin/services/people/interfaces/personal-data-policy-problem.interface';
 import { IPersonalDataErasure } from '@core/plugin/services/interfaces/personal-data-erasure.interface';
 
 /**
@@ -15,6 +16,7 @@ export interface IPersonalDataErasureOutcome extends IPersonalDataErasure {
   source: string;
   provenance: string;
   problem: string;
+  problems: IPersonalDataPolicyProblem[];
   /** Set when the source could not run at all, which is not the same as having nothing to erase. */
   error?: string;
 }

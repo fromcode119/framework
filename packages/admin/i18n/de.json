@@ -3589,7 +3589,7 @@
       "thisSite": "Diese Site",
       "inForceNow": "Aktuell gültig",
       "thePlatformDefaultIsSet": "Der Plattform-Standard wird von einem Plattform-Administrator festgelegt.",
-      "useTheLayerBelow": "Untergeordnete Ebene verwenden",
+      "useTheLayerBelow": "Untere Ebene verwenden",
       "whyTheLawRequiresThese": "Warum diese Datensätze gesetzlich aufbewahrt werden müssen",
       "inheritsThePlatformDefault": "übernimmt: Plattform-Standard",
       "strategyDelete": "Löschen",
@@ -3636,6 +3636,13 @@
         "subject": "Betreff",
         "html": "HTML-Inhalt",
         "text": "Text"
+      },
+      "problems": {
+        "notOffered": "Die gespeicherte Auswahl „{{strategy}}“ ist für diese Daten nicht mehr verfügbar und wurde nicht angewendet. Bitte neu wählen.",
+        "noLegalBasis": "Für diese Daten wurde Aufbewahren ohne Angabe einer Rechtsgrundlage gewählt, daher wurde es nicht angewendet. Geben Sie die Rechtsgrundlage an."
+      },
+      "reasons": {
+        "sharedAccount": "Das Konto wird auch von anderen Websites genutzt und wurde aufbewahrt. Gelöscht wurden nur die Daten dieser Website."
       }
     }
   },

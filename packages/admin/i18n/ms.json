@@ -3636,6 +3636,13 @@
         "subject": "subjek",
         "html": "kandungan HTML",
         "text": "teks"
+      },
+      "problems": {
+        "notOffered": "Pilihan disimpan “{{strategy}}” tidak lagi tersedia untuk data ini dan tidak digunakan. Pilih semula.",
+        "noLegalBasis": "Data ini ditetapkan untuk disimpan tanpa asas undang-undang, jadi ia tidak digunakan. Nyatakan asasnya."
+      },
+      "reasons": {
+        "sharedAccount": "Akaun ini dikongsi dengan laman lain dan telah disimpan. Hanya data laman ini dipadam."
       }
     }
   },

@@ -3636,6 +3636,13 @@
         "subject": "predmet",
         "html": "obsah HTML",
         "text": "text"
+      },
+      "problems": {
+        "notOffered": "Uložená voľba „{{strategy}}“ už pre tieto údaje nie je k dispozícii a nebola použitá. Vyberte znova.",
+        "noLegalBasis": "Pri týchto údajoch bolo zvolené ponechanie bez uvedenia právneho základu, preto nebolo použité. Uveďte právny základ."
+      },
+      "reasons": {
+        "sharedAccount": "Účet používajú aj iné weby, preto bol ponechaný. Odstránené boli len údaje tohto webu."
       }
     }
   },

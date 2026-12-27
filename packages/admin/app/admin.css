@@ -1087,9 +1087,14 @@ html.dark {
 .fc-pd__problem { color: var(--fc-warning-strong); }
 /* Names a cell while the columns are stacked; the header row names them once they sit side by side. */
 .fc-pd__cell-label { font-size: 12px; line-height: 20px; font-weight: 500; color: var(--fc-text-muted); }
+/* The drop-down columns take the most room: the longest choice has to read in full in every language. */
 @container (min-width: 44rem) {
-  .fc-pd__grid { grid-template-columns: minmax(0, 1.4fr) repeat(3, minmax(0, 1fr)); }
-  .fc-pd--site .fc-pd__grid { grid-template-columns: minmax(0, 1.4fr) repeat(2, minmax(0, 1fr)); }
+  .fc-pd--site .fc-pd__grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, 1.25fr) minmax(0, 0.85fr); }
+  .fc-pd--site .fc-pd__head { display: grid; }
+  .fc-pd--site .fc-pd__cell-label { display: none; }
+}
+@container (min-width: 56rem) {
+  .fc-pd__grid { grid-template-columns: minmax(0, 1.15fr) repeat(2, minmax(0, 1.25fr)) minmax(0, 0.85fr); }
   .fc-pd__head { display: grid; }
   .fc-pd__cell-label { display: none; }
 }

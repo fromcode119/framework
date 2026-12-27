@@ -27,6 +27,7 @@ export class PersonalDataPolicyClient {
     const rows = Array.isArray(response?.datasets) ? response.datasets : [];
     return rows.map((row: any) => {
       const plugin = String(row?.pluginSlug ?? '');
+      const pluginName = String(row?.pluginLabel ?? '') || plugin;
       return {
         id: String(row?.id ?? ''),
         label: PersonalDataPolicyClient.ownWord(plugin, 'datasets', row?.key) || String(row?.label ?? ''),
@@ -34,21 +35,21 @@ export class PersonalDataPolicyClient {
         strategies: Array.isArray(row?.strategies) ? row.strategies.map((s: any) => String(s)) : [],
         strategy: String(row?.strategy ?? ''),
         reason: String(row?.reason ?? ''),
-        provenance: PersonalDataPolicyClient.provenanceLabel(String(row?.source ?? ''), plugin, String(row?.provenance ?? '')),
+        provenance: PersonalDataPolicyClient.provenanceLabel(String(row?.source ?? ''), plugin, pluginName, String(row?.provenance ?? '')),
         // Phrased "the default declared by X", never "X default": the framework's own datasets are
         // addressed as `platform`, and "platform default — anonymise" sitting under a column headed
         // "Platform default" reads as the platform LAYER rather than as the declaring owner.
-        declaredProvenance: PersonalDataPolicyClient.declaredDefault(plugin, PersonalDataPolicyClient.strategyLabel(String(row?.defaultStrategy ?? ''))),
-        problem: String(row?.problem ?? ''),
+        declaredProvenance: PersonalDataPolicyClient.declaredDefault(plugin, pluginName, PersonalDataPolicyClient.strategyLabel(String(row?.defaultStrategy ?? ''))),
+        problem: PersonalDataPolicyClient.problemText(row),
       };
     });
   }
 
   /** What the dataset's owner falls back to; the platform is an ordinary word here, not a plugin's name. */
-  private static declaredDefault(plugin: string, strategy: string): string {
+  private static declaredDefault(plugin: string, pluginName: string, strategy: string): string {
     return plugin === PersonalDataPolicyClient.PLATFORM
       ? AdminI18n.t('lib.theDefaultDeclaredByPlatform', { strategy })
-      : AdminI18n.t('lib.theDefaultDeclaredBy', { plugin, strategy });
+      : AdminI18n.t('lib.theDefaultDeclaredBy', { plugin: pluginName, strategy });
   }
 
   /** A strategy in the console's language; the three the platform runs are a closed list. */
@@ -68,12 +69,20 @@ export class PersonalDataPolicyClient {
    * built for the erasure record; the layer it names is `source`, so the screen words it here. A layer
    * this page does not know keeps the server's words rather than being renamed.
    */
-  static provenanceLabel(source: string, plugin: string, fallback: string): string {
+  static provenanceLabel(source: string, plugin: string, pluginName: string, fallback: string): string {
     if (source === 'declared' && plugin === PersonalDataPolicyClient.PLATFORM) return AdminI18n.t('settings.personalData.declaredByPlatform');
-    if (source === 'declared') return AdminI18n.t('settings.personalData.declaredBy', { plugin });
+    if (source === 'declared') return AdminI18n.t('settings.personalData.declaredBy', { plugin: pluginName });
     if (source === 'site') return AdminI18n.t('settings.personalData.thisSite');
     if (source === 'platform') return AdminI18n.t('settings.personalData.platformDefault');
     return fallback;
+  }
+
+  /** Why a stored choice is not in force. A kind this page has no words for keeps the server's own text. */
+  private static problemText(row: any): string {
+    const problems = Array.isArray(row?.problems) ? row.problems : [];
+    return problems.map((problem: any) => AdminI18n.optional(`settings.personalData.problems.${problem?.kind}`, {
+      strategy: PersonalDataPolicyClient.strategyLabel(String(problem?.strategy ?? '')),
+    }) || String(problem?.text ?? '')).join(' ');
   }
 
   /**

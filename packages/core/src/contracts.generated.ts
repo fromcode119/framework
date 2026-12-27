@@ -469,6 +469,7 @@ export * from '@core/plugin/services/interfaces/people-resolver-db.interface';
 export * from '@core/plugin/services/interfaces/personal-data-dataset.interface';
 export * from '@core/plugin/services/interfaces/personal-data-erasure-outcome.interface';
 export * from '@core/plugin/services/interfaces/personal-data-erasure.interface';
+export * from '@core/plugin/services/interfaces/personal-data-kept-note.interface';
 export * from '@core/plugin/services/interfaces/personal-data-registered-source.interface';
 export * from '@core/plugin/services/interfaces/personal-data-source-descriptor.interface';
 export * from '@core/plugin/services/interfaces/personal-data-subject.interface';
@@ -487,6 +488,7 @@ export * from '@core/plugin/services/interfaces/scaffold-plugin-result.interface
 export * from '@core/plugin/services/people/enums/personal-data-dataset-key.enum';
 export * from '@core/plugin/services/people/enums/personal-data-journal.enum';
 export * from '@core/plugin/services/people/enums/personal-data-policy-layer.enum';
+export * from '@core/plugin/services/people/enums/personal-data-policy-problem-kind.enum';
 export * from '@core/plugin/services/people/enums/personal-data-strategy.enum';
 export * from '@core/plugin/services/people/fields/enums/person-field-type.enum';
 export * from '@core/plugin/services/people/fields/interfaces/person-field-input.interface';
@@ -494,6 +496,7 @@ export * from '@core/plugin/services/people/fields/interfaces/person-field-optio
 export * from '@core/plugin/services/people/fields/interfaces/person-field.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-choice-map.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-policy-layer-state.interface';
+export * from '@core/plugin/services/people/interfaces/personal-data-policy-problem.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-policy-row.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-policy-target.interface';
 export * from '@core/plugin/services/people/interfaces/personal-data-stored-choice.interface';

@@ -66,6 +66,8 @@ export class ReactExportSourceBuilder {
     'PluginRuntimeProvider',
     'PluginComponent',
     'PluginDefaultStyle',
+    // The platform's own words, which `/system/i18n` does not carry.
+    'FrameworkTranslations',
     'Reactor',
     'PureReactor',
     'Provider',
