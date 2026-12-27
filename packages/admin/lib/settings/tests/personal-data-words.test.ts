@@ -41,4 +41,15 @@ describe('personal data in the console\'s language', () => {
     expect([own.label, own.fields]).toEqual(['Членство в сайта и роли', ['роли']]);
     expect([plugin.label, plugin.fields]).toEqual(['Роли в магазина', ['роля', 'shoe size']]);
   });
+
+  it('names the declaring plugin, and words why a stored choice is not in force', () => {
+    AdminI18n.setLocale('bg');
+    const [row] = PersonalDataPolicyClient.toDatasets({ datasets: [{
+      pluginSlug: 'shop-payments', pluginLabel: 'Плащания', key: 'cards', label: 'Карти', fields: [], source: 'declared', defaultStrategy: 'delete',
+      problem: 'English', problems: [{ kind: 'notOffered', strategy: 'retain', text: 'English' }, { kind: 'later', strategy: 'retain', text: 'Unknown kind.' }],
+    }] });
+    expect(row.provenance).toBe('По подразбиране, обявено от Плащания');
+    expect(row.declaredProvenance).toContain('Плащания');
+    expect(row.problem).toMatch(/^Запазеният избор „Запазване“ .* Unknown kind\.$/);
+  });
 });

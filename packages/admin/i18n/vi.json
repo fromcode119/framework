@@ -3636,6 +3636,10 @@
         "subject": "chủ đề",
         "html": "nội dung HTML",
         "text": "văn bản"
+      },
+      "problems": {
+        "notOffered": "Lựa chọn đã lưu “{{strategy}}” không còn dùng được cho dữ liệu này và chưa được áp dụng. Hãy chọn lại.",
+        "noLegalBasis": "Dữ liệu này được đặt để giữ lại mà không nêu cơ sở pháp lý nên chưa được áp dụng. Hãy nêu cơ sở pháp lý."
       }
     }
   },

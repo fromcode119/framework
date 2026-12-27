@@ -3636,6 +3636,10 @@
         "subject": "predmet",
         "html": "HTML sadržaj",
         "text": "tekst"
+      },
+      "problems": {
+        "notOffered": "Spremljeni odabir „{{strategy}}“ više nije dostupan za ove podatke i nije primijenjen. Odaberite ponovno.",
+        "noLegalBasis": "Za ove je podatke odabrano zadržavanje bez navedene pravne osnove pa nije primijenjeno. Navedite pravnu osnovu."
       }
     }
   },

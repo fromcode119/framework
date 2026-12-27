@@ -3636,6 +3636,10 @@
         "subject": "aihe",
         "html": "HTML-sisältö",
         "text": "teksti"
+      },
+      "problems": {
+        "notOffered": "Tallennettu valinta ”{{strategy}}” ei ole enää käytettävissä näille tiedoille, eikä sitä käytetty. Valitse uudelleen.",
+        "noLegalBasis": "Nämä tiedot oli määritetty säilytettäviksi ilman oikeusperustetta, joten valintaa ei käytetty. Ilmoita oikeusperuste."
       }
     }
   },

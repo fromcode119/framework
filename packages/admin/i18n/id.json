@@ -3636,6 +3636,10 @@
         "subject": "subjek",
         "html": "konten HTML",
         "text": "teks"
+      },
+      "problems": {
+        "notOffered": "Pilihan tersimpan “{{strategy}}” tidak lagi tersedia untuk data ini dan tidak diterapkan. Pilih lagi.",
+        "noLegalBasis": "Data ini diatur untuk disimpan tanpa dasar hukum, sehingga tidak diterapkan. Sebutkan dasarnya."
       }
     }
   },

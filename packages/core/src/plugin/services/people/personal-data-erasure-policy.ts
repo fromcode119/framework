@@ -1,3 +1,5 @@
+import { PersonalDataPolicyProblemKind } from '@core/plugin/services/people/enums/personal-data-policy-problem-kind.enum';
+import { IPersonalDataPolicyProblem } from '@core/plugin/services/people/interfaces/personal-data-policy-problem.interface';
 import { SystemConstants } from '@core/constants/system.constants';
 import { RequestContextUtils } from '@core/context/request-context';
 import { PersonalDataStrategy } from '@core/plugin/services/people/enums/personal-data-strategy.enum';
@@ -74,7 +76,7 @@ export class PersonalDataErasurePolicy {
   /** The choice for one dataset. Never throws, and never returns a strategy the dataset cannot honour. */
   resolve(target: IPersonalDataPolicyTarget): IPersonalDataStrategyChoice {
     const id = PersonalDataErasurePolicy.idOf(target);
-    const problems: string[] = [];
+    const problems: IPersonalDataPolicyProblem[] = [];
 
     for (const layer of this.layers) {
       const stored = layer.stored[id];
@@ -92,7 +94,8 @@ export class PersonalDataErasurePolicy {
         reason: String(stored.reason ?? '').trim(),
         source: layer.source,
         provenance: layer.provenance,
-        problem: problems.join(' '),
+        problem: problems.map((problem) => problem.text).join(' '),
+        problems,
       };
     }
 
@@ -102,7 +105,8 @@ export class PersonalDataErasurePolicy {
       reason: '',
       source: PersonalDataPolicyLayer.DECLARED.value,
       provenance: `${PersonalDataPolicyLayer.DECLARED.label} ${target.pluginSlug}`,
-      problem: problems.join(' '),
+      problem: problems.map((problem) => problem.text).join(' '),
+      problems,
     };
   }
 
@@ -135,28 +139,36 @@ export class PersonalDataErasurePolicy {
   }
 
   /**
-   * Why a stored choice cannot be applied, or an empty string when it can.
+   * Why a stored choice cannot be applied, or null when it can.
    *
    * Both cases are the operator's to fix and neither is guessable, so both are stated in the words
    * that say what to do next.
    */
-  private static problemWith(stored: IPersonalDataStoredChoice, target: IPersonalDataPolicyTarget): string {
+  private static problemWith(stored: IPersonalDataStoredChoice, target: IPersonalDataPolicyTarget): IPersonalDataPolicyProblem | null {
     const chosen = PersonalDataStrategy.resolveValue(stored.strategy);
-    if (!chosen) return '';
+    if (!chosen) return null;
 
     if (!target.strategies.includes(chosen)) {
-      return `"${chosen}" is no longer offered by ${target.pluginSlug} for ${target.label};`
-        + ` the ${target.pluginSlug} default (${target.defaultStrategy}) was used instead. Choose again.`;
+      return {
+        kind: PersonalDataPolicyProblemKind.NOT_OFFERED.value,
+        strategy: chosen,
+        text: `"${chosen}" is no longer offered by ${target.pluginSlug} for ${target.label};`
+          + ` the ${target.pluginSlug} default (${target.defaultStrategy}) was used instead. Choose again.`,
+      };
     }
 
     // A retention with no stated basis is indistinguishable from doing nothing, and it is the one
     // thing the subject is entitled to be told. Refused rather than applied silently.
     if (chosen === PersonalDataStrategy.RETAIN.value && !String(stored.reason ?? '').trim()) {
-      return `${target.label} is set to retain with no stated legal basis, so it was not applied.`
-        + ' Add the reason the law requires these records to be kept.';
+      return {
+        kind: PersonalDataPolicyProblemKind.NO_LEGAL_BASIS.value,
+        strategy: chosen,
+        text: `${target.label} is set to retain with no stated legal basis, so it was not applied.`
+          + ' Add the reason the law requires these records to be kept.',
+      };
     }
 
-    return '';
+    return null;
   }
 
   /** This site's row, read on the request's own connection. */

@@ -3636,6 +3636,10 @@
         "subject": "temat",
         "html": "treść HTML",
         "text": "tekst"
+      },
+      "problems": {
+        "notOffered": "Zapisany wybór „{{strategy}}” nie jest już dostępny dla tych danych i nie został zastosowany. Wybierz ponownie.",
+        "noLegalBasis": "Dla tych danych wybrano zachowanie bez podania podstawy prawnej, więc nie zostało zastosowane. Podaj podstawę."
       }
     }
   },

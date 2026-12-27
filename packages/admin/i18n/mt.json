@@ -3636,6 +3636,10 @@
         "subject": "suġġett",
         "html": "kontenut HTML",
         "text": "test"
+      },
+      "problems": {
+        "notOffered": "L-għażla ssejvjata “{{strategy}}” m’għadhiex disponibbli għal din id-data u ma ġietx applikata. Erġa’ agħżel.",
+        "noLegalBasis": "Din id-data kienet issettjata biex tinżamm mingħajr bażi legali, għalhekk dan ma ġiex applikat. Niżżel il-bażi."
       }
     }
   },

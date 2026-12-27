@@ -8,6 +8,7 @@ import '@fromcode119/react/i18n/framework-locale-packs';
 import { AdminLocaleSync } from '@/app/components/view/admin-locale-sync.client';
 import { AuthStore } from '@/components/view/auth-store.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminSharedWords } from '@/lib/i18n/admin-shared-words';
 import { ThemeProvider } from '@/components/view/theme-context.client';
 import { AdminRuntimeProvider } from '@/components/view/admin-runtime-provider.client';
 import * as SharedComponents from '@/components';
@@ -47,7 +48,10 @@ export class ClientLayout extends Reactor {
   private unsubscribeLocale: (() => void) | null = null;
 
   componentDidMount(): void {
-    this.unsubscribeLocale = AdminI18n.subscribe((locale) => { this.locale = locale; });
+    this.unsubscribeLocale = AdminI18n.subscribe((locale) => {
+      AdminSharedWords.share(locale);
+      this.locale = locale;
+    });
     // The language this browser last used, else the console's default, which the server wrote on `<html>`.
     const remembered = AdminI18n.remembered();
     AdminI18n.setLocale(remembered || document.documentElement.lang, Boolean(remembered));

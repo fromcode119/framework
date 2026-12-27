@@ -3636,6 +3636,10 @@
         "subject": "assunto",
         "html": "conteúdo HTML",
         "text": "texto"
+      },
+      "problems": {
+        "notOffered": "A opção guardada “{{strategy}}” já não está disponível para estes dados e não foi aplicada. Escolha novamente.",
+        "noLegalBasis": "Foi escolhido manter estes dados sem indicar uma base legal, por isso não foi aplicado. Indique a base legal."
       }
     }
   },

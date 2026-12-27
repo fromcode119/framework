@@ -259,6 +259,7 @@ export class PersonalDataErasureService {
       source: choice.source,
       provenance: choice.provenance,
       problem: choice.problem,
+      problems: choice.problems,
     };
   }
 

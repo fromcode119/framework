@@ -41,7 +41,7 @@ describe('PersonalDataErasurePolicy', () => {
 
     expect(choice).toMatchObject({
       id: 'beta:documents', strategy: 'anonymise', source: 'declared',
-      provenance: 'Default declared by beta', problem: '',
+      provenance: 'Default declared by beta', problem: '', problems: [],
     });
   });
 
@@ -98,6 +98,7 @@ describe('PersonalDataErasurePolicy', () => {
     expect(choice.strategy).toBe('retain');
     expect(choice.source).toBe('platform');
     expect(choice.problem).toContain('no longer offered by beta');
+    expect(choice.problems.map((problem) => problem.kind)).toEqual(['notOffered']);
   });
 
   it('refuses a retention with no stated legal basis, and falls to the next layer', async () => {
@@ -112,6 +113,7 @@ describe('PersonalDataErasurePolicy', () => {
     expect(choice.strategy).toBe('anonymise');
     expect(choice.source).toBe('declared');
     expect(choice.problem).toContain('no stated legal basis');
+    expect(choice.problems.map((problem) => problem.kind)).toEqual(['noLegalBasis']);
   });
 
   it('treats an unreadable stored blob as nothing stored, rather than failing the erasure', async () => {

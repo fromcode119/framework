@@ -3636,6 +3636,10 @@
         "subject": "onderwerp",
         "html": "HTML-inhoud",
         "text": "tekst"
+      },
+      "problems": {
+        "notOffered": "De opgeslagen keuze “{{strategy}}” is niet meer beschikbaar voor deze gegevens en is niet toegepast. Kies opnieuw.",
+        "noLegalBasis": "Voor deze gegevens is bewaren gekozen zonder rechtsgrond, dus dat is niet toegepast. Vermeld de rechtsgrond."
       }
     }
   },

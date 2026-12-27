@@ -3636,6 +3636,10 @@
         "subject": "ábhar",
         "html": "inneachar HTML",
         "text": "téacs"
+      },
+      "problems": {
+        "notOffered": "Níl an rogha shábháilte “{{strategy}}” ar fáil a thuilleadh do na sonraí seo agus níor cuireadh i bhfeidhm í. Roghnaigh arís.",
+        "noLegalBasis": "Socraíodh na sonraí seo a choinneáil gan bunús dlí a lua, mar sin níor cuireadh é sin i bhfeidhm. Luaigh an bunús."
       }
     }
   },

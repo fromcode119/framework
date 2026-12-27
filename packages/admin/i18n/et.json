@@ -3636,6 +3636,10 @@
         "subject": "teema",
         "html": "HTML-sisu",
         "text": "tekst"
+      },
+      "problems": {
+        "notOffered": "Salvestatud valik „{{strategy}}“ pole nende andmete jaoks enam saadaval ja seda ei rakendatud. Valige uuesti.",
+        "noLegalBasis": "Nende andmete puhul valiti säilitamine ilma õigusliku aluseta, seega seda ei rakendatud. Märkige õiguslik alus."
       }
     }
   },

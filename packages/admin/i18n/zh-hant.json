@@ -3636,6 +3636,10 @@
         "subject": "主旨",
         "html": "HTML 內容",
         "text": "文字"
+      },
+      "problems": {
+        "notOffered": "已儲存的選擇「{{strategy}}」不再適用於此資料，未被套用。請重新選擇。",
+        "noLegalBasis": "此資料被設為保留但未說明法律依據，因此未被套用。請填寫依據。"
       }
     }
   },
