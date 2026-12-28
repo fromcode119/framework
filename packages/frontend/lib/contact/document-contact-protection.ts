@@ -16,9 +16,11 @@ import { ContactPatterns } from '@/lib/contact/contact-patterns';
  *   Unicode escape in every JavaScript or JSON script, a phone's `+` only in JSON, where a number can never
  *   begin with one. Both read back identically, so the application sees the same data while the raw HTML
  *   carries neither. These are most of a page's details; a CDN's obfuscation never touched them.
+ * - Style contents (a theme's variables are written as custom properties, its contact address among them):
+ *   an email's `@`, and the `+` of a phone that is a custom property's value, become their CSS escapes.
  *
  * `DocumentContactRestore` undoes the first two in the browser BEFORE hydration, so React finds exactly
- * the markup it rendered. The head (title, meta) and raw-text elements are left as they are.
+ * the markup it rendered. The head (title, meta) and other raw-text elements are left as they are.
  */
 export class DocumentContactProtection {
   private static readonly TAG = /<!--[\s\S]*?-->|<![^>]*>|<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>/g;
@@ -27,6 +29,8 @@ export class DocumentContactProtection {
   /** A cheap first look: every contact detail needs one of these, so a tag without any is left untouched. */
   private static readonly MAYBE_DETAIL = /@|\+\d|tel:/i;
   private static readonly TYPE = /(?:^|\s)type\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+  /** A custom property with its value: the one place in a stylesheet where a number can be a phone. */
+  private static readonly CUSTOM_PROPERTY = /--[\w-]+\s*:[^;{}]*/g;
   /** Elements whose content is raw text: never parsed as markup, so never given a placeholder. */
   private static readonly RAW_TEXT = new Set(['script', 'style', 'textarea', 'title', 'noscript', 'template', 'xmp']);
   /** Script types whose content is JavaScript or JSON, where the escaped `@` reads back as `@`. */
@@ -58,7 +62,7 @@ export class DocumentContactProtection {
       if (name && !closing && !selfClosing && DocumentContactProtection.RAW_TEXT.has(name)) {
         const end = DocumentContactProtection.closingIndex(source, name, cursor);
         const content = source.slice(cursor, end);
-        out += name === 'script' ? DocumentContactProtection.escapeScript(content, attributes) : content;
+        out += DocumentContactProtection.protectRawText(name, content, attributes);
         cursor = end;
         tags.lastIndex = end;
       }
@@ -102,6 +106,19 @@ export class DocumentContactProtection {
     if (!taken.length) return whole;
     kept.push(`${DocumentContactMarkers.ATTRIBUTES}="${taken.join(DocumentContactMarkers.PAIR_SEPARATOR)}"`);
     return `<${name} ${kept.join(' ')}${selfClosing ? ' /' : ''}>`;
+  }
+
+  private static protectRawText(name: string, content: string, attributes: string): string {
+    if (name === 'script') return DocumentContactProtection.escapeScript(content, attributes);
+    return name === 'style' ? DocumentContactProtection.escapeStyle(content) : content;
+  }
+
+  /** Six-digit escapes, which end by themselves: a shorter one would swallow the letters after it. */
+  private static escapeStyle(content: string): string {
+    return content
+      .replace(ContactPatterns.emails(), (address) => address.replace('@', '\\000040'))
+      .replace(DocumentContactProtection.CUSTOM_PROPERTY, (declaration) =>
+        declaration.replace(ContactPatterns.phones(), (phone) => (ContactPatterns.isPhone(phone) ? phone.replace('+', '\\00002b') : phone)));
   }
 
   private static escapeScript(content: string, attributes: string): string {
