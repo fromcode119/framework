@@ -63,6 +63,12 @@
   color: #0f172a;
 }
 
+/* Lighter than what is typed from the first paint: a theme's own rule may arrive only with its script. */
+.fc-auth__input::placeholder {
+  color: color-mix(in srgb, currentColor 60%, transparent);
+  opacity: 1;
+}
+
 /* An account form beside the logo and pictures, when the site has picked any. */
 .fc-auth__split {
   display: grid;

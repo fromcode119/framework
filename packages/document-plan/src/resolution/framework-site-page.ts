@@ -38,6 +38,9 @@ export class FrameworkSitePage {
   /** What people look for in a search engine ("<site> login"). The other pages are steps of a flow or are opened from an email. */
   private static readonly SEARCHED_FOR: string[] = [FrameworkPageRecipe.LOGIN, FrameworkPageRecipe.REGISTER];
 
+  /** What `resolve` reads for the sign-in form, as the form takes it (`IAuthShellProps`). */
+  private static readonly FORM_FACTS: string[] = ['ssoProviders', 'signUpPath', 'siteSignIn'];
+
   private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
 
   private static readonly FILE_SHARE_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.FILE_SHARE, titleKey: 'fileShare', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
@@ -79,6 +82,16 @@ export class FrameworkSitePage {
       ...(route.recipe === FrameworkPageRecipe.LOGIN ? { signUpPath: await FrontendAuthUtils.signUpPath() } : {}),
       ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),
     };
+  }
+
+  /**
+   * The site's own page at a path the framework answers too (a `login` page made in the admin), with what the
+   * sign-in form on it needs from the server: the form is the framework's whoever owns the page, and asked for in
+   * the browser instead its provider buttons arrive seconds later and push it down.
+   */
+  static withFormFacts(doc: Record<string, unknown>, frameworkPage: Record<string, unknown> | null): Record<string, unknown> {
+    const facts = FrameworkSitePage.FORM_FACTS.filter((key) => frameworkPage?.[key] !== undefined);
+    return facts.length ? { ...doc, ...Object.fromEntries(facts.map((key) => [key, frameworkPage?.[key]])) } : doc;
   }
 
   /**
