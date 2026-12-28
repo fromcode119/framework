@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
+import { EarlyPlace } from '@/lib/document/early-place';
 import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';
 
 /**
@@ -94,10 +95,11 @@ export class ServerMarkupHandoff extends Reactor {
    */
   render(): ReactNode {
     const settled = this.handedOver;
+    const page = { [EarlyPlace.PAGE_ATTRIBUTE]: '' };
     return (
       <div style={settled ? { display: 'contents' } : { position: 'relative' }}>
         {/* In the flow so it lays out and its effects run — just not visible yet. */}
-        <div ref={this.liveRef} style={settled ? { display: 'contents' } : { visibility: 'hidden' }} aria-hidden={settled ? undefined : true}>{this.children}</div>
+        <div ref={this.liveRef} {...page} style={settled ? { display: 'contents' } : { visibility: 'hidden' }} aria-hidden={settled ? undefined : true}>{this.children}</div>
         {settled ? null : (
           <div style={{ position: 'absolute', inset: '0 0 auto 0' }}>
             <ThemeSsrShell html={this.html} />

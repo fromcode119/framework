@@ -1,4 +1,5 @@
 import { PureReactor, prop } from '@fromcode119/react-class-components';
+import { EarlyPlace } from '@/lib/document/early-place';
 
 /**
  * Holds the server-rendered theme markup until the theme's browser bundle has registered its layouts.
@@ -20,7 +21,7 @@ export class ThemeSsrShell extends PureReactor {
   @prop declare html: string;
 
   render() {
-    return <div suppressHydrationWarning {...ThemeSsrShell.inlineMarkup(this.html)} />;
+    return <div suppressHydrationWarning {...{ [EarlyPlace.PAGE_ATTRIBUTE]: '' }} {...ThemeSsrShell.inlineMarkup(this.html)} />;
   }
 
   /** Server-rendered, trusted markup — see the note on this class. */

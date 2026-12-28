@@ -1,3 +1,4 @@
+import { EarlyPlace } from '@/lib/document/early-place';
 import { EarlyFieldPlayback } from '@/lib/document/early-field-playback';
 import { IEarlyTypedField } from '@/lib/document/interfaces/early-typed-field.interface';
 
@@ -144,7 +145,7 @@ export class EarlyInteractionBuffer {
 
   private static playBack(win: Window, entry: { path: string; submit: boolean }, attempt: number): void {
     win.setTimeout(() => {
-      const element = win.document.querySelector(entry.path);
+      const element = EarlyPlace.live(win.document, entry.path);
       if (!element) {
         if (attempt < EarlyInteractionBuffer.RETRY_LIMIT) EarlyInteractionBuffer.playBack(win, entry, attempt + 1);
         return;

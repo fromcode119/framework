@@ -187,7 +187,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
               <DateInput id="fc-auth-birth-date" inputClass="fc-auth__input" autoComplete="bday" value={this.state.birthDate || ''} onChange={(value: string | null) => this.setState({ birthDate: value })} />
             </AuthControlField>
           ) : null}
-          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>
         </form>

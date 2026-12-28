@@ -156,31 +156,6 @@
   order: 2;
 }
 
-/* Entrance: the card rises, the form follows line by line. */
-@media (prefers-reduced-motion: no-preference) {
-  .fc-auth__split {
-    animation: fc-auth-rise 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .fc-auth__split form > * {
-    animation: fc-auth-rise 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
-  }
-
-  .fc-auth__split form > :nth-child(2) { animation-delay: 0.07s; }
-  .fc-auth__split form > :nth-child(3) { animation-delay: 0.14s; }
-  .fc-auth__split form > :nth-child(4) { animation-delay: 0.21s; }
-  .fc-auth__split form > :nth-child(5) { animation-delay: 0.28s; }
-  .fc-auth__split form > :nth-child(6) { animation-delay: 0.35s; }
-  .fc-auth__split form > :nth-child(n + 7) { animation-delay: 0.42s; }
-}
-
-@keyframes fc-auth-rise {
-  from {
-    opacity: 0;
-    transform: translateY(18px);
-  }
-}
-
 .fc-auth__names {
   display: flex;
   gap: 12px;
@@ -276,9 +251,15 @@
   background: #4338ca;
 }
 
-.fc-auth__button:disabled,
+.fc-auth__button:disabled:not([data-waiting]),
 .fc-auth__button--loading {
   background: #818cf8;
+  cursor: default;
+}
+
+/* Not yet taken over by the browser: the button cannot be pressed for a moment, and does not blink for it. */
+.fc-auth__card .fc-auth__button.fc-auth__button[data-waiting] {
+  opacity: 1;
   cursor: default;
 }
 

@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.956] - 2026-12-28
+
+### Fixed
+
+- The sign-in, sign-up and account pages are drawn once. The form used to be thrown away and drawn again while the page
+  started, so it flashed and lost what had been typed; it also rose into view, now it is there at once, and its button
+  is no longer pale for the first moments.
+- What was typed while a page was still starting is put back on pages the browser draws anew, too.
+
 ## [0.2.955] - 2026-12-28
 
 ### Fixed

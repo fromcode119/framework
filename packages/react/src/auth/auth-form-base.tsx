@@ -29,6 +29,11 @@ export abstract class AuthFormBase<P = Record<string, unknown>, S = Record<strin
     this.forceUpdate();
   }
 
+  /** Marks a submit button that is off only because the page is still starting, so it is not drawn as refused. */
+  protected get waitingAttributes(): Record<string, string> {
+    return this.ready ? {} : { 'data-waiting': '' };
+  }
+
   /** Framework auth calls: login / register / forgotPassword / resetPassword / resendVerification. */
   protected get systemAuth(): any {
     return new SdkClient(this.api).getSystemAuth();

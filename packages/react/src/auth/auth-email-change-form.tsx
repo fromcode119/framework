@@ -89,7 +89,7 @@ export class AuthEmailChangeForm extends AuthFormBase<IAuthFormProps & { siteSig
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {this.renderField(this.tr('auth.emailChange.token', 'Code'), 'text', token, (value) => this.setState({ token: value }), { name: 'token', autoComplete: 'one-time-code', placeholder: this.tr('auth.emailChange.tokenPlaceholder', 'Paste the code from the email') })}
-          <button type="submit" disabled={verifying || !this.ready} className="fc-auth__button">
+          <button type="submit" disabled={verifying || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
             {verifying ? this.tr('auth.emailChange.confirming', 'Confirming…') : this.tr('auth.emailChange.submit', 'Confirm the new address')}
           </button>
         </form>

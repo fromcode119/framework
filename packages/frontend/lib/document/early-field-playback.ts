@@ -1,3 +1,4 @@
+import { EarlyPlace } from '@/lib/document/early-place';
 import { IEarlyTypedField } from '@/lib/document/interfaces/early-typed-field.interface';
 
 /**
@@ -12,12 +13,11 @@ export class EarlyFieldPlayback {
   /** How long the field's place is watched, in 50 ms steps: a page drawn anew puts another, empty field there. */
   private static readonly WATCH_LIMIT = 100;
 
-  static start(win: Window, field: IEarlyTypedField, filled: Element | null = null, attempt = 0): void {
+  static start(win: Window, field: IEarlyTypedField, filled: ReadonlySet<Element> = new Set(), attempt = 0): void {
     win.setTimeout(() => {
-      const element = win.document.querySelector(field.path) as HTMLInputElement | null;
-      const isNew = element && element !== filled;
-      if (isNew) EarlyFieldPlayback.fill(element, field);
-      if (attempt < EarlyFieldPlayback.WATCH_LIMIT) EarlyFieldPlayback.start(win, field, isNew ? element : filled, attempt + 1);
+      const elements = EarlyPlace.all(win.document, field.path);
+      for (const element of elements) if (!filled.has(element)) EarlyFieldPlayback.fill(element as HTMLInputElement, field);
+      if (attempt < EarlyFieldPlayback.WATCH_LIMIT) EarlyFieldPlayback.start(win, field, new Set([...filled, ...elements]), attempt + 1);
     }, attempt === 0 ? 0 : 50);
   }
 

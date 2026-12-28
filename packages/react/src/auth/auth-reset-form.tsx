@@ -75,7 +75,7 @@ export class AuthResetForm extends AuthFormBase<IAuthFormProps, IAuthResetFormSt
           {error ? <div className="fc-auth__error" role="alert">{error}{linkSpent ? <>{' '}<a href={RouteConstants.SEGMENTS.FORGOT_PASSWORD} className="fc-auth__link">{this.tr('auth.reset.newLink', 'Send me a new link')}</a></> : null}</div> : null}
           {this.renderField(this.tr('auth.reset.newPassword', 'New password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password', placeholder: this.tr('auth.register.passwordHint', 'At least 8 characters') })}
           {this.renderField(this.tr('auth.reset.confirmPassword', 'Confirm password'), 'password', confirm, (v) => this.setState({ confirm: v }), { autoComplete: 'new-password', name: 'confirmPassword' })}
-          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
             {loading ? this.tr('auth.reset.submitting', 'Saving…') : this.tr('auth.reset.submit', 'Save new password')}
           </button>
         </form>

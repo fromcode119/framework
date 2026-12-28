@@ -97,7 +97,7 @@ export class AuthVerifyForm extends AuthFormBase<IAuthFormProps, IAuthVerifyForm
       <form method="post" onSubmit={(event) => this.handleResend(event)}>
         {resendError ? <div className="fc-auth__error">{resendError}</div> : null}
         {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
-        <button type="submit" disabled={resending || !this.ready} className="fc-auth__button">
+        <button type="submit" disabled={resending || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
           {resending ? this.tr('auth.verify.resending', 'Sending…') : this.tr('auth.verify.resendSubmit', 'Send a new link')}
         </button>
       </form>
