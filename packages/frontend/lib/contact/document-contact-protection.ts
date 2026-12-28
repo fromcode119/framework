@@ -26,6 +26,8 @@ export class DocumentContactProtection {
   private static readonly TAG = /<!--[\s\S]*?-->|<![^>]*>|<(\/?)([a-zA-Z][a-zA-Z0-9-]*)((?:\s+[^\s"'>\/=]+(?:\s*=\s*(?:"[^"]*"|'[^']*'|[^\s"'>]+))?)*)\s*(\/?)>/g;
   private static readonly ATTRIBUTE = /([^\s"'>\/=]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+)))?/g;
   private static readonly HREF = /(?:^|\s)href\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
+  /** A phone link anywhere in the document: a number in local form is a detail only by standing in one. */
+  private static readonly TEL_LINK = /=\s*["']?\s*tel:/i;
   /** A cheap first look: every contact detail needs one of these, so a tag without any is left untouched. */
   private static readonly MAYBE_DETAIL = /@|\+\d|tel:/i;
   private static readonly TYPE = /(?:^|\s)type\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"'>]+))/i;
@@ -40,7 +42,7 @@ export class DocumentContactProtection {
 
   static protect(html: string): string {
     const source = String(html ?? '');
-    if (!ContactPatterns.contains(source)) return source;
+    if (!ContactPatterns.contains(source) && !DocumentContactProtection.TEL_LINK.test(source)) return source;
     let out = '';
     let cursor = 0;
     let inBody = false;
@@ -85,8 +87,11 @@ export class DocumentContactProtection {
       ContactPatterns.isDetail(detail) ? DocumentContactProtection.placeholder(detail) : detail);
   }
 
-  private static placeholder(value: string): string {
-    return `<span ${DocumentContactMarkers.TEXT}="${ContactCodec.encode(value)}"><bdo dir="rtl">${ContactCodec.reversed(value)}</bdo></span>`;
+  /** `source` is a piece of HTML text: what it SAYS is encoded and reversed, never the entities it is written with. */
+  private static placeholder(source: string): string {
+    const value = DocumentContactProtection.decodeEntities(source);
+    const shown = ContactCodec.reversed(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    return `<span ${DocumentContactMarkers.TEXT}="${ContactCodec.encode(value)}"><bdo dir="rtl">${shown}</bdo></span>`;
   }
 
   /** The tag with every attribute holding a contact detail moved into the encoded marker. */

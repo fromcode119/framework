@@ -91,6 +91,23 @@ describe('DocumentContactProtection', () => {
     expect(DocumentContactProtection.protect(plain)).toBe(plain);
   });
 
+  it('shows a number in brackets the right way round before script runs', () => {
+    // Right-to-left text draws each bracket as the other of its pair, so the reversed value carries that one.
+    expect(DocumentContactProtection.protect('<body><a href="tel:4145550188">(414) 555-0188</a></body>')).toContain('<bdo dir="rtl">8810-555 (414)</bdo>');
+  });
+
+  it('hides a local number that is the only contact detail of a page', () => {
+    expect(DocumentContactProtection.protect('<body><a href="tel:4145550188">(414) 555-0188</a></body>')).not.toMatch(/4145550188|555-0188/);
+  });
+
+  it('gives back what the text says, not the entities it is written with', () => {
+    const source = '<body><a href="tel:4145550188">Call Joe&#x27;s &amp; Sons &lt;24h&gt;</a></body>';
+    document.body.innerHTML = DocumentContactProtection.protect(source).replace(/<\/?body>/g, '');
+    expect(document.querySelector('bdo')?.children.length).toBe(0);
+    DocumentContactRestore.restore(document.body);
+    expect(document.body.textContent).toBe("Call Joe's & Sons <24h>");
+  });
+
   it('round-trips through the codec', () => {
     for (const value of ['hello@regodue.com', 'tel:+61299999999', 'имейл@пример.бг']) {
       expect(ContactCodec.decode(ContactCodec.encode(value))).toBe(value);
