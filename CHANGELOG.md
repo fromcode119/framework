@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.951] - 2026-12-28
+
+### Fixed
+
+- An address taken off a site also leaves the platform's trusted domains and platform domain, which no screen shows
+  once there are sites. An address on another domain stayed trusted there after it pointed to somebody else's server.
+  Updating clears what earlier removals left behind; an address a site or the platform still uses stays, and so do a
+  site's own trusted domains in its General settings. Addresses below a domain a site serves are trusted as before.
+
 ## [0.2.950] - 2026-12-28
 
 ### Fixed
