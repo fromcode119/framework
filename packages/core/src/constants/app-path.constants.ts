@@ -17,6 +17,8 @@ export class AppPathConstants {
     RESET_PASSWORD: '/reset-password',
     VERIFY_EMAIL: '/verify-email',
     VERIFY_EMAIL_CHANGE: '/verify-email-change',
+    /** The phone number and birth date the sign-up form asks for, after a sign-in through a provider. */
+    YOUR_DETAILS: '/your-details',
     /** An outside app asking for access to this site — see `OAuthPathConstants`. */
     OAUTH_AUTHORIZE: OAuthPathConstants.AUTHORIZE_PAGE,
     /**

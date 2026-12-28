@@ -1,47 +1,26 @@
 import { ReactNode } from 'react';
-import { prop, state } from '@fromcode119/react-class-components';
+import { prop } from '@fromcode119/react-class-components';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountClass } from '@react/account/account-class';
-import { BirthDateParts } from '@react/account/birth-date-parts';
+import { DateInput } from '@react/controls/date-input';
 
-/** A date as three typed numbers, in the visitor's own order. Reports the stored form, '' for none, or null while it is not a real date. */
+/** A past date in an account form: typed or picked from a calendar. Reports the stored form, '' for none, or null while it is not a real date. */
 export class DateField extends PluginComponent {
+  private static sequence = 0;
   @prop declare label: string;
   @prop declare value: string;
   @prop declare error?: string;
+  /** What the browser may fill in (`bday`); nothing for a date that is not about the visitor. */
+  @prop declare autoComplete?: string;
   @prop declare onChange: (value: string | null) => void;
-  @state parts: BirthDateParts = BirthDateParts.from(String(this.props.value ?? ''));
-
-  private type(name: string, value: string): void {
-    const parts = this.parts.with(name, value);
-    this.setState({ parts });
-    this.onChange(parts.toIso());
-  }
-
-  /** What the browser may fill in; nothing for a date that is not about the visitor. */
-  protected autoComplete(_name: string): string {
-    return 'off';
-  }
+  private readonly id = `fc-date-${++DateField.sequence}`;
 
   render(): ReactNode {
     return (
-      <div className={AccountClass.of('field')} role="group" aria-label={this.label}>
-        <span aria-hidden="true">{this.label}</span>
-        <span className={AccountClass.of('date')}>
-          {BirthDateParts.order(this.locale).map((name) => (
-            <label key={name} className={AccountClass.of('date-part', name)}>
-              <small>{this.t(`account.date.${name}`, undefined, BirthDateParts.LABELS[name])}</small>
-              <input
-                className={AccountClass.of('input')}
-                type="text"
-                inputMode="numeric"
-                autoComplete={this.autoComplete(name)}
-                aria-invalid={this.error ? true : undefined}
-                value={this.parts[name]}
-                onChange={(event) => this.type(name, event.target.value)}
-              />
-            </label>
-          ))}
+      <div className={AccountClass.of('field')}>
+        <label htmlFor={this.id}>{this.label}</label>
+        <span className={AccountClass.of('control')}>
+          <DateInput id={this.id} value={String(this.value ?? '')} inputClass={AccountClass.of('input')} autoComplete={this.autoComplete} invalid={Boolean(this.error)} onChange={this.onChange} />
           {this.error ? <span className={AccountClass.of('error')} role="alert">{this.error}</span> : null}
         </span>
       </div>

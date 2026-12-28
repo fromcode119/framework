@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "साइन-इन पेज बिना खाते वाले लोगों को कहाँ भेजता है: इस साइट का पता जो / से शुरू होता है। /register के लिए खाली छोड़ें।",
       "signupPhoneField": "साइन-अप पर फ़ोन",
       "signupBirthDateField": "साइन-अप पर जन्म तिथि",
-      "signupFieldDescription": "क्या साइन-अप फ़ॉर्म यह पूछता है।",
+      "signupFieldDescription": "क्या साइन-अप फ़ॉर्म यह पूछता है, और Google या Apple से पहली बार साइन इन करने के बाद वाला पेज भी।",
       "signupFieldOff": "नहीं पूछा जाता",
       "signupFieldOptional": "वैकल्पिक",
       "signupFieldRequired": "अनिवार्य",

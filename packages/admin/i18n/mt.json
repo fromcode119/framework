@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Fejn il-paġna tad-dħul tibgħat lil min m'għandux kont: indirizz f'dan is-sit li jibda b'/. Ħallih vojt għal /register.",
       "signupPhoneField": "Telefown mar-reġistrazzjoni",
       "signupBirthDateField": "Data tat-twelid mar-reġistrazzjoni",
-      "signupFieldDescription": "Jekk il-formola ta’ reġistrazzjoni titlobx dan.",
+      "signupFieldDescription": "Jekk titolbuhx il-formola ta’ reġistrazzjoni, u anke l-paġna wara l-ewwel dħul b’Google jew Apple.",
       "signupFieldOff": "Ma jintalabx",
       "signupFieldOptional": "Mhux obbligatorju",
       "signupFieldRequired": "Obbligatorju",

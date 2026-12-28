@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Wohin die Anmeldeseite Personen ohne Konto führt: eine Adresse auf dieser Website, die mit / beginnt. Leer bedeutet /register.",
       "signupPhoneField": "Telefon bei der Registrierung",
       "signupBirthDateField": "Geburtsdatum bei der Registrierung",
-      "signupFieldDescription": "Ob das Registrierungsformular danach fragt.",
+      "signupFieldDescription": "Ob das Registrierungsformular danach fragt, ebenso die Seite nach der ersten Anmeldung mit Google oder Apple.",
       "signupFieldOff": "Nicht abgefragt",
       "signupFieldOptional": "Optional",
       "signupFieldRequired": "Pflichtfeld",

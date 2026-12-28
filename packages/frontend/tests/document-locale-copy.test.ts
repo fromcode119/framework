@@ -14,7 +14,7 @@ import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
 describe('framework copy in the document language', () => {
   it('carries one language, every feature merged, and nothing for English', () => {
     const de = FrameworkLocalePacks.forLocale('de-AT');
-    expect(Object.keys(de).sort()).toEqual(['account', 'auth', 'files', 'storefrontNotice', 'view']);
+    expect(Object.keys(de).sort()).toEqual(['account', 'auth', 'controls', 'files', 'storefrontNotice', 'view']);
     expect(FrameworkLocalePacks.forLocale('en')).toEqual({});
     expect(Object.keys(FrontendCopyLocales.forLocale('fr'))).toEqual(['frontend']);
     expect(FrontendCopyLocales.forLocale('en')).toEqual({});

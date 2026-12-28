@@ -86,6 +86,9 @@
       },
       "fileShare": {
         "title": "Gedeelde bestanden"
+      },
+      "yourDetails": {
+        "title": "Je gegevens"
       }
     }
   }

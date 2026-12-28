@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "date": {
+      "day": "dd",
+      "month": "mm",
+      "year": "jjjj",
+      "open": "Kalender openen",
+      "calendar": "Kalender",
+      "chooseYear": "Kies een jaar",
+      "chooseMonth": "Kies een maand",
+      "previousMonth": "Vorige maand",
+      "nextMonth": "Volgende maand"
+    },
+    "phone": {
+      "country": "Landnummer",
+      "search": "Zoek land of landnummer",
+      "none": "Geen land gevonden"
+    }
+  }
+}

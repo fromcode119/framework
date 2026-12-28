@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Where the sign-in page sends people without an account: an address on this site that starts with /. Leave empty for /register.",
       "signupPhoneField": "Phone on sign-up",
       "signupBirthDateField": "Birth date on sign-up",
-      "signupFieldDescription": "Whether the sign-up form asks for it.",
+      "signupFieldDescription": "Whether the sign-up form asks for it, and so does the page after a first sign-in with Google or Apple.",
       "signupFieldOff": "Not asked",
       "signupFieldOptional": "Optional",
       "signupFieldRequired": "Required",

@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "الصفحة التي ترسل إليها صفحة تسجيل الدخول من ليس لديهم حساب: عنوان في هذا الموقع يبدأ بـ /. اتركه فارغًا لاستخدام /register.",
       "signupPhoneField": "الهاتف عند التسجيل",
       "signupBirthDateField": "تاريخ الميلاد عند التسجيل",
-      "signupFieldDescription": "هل يطلبه نموذج التسجيل.",
+      "signupFieldDescription": "هل يطلبه نموذج التسجيل، وكذلك الصفحة التي تظهر بعد أول تسجيل دخول عبر Google أو Apple.",
       "signupFieldOff": "لا يُطلب",
       "signupFieldOptional": "اختياري",
       "signupFieldRequired": "إلزامي",

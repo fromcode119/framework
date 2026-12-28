@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Πού στέλνει η σελίδα σύνδεσης όσους δεν έχουν λογαριασμό: μια διεύθυνση σε αυτόν τον ιστότοπο που αρχίζει με /. Κενό σημαίνει /register.",
       "signupPhoneField": "Τηλέφωνο στην εγγραφή",
       "signupBirthDateField": "Ημερομηνία γέννησης στην εγγραφή",
-      "signupFieldDescription": "Αν η φόρμα εγγραφής το ζητά.",
+      "signupFieldDescription": "Αν το ζητά η φόρμα εγγραφής, καθώς και η σελίδα μετά την πρώτη σύνδεση με Google ή Apple.",
       "signupFieldOff": "Δεν ζητείται",
       "signupFieldOptional": "Προαιρετικό",
       "signupFieldRequired": "Υποχρεωτικό",

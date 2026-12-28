@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Tujuan halaman masuk bagi orang yang belum punya akun: alamat di situs ini yang diawali dengan /. Kosongkan untuk /register.",
       "signupPhoneField": "Telepon saat mendaftar",
       "signupBirthDateField": "Tanggal lahir saat mendaftar",
-      "signupFieldDescription": "Apakah formulir pendaftaran memintanya.",
+      "signupFieldDescription": "Apakah formulir pendaftaran memintanya, begitu juga halaman setelah pertama kali masuk dengan Google atau Apple.",
       "signupFieldOff": "Tidak diminta",
       "signupFieldOptional": "Opsional",
       "signupFieldRequired": "Wajib",

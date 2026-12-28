@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.954] - 2026-12-28
+
+### Added
+
+- After a first sign-in with Google, Apple or another provider, a page asks for the phone and birth date the site's
+  sign-up form asks for. It can be skipped where both are optional, and it does not come back once answered or skipped.
+- A phone number is typed beside its country's code, which starts on the site's own country; the list is searched by
+  name or code, and a pasted number brings its own. A birth date is typed in one box or picked by year, month and day.
+  Sign-up, the page after a provider sign-in and the profile share both.
+
+### Changed
+
+- The Google, Apple and Facebook buttons follow each provider's own rules for colours, mark and typeface, with their
+  dark versions for a theme to set on a dark card.
+
+### Fixed
+
+- A test stack with the native storefront starts on Apple machines: what is built for it matches the image it runs in.
 ## [0.2.953] - 2026-12-28
 
 ### Fixed

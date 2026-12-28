@@ -1,10 +1,5 @@
 {
   "account": {
-    "date": {
-      "day": "Dag",
-      "month": "Månad",
-      "year": "År"
-    },
     "section": {
       "overview": "Översikt",
       "profile": "Profil",
@@ -67,7 +62,7 @@
       "firstName": "Förnamn",
       "lastName": "Efternamn",
       "birthDate": "Födelsedatum",
-      "birthDateInvalid": "Ange ett riktigt datum, eller lämna alla tre fälten tomma.",
+      "birthDateInvalid": "Ange ett riktigt datum, eller lämna fältet tomt.",
       "phone": "Telefon",
       "save": "Spara",
       "saving": "Sparar…",

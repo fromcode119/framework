@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "登录页面将没有账户的人引导到的位置：本网站中以 / 开头的地址。留空则使用 /register。",
       "signupPhoneField": "注册时的电话",
       "signupBirthDateField": "注册时的出生日期",
-      "signupFieldDescription": "注册表单是否询问此项。",
+      "signupFieldDescription": "注册表单，以及首次使用 Google 或 Apple 登录后的页面是否询问此项。",
       "signupFieldOff": "不询问",
       "signupFieldOptional": "选填",
       "signupFieldRequired": "必填",

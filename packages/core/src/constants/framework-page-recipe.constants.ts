@@ -13,6 +13,7 @@ export class FrameworkPageRecipe {
   static readonly RESET_PASSWORD = 'auth.reset-password';
   static readonly VERIFY_EMAIL = 'auth.verify-email';
   static readonly VERIFY_EMAIL_CHANGE = 'auth.verify-email-change';
+  static readonly YOUR_DETAILS = 'auth.your-details';
   static readonly ACCOUNT = 'account.shell';
   static readonly EMAIL_PREFERENCES = 'account.email-preferences';
   static readonly FILE_SHARE = 'files.share';

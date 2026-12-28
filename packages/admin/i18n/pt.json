@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Para onde a página de início de sessão envia quem não tem conta: um endereço deste site que começa por /. Vazio significa /register.",
       "signupPhoneField": "Telefone no registo",
       "signupBirthDateField": "Data de nascimento no registo",
-      "signupFieldDescription": "Se o formulário de registo o pede.",
+      "signupFieldDescription": "Se o formulário de registo o pede, e também a página após o primeiro início de sessão com Google ou Apple.",
       "signupFieldOff": "Não pedido",
       "signupFieldOptional": "Opcional",
       "signupFieldRequired": "Obrigatório",

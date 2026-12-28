@@ -125,10 +125,9 @@
 .fc-acct-actions .fc-acct-textlink { align-self: center; }
 .fc-acct-value { display: grid; gap: 2px; min-width: 0; overflow-wrap: anywhere; font-weight: 400; }
 .fc-acct-value b { font-weight: 600; }
-.fc-acct-value small, .fc-acct-date-part small { font-size: 13px; font-weight: 400; color: var(--fc-acct-muted); }
-.fc-acct-date { display: grid; grid-template-columns: 1fr 1fr 1.5fr; gap: 6px 12px; max-width: 320px; }
-.fc-acct-date-part { display: grid; gap: 4px; min-width: 0; }
-.fc-acct-date > .fc-acct-error { grid-column: 1 / -1; margin: 0; font-weight: 400; }
+.fc-acct-value small { font-size: 13px; font-weight: 400; color: var(--fc-acct-muted); }
+.fc-acct-control { display: block; min-width: 0; }
+.fc-acct-control > .fc-acct-error { display: block; margin: 6px 0 0; font-weight: 400; }
 .fc-acct-input[aria-invalid="true"] { border-color: #dc2626; }
 @media (max-width: 640px) { .fc-acct-fields .fc-acct-field { grid-template-columns: minmax(0, 1fr); } }
 .fc-acct-field--wide { grid-column: 1 / -1; max-width: calc(50% - 8px); }
@@ -311,6 +310,48 @@
 .fc-select__option { padding: 11px 12px; border-radius: 8px; cursor: pointer; overflow-wrap: anywhere; }
 .fc-select__option.is-active { background: var(--fc-acct-bg-soft, #f4f4f5); }
 .fc-select__option[aria-selected="true"] { font-weight: 600; color: var(--fc-acct-accent, #18181b); }
+
+/* PhoneInput and DateInput: a button inside the box, and the list or calendar it opens. The box takes the classes of the inputs around it. */
+.fc-phone, .fc-date, .fc-acct-fields .fc-phone { position: relative; display: block; --fc-ctl-bg: var(--fc-select-surface, var(--fc-acct-bg, #fff)); --fc-ctl-fg: var(--fc-acct-fg, #18181b); --fc-ctl-muted: var(--fc-acct-muted, #62626b); --fc-ctl-line: var(--fc-acct-border, #e4e4e7); --fc-ctl-soft: var(--fc-acct-bg-soft, #f4f4f5); --fc-ctl-accent: var(--fc-acct-accent, var(--theme-primary-color, #18181b)); --fc-ctl-on-accent: var(--fc-acct-on-accent, #fff); }
+.fc-phone button, .fc-date button { margin: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; }
+.fc-phone > .fc-phone__input.fc-phone__input.fc-phone__input { margin: 0; padding-left: calc(var(--fc-phone-opener) + 14px) !important; }
+.fc-date > .fc-date__input.fc-date__input.fc-date__input { margin: 0; padding-right: 50px !important; }
+.fc-phone { --fc-phone-opener: 106px; }
+.fc-phone[data-code="1"] { --fc-phone-opener: 86px; }
+.fc-phone[data-code="2"] { --fc-phone-opener: 96px; }
+.fc-phone[data-code="0"] { --fc-phone-opener: 56px; }
+.fc-phone > .fc-phone__opener { position: absolute; top: 0; bottom: 0; left: 0; display: flex; align-items: center; justify-content: center; gap: 6px; width: var(--fc-phone-opener); padding: 0; font-size: 16px; font-weight: 400; }
+.fc-phone > .fc-phone__opener::after { content: ''; position: absolute; top: 1px; right: 0; bottom: 1px; width: 1px; background: currentColor; opacity: .18; }
+.fc-phone__opener svg { width: 14px; height: 14px; opacity: .7; }
+.fc-phone__flag { font-size: 20px; line-height: 1; }
+.fc-date > .fc-date__open { position: absolute; top: 0; right: 0; bottom: 0; display: grid; place-items: center; width: 48px; padding: 0; color: var(--fc-ctl-accent); }
+.fc-date__open svg { width: 20px; height: 20px; }
+.fc-phone__opener:focus-visible, .fc-date__open:focus-visible, .fc-cal button:focus-visible { outline: 2px solid var(--fc-ctl-accent); outline-offset: -2px; border-radius: 10px; }
+.fc-pop { position: absolute; z-index: 40; top: calc(100% + 6px); left: 0; box-sizing: border-box; width: 100%; max-width: 400px; scroll-margin: 16px; padding: 10px; border: 1px solid var(--fc-ctl-line); border-radius: 14px; background: var(--fc-ctl-bg); color: var(--fc-ctl-fg); box-shadow: 0 18px 44px rgba(24, 24, 27, .18); font-size: 15px; font-weight: 400; text-align: left; }
+.fc-phone__countries { display: block; }
+.fc-phone__countries > .fc-phone__search { margin: 0 0 6px; }
+.fc-phone__none { display: block; padding: 12px 10px; color: var(--fc-ctl-muted); }
+.fc-phone__list { max-height: 226px; margin: 0; padding: 0; overflow-y: auto; overscroll-behavior: contain; list-style: none; }
+.fc-phone__option { display: flex; align-items: center; gap: 10px; min-height: 44px; margin: 0; padding: 0 10px; border-radius: 8px; cursor: pointer; }
+.fc-phone__option.is-active { background: var(--fc-ctl-soft); }
+.fc-phone__option[aria-selected="true"] { font-weight: 600; }
+.fc-phone__name { flex: 1; min-width: 0; }
+.fc-phone__code { color: var(--fc-ctl-muted); font-weight: 400; }
+.fc-cal__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.fc-cal__title { padding-left: 10px; font-size: 16px; font-weight: 600; }
+.fc-cal__head .fc-cal__back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 600; }
+.fc-cal__back svg { width: 16px; height: 16px; }
+.fc-cal__turn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.fc-cal__turn svg { width: 20px; height: 20px; }
+.fc-cal button:disabled { cursor: default; opacity: .35; }
+.fc-cal__grid { position: relative; display: grid; gap: 4px; }
+.fc-cal__grid--years { grid-template-columns: repeat(4, 1fr); max-height: 230px; overflow-y: auto; overscroll-behavior: contain; }
+.fc-cal__grid--months { grid-template-columns: repeat(3, 1fr); }
+.fc-cal__grid--days { grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.fc-cal__weekday { padding: 4px 0; color: var(--fc-ctl-muted); font-size: 13px; text-align: center; }
+.fc-cal .fc-cal__cell { min-width: 0; height: 42px; padding: 0; border-radius: 10px; font-size: 15px; font-weight: 400; }
+.fc-cal .fc-cal__cell.is-chosen { background: var(--fc-ctl-accent); color: var(--fc-ctl-on-accent); font-weight: 600; }
+@media (hover: hover) { .fc-cal button:hover:not(:disabled, .is-chosen) { border-radius: 10px; background: var(--fc-ctl-soft); } }
 
 /* On a phone the switch alone says on or off, so its text keeps the width; screen readers still hear the word. */
 @media (max-width: 560px) {

@@ -31,6 +31,7 @@ export class FrameworkSitePage {
     [RouteConstants.SEGMENTS.RESET_PASSWORD]: { recipe: FrameworkPageRecipe.RESET_PASSWORD, titleKey: 'resetPassword', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
     [RouteConstants.SEGMENTS.VERIFY_EMAIL]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL, titleKey: 'verifyEmail', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
     [AppPathConstants.AUTH.VERIFY_EMAIL_CHANGE]: { recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, titleKey: 'verifyEmailChange', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: true },
+    [AppPathConstants.AUTH.YOUR_DETAILS]: { recipe: FrameworkPageRecipe.YOUR_DETAILS, titleKey: 'yourDetails', needsAuth: true, needsRegistration: false, listsProviders: false, reportsSignIn: false },
     [AppPathConstants.FRONTEND.EMAIL_PREFERENCES]: { recipe: FrameworkPageRecipe.EMAIL_PREFERENCES, titleKey: 'emailPreferences', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
   };
 

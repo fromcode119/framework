@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "ログインページがアカウントをお持ちでない方を案内する先です。/ で始まるこのサイト内のアドレスを入力します。空欄の場合は /register になります。",
       "signupPhoneField": "登録時の電話番号",
       "signupBirthDateField": "登録時の生年月日",
-      "signupFieldDescription": "登録フォームで入力を求めるかどうか。",
+      "signupFieldDescription": "登録フォームと、Google または Apple での初回ログイン後のページで入力を求めるかどうか。",
       "signupFieldOff": "求めない",
       "signupFieldOptional": "任意",
       "signupFieldRequired": "必須",

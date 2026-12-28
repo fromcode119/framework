@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Hvor innloggingssiden sender personer uten konto: en adresse på dette nettstedet som begynner med /. La feltet stå tomt for /register.",
       "signupPhoneField": "Telefon ved registrering",
       "signupBirthDateField": "Fødselsdato ved registrering",
-      "signupFieldDescription": "Om registreringsskjemaet spør om det.",
+      "signupFieldDescription": "Om registreringsskjemaet spør om det, og også siden etter første innlogging med Google eller Apple.",
       "signupFieldOff": "Spørres ikke",
       "signupFieldOptional": "Valgfritt",
       "signupFieldRequired": "Påkrevd",

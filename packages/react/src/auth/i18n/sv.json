@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dag",
-      "month": "Månad",
-      "year": "År"
-    },
     "signedIn": {
       "title": "Du är inloggad",
       "bodyNamed": "Inloggad som {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Fyll i ditt telefonnummer.",
       "phoneInvalid": "Ange ett giltigt telefonnummer.",
       "birthDateRequired": "Fyll i ditt födelsedatum.",
-      "birthDateInvalid": "Ange ett riktigt födelsedatum, eller lämna alla tre fälten tomma."
+      "birthDateInvalid": "Ange ett riktigt datum, eller lämna fältet tomt."
     },
     "verify": {
       "title": "Bekräfta din e-post",
@@ -187,6 +182,13 @@
       "again": "skicka den igen",
       "change": "Ändra adressen",
       "sentAgain": "Skickat igen."
+    },
+    "details": {
+      "title": "Dina uppgifter",
+      "submit": "Spara",
+      "submitting": "Sparar…",
+      "skip": "Hoppa över",
+      "failed": "Dina uppgifter kunde inte sparas. Försök igen."
     }
   }
 }

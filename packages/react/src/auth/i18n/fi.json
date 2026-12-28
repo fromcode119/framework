@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Päivä",
-      "month": "Kuukausi",
-      "year": "Vuosi"
-    },
     "signedIn": {
       "title": "Olet kirjautunut sisään",
       "bodyNamed": "Kirjautuneena: {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Anna puhelinnumerosi.",
       "phoneInvalid": "Anna toimiva puhelinnumero.",
       "birthDateRequired": "Anna syntymäaikasi.",
-      "birthDateInvalid": "Anna oikea syntymäaika tai jätä kaikki kolme kenttää tyhjiksi."
+      "birthDateInvalid": "Anna oikea päivämäärä tai jätä kenttä tyhjäksi."
     },
     "verify": {
       "title": "Vahvista sähköpostisi",
@@ -187,6 +182,13 @@
       "again": "lähetä se uudelleen",
       "change": "Vaihda osoite",
       "sentAgain": "Lähetetty uudelleen."
+    },
+    "details": {
+      "title": "Tietosi",
+      "submit": "Tallenna",
+      "submitting": "Tallennetaan…",
+      "skip": "Ohita",
+      "failed": "Tietojasi ei voitu tallentaa. Yritä uudelleen."
     }
   }
 }

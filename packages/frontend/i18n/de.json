@@ -86,6 +86,9 @@
       },
       "fileShare": {
         "title": "Freigegebene Dateien"
+      },
+      "yourDetails": {
+        "title": "Ihre Angaben"
       }
     }
   }

@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Unde trimite pagina de autentificare persoanele fără cont: o adresă de pe acest site care începe cu /. Gol înseamnă /register.",
       "signupPhoneField": "Telefon la înregistrare",
       "signupBirthDateField": "Data nașterii la înregistrare",
-      "signupFieldDescription": "Dacă formularul de înregistrare îl cere.",
+      "signupFieldDescription": "Dacă îl cere formularul de înregistrare, precum și pagina de după prima autentificare cu Google sau Apple.",
       "signupFieldOff": "Nu se cere",
       "signupFieldOptional": "Opțional",
       "signupFieldRequired": "Obligatoriu",

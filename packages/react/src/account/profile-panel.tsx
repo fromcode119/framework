@@ -6,7 +6,8 @@ import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountClass } from '@react/account/account-class';
-import { AccountBirthDateField } from '@react/account/birth-date-field';
+import { DateField } from '@react/controls/date-field';
+import { PhoneInput } from '@react/controls/phone-input';
 
 export class AccountProfilePanel extends PluginComponent {
   @state loading: boolean = !AccountPageRecords.session();
@@ -115,13 +116,17 @@ export class AccountProfilePanel extends PluginComponent {
           {this.renderEmail()}
           {this.renderField('firstName', 'text', 'given-name')}
           {this.renderField('lastName', 'text', 'family-name')}
-          <AccountBirthDateField
+          <DateField
+            autoComplete="bday"
             label={this.t('account.profile.birthDate')}
             value={String(this.person?.birthDate ?? '')}
             error={this.birthDateError ? this.t('account.profile.birthDateInvalid') : ''}
             onChange={(value: string | null) => this.setBirthDate(value)}
           />
-          {this.renderField('phone', 'tel', 'tel')}
+          <div className={AccountClass.of('field')}>
+            <label htmlFor="fc-account-phone">{this.t('account.profile.phone')}</label>
+            <PhoneInput id="fc-account-phone" value={String(this.person?.phone ?? '')} inputClass={AccountClass.of('input')} onChange={(value: string) => this.setField('phone', value)} />
+          </div>
         </div>
         {error ? <p className={AccountClass.of('error')}>{error}</p> : null}
         <div className={AccountClass.of('actions')}>

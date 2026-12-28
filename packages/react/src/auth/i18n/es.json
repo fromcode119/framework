@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Día",
-      "month": "Mes",
-      "year": "Año"
-    },
     "signedIn": {
       "title": "Has iniciado sesión",
       "bodyNamed": "Sesión iniciada como {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Introduce tu número de teléfono.",
       "phoneInvalid": "Introduce un número de teléfono válido.",
       "birthDateRequired": "Introduce tu fecha de nacimiento.",
-      "birthDateInvalid": "Introduce una fecha real o deja los tres campos vacíos."
+      "birthDateInvalid": "Introduce una fecha real o deja el campo vacío."
     },
     "verify": {
       "title": "Confirma tu correo electrónico",
@@ -187,6 +182,13 @@
       "again": "envíalo de nuevo",
       "change": "Cambiar la dirección",
       "sentAgain": "Enviado de nuevo."
+    },
+    "details": {
+      "title": "Tus datos",
+      "submit": "Guardar",
+      "submitting": "Guardando…",
+      "skip": "Omitir",
+      "failed": "No se han podido guardar tus datos. Inténtalo de nuevo."
     }
   }
 }

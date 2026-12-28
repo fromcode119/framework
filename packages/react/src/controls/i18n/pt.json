@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "date": {
+      "day": "dd",
+      "month": "mm",
+      "year": "aaaa",
+      "open": "Abrir o calendário",
+      "calendar": "Calendário",
+      "chooseYear": "Escolha um ano",
+      "chooseMonth": "Escolha um mês",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Mês seguinte"
+    },
+    "phone": {
+      "country": "Indicativo do país",
+      "search": "Procurar país ou indicativo",
+      "none": "Nenhum país corresponde"
+    }
+  }
+}

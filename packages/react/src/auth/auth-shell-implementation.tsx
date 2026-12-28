@@ -9,6 +9,7 @@ import { AuthForgotForm } from '@react/auth/auth-forgot-form';
 import { AuthResetForm } from '@react/auth/auth-reset-form';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
 import { AuthEmailChangeForm } from '@react/auth/auth-email-change-form';
+import { AuthDetailsForm } from '@react/auth/auth-details-form';
 import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthWords } from '@react/auth/auth-words';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
@@ -49,8 +50,9 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
 
   componentDidMount(): void {
     AuthTranslations.register();
-    // Reset and verify (token links) are fresh actions even for a signed-in visitor — never short them.
-    if (!this.state.mode.isTokenLink) {
+    // Reset and verify (token links) are fresh actions even for a signed-in visitor, and the details page is
+    // only for one — never short them.
+    if (!this.state.mode.isForSignedIn) {
       // The marker can arrive without this host's cached user: the server writes it with the session,
       // domain-wide, so a sign-in finished on another host of the site leaves only the marker here.
       const user = this.session.readStoredUser();
@@ -167,6 +169,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
       case AuthMode.RESET: return <AuthResetForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
       case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
       case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
+      case AuthMode.DETAILS: return <AuthDetailsForm words={words} documentLocale={this.props.documentLocale} />;
       default: return <AuthLoginForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} signUpPath={signUpPath} />;
     }
   }

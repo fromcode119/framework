@@ -1,10 +1,5 @@
 {
   "account": {
-    "date": {
-      "day": "Dag",
-      "month": "Maand",
-      "year": "Jaar"
-    },
     "section": {
       "overview": "Overzicht",
       "profile": "Profiel",
@@ -67,7 +62,7 @@
       "firstName": "Voornaam",
       "lastName": "Achternaam",
       "birthDate": "Geboortedatum",
-      "birthDateInvalid": "Vul een bestaande datum in, of laat alle drie leeg.",
+      "birthDateInvalid": "Vul een bestaande datum in, of laat het veld leeg.",
       "phone": "Telefoon",
       "save": "Opslaan",
       "saving": "Opslaan…",

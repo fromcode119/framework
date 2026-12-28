@@ -14,6 +14,7 @@ export class AuthMode extends Enum {
   static readonly RESET = new AuthMode('reset', RouteConstants.SEGMENTS.RESET_PASSWORD, FrameworkPageRecipe.RESET_PASSWORD);
   static readonly VERIFY = new AuthMode('verify', RouteConstants.SEGMENTS.VERIFY_EMAIL, FrameworkPageRecipe.VERIFY_EMAIL);
   static readonly EMAIL_CHANGE = new AuthMode('emailChange', AppPathConstants.AUTH.VERIFY_EMAIL_CHANGE, FrameworkPageRecipe.VERIFY_EMAIL_CHANGE);
+  static readonly DETAILS = new AuthMode('details', AppPathConstants.AUTH.YOUR_DETAILS, FrameworkPageRecipe.YOUR_DETAILS);
 
   private constructor(
     value: string,
@@ -26,7 +27,7 @@ export class AuthMode extends Enum {
 
   /** Every surface, for the page-design registration and the storefront's path table. */
   static all(): AuthMode[] {
-    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE];
+    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE, AuthMode.DETAILS];
   }
 
   /** The surface a page recipe names, or null for a recipe that is not an auth surface. */
@@ -40,10 +41,15 @@ export class AuthMode extends Enum {
     return this === AuthMode.RESET || this === AuthMode.VERIFY || this === AuthMode.EMAIL_CHANGE;
   }
 
+  /** Surfaces a signed-in visitor still sees, instead of being told they are signed in. */
+  get isForSignedIn(): boolean {
+    return this.isTokenLink || this === AuthMode.DETAILS;
+  }
+
   /** Resolve the mode from a URL pathname (suffix match); defaults to LOGIN. */
   static fromPath(pathname: string): AuthMode {
     const path = String(pathname || '');
-    for (const mode of [AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE]) {
+    for (const mode of [AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE, AuthMode.DETAILS]) {
       if (path.endsWith(mode.path)) return mode;
     }
     return AuthMode.LOGIN;

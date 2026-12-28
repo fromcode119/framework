@@ -1,10 +1,5 @@
 {
   "account": {
-    "date": {
-      "day": "Päivä",
-      "month": "Kuukausi",
-      "year": "Vuosi"
-    },
     "section": {
       "overview": "Yleiskuva",
       "profile": "Profiili",
@@ -67,7 +62,7 @@
       "firstName": "Etunimi",
       "lastName": "Sukunimi",
       "birthDate": "Syntymäaika",
-      "birthDateInvalid": "Anna oikea päivämäärä tai jätä kaikki kolme tyhjiksi.",
+      "birthDateInvalid": "Anna oikea päivämäärä tai jätä kenttä tyhjäksi.",
       "phone": "Puhelin",
       "save": "Tallenna",
       "saving": "Tallennetaan…",

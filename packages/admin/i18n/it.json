@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Dove la pagina di accesso manda chi non ha un account: un indirizzo di questo sito che inizia con /. Vuoto significa /register.",
       "signupPhoneField": "Telefono alla registrazione",
       "signupBirthDateField": "Data di nascita alla registrazione",
-      "signupFieldDescription": "Se il modulo di registrazione lo chiede.",
+      "signupFieldDescription": "Se lo chiede il modulo di registrazione, e anche la pagina dopo il primo accesso con Google o Apple.",
       "signupFieldOff": "Non richiesto",
       "signupFieldOptional": "Facoltativo",
       "signupFieldRequired": "Obbligatorio",

@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Nơi trang đăng nhập đưa những người chưa có tài khoản đến: một địa chỉ trên trang web này bắt đầu bằng /. Để trống sẽ dùng /register.",
       "signupPhoneField": "Số điện thoại khi đăng ký",
       "signupBirthDateField": "Ngày sinh khi đăng ký",
-      "signupFieldDescription": "Biểu mẫu đăng ký có hỏi thông tin này không.",
+      "signupFieldDescription": "Biểu mẫu đăng ký có hỏi thông tin này không, cũng như trang sau lần đăng nhập đầu tiên bằng Google hoặc Apple.",
       "signupFieldOff": "Không hỏi",
       "signupFieldOptional": "Không bắt buộc",
       "signupFieldRequired": "Bắt buộc",

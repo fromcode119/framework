@@ -29,12 +29,11 @@ export class StackNativeFront {
     path.join('frontend', 'lib'), path.join('frontend', 'components'), path.join('frontend', 'lyite'), path.join('frontend', 'i18n'),
     path.join('document-plan', 'src'), path.join('core', 'src'), path.join('react', 'src'), path.join('sdk', 'src'),
   ];
-  private static readonly PLATFORM = 'linux/amd64';
 
   static prepare(framework: string, image: string): void {
     StackNativeFront.bundle(framework);
     StackNativeFront.assets(framework, image);
-    StackNativeFront.binary(framework);
+    StackNativeFront.binary(framework, image);
     StackNativeFront.prelude(framework, image);
   }
 
@@ -75,7 +74,7 @@ export class StackNativeFront {
     const app = '/app/packages/frontend';
     const write = `require('./dist-direct/server.cjs').DirectFrontend.writeDocumentAssets(process.cwd())`;
     execFileSync('docker', [
-      'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'node', '-w', app,
+      'run', '--rm', '--platform', StackNativeFront.platformOf(image), '--entrypoint', 'node', '-w', app,
       ...new StackPackageMounts(framework, StackLayout.of(framework)).mounts().flatMap((mount) => ['-v', mount]),
       '-v', `${path.join(frontend, 'dist-direct')}:${app}/dist-direct`, '-v', `${path.join(frontend, 'public')}:${app}/public`,
       ...(fs.existsSync(nextBuild) ? ['-v', `${next}:${app}/.next:ro`] : []),
@@ -83,7 +82,12 @@ export class StackNativeFront {
     ], { stdio: ['ignore', 'inherit', 'inherit'] });
   }
 
-  private static binary(framework: string): void {
+  /** The platform of the image the stack runs: a release has one for Intel and one for Apple machines, and what is built here must start in it. */
+  private static platformOf(image: string): string {
+    return execFileSync('docker', ['image', 'inspect', '--format', '{{.Os}}/{{.Architecture}}', image], { stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
+  }
+
+  private static binary(framework: string, image: string): void {
     const target = path.join(framework, StackNativeFront.BINARY);
     const sources = path.join(framework, 'packages', 'storefront-server');
     if (fs.existsSync(target) && StackNativeFront.newest(sources) <= fs.statSync(target).mtimeMs) return;
@@ -91,8 +95,8 @@ export class StackNativeFront {
     const tag = `fc-stack-front-${process.pid}`;
     const run = (args: string[]): string => execFileSync('docker', args, { cwd: framework, stdio: ['ignore', 'pipe', 'inherit'] }).toString().trim();
     try {
-      run(['build', '--platform', StackNativeFront.PLATFORM, '--target', 'storefront-front', '-t', tag, '.']);
-      const container = run(['create', '--platform', StackNativeFront.PLATFORM, tag]);
+      run(['build', '--platform', StackNativeFront.platformOf(image), '--target', 'storefront-front', '-t', tag, '.']);
+      const container = run(['create', '--platform', StackNativeFront.platformOf(image), tag]);
       try {
         fs.mkdirSync(path.dirname(target), { recursive: true });
         run(['cp', `${container}:/out/storefront-server`, target]);
@@ -120,7 +124,7 @@ export class StackNativeFront {
     }
     // The worktree's own script, so the steps and the document entry it writes are the ones the image is built with.
     execFileSync('docker', [
-      'run', '--rm', '--platform', StackNativeFront.PLATFORM, '--entrypoint', 'sh',
+      'run', '--rm', '--platform', StackNativeFront.platformOf(image), '--entrypoint', 'sh',
       ...sources.flatMap((source, index) => ['-v', `${source}:/app/packages/${StackNativeFront.PRELUDE_SOURCES[index].split(path.sep).join('/')}:ro`]),
       '-v', `${path.join(framework, 'package.json')}:/app/package.json:ro`,
       '-v', `${out}:/app/${StackNativeFront.PRELUDE.split(path.sep).join('/')}`,

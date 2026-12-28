@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kam přihlašovací stránka posílá lidi bez účtu: adresa na tomto webu začínající znakem /. Prázdné znamená /register.",
       "signupPhoneField": "Telefon při registraci",
       "signupBirthDateField": "Datum narození při registraci",
-      "signupFieldDescription": "Zda se na něj registrační formulář ptá.",
+      "signupFieldDescription": "Zda se na něj ptá registrační formulář a také stránka po prvním přihlášení přes Google nebo Apple.",
       "signupFieldOff": "Neptá se",
       "signupFieldOptional": "Nepovinné",
       "signupFieldRequired": "Povinné",

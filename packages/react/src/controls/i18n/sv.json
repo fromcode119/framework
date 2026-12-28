@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "date": {
+      "day": "dd",
+      "month": "mm",
+      "year": "åååå",
+      "open": "Öppna kalendern",
+      "calendar": "Kalender",
+      "chooseYear": "Välj år",
+      "chooseMonth": "Välj månad",
+      "previousMonth": "Föregående månad",
+      "nextMonth": "Nästa månad"
+    },
+    "phone": {
+      "country": "Landskod",
+      "search": "Sök land eller landskod",
+      "none": "Inget land matchar"
+    }
+  }
+}

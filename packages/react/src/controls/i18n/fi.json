@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "date": {
+      "day": "pp",
+      "month": "kk",
+      "year": "vvvv",
+      "open": "Avaa kalenteri",
+      "calendar": "Kalenteri",
+      "chooseYear": "Valitse vuosi",
+      "chooseMonth": "Valitse kuukausi",
+      "previousMonth": "Edellinen kuukausi",
+      "nextMonth": "Seuraava kuukausi"
+    },
+    "phone": {
+      "country": "Maatunnus",
+      "search": "Hae maata tai tunnusta",
+      "none": "Maata ei löytynyt"
+    }
+  }
+}

@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dag",
-      "month": "Måned",
-      "year": "År"
-    },
     "signedIn": {
       "title": "Du er logget inn",
       "bodyNamed": "Logget inn som {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Skriv telefonnummeret ditt.",
       "phoneInvalid": "Skriv et gyldig telefonnummer.",
       "birthDateRequired": "Skriv fødselsdatoen din.",
-      "birthDateInvalid": "Skriv en gyldig fødselsdato, eller la alle tre feltene stå tomme."
+      "birthDateInvalid": "Skriv en gyldig dato, eller la feltet stå tomt."
     },
     "verify": {
       "title": "Bekreft e-posten din",
@@ -187,6 +182,13 @@
       "again": "send den på nytt",
       "change": "Endre adressen",
       "sentAgain": "Sendt på nytt."
+    },
+    "details": {
+      "title": "Opplysningene dine",
+      "submit": "Lagre",
+      "submitting": "Lagrer…",
+      "skip": "Hopp over",
+      "failed": "Opplysningene dine kunne ikke lagres. Prøv igjen."
     }
   }
 }

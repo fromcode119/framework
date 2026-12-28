@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Каде страницата за најава ги испраќа луѓето без сметка: адреса на овој сајт што започнува со /. Празно значи /register.",
       "signupPhoneField": "Телефон при регистрација",
       "signupBirthDateField": "Датум на раѓање при регистрација",
-      "signupFieldDescription": "Дали формуларот за регистрација го бара.",
+      "signupFieldDescription": "Дали го бара формуларот за регистрација, како и страницата по првата најава со Google или Apple.",
       "signupFieldOff": "Не се бара",
       "signupFieldOptional": "По желба",
       "signupFieldRequired": "Задолжително",
