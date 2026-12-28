@@ -59,7 +59,7 @@ describe('AuthDetailsForm', () => {
     fireEvent.change(phone, { target: { value: '+49 1512 3456789' } });
     fireEvent.blur(phone);
     expect(phone.value).toBe('1512 3456789');
-    screen.getByRole('button', { name: 'Country code: Germany +49' });
+    screen.getByRole('button', { name: 'Country code: +49' });
   });
 
   it('picks a birth date by year, month and day', async () => {

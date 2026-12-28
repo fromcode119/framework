@@ -134,13 +134,14 @@ export class PhoneInput extends PluginComponent<Pick<IPhoneInputProps, keyof IPh
     );
   }
 
+  /** Names no country while closed: the native storefront renderer has no `Intl.DisplayNames`, and a page that asks for it is drawn the slow way. */
   render(): ReactNode {
     const { id, name, inputClass, invalid } = this.props;
     const code = CountryDialCodes.codeOf(this.country);
     const label = this.t('controls.phone.country', undefined, 'Country code');
     return (
       <span className="fc-phone" data-code={code.length} ref={this.root} onBlur={this.onBlur}>
-        <button type="button" className="fc-phone__opener" ref={this.opener} aria-haspopup="listbox" aria-expanded={this.open} aria-label={code ? `${label}: ${PhoneCountries.name(this.country, this.locale)} +${code}` : label} onClick={this.toggle}>
+        <button type="button" className="fc-phone__opener" ref={this.opener} aria-haspopup="listbox" aria-expanded={this.open} aria-label={code ? `${label}: +${code}` : label} onClick={this.toggle}>
           {code ? <span className="fc-phone__flag" aria-hidden="true">{PhoneCountries.flag(this.country)}</span> : null}
           <span>+{code}</span>
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
