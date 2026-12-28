@@ -38,18 +38,18 @@ describe('FrameworkSitePage', () => {
     for (const [slug, [recipe, title]] of Object.entries(expected)) {
       const providers = slug === 'login' || slug === 'register' ? { ssoProviders: listed } : {};
       const signUp = slug === 'login' ? { signUpPath: '/register' } : {};
-      expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...providers, ...signUp });
+      expect(await FrameworkSitePage.resolve(slug, 'bg', FrontendCopy), slug).toEqual({ slug, title, recipe, locale: 'bg', ...(['login', 'register'].includes(slug) ? {} : { metaRobots: 'noindex,follow' }), ...providers, ...signUp });
     }
   });
 
   it('gives the pages a link from an email opens their recipe, whatever the sign-in switches say', async () => {
     settings(false, false);
     expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy))
-      .toEqual({ slug: 'verify-email-change', title: 'Confirm email change', recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, locale: 'en', siteSignIn: false });
+      .toEqual({ slug: 'verify-email-change', title: 'Confirm email change', recipe: FrameworkPageRecipe.VERIFY_EMAIL_CHANGE, locale: 'en', metaRobots: 'noindex,follow', siteSignIn: false });
     expect(await FrameworkSitePage.resolve('unsubscribe', 'en', FrontendCopy)).toMatchObject({ recipe: FrameworkPageRecipe.EMAIL_PREFERENCES });
     // A share link is the page `files` whatever its token: the token never reaches the document.
     expect(await FrameworkSitePage.resolve('files/abc123', 'en', FrontendCopy))
-      .toEqual({ slug: 'files', title: 'Shared files', recipe: FrameworkPageRecipe.FILE_SHARE, locale: 'en' });
+      .toEqual({ slug: 'files', title: 'Shared files', recipe: FrameworkPageRecipe.FILE_SHARE, locale: 'en', metaRobots: 'noindex,follow' });
     vi.restoreAllMocks();
     settings(true, false);
     expect(await FrameworkSitePage.resolve('verify-email-change', 'en', FrontendCopy)).toMatchObject({ siteSignIn: true });

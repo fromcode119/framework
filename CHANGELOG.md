@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.948] - 2026-12-28
+
+### Fixed
+
+- A page's text for AI agents keeps the words of a button that opens a text, so a question is read with its answer.
+- Search engines are asked to leave out the pages that are only a step of signing in (a forgotten password, a confirmed
+  address, the account) and the pages a plugin creates only for the links in its emails.
+- Google's own testing tools see a page as its crawler does: they are not sent through a circle's shared sign-in.
+
 ## [0.2.947] - 2026-12-27
 
 ### Fixed

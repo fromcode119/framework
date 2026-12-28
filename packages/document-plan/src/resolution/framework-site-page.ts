@@ -34,6 +34,9 @@ export class FrameworkSitePage {
     [AppPathConstants.FRONTEND.EMAIL_PREFERENCES]: { recipe: FrameworkPageRecipe.EMAIL_PREFERENCES, titleKey: 'emailPreferences', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false },
   };
 
+  /** What people look for in a search engine ("<site> login"). The other pages are steps of a flow or are opened from an email. */
+  private static readonly SEARCHED_FOR: string[] = [FrameworkPageRecipe.LOGIN, FrameworkPageRecipe.REGISTER];
+
   private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
 
   private static readonly FILE_SHARE_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.FILE_SHARE, titleKey: 'fileShare', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
@@ -70,6 +73,7 @@ export class FrameworkSitePage {
       title: copy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
       recipe: route.recipe,
       locale,
+      ...(FrameworkSitePage.SEARCHED_FOR.includes(route.recipe) ? {} : { metaRobots: 'noindex,follow' }),
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
       ...(route.recipe === FrameworkPageRecipe.LOGIN ? { signUpPath: await FrontendAuthUtils.signUpPath() } : {}),
       ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),

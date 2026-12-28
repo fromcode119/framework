@@ -11,8 +11,8 @@ pub const CONTENT_TYPE: &str = "text/markdown; charset=utf-8";
 /// Tags whose content is no reading matter: code, styling, pictures and drawings, embedded frames, the page's own
 /// controls and forms (with their controls gone, a form leaves only the names of its fields), and the menu and footer
 /// every page repeats.
-const SKIPPED: [&str; 22] = [
-    "head", "script", "style", "noscript", "template", "svg", "iframe", "canvas", "link", "button", "input", "select", "textarea", "dialog",
+const SKIPPED: [&str; 21] = [
+    "head", "script", "style", "noscript", "template", "svg", "iframe", "canvas", "link", "input", "select", "textarea", "dialog",
     "form", "label",
     "img", "picture", "video", "audio", "nav", "footer",
 ];
@@ -42,7 +42,7 @@ pub fn from_html(html: &str) -> String {
     for (key, value) in crate::agent_facts::of(html, &lower) {
         front.push(format!("{key}: {}", yaml_string(&value)));
     }
-    let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).build();
+    let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).add_handler(vec!["button"], disclosure_words).build();
     let body = converter.convert(html).unwrap_or_default();
     let body = collapse_blank_lines(&without_empty_links(&tidy_links(body.trim())));
     if front.is_empty() {
@@ -73,6 +73,17 @@ fn unless_hidden(handlers: &dyn Handlers, element: &Element) -> Option<HandlerRe
         result.content.push(' ');
     }
     Some(result)
+}
+
+/// A button is a control and says nothing to a reader, except the one that opens a text (`aria-expanded`): its words are
+/// that text's heading (a question over its answer), and without them the text stands alone. A button that opens a menu
+/// (`aria-haspopup`) stays out.
+fn disclosure_words(handlers: &dyn Handlers, element: &Element) -> Option<HandlerResult> {
+    let node = element.node;
+    if node.attr("aria-expanded").is_none() || node.attr("aria-haspopup").is_some() {
+        return None;
+    }
+    unless_hidden(handlers, element)
 }
 
 /// A link left with no words once its picture is gone (a logo linking home) says nothing to a reader.
@@ -277,6 +288,14 @@ mod tests {
         assert!(markdown.contains("Hel**lo** world"), "{markdown}");
         assert!(!markdown.contains("Email"), "{markdown}");
         assert!(!markdown.contains("$ run"), "{markdown}");
+    }
+
+    #[test]
+    fn a_question_that_opens_its_answer_keeps_its_words() {
+        let html = r#"<body><button aria-expanded="false" aria-haspopup="menu">Menu</button><h3><button type="button" aria-expanded="false">Is there a contract?<i></i></button></h3><div><p>No. Cancel any month.</p></div><button>Send</button></body>"#;
+        let text = from_html(html);
+        assert!(text.contains("### Is there a contract?\n\nNo. Cancel any month."), "{text}");
+        assert!(!text.contains("Menu") && !text.contains("Send"), "{text}");
     }
 
     #[test]
