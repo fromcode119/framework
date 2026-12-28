@@ -194,8 +194,17 @@ describe('SelfServeWorkspaceService labels', () => {
     expect(SelfServeWorkspaceService.baseLabel('Acme Studio', 'owner@mail.test')).toBe('acme-studio');
   });
 
-  it('falls back to the email when the name has no latin letters', () => {
-    expect(SelfServeWorkspaceService.baseLabel('Вселенски портал', 'portal88@mail.test')).toBe('portal88');
+  it('spells a name in another alphabet in latin letters', () => {
+    expect(SelfServeWorkspaceService.baseLabel('Покриви Иванов', 'owner@mail.test')).toBe('pokrivi-ivanov');
+  });
+
+  it('sees a reserved word written in styled letters', () => {
+    expect(SelfServeWorkspaceService.baseLabel('\u{1D400}dmin', 'owner@mail.test')).toBe('admin');
+    expect(SelfServeWorkspaceService.freeLabel('admin', 'site.test', none)).not.toBe('admin');
+  });
+
+  it('falls back to the email when nothing of the name can stand in an address', () => {
+    expect(SelfServeWorkspaceService.baseLabel('★★★', 'portal88@mail.test')).toBe('portal88');
   });
 
   it('never yields an empty label', () => {
