@@ -40,6 +40,7 @@ export { SystemConstants } from '@core/constants/system.constants';
 export { SettingScreens } from '@core/settings/setting-screens';
 export { SignupPageMediaList } from '@core/constants/signup-page-media-list';
 export { SignupFieldMode } from '@core/constants/signup-field-mode.constants';
+export { SignupPhone } from '@core/constants/signup-phone';
 // The API path catalog on its own: browser code reaches paths through this, so the storefront runtime
 // does not carry every system table and settings key that `SystemConstants` also holds.
 export { SystemApiPaths } from '@core/constants/system-api-paths.constants';

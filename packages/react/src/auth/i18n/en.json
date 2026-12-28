@@ -187,6 +187,13 @@
       "again": "send it again",
       "change": "Change the address",
       "sentAgain": "Sent again."
+    },
+    "details": {
+      "title": "Your details",
+      "submit": "Save",
+      "submitting": "Saving…",
+      "skip": "Skip",
+      "failed": "Your details could not be saved. Please try again."
     }
   }
 }

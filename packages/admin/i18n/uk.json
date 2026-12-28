@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Куди сторінка входу спрямовує людей без облікового запису: адреса на цьому сайті, що починається з /. Порожнє поле означає /register.",
       "signupPhoneField": "Телефон під час реєстрації",
       "signupBirthDateField": "Дата народження під час реєстрації",
-      "signupFieldDescription": "Чи запитує це форма реєстрації.",
+      "signupFieldDescription": "Чи запитує це форма реєстрації, а також сторінка після першого входу через Google або Apple.",
       "signupFieldOff": "Не запитувати",
       "signupFieldOptional": "Необов’язково",
       "signupFieldRequired": "Обов’язково",

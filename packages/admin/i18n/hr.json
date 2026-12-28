@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kamo stranica za prijavu šalje osobe bez računa: adresa na ovoj stranici koja počinje s /. Prazno znači /register.",
       "signupPhoneField": "Telefon pri registraciji",
       "signupBirthDateField": "Datum rođenja pri registraciji",
-      "signupFieldDescription": "Traži li ga obrazac za registraciju.",
+      "signupFieldDescription": "Traži li ga obrazac za registraciju, kao i stranica nakon prve prijave putem Googlea ili Applea.",
       "signupFieldOff": "Ne traži se",
       "signupFieldOptional": "Neobavezno",
       "signupFieldRequired": "Obavezno",

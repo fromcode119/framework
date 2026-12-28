@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Ku i dërgon faqja e hyrjes personat pa llogari: një adresë në këtë sajt që fillon me /. Bosh do të thotë /register.",
       "signupPhoneField": "Telefoni në regjistrim",
       "signupBirthDateField": "Datëlindja në regjistrim",
-      "signupFieldDescription": "Nëse formulari i regjistrimit e kërkon.",
+      "signupFieldDescription": "Nëse e kërkon formulari i regjistrimit, si dhe faqja pas hyrjes së parë me Google ose Apple.",
       "signupFieldOff": "Nuk kërkohet",
       "signupFieldOptional": "Opsionale",
       "signupFieldRequired": "E detyrueshme",

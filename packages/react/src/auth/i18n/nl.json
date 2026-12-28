@@ -187,6 +187,13 @@
       "again": "stuur hem opnieuw",
       "change": "Wijzig het adres",
       "sentAgain": "Opnieuw verstuurd."
+    },
+    "details": {
+      "title": "Je gegevens",
+      "submit": "Opslaan",
+      "submitting": "Opslaan…",
+      "skip": "Overslaan",
+      "failed": "Je gegevens konden niet worden opgeslagen. Probeer het opnieuw."
     }
   }
 }

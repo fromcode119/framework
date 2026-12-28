@@ -187,6 +187,13 @@
       "again": "send den igen",
       "change": "Ret adressen",
       "sentAgain": "Sendt igen."
+    },
+    "details": {
+      "title": "Dine oplysninger",
+      "submit": "Gem",
+      "submitting": "Gemmer…",
+      "skip": "Spring over",
+      "failed": "Dine oplysninger kunne ikke gemmes. Prøv igen."
     }
   }
 }

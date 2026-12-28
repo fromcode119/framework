@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Où la page de connexion envoie les personnes sans compte : une adresse de ce site qui commence par /. Vide signifie /register.",
       "signupPhoneField": "Téléphone à l’inscription",
       "signupBirthDateField": "Date de naissance à l’inscription",
-      "signupFieldDescription": "Si le formulaire d’inscription le demande.",
+      "signupFieldDescription": "Si le formulaire d’inscription le demande, ainsi que la page affichée après une première connexion avec Google ou Apple.",
       "signupFieldOff": "Non demandé",
       "signupFieldOptional": "Facultatif",
       "signupFieldRequired": "Obligatoire",

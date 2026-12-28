@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kuhu sisselogimisleht suunab kontota inimesed: selle saidi aadress, mis algab märgiga /. Tühi tähendab /register.",
       "signupPhoneField": "Telefon registreerimisel",
       "signupBirthDateField": "Sünniaeg registreerimisel",
-      "signupFieldDescription": "Kas registreerimisvorm seda küsib.",
+      "signupFieldDescription": "Kas seda küsib registreerimisvorm ning ka leht pärast esimest sisselogimist Google’i või Apple’iga.",
       "signupFieldOff": "Ei küsita",
       "signupFieldOptional": "Valikuline",
       "signupFieldRequired": "Kohustuslik",

@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "หน้าที่หน้าเข้าสู่ระบบส่งผู้ที่ยังไม่มีบัญชีไป: ที่อยู่ในเว็บไซต์นี้ซึ่งขึ้นต้นด้วย / เว้นว่างไว้เพื่อใช้ /register",
       "signupPhoneField": "โทรศัพท์เมื่อสมัคร",
       "signupBirthDateField": "วันเกิดเมื่อสมัคร",
-      "signupFieldDescription": "แบบฟอร์มสมัครสมาชิกจะถามหรือไม่",
+      "signupFieldDescription": "แบบฟอร์มสมัครสมาชิกจะถามหรือไม่ รวมถึงหน้าหลังการเข้าสู่ระบบครั้งแรกด้วย Google หรือ Apple",
       "signupFieldOff": "ไม่ถาม",
       "signupFieldOptional": "ไม่บังคับ",
       "signupFieldRequired": "บังคับ",

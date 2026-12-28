@@ -1962,7 +1962,7 @@
       "signupPagePathDescription": "Къде страницата за вход изпраща хората без профил: адрес в този сайт, който започва с /. Празно означава /register.",
       "signupPhoneField": "Телефон при регистрация",
       "signupBirthDateField": "Дата на раждане при регистрация",
-      "signupFieldDescription": "Дали формата за регистрация го пита.",
+      "signupFieldDescription": "Дали го пита формата за регистрация, както и страницата след първи вход с Google или Apple.",
       "signupFieldOff": "Не се пита",
       "signupFieldOptional": "По желание",
       "signupFieldRequired": "Задължително",

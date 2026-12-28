@@ -86,6 +86,9 @@
       },
       "fileShare": {
         "title": "Archivos compartidos"
+      },
+      "yourDetails": {
+        "title": "Tus datos"
       }
     }
   }

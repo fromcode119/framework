@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Ahová a bejelentkezési oldal a fiókkal nem rendelkezőket küldi: egy / jellel kezdődő cím ezen a webhelyen. Üresen hagyva /register.",
       "signupPhoneField": "Telefon regisztrációkor",
       "signupBirthDateField": "Születési dátum regisztrációkor",
-      "signupFieldDescription": "Kéri-e a regisztrációs űrlap.",
+      "signupFieldDescription": "Kéri-e a regisztrációs űrlap, valamint az első Google- vagy Apple-bejelentkezés utáni oldal.",
       "signupFieldOff": "Nem kéri",
       "signupFieldOptional": "Nem kötelező",
       "signupFieldRequired": "Kötelező",

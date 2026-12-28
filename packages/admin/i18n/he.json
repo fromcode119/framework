@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "לאן דף ההתחברות מפנה אנשים ללא חשבון: כתובת באתר זה שמתחילה ב-/. השאירו ריק עבור /register.",
       "signupPhoneField": "טלפון בהרשמה",
       "signupBirthDateField": "תאריך לידה בהרשמה",
-      "signupFieldDescription": "האם טופס ההרשמה מבקש אותו.",
+      "signupFieldDescription": "האם טופס ההרשמה מבקש אותו, וכן הדף שאחרי הכניסה הראשונה עם Google או Apple.",
       "signupFieldOff": "לא מבוקש",
       "signupFieldOptional": "רשות",
       "signupFieldRequired": "חובה",

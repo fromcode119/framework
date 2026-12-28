@@ -187,6 +187,13 @@
       "again": "renvoyez-le",
       "change": "Changer l'adresse",
       "sentAgain": "Renvoyé."
+    },
+    "details": {
+      "title": "Vos informations",
+      "submit": "Enregistrer",
+      "submitting": "Enregistrement…",
+      "skip": "Passer",
+      "failed": "Vos informations n'ont pas pu être enregistrées. Veuillez réessayer."
     }
   }
 }

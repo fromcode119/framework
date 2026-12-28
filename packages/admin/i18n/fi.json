@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Minne kirjautumissivu ohjaa henkilöt, joilla ei ole tiliä: tämän sivuston osoite, joka alkaa merkillä /. Tyhjä tarkoittaa /register.",
       "signupPhoneField": "Puhelin rekisteröityessä",
       "signupBirthDateField": "Syntymäaika rekisteröityessä",
-      "signupFieldDescription": "Kysyykö rekisteröitymislomake sitä.",
+      "signupFieldDescription": "Kysyykö sitä rekisteröitymislomake sekä sivu ensimmäisen Google- tai Apple-kirjautumisen jälkeen.",
       "signupFieldOff": "Ei kysytä",
       "signupFieldOptional": "Valinnainen",
       "signupFieldRequired": "Pakollinen",

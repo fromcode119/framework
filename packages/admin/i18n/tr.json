@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Giriş sayfasının hesabı olmayan kişileri yönlendirdiği yer: bu sitede / ile başlayan bir adres. Boş bırakılırsa /register kullanılır.",
       "signupPhoneField": "Kayıtta telefon",
       "signupBirthDateField": "Kayıtta doğum tarihi",
-      "signupFieldDescription": "Kayıt formunun bunu isteyip istemediği.",
+      "signupFieldDescription": "Kayıt formunun ve Google veya Apple ile ilk girişten sonraki sayfanın bunu isteyip istemediği.",
       "signupFieldOff": "İstenmez",
       "signupFieldOptional": "İsteğe bağlı",
       "signupFieldRequired": "Zorunlu",

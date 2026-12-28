@@ -86,6 +86,9 @@
       },
       "fileShare": {
         "title": "Delade filer"
+      },
+      "yourDetails": {
+        "title": "Dina uppgifter"
       }
     }
   }

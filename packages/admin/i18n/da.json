@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Hvor login-siden sender personer uden konto hen: en adresse på dette site, der starter med /. Lad feltet være tomt for /register.",
       "signupPhoneField": "Telefon ved tilmelding",
       "signupBirthDateField": "Fødselsdato ved tilmelding",
-      "signupFieldDescription": "Om tilmeldingsformularen spørger om det.",
+      "signupFieldDescription": "Om tilmeldingsformularen spørger om det, og også siden efter første login med Google eller Apple.",
       "signupFieldOff": "Spørges ikke",
       "signupFieldOptional": "Valgfrit",
       "signupFieldRequired": "Påkrævet",

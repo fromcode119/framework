@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kurp pieteikšanās lapa novirza cilvēkus bez konta: šīs vietnes adrese, kas sākas ar /. Tukšs nozīmē /register.",
       "signupPhoneField": "Tālrunis reģistrējoties",
       "signupBirthDateField": "Dzimšanas datums reģistrējoties",
-      "signupFieldDescription": "Vai reģistrācijas veidlapa to jautā.",
+      "signupFieldDescription": "Vai to jautā reģistrācijas veidlapa un arī lapa pēc pirmās pieteikšanās ar Google vai Apple.",
       "signupFieldOff": "Nejautā",
       "signupFieldOptional": "Neobligāti",
       "signupFieldRequired": "Obligāti",

@@ -187,6 +187,13 @@
       "again": "invialo di nuovo",
       "change": "Cambia l'indirizzo",
       "sentAgain": "Inviato di nuovo."
+    },
+    "details": {
+      "title": "I tuoi dati",
+      "submit": "Salva",
+      "submitting": "Salvataggio…",
+      "skip": "Salta",
+      "failed": "Non è stato possibile salvare i tuoi dati. Riprova."
     }
   }
 }

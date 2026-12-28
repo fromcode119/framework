@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kung saan dinadala ng pahina ng pag-sign in ang mga taong walang account: isang address sa site na ito na nagsisimula sa /. Iwang blangko para sa /register.",
       "signupPhoneField": "Telepono sa pag-sign up",
       "signupBirthDateField": "Petsa ng kapanganakan sa pag-sign up",
-      "signupFieldDescription": "Kung hinihingi ito ng form sa pag-sign up.",
+      "signupFieldDescription": "Kung hinihingi ito ng form sa pag-sign up, at ng pahina pagkatapos ng unang pag-sign in gamit ang Google o Apple.",
       "signupFieldOff": "Hindi hinihingi",
       "signupFieldOptional": "Opsyonal",
       "signupFieldRequired": "Kinakailangan",

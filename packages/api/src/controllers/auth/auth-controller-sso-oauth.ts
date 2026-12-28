@@ -3,6 +3,7 @@ import { ApiPathUtils, ApplicationUrlUtils, CoercionUtils, CookieConstants, Requ
 import { ApiConfig } from '@api/config/api-config';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthControllerAnonymous } from '@api/controllers/auth/auth-controller-anonymous';
+import { SignupDetailsStep } from '@api/controllers/auth/signup-details-step';
 import { SsoOauthProvider } from '@api/controllers/auth/sso/enums/sso-oauth-provider.enum';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoOauthClientFactory } from '@api/controllers/auth/sso/sso-oauth-client-factory';
@@ -93,7 +94,18 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
       throw error;
     }
     this.writePageHandoff(req, res, loginResult);
-    return res.redirect(302, parsed.state.returnTo);
+    return res.redirect(302, await this.afterSignIn(user, parsed.state.returnTo));
+  }
+
+  /** Where the person goes now. They are signed in already: a failure here never keeps them from going on. */
+  private async afterSignIn(user: { id: number; email?: string }, returnTo: string): Promise<string> {
+    const step = new SignupDetailsStep(this.db, (key) => this.getMetaValue(key), (key, value) => this.upsertMeta(key, value));
+    try {
+      return await step.pathFor(user, String(RequestContextUtils.getTenantId() ?? ''), returnTo);
+    } catch (error: any) {
+      this.logger.warn(`[AuthController] could not tell whether to ask for sign-up details: ${error?.message || error}`);
+      return returnTo;
+    }
   }
 
   /**

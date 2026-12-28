@@ -1,4 +1,4 @@
-import { CoercionUtils, RequestContextUtils, SignupFieldMode, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, RequestContextUtils, SignupFieldMode, SignupPhone, SystemConstants } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { PeopleSelfService } from '@api/services/people-self-service';
@@ -24,7 +24,7 @@ export class SignupProfile {
     const birthDate = String(body?.birthDate ?? '').trim();
     if (phoneMode !== SignupFieldMode.OFF) {
       if (!phone && phoneMode === SignupFieldMode.REQUIRED) return this.refuse('A phone number is required', AuthErrorCode.PHONE_REQUIRED);
-      if (phone && !SignupProfile.isPhone(phone)) return this.refuse('Enter a valid phone number', AuthErrorCode.PHONE_INVALID);
+      if (phone && !SignupPhone.isValid(phone)) return this.refuse('Enter a valid phone number', AuthErrorCode.PHONE_INVALID);
       if (phone) this.record.phone = phone;
     }
     if (birthMode !== SignupFieldMode.OFF) {
@@ -61,11 +61,6 @@ export class SignupProfile {
 
   private refuse(error: string, code: AuthErrorCode): { error: string; code: string } {
     return { error, code: code.value };
-  }
-
-  private static isPhone(value: string): boolean {
-    const digits = value.replace(/\D/g, '').length;
-    return value.length <= 32 && /^\+?[\d\s().-]+$/.test(value) && digits >= 6 && digits <= 15;
   }
 
   private isPastDate(value: string): boolean {

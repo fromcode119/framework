@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Ke mana halaman log masuk menghantar orang yang tiada akaun: alamat di laman ini yang bermula dengan /. Biarkan kosong untuk /register.",
       "signupPhoneField": "Telefon semasa mendaftar",
       "signupBirthDateField": "Tarikh lahir semasa mendaftar",
-      "signupFieldDescription": "Sama ada borang pendaftaran memintanya.",
+      "signupFieldDescription": "Sama ada borang pendaftaran memintanya, begitu juga halaman selepas log masuk pertama dengan Google atau Apple.",
       "signupFieldOff": "Tidak diminta",
       "signupFieldOptional": "Pilihan",
       "signupFieldRequired": "Wajib",

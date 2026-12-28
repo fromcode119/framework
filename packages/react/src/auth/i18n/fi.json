@@ -187,6 +187,13 @@
       "again": "lähetä se uudelleen",
       "change": "Vaihda osoite",
       "sentAgain": "Lähetetty uudelleen."
+    },
+    "details": {
+      "title": "Tietosi",
+      "submit": "Tallenna",
+      "submitting": "Tallennetaan…",
+      "skip": "Ohita",
+      "failed": "Tietojasi ei voitu tallentaa. Yritä uudelleen."
     }
   }
 }

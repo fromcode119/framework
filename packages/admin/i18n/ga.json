@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "An áit a seolann an leathanach sínithe isteach daoine gan chuntas: seoladh ar an suíomh seo a thosaíonn le /. Fág folamh le haghaidh /register.",
       "signupPhoneField": "Fón ag clárú",
       "signupBirthDateField": "Dáta breithe ag clárú",
-      "signupFieldDescription": "An iarrann an fhoirm chláraithe é.",
+      "signupFieldDescription": "An iarrann an fhoirm chláraithe é, agus an leathanach tar éis an chéad síniú isteach le Google nó Apple.",
       "signupFieldOff": "Ní iarrtar",
       "signupFieldOptional": "Roghnach",
       "signupFieldRequired": "Riachtanach",

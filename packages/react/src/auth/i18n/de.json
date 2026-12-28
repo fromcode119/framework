@@ -187,6 +187,13 @@
       "again": "senden Sie sie erneut",
       "change": "Adresse ändern",
       "sentAgain": "Erneut gesendet."
+    },
+    "details": {
+      "title": "Ihre Angaben",
+      "submit": "Speichern",
+      "submitting": "Wird gespeichert…",
+      "skip": "Überspringen",
+      "failed": "Ihre Angaben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut."
     }
   }
 }

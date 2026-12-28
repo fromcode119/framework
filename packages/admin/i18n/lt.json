@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Kur prisijungimo puslapis nukreipia žmones be paskyros: šios svetainės adresas, prasidedantis ženklu /. Tuščia reiškia /register.",
       "signupPhoneField": "Telefonas registruojantis",
       "signupBirthDateField": "Gimimo data registruojantis",
-      "signupFieldDescription": "Ar registracijos forma to klausia.",
+      "signupFieldDescription": "Ar to klausia registracijos forma ir puslapis po pirmo prisijungimo per „Google“ arba „Apple“.",
       "signupFieldOff": "Neklausiama",
       "signupFieldOptional": "Neprivaloma",
       "signupFieldRequired": "Privaloma",

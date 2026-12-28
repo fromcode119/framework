@@ -86,6 +86,9 @@
       },
       "fileShare": {
         "title": "Delte filer"
+      },
+      "yourDetails": {
+        "title": "Opplysningene dine"
       }
     }
   }

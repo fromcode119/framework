@@ -7,7 +7,9 @@ import { BirthDateParts } from '@react/account/birth-date-parts';
 export class AuthBirthDateField extends PluginComponent {
   @prop declare label: string;
   @prop declare onChange: (value: string | null) => void;
-  @state parts: BirthDateParts = new BirthDateParts();
+  /** The date to start from, as stored; a new one needs a new `key`. */
+  @prop declare value?: string;
+  @state parts: BirthDateParts = BirthDateParts.from(String((this.props as { value?: string }).value ?? ''));
 
   private type(name: string, value: string): void {
     const parts = this.parts.with(name, value);

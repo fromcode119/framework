@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Dokąd strona logowania kieruje osoby bez konta: adres w tej witrynie zaczynający się od /. Puste pole oznacza /register.",
       "signupPhoneField": "Telefon przy rejestracji",
       "signupBirthDateField": "Data urodzenia przy rejestracji",
-      "signupFieldDescription": "Czy formularz rejestracji o to pyta.",
+      "signupFieldDescription": "Czy pyta o to formularz rejestracji oraz strona po pierwszym logowaniu przez Google lub Apple.",
       "signupFieldOff": "Nie pytaj",
       "signupFieldOptional": "Opcjonalne",
       "signupFieldRequired": "Wymagane",

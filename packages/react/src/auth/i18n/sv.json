@@ -187,6 +187,13 @@
       "again": "skicka den igen",
       "change": "Ändra adressen",
       "sentAgain": "Skickat igen."
+    },
+    "details": {
+      "title": "Dina uppgifter",
+      "submit": "Spara",
+      "submitting": "Sparar…",
+      "skip": "Hoppa över",
+      "failed": "Dina uppgifter kunde inte sparas. Försök igen."
     }
   }
 }

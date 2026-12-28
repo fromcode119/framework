@@ -1920,7 +1920,7 @@
       "signupPagePathDescription": "Waar de inlogpagina mensen zonder account naartoe stuurt: een adres op deze site dat begint met /. Leeg betekent /register.",
       "signupPhoneField": "Telefoon bij registratie",
       "signupBirthDateField": "Geboortedatum bij registratie",
-      "signupFieldDescription": "Of het registratieformulier ernaar vraagt.",
+      "signupFieldDescription": "Of het registratieformulier ernaar vraagt, en ook de pagina na de eerste keer inloggen met Google of Apple.",
       "signupFieldOff": "Niet gevraagd",
       "signupFieldOptional": "Optioneel",
       "signupFieldRequired": "Verplicht",

@@ -187,6 +187,13 @@
       "again": "envíalo de nuevo",
       "change": "Cambiar la dirección",
       "sentAgain": "Enviado de nuevo."
+    },
+    "details": {
+      "title": "Tus datos",
+      "submit": "Guardar",
+      "submitting": "Guardando…",
+      "skip": "Omitir",
+      "failed": "No se han podido guardar tus datos. Inténtalo de nuevo."
     }
   }
 }

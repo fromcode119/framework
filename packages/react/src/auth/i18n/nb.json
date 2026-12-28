@@ -187,6 +187,13 @@
       "again": "send den på nytt",
       "change": "Endre adressen",
       "sentAgain": "Sendt på nytt."
+    },
+    "details": {
+      "title": "Opplysningene dine",
+      "submit": "Lagre",
+      "submitting": "Lagrer…",
+      "skip": "Hopp over",
+      "failed": "Opplysningene dine kunne ikke lagres. Prøv igjen."
     }
   }
 }
