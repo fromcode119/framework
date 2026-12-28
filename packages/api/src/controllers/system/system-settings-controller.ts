@@ -57,10 +57,8 @@ export class SystemSettingsController {
    */
   private async platformSwitchFallbacks(siteRows: Array<{ key?: string }>): Promise<any[]> {
     if (!RequestContextUtils.getTenantId()) return [];
-    const defaults = SystemSettingRegistry.exposedDefaults();
     const own = new Set(siteRows.map((row) => String(row?.key ?? '')));
-    const missing = Object.keys(defaults).filter((key) => !own.has(key)
-      && SystemSettingRegistry.isDeclaredSiteScoped(key) && ['true', 'false'].includes(String(defaults[key])));
+    const missing = SystemSettingRegistry.siteSwitchKeys().filter((key) => !own.has(key));
     if (missing.length === 0) return [];
     const db = this.runtime.db;
     const platform = await db.withPlatformAdmin(() => Promise.all(missing.map((key) => db.findOne(SystemConstants.TABLE.META, { key }))));

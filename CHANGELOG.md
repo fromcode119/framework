@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.957] - 2026-12-28
+
+### Fixed
+
+- "Hide email addresses and phone numbers from harvesters" does what its switch shows on a site that never set it: the
+  console showed it on, by the platform's value, while the site's pages still carried the addresses openly.
+
 ## [0.2.956] - 2026-12-28
 
 ### Fixed

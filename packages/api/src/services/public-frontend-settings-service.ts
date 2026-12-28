@@ -1,4 +1,4 @@
-import { RequestContextUtils, SystemConstants } from '@fromcode119/core';
+import { RequestContextUtils, SystemConstants, SystemSettingRegistry } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
 
 export class PublicFrontendSettingsService {
@@ -34,22 +34,18 @@ export class PublicFrontendSettingsService {
     SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN,
   ]);
 
-  /** Keys the api resolves site-first, then platform, when it acts on them (`AuthControllerSharedInfrastructure.readMetaRow`). */
-  private static readonly INHERITED_KEYS = [
-    SystemConstants.META_KEY.FRONTEND_AUTH_ENABLED,
-    SystemConstants.META_KEY.FRONTEND_REGISTRATION_ENABLED,
-  ];
-
   /**
-   * The site's own row for each public key; for the sign-in switches, the platform's where the site has
-   * none — the resolution the api applies when it answers those requests.
+   * The site's own row for each public key; for an on/off switch, the platform's where the site has none —
+   * the resolution the admin shows and the api applies (`SystemSettingRegistry.siteSwitchKeys`).
    * Reading the site's rows alone left a key the site never set out of this map, and the storefront
    * then assumed its own default: a site inheriting the platform's `frontend_auth_enabled = false`
-   * still served sign-up and password pages whose every request the api answered "Not found".
+   * still served sign-up and password pages whose every request the api answered "Not found", and one
+   * whose admin showed contact details as hidden from harvesters still printed them in its HTML.
    */
   async getSettings(db: IDatabaseManager): Promise<Record<string, string>> {
     const settings = PublicFrontendSettingsService.collect(await db.find(SystemConstants.TABLE.META));
-    const inherited = PublicFrontendSettingsService.INHERITED_KEYS.filter((key) => !(key in settings));
+    const inherited = SystemSettingRegistry.siteSwitchKeys()
+      .filter((key) => PublicFrontendSettingsService.PUBLIC_KEYS.has(key) && !(key in settings));
     if (!RequestContextUtils.getTenantId() || inherited.length === 0) return settings;
     const platform = await db.withPlatformAdmin(async () => Promise.all(
       inherited.map((key) => db.findOne(SystemConstants.TABLE.META, { key })),

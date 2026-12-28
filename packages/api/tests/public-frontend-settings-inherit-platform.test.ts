@@ -23,6 +23,13 @@ describe('public frontend settings', () => {
     expect(await inSite(() => new PublicFrontendSettingsService().getSettings(db as never))).toEqual({ frontend_auth_enabled: 'false' });
   });
 
+  it('contact protection answers as the admin shows it: the platform value until the site sets its own', async () => {
+    const platform = [{ key: 'contact_detail_protection', value: 'true' }];
+    const read = (site: Array<{ key: string; value: string }>) => inSite(() => new PublicFrontendSettingsService().getSettings(new Db(site, platform) as never));
+    expect(await read([])).toEqual({ contact_detail_protection: 'true' });
+    expect(await read([{ key: 'contact_detail_protection', value: 'false' }])).toEqual({ contact_detail_protection: 'false' });
+  });
+
   it("the site's own value wins over the platform's", async () => {
     const db = new Db([{ key: 'frontend_auth_enabled', value: 'true' }], [{ key: 'frontend_auth_enabled', value: 'false' }]);
     expect(await inSite(() => new PublicFrontendSettingsService().getSettings(db as never))).toEqual({ frontend_auth_enabled: 'true' });
