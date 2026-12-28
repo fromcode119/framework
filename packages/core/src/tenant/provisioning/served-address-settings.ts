@@ -23,31 +23,31 @@ export class ServedAddressSettings {
   constructor(private readonly db: IDatabaseManager) {}
 
   /**
-   * Forgets addresses a site no longer has: in its own settings unless it still serves them, and in the
-   * platform's unless any site or the platform itself does. `siteId` is null for a site being removed,
-   * whose own settings go with it.
+   * Forgets addresses a site no longer has. From the site's own settings go the ones it does not serve any
+   * more; from the platform's, which no screen shows, everything neither a site nor the platform serves.
+   * `siteId` is null for a site being removed, whose own settings go with it.
    */
   async forget(gone: readonly string[], siteId: string | null, siteHosts: readonly string[], allHosts: readonly string[]): Promise<void> {
     if (!gone.length) return;
-    // A root domain kept earlier for a host below it goes when the last such host does.
-    const isGone = (domain: string) => ServedAddressSettings.covers(domain, gone);
     const writes: ISettingWrite[] = [];
     if (siteId) {
-      writes.push(...await this.db.withTenant(siteId, () => this.drop(siteId, (domain) => isGone(domain) && !ServedAddressSettings.covers(domain, siteHosts))));
+      // Only what is gone: a site's trusted domains are its own choice. A root domain kept for a host below it goes with the last one.
+      const isGone = (domain: string) => ServedAddressSettings.covers(domain, gone) && !ServedAddressSettings.covers(domain, siteHosts);
+      writes.push(...await this.db.withTenant(siteId, () => this.drop(siteId, isGone)));
     }
-    writes.push(...await this.dropFromPlatform(allHosts, isGone));
+    writes.push(...await this.dropFromPlatform(allHosts));
     if (writes.length) ProcessSignals.announce(ProcessSignal.SETTINGS_WRITTEN, { keys: [...new Set(writes.map((write) => write.key))], writes });
   }
 
-  /** Drops from the platform's settings every matching address that neither a site nor the platform serves. */
-  async dropFromPlatform(allHosts: readonly string[], matches: (domain: string) => boolean = () => true): Promise<ISettingWrite[]> {
+  /** Drops from the platform's settings every address that neither a site nor the platform serves. */
+  async dropFromPlatform(allHosts: readonly string[]): Promise<ISettingWrite[]> {
     return this.db.withPlatformAdmin(async () => {
       const served = [...allHosts];
       for (const key of ServedAddressSettings.PLATFORM_URLS) {
         const host = ApplicationDomainSettingsUtils.normalizeHostname((await this.row(key, null))?.value);
         if (host) served.push(host);
       }
-      return this.drop(null, (domain) => matches(domain) && !ServedAddressSettings.covers(domain, served));
+      return this.drop(null, (domain) => !ServedAddressSettings.covers(domain, served));
     });
   }
 

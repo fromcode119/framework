@@ -43,17 +43,17 @@ afterEach(() => off());
 describe('an address taken off a site', () => {
   const rows = () => [
     meta('platform_domain', 'shop.acme.test'), meta('platform_domain', 'shop.acme.test', 'acme'),
-    meta('domain_aliases', '["acme.test","shop.acme.test","partner.test"]'), meta('domain_aliases', '["www.acme.test","shop.acme.test"]', 'acme'),
+    meta('domain_aliases', '["acme.test","shop.acme.test","old.shop.acme.test"]'), meta('domain_aliases', '["www.acme.test","shop.acme.test","partner.test"]', 'acme'),
     meta('admin_url', 'https://console.test'),
   ];
 
-  it('leaves the site\'s and the platform\'s settings, which forget nothing else', async () => {
+  it('leaves the site\'s settings, and the platform\'s keep only what is served', async () => {
     const db = store([site('acme', 'acme.test', ['www.acme.test', 'shop.acme.test'])], rows());
     await registry(db).update('acme', { hostAliases: ['www.acme.test'] });
     expect(db.meta('platform_domain', null)).toBe('');
     expect(db.meta('platform_domain', 'acme')).toBe('');
-    expect(JSON.parse(db.meta('domain_aliases', null))).toEqual(['acme.test', 'partner.test']);
-    expect(JSON.parse(db.meta('domain_aliases', 'acme'))).toEqual(['www.acme.test']);
+    expect(JSON.parse(db.meta('domain_aliases', null))).toEqual(['acme.test']);
+    expect(JSON.parse(db.meta('domain_aliases', 'acme'))).toEqual(['www.acme.test', 'partner.test']);
     expect(announced).toHaveLength(1);
     expect([...announced[0].keys].sort()).toEqual(['domain_aliases', 'platform_domain']);
   });
