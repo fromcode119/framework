@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.949] - 2026-12-28
+
+### Fixed
+
+- Removing an address from a site no longer strands its certificate: the site it was stored for can remove it from its
+  own Certificates screen. The button did nothing before, and a refused removal now says so.
+- The warning that an automatic certificate is running out says why the renewal is not happening and what to do. It
+  asked for an upload, which an automatic certificate never needs.
+- An action the api answers without a body is read as done in the admin instead of as unreadable JSON.
+
 ## [0.2.948] - 2026-12-28
 
 ### Fixed

@@ -55,6 +55,8 @@ export class AdminApiHttpService {
 
   static async parseResponse(response: Response, url: string): Promise<any> {
     if (response.ok) {
+      // A 204 has no body by definition; parsing one reports a completed action as a failure.
+      if (response.status === 204) return null;
       return response.json();
     }
 

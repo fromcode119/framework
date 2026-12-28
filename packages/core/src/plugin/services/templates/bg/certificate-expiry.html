@@ -9,7 +9,13 @@
   {{#if isUploaded}}
     <p style="margin:0 0 12px">Този сертификат е качен ръчно и <strong>нищо не го подновява автоматично</strong>. Някой трябва да качи нов преди датата по-горе.</p>
   {{else}}
-    <p style="margin:0 0 12px">Този сертификат се управлява от платформата.</p>
+    {{#if renewalProblem}}
+    <p style="margin:0 0 12px">Платформата подновява този сертификат сама, но последният опит не успя:</p>
+    <p style="margin:0 0 12px"><strong>{{renewalProblem}}</strong></p>
+    <p style="margin:0 0 12px">Щом това се оправи, платформата опитва отново сама. Ако адресът вече не се ползва, махнете го от сайта и премахнете сертификата му.</p>
+    {{else}}
+    <p style="margin:0 0 12px">Платформата подновява този сертификат сама. Не е нужно да правите нищо.</p>
+    {{/if}}
   {{/if}}
 
   <table style="border-collapse:collapse;margin:0 0 12px">
@@ -19,5 +25,5 @@
     <tr><td style="padding:2px 12px 2px 0;color:#667085">Валиден до</td><td style="padding:2px 0">{{notAfter}}</td></tr>
   </table>
 
-  <p style="margin:0;color:#667085">Качете нов в конзолата, в Платформа &rarr; Сертификати.</p>
+  {{#if isUploaded}}<p style="margin:0;color:#667085">Качете нов в конзолата, в Платформа &rarr; Сертификати.</p>{{/if}}
 </div>

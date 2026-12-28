@@ -39,3 +39,10 @@ describe('AdminApiHttpService.parseResponse error message', () => {
       .rejects.toMatchObject({ status: 403, message: 'Only a platform admin may change them.' });
   });
 });
+
+describe('AdminApiHttpService.parseResponse without a body', () => {
+  it('reads a 204 as done, not as unreadable JSON', async () => {
+    await expect(AdminApiHttpService.parseResponse(new Response(null, { status: 204 }), '/certificates/a.test'))
+      .resolves.toBeNull();
+  });
+});
