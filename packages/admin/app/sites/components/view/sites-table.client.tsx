@@ -35,10 +35,10 @@ export class SitesTable extends PureReactor {
       ) },
       { id: 'hosts', header: AdminI18n.t('sites.hosts'), accessor: (site) => (
         <div className="fc-sites__hosts">
-          {site.hasOwnHost
-            ? <span className="fc-sites__host fc-sites__host--primary">{site.primaryHost}</span>
+          {site.address
+            ? <span className="fc-sites__host fc-sites__host--primary">{site.address}</span>
             : <span className="fc-sites__none">{site.addressLabel}</span>}
-          {site.hostAliases.map((alias) => <span key={alias} className="fc-sites__host">{alias}</span>)}
+          {(site.publicAddress ? site.hosts : site.hostAliases).map((alias) => <span key={alias} className="fc-sites__host">{alias}</span>)}
         </div>
       ) },
       { id: 'kind', header: AdminI18n.t('sites.kind'), accessor: (site) => (

@@ -4307,6 +4307,7 @@
     "consolePathHint": "Facultatif. Ouvre aussi la console de ce site sur son propre domaine, à ce chemin — {{example}}. Lettres minuscules, chiffres et tirets ; ne choisissez pas un chemin déjà utilisé par la console, comme /settings. La console de la plateforme continue de fonctionner. Laissez vide pour aucun.",
     "publicAddress": "Adresse publique",
     "publicAddressHint": "Facultatif. Affiche ce site sous un chemin du domaine d'un autre site, par exemple example.com/de, et y envoie les visiteurs de {{host}}. Vide : le site reste sur son propre domaine.",
+    "publicAddressOnly": "Ce site n'a pas de domaine propre et s'ouvre uniquement à cette adresse.",
     "noThemeTheSiteRenders": "Aucun thème — le site s’affiche brut jusqu’à l’activation d’un thème",
     "noPluginsAreInstalledOn": "Aucune extension n’est installée sur la plateforme.",
     "nowAnswers503": "{{host}} répond désormais 503.",

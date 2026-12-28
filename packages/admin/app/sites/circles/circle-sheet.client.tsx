@@ -90,7 +90,7 @@ export class CircleSheet extends PureReactor {
         label={(
           <span className="fc-sites__name">
             <span className="fc-sites__slug">{site.slug}</span>
-            <span className="fc-sites__id">{holder ? AdminI18n.t('circles.inCircle', { name: holder.name }) : site.primaryHost}</span>
+            <span className="fc-sites__id">{holder ? AdminI18n.t('circles.inCircle', { name: holder.name }) : site.address}</span>
           </span>
         )}
       />

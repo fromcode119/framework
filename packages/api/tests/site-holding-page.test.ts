@@ -32,7 +32,7 @@ describe('SiteHoldingPage', () => {
     directory = await fs.mkdtemp(path.join(os.tmpdir(), 'holding-'));
     const themes = { getActiveThemeManifest: () => theme, getThemeDirectory: () => directory, getActiveThemeVariables: async () => variables } as any;
     const db = database({ [SystemConstants.META_KEY.HOLDING_MESSAGE]: 'Menu <b>' });
-    const site = { id: 'site', primaryHost: 'acme.example.com' } as any;
+    const site = { id: 'site', address: 'acme.example.com' } as any;
     expect(await SiteHoldingPage.html(db, themes, site)).toBe('');
     const folder = path.join(directory, 'src/overrides/framework/pages/en');
     await fs.mkdir(folder, { recursive: true });

@@ -34,7 +34,7 @@ export class CircleSignInFields extends PureReactor {
           label={AdminI18n.t('circles.signInSite')}
           value={this.signInSiteId}
           onChange={this.onSignInSite}
-          options={this.sites.map((site) => ({ value: site.id, label: site.primaryHost || site.slug }))}
+          options={this.sites.map((site) => ({ value: site.id, label: site.address || site.slug }))}
         />
         <Select
           label={AdminI18n.t('circles.recognition')}

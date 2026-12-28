@@ -4307,6 +4307,7 @@
     "consolePathHint": "Valgfrit. Åbner også dette sites konsol på sitets eget domæne under denne sti — {{example}}. Små bogstaver, tal og bindestreger; vælg ikke en sti, som konsollen selv bruger, f.eks. /settings. Platformskonsollen virker fortsat. Lad feltet stå tomt, hvis der ikke skal være nogen.",
     "publicAddress": "Offentlig adresse",
     "publicAddressHint": "Valgfrit. Viser dette websted under en sti på et andet websteds domæne, f.eks. example.com/de, og besøgende på {{host}} sendes dertil. Tom: webstedet vises på sit eget domæne.",
+    "publicAddressOnly": "Webstedet har ikke sit eget domæne og åbnes kun på denne adresse.",
     "noThemeTheSiteRenders": "Intet tema — sitet vises uden layout, indtil et tema aktiveres",
     "noPluginsAreInstalledOn": "Der er ingen plugins installeret på platformen.",
     "nowAnswers503": "{{host}} svarer nu med 503.",

@@ -25,7 +25,7 @@ describe('PlatformMonitorTask', () => {
   let synced: string[][];
   let plugins: Map<string, any>;
   let failSync: boolean;
-  const sites = [{ id: 'shop', slug: 'shop', primaryHost: 'shop.example', isWorkspace: false, isReadable: true }] as any[];
+  const sites = [{ id: 'shop', slug: 'shop', address: 'shop.example', isWorkspace: false, isReadable: true }] as any[];
 
   beforeEach(() => {
     db = new MetaTable();
@@ -151,7 +151,7 @@ describe('PlatformMonitorTask', () => {
     await task().run();
     await task().run();
     expect(synced).toEqual([['https://console.example/api/health', 'https://shop.example/']]);
-    sites.push({ id: 'blog', slug: 'blog', primaryHost: 'blog.example', isWorkspace: false, isReadable: true });
+    sites.push({ id: 'blog', slug: 'blog', address: 'blog.example', isWorkspace: false, isReadable: true });
     failSync = true;
     await task().run();
     failSync = false;
@@ -161,20 +161,20 @@ describe('PlatformMonitorTask', () => {
   });
 
   it('watches a site with no theme through its api health, since its home page is a 404 by design', async () => {
-    const withMarket = [...sites, { id: 'market', slug: 'market', primaryHost: 'market.example', isWorkspace: false, isReadable: true }];
+    const withMarket = [...sites, { id: 'market', slug: 'market', address: 'market.example', isWorkspace: false, isReadable: true }];
     const targets = await new PlatformMonitorTask({ db, plugins }, async () => withMarket as any).targets();
     expect(targets.map((t) => t.url)).toEqual(['https://market.example/api/health', 'https://console.example/api/health', 'https://shop.example/']);
   });
 
   it('keeps every home-page check when it cannot tell which sites have a theme', async () => {
     db.find = async () => { throw new Error('db down'); };
-    const withMarket = [...sites, { id: 'market', slug: 'market', primaryHost: 'market.example', isWorkspace: false, isReadable: true }];
+    const withMarket = [...sites, { id: 'market', slug: 'market', address: 'market.example', isWorkspace: false, isReadable: true }];
     const targets = await new PlatformMonitorTask({ db, plugins }, async () => withMarket as any).targets();
     expect(targets.map((t) => t.url)).toContain('https://market.example/');
   });
 
   it('never lists a private site or a workspace for outside monitoring', async () => {
-    const hidden = [...sites, { id: 'p', slug: 'p', primaryHost: 'p.example', isWorkspace: false, isReadable: false }, { id: 'w', slug: 'w', primaryHost: 'w.example', isWorkspace: true, isReadable: true }];
+    const hidden = [...sites, { id: 'p', slug: 'p', address: 'p.example', isWorkspace: false, isReadable: false }, { id: 'w', slug: 'w', address: 'w.example', isWorkspace: true, isReadable: true }];
     const targets = await new PlatformMonitorTask({ db, plugins }, async () => hidden as any).targets();
     expect(targets.map((t) => t.url)).toEqual(['https://console.example/api/health', 'https://shop.example/']);
   });

@@ -43,7 +43,7 @@ export abstract class BuildSourceFormRemote extends BuildSourceFormState {
   protected async loadSites(): Promise<void> {
     try {
       const { sites } = await SitesClient.list();
-      this.setState({ sites: sites.filter((site) => site.isActive).map((site) => ({ label: `${site.slug} — ${site.primaryHost}`, value: site.id })) });
+      this.setState({ sites: sites.filter((site) => site.isActive).map((site) => ({ label: `${site.slug} — ${site.address}`, value: site.id })) });
     } catch {
       this.setState({ sites: [] });
     }

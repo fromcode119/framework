@@ -49,7 +49,7 @@ export class PluginRunRequirements {
    */
   private async addresses(): Promise<string[]> {
     const sites = await TenantResolverService.shared(this.db).listActive();
-    if (sites.length) return sites.map((site) => site.primaryHost);
+    if (sites.length) return sites.map((site) => site.primaryHost || (site.publicAddress?.host ?? ''));
     const keys = [SystemConstants.META_KEY.FRONTEND_URL, SystemConstants.META_KEY.SITE_URL, SystemConstants.META_KEY.ADMIN_URL];
     const rows = await Promise.all(keys.map((key) => this.db.findOne(SystemConstants.TABLE.META, { key })));
     return rows.map((row) => String(row?.value ?? '')).filter(Boolean);

@@ -4307,6 +4307,7 @@
     "consolePathHint": "Opcjonalne. Otwiera konsolę tej witryny także w jej własnej domenie, pod tą ścieżką — {{example}}. Małe litery, cyfry i myślniki; nie wybieraj ścieżki używanej przez samą konsolę, np. /settings. Konsola platformy nadal działa. Pozostaw puste, aby nie ustawiać.",
     "publicAddress": "Adres publiczny",
     "publicAddressHint": "Opcjonalnie. Pokazuje tę witrynę pod ścieżką w domenie innej witryny, np. example.com/de, i kieruje tam odwiedzających {{host}}. Puste: witryna działa we własnej domenie.",
+    "publicAddressOnly": "Ta witryna nie ma własnej domeny i otwiera się tylko pod tym adresem.",
     "noThemeTheSiteRenders": "Brak motywu — witryna wyświetla się bez stylów, dopóki motyw nie zostanie aktywowany",
     "noPluginsAreInstalledOn": "Na platformie nie zainstalowano żadnych wtyczek.",
     "nowAnswers503": "{{host}} odpowiada teraz kodem 503.",

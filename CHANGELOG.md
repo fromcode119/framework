@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.960] - 2026-12-28
+
+### Added
+
+- A site shown under a path of another site's domain (`example.com/de`) needs no domain of its own: leave its primary
+  host empty and it opens at its public address only. The console, sign-in, previews, monitoring and keys files name
+  such a site by that address.
+
+### Fixed
+
+- A console path is refused on a site shown under a path of another site, where the console opened as an empty page.
+
 ## [0.2.959] - 2026-12-28
 
 ### Fixed

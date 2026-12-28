@@ -138,11 +138,20 @@ export class TenantRecord {
     return this.isActive && this.visibility.isIndexable;
   }
 
-  /** Every host that resolves to this tenant: lowercased, deduped, primary first. */
+  /** The address people know this tenant by: where it is shown, else its own primary host; `''` for neither. */
+  get address(): string {
+    return this.publicAddress?.toString() ?? this.primaryHost;
+  }
+
+  /**
+   * Every host that resolves to this tenant: lowercased, deduped, primary first. A site shown under a path of
+   * another site may have none of its own, and then goes by its name inside the platform.
+   */
   hosts(): string[] {
     const all = [this.primaryHost, ...this.hostAliases]
       .map((host) => String(host ?? '').trim().toLowerCase())
       .filter((host) => host.length > 0);
+    if (!all.length && this.publicAddress && !this.isWorkspace) return [SitePublicAddress.innerHostOf(this.slug)];
     return [...new Set(all)];
   }
 

@@ -4307,6 +4307,7 @@
     "consolePathHint": "Opsyonal. Binubuksan din ang console ng site na ito sa sariling domain ng site, sa path na ito — {{example}}. Maliliit na titik, numero at gitling; huwag pumili ng path na ginagamit mismo ng console, gaya ng /settings. Patuloy ding gagana ang console ng platform. Iwanang blangko kung wala.",
     "publicAddress": "Pampublikong address",
     "publicAddressHint": "Opsyonal. Ipinapakita ang site na ito sa ilalim ng path ng domain ng ibang site, gaya ng example.com/de, at doon dadalhin ang mga bisita ng {{host}}. Iwanang blangko para manatili sa sarili nitong domain.",
+    "publicAddressOnly": "Walang sariling domain ang site na ito at bumubukas lang sa address na ito.",
     "noThemeTheSiteRenders": "Walang theme — ipapakita nang payak ang site hanggang may ma-activate na theme",
     "noPluginsAreInstalledOn": "Walang naka-install na plugin sa platform.",
     "nowAnswers503": "Sumasagot na ng 503 ang {{host}}.",

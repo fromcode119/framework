@@ -35,7 +35,7 @@ export class SiteHoldingPage {
       const engine = Handlebars.create();
       engine.registerHelper('asset', (value: unknown) => SiteHoldingPage.asset(theme.slug, CoercionUtils.toString(value)));
       return engine.compile(template)({
-        site: { host: site.primaryHost, name: await SiteHoldingPage.meta(db, SystemConstants.META_KEY.SITE_NAME) },
+        site: { host: site.address, name: await SiteHoldingPage.meta(db, SystemConstants.META_KEY.SITE_NAME) },
         theme: variables, version: theme.version, message: page.message, closed: page.closed, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.promisedDay(db, themes, page.readyAt), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
       });
     } catch (error: unknown) {

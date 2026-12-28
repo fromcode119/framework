@@ -6,14 +6,27 @@ import { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
 /**
  * Where a site is shown when it lives under a path of another site: `example.com/de`.
  *
- * The site keeps a host of its own (`de.example.com`), and everything behind the gateway goes on telling
- * sites apart by host. Only the gateway knows both: it takes the path off a request, hands it on under the
- * site's own host, and puts the path back on what it answers.
+ * Everything behind the gateway tells sites apart by host. Only the gateway knows both: it takes the path off
+ * a request, hands it on under the site's own host, and puts the path back on what it answers. A site that has
+ * no host of its own goes by a name inside the platform instead ({@link innerHostOf}), which nobody outside
+ * can open.
  */
 export class SitePublicAddress {
   private static readonly ADDRESS = /^((?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?)(\/[a-z0-9][a-z0-9-]{0,62})$/;
 
+  /** `.internal` is set aside for private use: no such name is ever public, so none can be somebody's. */
+  private static readonly INNER_DOMAIN = '.site.internal';
+
   private constructor(readonly host: string, readonly path: string) {}
+
+  /** The name a site without a host of its own goes by between the gateway and the apps. */
+  static innerHostOf(slug: string): string {
+    return `${CoercionUtils.toKey(slug)}${SitePublicAddress.INNER_DOMAIN}`;
+  }
+
+  static isInnerHost(host: string): boolean {
+    return CoercionUtils.toKey(host).endsWith(SitePublicAddress.INNER_DOMAIN);
+  }
 
   /** The stored address, or null for none (or for a value nothing could be served at). */
   static read(value: unknown): SitePublicAddress | null {

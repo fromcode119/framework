@@ -4307,6 +4307,7 @@
     "consolePathHint": "Opțional. Deschide consola acestui site și pe domeniul propriu al site-ului, la această cale — {{example}}. Litere mici, cifre și cratime; nu alegeți o cale folosită deja de consolă, cum ar fi /settings. Consola platformei continuă să funcționeze. Lăsați gol pentru niciuna.",
     "publicAddress": "Adresă publică",
     "publicAddressHint": "Opțional. Afișează acest site pe o cale din domeniul altui site, de ex. example.com/de, și trimite acolo vizitatorii {{host}}. Gol: site-ul rămâne pe domeniul propriu.",
+    "publicAddressOnly": "Site-ul nu are domeniu propriu și se deschide doar la această adresă.",
     "noThemeTheSiteRenders": "Nicio temă — site-ul se afișează simplu până la activarea uneia",
     "noPluginsAreInstalledOn": "Niciun plugin nu este instalat pe platformă.",
     "nowAnswers503": "{{host}} răspunde acum cu 503.",

@@ -4307,6 +4307,7 @@
     "consolePathHint": "Roghnach. Osclaíonn sé consól an tsuímh seo ar fhearann an tsuímh féin freisin, ag an gconair seo — {{example}}. Litreacha cás íochtair, digití agus fleiscíní; ná roghnaigh conair a úsáideann an consól féin, mar shampla /settings. Leanann consól an ardáin ag obair freisin. Fág bán é mura dteastaíonn ceann.",
     "publicAddress": "Seoladh poiblí",
     "publicAddressHint": "Roghnach. Taispeánann sé an suíomh seo faoi chonair ar fhearann suímh eile, mar example.com/de, agus seoltar cuairteoirí {{host}} ansin. Folamh: fanann an suíomh ar a fhearann féin.",
+    "publicAddressOnly": "Níl a fhearann féin ag an suíomh seo agus ní osclaítear é ach ag an seoladh seo.",
     "noThemeTheSiteRenders": "Gan téama — taispeántar an suíomh lom go dtí go ngníomhaítear ceann",
     "noPluginsAreInstalledOn": "Níl aon bhreiseán suiteáilte ar an ardán.",
     "nowAnswers503": "Freagraíonn {{host}} le 503 anois.",

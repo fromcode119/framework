@@ -65,12 +65,13 @@ export class TenantIdentity {
   }
 
   /**
-   * A site is reached at its hosts, so it must have one. A workspace need not: one sold by a site that
-   * has a console for all its customers is opened there, through the person's session, and an address
-   * of its own would only be a second, unused door. '' is that workspace: no address at all.
+   * A site is reached at its hosts, so it must have one, unless it is shown under a path of another site:
+   * that is its address, and a host of its own would only lead there. A workspace need not either: one sold
+   * by a site that has a console for all its customers is opened there, through the person's session. '' is
+   * no host at all.
    */
-  static primaryHostFor(kind: TenantKind, value: unknown): string {
-    if (kind.isWorkspace && !CoercionUtils.toKey(value)) return '';
+  static primaryHostFor(kind: TenantKind, value: unknown, publicAddress = ''): string {
+    if ((kind.isWorkspace || publicAddress) && !CoercionUtils.toKey(value)) return '';
     return TenantIdentity.host(value, 'primary host');
   }
 
@@ -93,8 +94,11 @@ export class TenantIdentity {
     // without one is not a tenant the platform can serve. (The migration stamps existing rows.)
     const kind = TenantKind.parse(input.kind);
     if (!kind) throw new Error(`Tenant kind "${CoercionUtils.toString(input.kind)}" must be "site" or "workspace".`);
-    const primaryHost = TenantIdentity.primaryHostFor(kind, input.primaryHost);
+    const publicAddress = SitePublicAddress.validated(input.publicAddress);
+    if (publicAddress && kind.isWorkspace) throw new Error('A workspace is a console on its own hosts, so it takes no public address.');
+    const primaryHost = TenantIdentity.primaryHostFor(kind, input.primaryHost, publicAddress);
     const aliases = TenantIdentity.aliases(input.hostAliases).filter((alias) => alias !== primaryHost);
+    if (!primaryHost && aliases.length && !kind.isWorkspace) throw new Error(`Name a primary host as well: "${aliases[0]}" is only another name for it.`);
     const state = CoercionUtils.toString(input.state) || 'active';
     if (!(TenantIdentity.STATES as readonly string[]).includes(state)) {
       throw new Error(`Tenant state "${state}" is not one of: ${TenantIdentity.STATES.join(', ')}.`);
@@ -118,8 +122,8 @@ export class TenantIdentity {
     const consolePath = TenantIdentity.consolePathFor(input.consolePath);
     // A workspace's hosts already ARE its console; a path on them would name nothing.
     if (consolePath && kind.isWorkspace) throw new Error('A workspace is served as a console on its own hosts, so it takes no console path.');
-    const publicAddress = SitePublicAddress.validated(input.publicAddress);
-    if (publicAddress && kind.isWorkspace) throw new Error('A workspace is a console on its own hosts, so it takes no public address.');
+    // The console finds its pages from the root of a host, and this site's pages are under a path of another's.
+    if (consolePath && publicAddress) throw new Error(`A site shown at ${publicAddress} takes no console path: open its console from the platform's own.`);
     return new TenantIdentity(id, slug, primaryHost, aliases, state, kind, visibility, environment, appearance, hostRoles, hostPlugins, consolePath, publicAddress);
   }
 
@@ -226,6 +230,7 @@ export class TenantIdentity {
       throw new Error(`Tenant ${label} "${raw}" must be a bare hostname: no scheme, path or port.`);
     }
     if (!TenantIdentity.HOST.test(raw)) throw new Error(`Tenant ${label} "${raw}" is not a valid hostname.`);
+    if (SitePublicAddress.isInnerHost(raw)) throw new Error(`Tenant ${label} "${raw}" is a name the platform uses inside; choose a real one.`);
     return raw;
   }
 

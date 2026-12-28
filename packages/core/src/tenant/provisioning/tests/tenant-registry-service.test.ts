@@ -70,6 +70,33 @@ describe('TenantRegistryService', () => {
     expect((await service.update('t2', { publicAddress: '' })).publicAddress).toBeNull();
   });
 
+  it('lets a site shown under a path go without a host of its own, and keeps it reachable', async () => {
+    const parent = { ...EXISTING, kind: 'site', circle_id: 'c1' };
+    const child = { id: 't2', slug: 'german', primary_host: 'de.acme.test', host_aliases: ['old.acme.test'], state: 'active', kind: 'site', circle_id: 'c1', public_address: '' };
+    const db = fakeDb([parent, child]);
+    db.withTenant = async (_id: string, run: () => unknown) => run();
+    db.withPlatformAdmin = async (run: () => unknown) => run();
+    const resolver = new TenantResolverService(db);
+    const service = new TenantRegistryService(db, resolver);
+    await expect(service.update('t2', { primaryHost: '', hostAliases: [] })).rejects.toThrow(/primary host is required/);
+    await service.update('t2', { publicAddress: 'acme.test/de' });
+    await expect(service.update('t2', { primaryHost: '' })).rejects.toThrow(/Name a primary host/);
+
+    const site = await service.update('t2', { primaryHost: '', hostAliases: [] });
+    expect(child.primary_host).toBeNull();
+    expect(site.address).toBe('acme.test/de');
+    expect(site.hosts()).toEqual(['german.site.internal']);
+    expect((await resolver.resolveByHost('german.site.internal'))?.id).toBe('t2');
+    expect((await resolver.resolveByAddress('ACME.test/de'))?.id).toBe('t2');
+    expect(await resolver.resolveByHost('de.acme.test')).toBeNull();
+    await expect(service.update('t2', { consolePath: '/admin' })).rejects.toThrow(/takes no console path/);
+    // Without the path there would be nothing left to open it at.
+    await expect(service.update('t2', { publicAddress: '' })).rejects.toThrow(/primary host is required/);
+    // The freed name may be given to anyone; the inner one to nobody.
+    await expect(service.update('t1', { hostAliases: ['www.acme.test', 'de.acme.test'] })).resolves.toBeTruthy();
+    await expect(service.update('t1', { hostAliases: ['german.site.internal'] })).rejects.toThrow(/uses inside/);
+  });
+
   it('remove() clears the tenant\'s configuration rows and the registry row', async () => {
     const db = fakeDb([{ ...EXISTING }]);
     await new TenantRegistryService(db, new TenantResolverService(db)).remove('t1');

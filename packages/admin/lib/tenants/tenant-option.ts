@@ -8,7 +8,8 @@ import { AdminI18n } from '@/lib/i18n/admin-i18n';
 export class TenantOption {
   readonly id: string;
   readonly slug: string;
-  readonly primaryHost: string;
+  /** Where it is shown under a path of another site, else its own host. */
+  readonly address: string;
 
   /**
    * True when the account reaches this tenant only through the platform-admin role, not through a
@@ -21,12 +22,12 @@ export class TenantOption {
   /** Workspace only: the appearance its own admins see; `''` = default console. */
   readonly appearance: string;
 
-  private constructor(id: string, slug: string, primaryHost: string, platformAccess: boolean, kind: string, appearance: string) {
+  private constructor(id: string, slug: string, address: string, platformAccess: boolean, kind: string, appearance: string) {
     this.kind = kind;
     this.appearance = appearance;
     this.id = id;
     this.slug = slug;
-    this.primaryHost = primaryHost;
+    this.address = address;
     this.platformAccess = platformAccess;
   }
 
@@ -41,7 +42,7 @@ export class TenantOption {
   }
 
   get label(): string {
-    return this.slug || this.primaryHost || this.id;
+    return this.slug || this.address || this.id;
   }
 
   static fromList(rows: unknown): TenantOption[] {
@@ -50,7 +51,7 @@ export class TenantOption {
       .map((row: any) => new TenantOption(
         String(row?.id ?? '').trim(),
         String(row?.slug ?? '').trim(),
-        String(row?.primaryHost ?? '').trim(),
+        String(row?.address || row?.primaryHost || '').trim(),
         row?.platformAccess === true,
         String(row?.kind ?? 'site').trim() || 'site',
         String(row?.appearance ?? '').trim(),

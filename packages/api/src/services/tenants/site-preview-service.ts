@@ -38,7 +38,7 @@ export class SitePreviewService {
     if (!site) return '';
     if (!(await this.mayPreview(site, userId))) return '';
 
-    const host = String(site.primaryHost ?? '').trim().toLowerCase();
+    const host = site.address.toLowerCase();
     // No host means nothing to open. Never a guessed one: sending an operator to an address the
     // platform does not serve is worse than telling them the site has no address yet.
     if (!host) return '';

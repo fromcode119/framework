@@ -228,7 +228,7 @@ export class AuthControllerConsoleHandoff extends AuthControllerSignInLink {
     const site = await this.db.withPlatformAdmin(() => tenants.resolveById(siteId));
     if (!site) return false;
     const isPage = (host: unknown): boolean => CoercionUtils.toString(host).trim().toLowerCase().split(':')[0] === page.hostname.toLowerCase();
-    if ([site.primaryHost, ...(site.hostAliases ?? [])].some(isPage)) return true;
+    if (site.hosts().some(isPage)) return true;
     const shown = site.publicAddress;
     if (!shown || !isPage(shown.host) || (page.pathname !== '/' && shown.inner(page.pathname) === null)) return false;
     return TenantRouteMap.mayShow(site, await this.db.withPlatformAdmin(() => tenants.list()));

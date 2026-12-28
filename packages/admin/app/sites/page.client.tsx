@@ -94,7 +94,7 @@ export class SitesPageClient extends AdminComponent {
     this.busyId = site.id;
     try {
       await SitesClient.update(site.id, { state: site.isActive ? 'suspended' : 'active' });
-      this.notify(NotificationType.INFO, site.isActive ? AdminI18n.t('sites.siteSuspended') : AdminI18n.t('sites.siteReactivated'), (site.isActive ? AdminI18n.t('sites.nowAnswers503', { host: site.primaryHost }) : AdminI18n.t('sites.nowAnswersNormally', { host: site.primaryHost })));
+      this.notify(NotificationType.INFO, site.isActive ? AdminI18n.t('sites.siteSuspended') : AdminI18n.t('sites.siteReactivated'), (site.isActive ? AdminI18n.t('sites.nowAnswers503', { host: site.address }) : AdminI18n.t('sites.nowAnswersNormally', { host: site.address })));
       await this.load();
     } catch (err: any) {
       this.notify(NotificationType.ERROR, AdminI18n.t('sites.changeFailed'), err?.message || AdminI18n.t('sites.theStateWasNotChanged'));
@@ -199,7 +199,7 @@ export class SitesPageClient extends AdminComponent {
           onClose={this.closeDelete}
           onConfirm={this.confirmDelete}
           title={this.deleting ? AdminI18n.t('sites.delete', { slug: this.deleting.slug }) : AdminI18n.t('sites.deleteSite')}
-          description={this.deleting ? AdminI18n.t('sites.everyRowAndFileOf', { primaryHost: this.deleting.primaryHost || this.deleting.slug, slug: this.deleting.slug }) : ''}
+          description={this.deleting ? AdminI18n.t('sites.everyRowAndFileOf', { primaryHost: this.deleting.address || this.deleting.slug, slug: this.deleting.slug }) : ''}
           placeholder={this.deleting?.slug}
           confirmLabel={AdminI18n.t('sites.exportAndDelete')}
           isLoading={this.busyId !== null && this.deleting !== null}

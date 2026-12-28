@@ -49,7 +49,7 @@ export class SiteSwitcher extends AdminComponent {
     const { site } = this;
     if (!site) return { label: '', detail: '' };
     if (!site.multiTenant) return { label: this.storefrontHost, detail: '' };
-    return { label: site.current?.label ?? '', detail: site.current?.primaryHost ?? '' };
+    return { label: site.current?.label ?? '', detail: site.current?.address ?? '' };
   }
 
   /** Whether there is anything to choose from here: another site, a workspace's other console, or adding one. */

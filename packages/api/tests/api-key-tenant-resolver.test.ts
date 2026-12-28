@@ -8,6 +8,7 @@ const globex = TenantRecord.from({ id: 'globex', slug: 'globex', primary_host: '
 const tenants = {
   resolveById: async (id: string) => [acme, globex].find((t) => t.id === id) ?? null,
   resolveByHost: async (host: string) => [acme, globex].find((t) => t.primaryHost === host) ?? null,
+  resolveByAddress: async (address: string) => (address === 'acme.test/globex' ? globex : null),
 };
 const record = (tenantId: string | null, expiresAt: string | null = null) => new McpTokenRecord('t1', 1, 'x', undefined, expiresAt, tenantId, false);
 const resolver = (found: McpTokenRecord | null) => new ApiKeyTenantResolver({ find: async () => found } as any, tenants);
@@ -41,6 +42,7 @@ describe('ApiKeyTenantResolver', () => {
     expect(await resolver(record(null)).resolve(req({ 'x-api-key': 'k' }))).toEqual({ tenant: null, reason: 'site_required' });
     expect((await resolver(record(null)).resolve(req({ 'x-api-key': 'k', 'x-fc-site': 'globex' }))).tenant?.id).toBe('globex');
     expect((await resolver(record(null)).resolve(req({ 'x-api-key': 'k', 'x-fc-site': 'globex.test' }))).tenant?.id).toBe('globex');
+    expect((await resolver(record(null)).resolve(req({ 'x-api-key': 'k', 'x-fc-site': 'acme.test/globex' }))).tenant?.id).toBe('globex');
     expect(await resolver(record(null)).resolve(req({ 'x-api-key': 'k', 'x-fc-site': 'nobody' }))).toEqual({ tenant: null, reason: 'unknown_site' });
   });
 

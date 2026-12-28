@@ -99,7 +99,7 @@ export class TenantRegistryService {
     await this.db.insert(SystemConstants.TABLE.TENANTS, {
       id: identity.id,
       slug: identity.slug,
-      // NULL for a workspace with no address: the column is UNIQUE, and NULLs never collide.
+      // NULL for a tenant with no host of its own: the column is UNIQUE, and NULLs never collide.
       primary_host: identity.primaryHost || null,
       host_aliases: JSON.stringify(identity.hostAliases),
       host_roles: JSON.stringify(identity.hostRoles),
@@ -159,7 +159,7 @@ export class TenantRegistryService {
     await this.forgetHosts(current, identity.hosts);
     await this.db.update(SystemConstants.TABLE.TENANTS, { id: current.id }, {
       slug: identity.slug,
-      // NULL for a workspace with no address: the column is UNIQUE, and NULLs never collide.
+      // NULL for a tenant with no host of its own: the column is UNIQUE, and NULLs never collide.
       primary_host: identity.primaryHost || null,
       host_aliases: JSON.stringify(identity.hostAliases),
       // Written, like every other resolved field — see the note below about `visibility`, which was

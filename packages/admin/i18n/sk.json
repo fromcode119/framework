@@ -4307,6 +4307,7 @@
     "consolePathHint": "Voliteľné. Otvorí konzolu tejto stránky aj na jej vlastnej doméne, na tejto ceste — {{example}}. Malé písmená, číslice a pomlčky; nevyberajte cestu, ktorú používa samotná konzola, napríklad /settings. Konzola platformy naďalej funguje. Ak ju nechcete, nechajte prázdne.",
     "publicAddress": "Verejná adresa",
     "publicAddressHint": "Voliteľné. Zobrazí túto stránku pod cestou na doméne inej stránky, napríklad example.com/de, a návštevníkov {{host}} tam presmeruje. Prázdne: stránka zostane na vlastnej doméne.",
+    "publicAddressOnly": "Stránka nemá vlastnú doménu a otvára sa len na tejto adrese.",
     "noThemeTheSiteRenders": "Bez témy — stránka sa zobrazuje bez vzhľadu, kým sa nejaká neaktivuje",
     "noPluginsAreInstalledOn": "Na platforme nie sú nainštalované žiadne pluginy.",
     "nowAnswers503": "{{host}} teraz odpovedá kódom 503.",

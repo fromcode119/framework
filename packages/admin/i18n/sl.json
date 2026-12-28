@@ -4307,6 +4307,7 @@
     "consolePathHint": "Neobvezno. Konzolo tega spletnega mesta odpre tudi na njegovi lastni domeni, na tej poti — {{example}}. Male črke, števke in pomišljaji; ne izberite poti, ki jo uporablja konzola sama, na primer /settings. Konzola platforme še naprej deluje. Pustite prazno, če je ne želite.",
     "publicAddress": "Javni naslov",
     "publicAddressHint": "Neobvezno. Prikaže to mesto na poti domene drugega mesta, npr. example.com/de, in tja pošlje obiskovalce {{host}}. Prazno: mesto ostane na svoji domeni.",
+    "publicAddressOnly": "Spletno mesto nima svoje domene in se odpre samo na tem naslovu.",
     "noThemeTheSiteRenders": "Brez teme — spletno mesto se prikaže golo, dokler ne aktivirate teme",
     "noPluginsAreInstalledOn": "Na platformi ni nameščen noben vtičnik.",
     "nowAnswers503": "{{host}} zdaj odgovarja s 503.",
