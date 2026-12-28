@@ -38,4 +38,15 @@ describe('StringUtils', () => {
       expect(StringUtils.slugify(name)).toBe(slug);
     },
   );
+
+  it.each([
+    ['Покриви Иванов ООД', 'pokrivi-ivanov-ood'], ['Майстор Щерьо Йовчев', 'maystor-shteryo-yovchev'], ['Къща Ямбол', 'kashta-yambol'],
+    ['Στέγες Παπαδόπουλος', 'steges-papadopoulos'], ['Εύβοια Ναύπακτος', 'evvoia-nafpaktos'], ['Ηλεκτρολόγος Αϋφαντής', 'ilektrologos-ayfantis'],
+  ])('writes "%s" in Latin letters', (name, slug) => {
+    expect(StringUtils.slugify(name)).toBe(slug);
+  });
+
+  it.each([['\u{1D400}dmin', 'admin'], ['\uFF21PI', 'api'], ['\u{1D6A8}θήνα', 'athina']])('writes the styled letters of "%s" in lower case', (name, slug) => {
+    expect(StringUtils.slugify(name)).toBe(slug);
+  });
 });

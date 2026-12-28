@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.955] - 2026-12-28
+
+### Fixed
+
+- A name in Bulgarian, Greek or another Cyrillic alphabet gives an address in Latin letters: "Покриви Иванов" is
+  `pokrivi-ivanov`. Nothing was left of it before, so a new workspace took its address from the email instead.
+
 ## [0.2.954] - 2026-12-28
 
 ### Added
