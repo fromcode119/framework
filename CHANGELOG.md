@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.964] - 2026-12-28
+
+### Fixed
+
+- Two releases close together no longer leave the second one waiting for up to half an hour. The updater that had just handed
+  over to its successor ended, was started again by Docker, began the next version and was stopped in the middle of it, with
+  the folder still marked as being deployed to.
+
 ## [0.2.963] - 2026-12-28
 
 ### Added
