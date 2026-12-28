@@ -7,7 +7,7 @@ export class PhoneCountries {
     return String.fromCodePoint(...[...country].map((letter) => 0x1f1a5 + letter.charCodeAt(0)));
   }
 
-  static name(country: string, locale: string): string {
+  static nameOf(country: string, locale: string): string {
     return new Intl.DisplayNames([locale || 'en'], { type: 'region' }).of(country) || country;
   }
 
@@ -17,7 +17,7 @@ export class PhoneCountries {
     const wanted = plain(search);
     const code = wanted.replace(/^(\+|00)/, '');
     return CountryDialCodes.countries
-      .map((country) => ({ country, name: PhoneCountries.name(country, locale) }))
+      .map((country) => ({ country, name: PhoneCountries.nameOf(country, locale) }))
       .filter(({ country, name }) => !wanted || plain(name).includes(wanted) || country.toLowerCase() === wanted || (/^\d+$/.test(code) && CountryDialCodes.codeOf(country).startsWith(code)))
       .sort((a, b) => Number(b.country === first) - Number(a.country === first) || a.name.localeCompare(b.name, locale || undefined));
   }
