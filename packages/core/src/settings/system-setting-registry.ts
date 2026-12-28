@@ -116,6 +116,17 @@ export class SystemSettingRegistry {
     );
   }
 
+  /**
+   * The per-site on/off settings. One a site has no row for answers with the platform's row, both where the
+   * admin shows it and where it is acted on: a switch has no blank state to say "inherited", so a reader that
+   * leaves it out contradicts the switch the operator is looking at.
+   */
+  static siteSwitchKeys(): string[] {
+    return Object.entries(SystemSettingRegistry.exposedDefaults())
+      .filter(([key, value]) => SystemSettingRegistry.isDeclaredSiteScoped(key) && ['true', 'false'].includes(value))
+      .map(([key]) => key);
+  }
+
   /** A single declared default, for a reader that needs it without running the seed. */
   static defaultValueOf(key: typeof SystemConstants.META_KEY[keyof typeof SystemConstants.META_KEY]): string {
     const seed = SystemSettingRegistry.describe(key).seed;
