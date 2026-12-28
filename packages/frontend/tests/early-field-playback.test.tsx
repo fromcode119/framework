@@ -1,9 +1,10 @@
 // @vitest-environment jsdom
 import { act } from 'react';
-import { hydrateRoot, Root } from 'react-dom/client';
+import { createRoot, hydrateRoot, Root } from 'react-dom/client';
 import { renderToString } from 'react-dom/server';
 import { Component, ReactNode } from 'react';
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { ServerMarkupHandoff } from '@/app/components/view/server-markup-handoff.client';
 import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 
 /** A form that holds its own values, as every storefront form does. */
@@ -71,5 +72,23 @@ describe('what is typed before the runtime boots', () => {
     second.value = '';
     vi.runAllTimers();
     expect(second.value).toBe('');
+  });
+
+  it('goes into both copies while the server markup is handed over to the live page', () => {
+    vi.useFakeTimers();
+    const form = '<main><p></p><input></main>';
+    document.body.innerHTML = `<div id="fc-root">${form}</div>`;
+    new Function(EarlyInteractionBuffer.inlineScript())();
+    const first = document.querySelector('input') as HTMLInputElement;
+    first.value = 'tom@example.test';
+    first.dispatchEvent(new Event('input', { bubbles: true }));
+
+    act(() => {
+      root = createRoot(document.getElementById('fc-root') as HTMLElement);
+      root.render(<ServerMarkupHandoff html={form}><main><p /><input /></main></ServerMarkupHandoff>);
+    });
+    EarlyInteractionBuffer.release();
+    vi.advanceTimersByTime(60);
+    expect(Array.from(document.querySelectorAll('input'), (input) => input.value)).toEqual(['tom@example.test', 'tom@example.test']);
   });
 });

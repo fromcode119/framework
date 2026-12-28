@@ -3,6 +3,7 @@ import { ContextRuntimeBridge } from '@fromcode119/react/context-runtime-bridge'
 import { PluginApiRegistryStore } from '@fromcode119/react/context/plugin-api-registry-store';
 import { PluginsProviderSeed } from '@fromcode119/react/context/plugins-provider-seed';
 import { PreBootRegistrationSeed } from '@fromcode119/react/context/pre-boot-registration-seed';
+import { RuntimeBridgeStaticRefs } from '@fromcode119/react/context/runtime-bridge-static-refs';
 import { PluginsProvider } from '@fromcode119/react/context/view/plugins-provider.client';
 import { PreBootBridgeArgs } from '@fromcode119/react/helpers/pre-boot-bridge-args';
 import { FrontendRuntimeScheduler } from '@/app/frontend-runtime-scheduler';
@@ -83,9 +84,9 @@ class FrontendRuntimeEntry {
     const preloaded = await StorefrontBundleLoader.loadEager(config.activeTheme, config.plugins, apiUrl, config.usedPlugins);
     const registrations = PreBootRegistrationSeed.consume();
     // Every code-split renderer and every icon the server markup draws, resolved before hydration —
-    // see OverrideLoaderWarmup and LucideIconWarmup.
+    // see OverrideLoaderWarmup and LucideIconWarmup — and every framework shell it draws (sign-in, account).
     const host = document.getElementById(StorefrontHydrator.ROOT_ID);
-    await Promise.all([OverrideLoaderWarmup.warm(registrations.overrides), LucideIconWarmup.warm(host)]);
+    await Promise.all([OverrideLoaderWarmup.warm(registrations.overrides), LucideIconWarmup.warm(host), RuntimeBridgeStaticRefs.loadDrawnShells(host)]);
     const seed = PluginsProviderSeed.fromFrontendConfig({
       config: config.frontend,
       registrations,

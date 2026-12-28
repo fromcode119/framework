@@ -64,7 +64,7 @@ export class AuthForgotForm extends AuthFormBase<IAuthFormProps, IAuthForgotForm
         <form method="post" onSubmit={(event) => this.handleSubmit(event)}>
           {error ? <div className="fc-auth__error">{error}</div> : null}
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
-          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
             {loading ? this.tr('auth.forgot.submitting', 'Sending…') : this.tr('auth.forgot.submit', 'Send reset link')}
           </button>
         </form>

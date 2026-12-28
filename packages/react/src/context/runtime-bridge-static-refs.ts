@@ -31,6 +31,7 @@ import { SystemShortcodes } from '@react/system-shortcodes';
 import { ContextBridgeHooks } from '@react/context/context-bridge-hooks';
 import { Slot } from '@react/slot';
 import { Override } from '@react/view/override.client';
+import { ShellImplementation } from '@react/shell-implementation';
 import { IRuntimeBridgeInstallArgs } from '@react/interfaces/runtime-bridge-install-args.interface';
 
 /**
@@ -52,14 +53,41 @@ export class RuntimeBridgeStaticRefs {
    * `React.lazy` on every install is a NEW component type — React would unmount and remount whatever a
    * theme had rendered with the previous one, which for `/account` means losing the panel's state.
    */
-  private static readonly lazyImplementations = new Map<string, React.ComponentType<any>>();
+  private static readonly implementations = new Map<string, React.ComponentType<any>>();
 
-  private static lazyImplementation(key: string, loader: () => Promise<{ default: React.ComponentType<any> }>): React.ComponentType<any> {
-    const cached = RuntimeBridgeStaticRefs.lazyImplementations.get(key);
-    if (cached) return cached;
-    const Lazy = React.lazy(loader);
-    RuntimeBridgeStaticRefs.lazyImplementations.set(key, Lazy);
-    return Lazy;
+  /** Every shell: the holder its boundary reads, the markup only it draws, and the module that draws it. */
+  private static readonly SHELLS: ReadonlyArray<{ key: string; holder: ShellImplementation; markup: string; load: () => Promise<React.ComponentType<any>> }> = [
+    { key: 'account-shell', holder: AccountShell.implementation, markup: `.${AccountClass.ROOT}`, load: () => import('@react/account/account-shell-implementation').then((m) => m.AccountShellImplementation) },
+    { key: 'auth-shell', holder: AuthShell.implementation, markup: '[data-auth-view]', load: () => import('@react/auth/auth-shell-implementation').then((m) => m.AuthShellImplementation) },
+    { key: 'records-hub', holder: RecordsHub.implementation, markup: '.fc-record-card', load: () => import('@react/records-hub-implementation').then((m) => m.RecordsHubImplementation) },
+    { key: 'token-email-preferences-panel', holder: TokenEmailPreferencesPanel.implementation, markup: '.fc-acct-loading', load: () => import('@react/account/token-email-preferences-panel-implementation.client').then((m) => m.TokenEmailPreferencesPanelImplementation) },
+    // Not handed to bundles: only the framework's own share page renders it (`FrameworkPageDesigns`).
+    { key: 'file-share', holder: FileShareShell.implementation, markup: '.fc-file-share', load: () => import('@react/files/file-share-panel.client').then((m) => m.FileSharePanel) },
+  ];
+
+  /** How long the page waits for a drawn shell's module before it starts without it. */
+  private static readonly DRAWN_SHELL_TIMEOUT_MS = 3000;
+
+  /**
+   * Loads the shells the server markup under `host` already draws and renders them directly, not through
+   * `React.lazy`. Called before `hydrateRoot`: an update that reaches a boundary whose lazy is still in
+   * flight makes React drop the server's markup and draw the page a second time, which shows as a flash
+   * and loses what the visitor has typed. A module that fails, or takes longer than the cap, leaves its shell lazy.
+   */
+  static async loadDrawnShells(host: ParentNode | null, timeoutMs = RuntimeBridgeStaticRefs.DRAWN_SHELL_TIMEOUT_MS): Promise<void> {
+    if (!host) return;
+    const drawn = RuntimeBridgeStaticRefs.SHELLS.filter((shell) => host.querySelector(shell.markup));
+    await Promise.all(drawn.map(async (shell) => {
+      try {
+        const late = new Promise<null>((resolve) => setTimeout(() => resolve(null), timeoutMs));
+        const component = await Promise.race([shell.load(), late]);
+        if (!component) return;
+        RuntimeBridgeStaticRefs.implementations.set(shell.key, component);
+        shell.holder.replace(component);
+      } catch (error: unknown) {
+        console.warn(`[react] ${shell.key} did not load before the page was taken over:`, error);
+      }
+    }));
   }
 
   /**
@@ -74,27 +102,11 @@ export class RuntimeBridgeStaticRefs {
    * chunk hydrates INTO the server's markup. Same memoised lazy across installs → same component type.
    */
   static shells(): Pick<IRuntimeBridgeInstallArgs, 'AccountShell' | 'AuthShell' | 'RecordsHub' | 'TokenEmailPreferencesPanel'> {
-    AccountShell.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
-      'account-shell',
-      () => import('@react/account/account-shell-implementation').then((m) => ({ default: m.AccountShellImplementation })),
-    ));
-    AuthShell.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
-      'auth-shell',
-      () => import('@react/auth/auth-shell-implementation').then((m) => ({ default: m.AuthShellImplementation })),
-    ));
-    RecordsHub.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
-      'records-hub',
-      () => import('@react/records-hub-implementation').then((m) => ({ default: m.RecordsHubImplementation })),
-    ));
-    TokenEmailPreferencesPanel.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
-      'token-email-preferences-panel',
-      () => import('@react/account/token-email-preferences-panel-implementation.client').then((m) => ({ default: m.TokenEmailPreferencesPanelImplementation })),
-    ));
-    // Not handed to bundles: only the framework's own share page renders it (`FrameworkPageDesigns`).
-    FileShareShell.implementation.replace(RuntimeBridgeStaticRefs.lazyImplementation(
-      'file-share',
-      () => import('@react/files/file-share-panel.client').then((m) => ({ default: m.FileSharePanel })),
-    ));
+    for (const { key, holder, load } of RuntimeBridgeStaticRefs.SHELLS) {
+      const known = RuntimeBridgeStaticRefs.implementations.get(key) ?? React.lazy(() => load().then((component) => ({ default: component })));
+      RuntimeBridgeStaticRefs.implementations.set(key, known);
+      holder.replace(known);
+    }
     return { AccountShell, AuthShell, RecordsHub, TokenEmailPreferencesPanel };
   }
 

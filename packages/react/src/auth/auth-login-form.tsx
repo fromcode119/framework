@@ -159,7 +159,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
               {this.tr('auth.login.forgot', 'Forgot password?')}
             </a>
           </div>
-          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
+          <button type="submit" disabled={loading || !this.ready} className="fc-auth__button" {...this.waitingAttributes}>
             {loading ? this.tr('auth.login.submitting', 'Signing in…') : this.tr('auth.login.submit', 'Sign in')}
           </button>
         </form>
