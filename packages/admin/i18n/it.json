@@ -5513,6 +5513,10 @@
           "label": "Reimposta la tua password",
           "trigger": "Quando qualcuno chiede una nuova password, dalla pagina di accesso o dalla sua scheda persona."
         },
+        "signInCode": {
+          "label": "Codice di accesso",
+          "trigger": "Quando qualcuno accede con un provider che non fornisce l'email; inviato all'indirizzo che scrive."
+        },
         "emailChange": {
           "label": "Conferma il tuo nuovo indirizzo email",
           "trigger": "Quando qualcuno cambia il suo indirizzo email; viene inviata al nuovo indirizzo."

@@ -89,6 +89,9 @@
       },
       "yourDetails": {
         "title": "Your details"
+      },
+      "yourEmail": {
+        "title": "Where can we write to you"
       }
     }
   }

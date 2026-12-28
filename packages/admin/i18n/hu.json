@@ -5513,6 +5513,10 @@
           "label": "Állítsa vissza a jelszavát",
           "trigger": "Amikor valaki új jelszót kér, a bejelentkezési oldalról vagy a személyi adatlapjáról."
         },
+        "signInCode": {
+          "label": "Bejelentkezési kód",
+          "trigger": "Amikor valaki olyan szolgáltatóval lép be, amely nem ad e-mail-címet; a beírt címre megy."
+        },
         "emailChange": {
           "label": "Erősítse meg az új e-mail-címét",
           "trigger": "Amikor valaki megváltoztatja az e-mail-címét; az új címre megy."

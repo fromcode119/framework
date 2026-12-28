@@ -15,6 +15,7 @@ export class AuthMode extends Enum {
   static readonly VERIFY = new AuthMode('verify', RouteConstants.SEGMENTS.VERIFY_EMAIL, FrameworkPageRecipe.VERIFY_EMAIL);
   static readonly EMAIL_CHANGE = new AuthMode('emailChange', AppPathConstants.AUTH.VERIFY_EMAIL_CHANGE, FrameworkPageRecipe.VERIFY_EMAIL_CHANGE);
   static readonly DETAILS = new AuthMode('details', AppPathConstants.AUTH.YOUR_DETAILS, FrameworkPageRecipe.YOUR_DETAILS);
+  static readonly YOUR_EMAIL = new AuthMode('yourEmail', AppPathConstants.AUTH.YOUR_EMAIL, FrameworkPageRecipe.YOUR_EMAIL);
 
   private constructor(
     value: string,
@@ -27,7 +28,7 @@ export class AuthMode extends Enum {
 
   /** Every surface, for the page-design registration and the storefront's path table. */
   static all(): AuthMode[] {
-    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE, AuthMode.DETAILS];
+    return [AuthMode.LOGIN, AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE, AuthMode.DETAILS, AuthMode.YOUR_EMAIL];
   }
 
   /** The surface a page recipe names, or null for a recipe that is not an auth surface. */
@@ -46,9 +47,10 @@ export class AuthMode extends Enum {
     return this.isTokenLink || this === AuthMode.DETAILS;
   }
 
-  /** Resolve the mode from a URL pathname (suffix match); defaults to LOGIN. */
+  /** Resolve the mode from a URL pathname (suffix match, or `/your-email/<provider>`); defaults to LOGIN. */
   static fromPath(pathname: string): AuthMode {
     const path = String(pathname || '');
+    if (path.includes(`${AuthMode.YOUR_EMAIL.path}/`)) return AuthMode.YOUR_EMAIL;
     for (const mode of [AuthMode.REGISTER, AuthMode.FORGOT, AuthMode.RESET, AuthMode.VERIFY, AuthMode.EMAIL_CHANGE, AuthMode.DETAILS]) {
       if (path.endsWith(mode.path)) return mode;
     }

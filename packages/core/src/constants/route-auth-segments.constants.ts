@@ -49,7 +49,7 @@ export class RouteAuthSegments {
   /** Browser redirect to a provider's sign-in page (OAuth authorization-code flow with PKCE). */
   SSO_START: '/sso/:provider/start',
   /** Where the provider sends the browser back; the address a site registers with the provider. */
-  SSO_CALLBACK: '/sso/:provider/callback',
+  SSO_CALLBACK: '/sso/:provider/callback', SSO_EMAIL: '/sso/email', // the address a person types when the provider gave none
   /** Public: a sign-in link from an email (`context.users.issueSignInLink`) — signs the visitor in and redirects. */
   SIGN_IN_LINK: '/sign-in-link',
   WORKSPACE_CONSOLE: '/workspace-console', WORKSPACE_CONSOLE_ENTER: '/workspace-console/enter', WORKSPACE_CONSOLE_OPEN: '/workspace-console/open', // WorkspaceConsoleHandoff

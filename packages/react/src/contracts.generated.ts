@@ -37,6 +37,8 @@ export * from '@react/auth/interfaces/auth-shell-state.interface';
 export * from '@react/auth/interfaces/auth-social-sign-in-props.interface';
 export * from '@react/auth/interfaces/auth-social-sign-in-state.interface';
 export * from '@react/auth/interfaces/auth-verify-form-state.interface';
+export * from '@react/auth/interfaces/auth-your-email-form-props.interface';
+export * from '@react/auth/interfaces/auth-your-email-form-state.interface';
 export * from '@react/context/interfaces/plugin-state-context-value.interface';
 export * from '@react/context/interfaces/plugins-provider-props.interface';
 export * from '@react/context/interfaces/plugins-provider-runtime-values.interface';

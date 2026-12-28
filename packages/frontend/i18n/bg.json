@@ -89,6 +89,9 @@
       },
       "yourDetails": {
         "title": "Вашите данни"
+      },
+      "yourEmail": {
+        "title": "Къде да ви пишем"
       }
     }
   }

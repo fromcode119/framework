@@ -1,0 +1,7 @@
+{{#if user.firstName}}Hi {{user.firstName}},{{else}}Hi,{{/if}}
+
+Type this code on the page you are signing in from:
+
+{{code}}
+
+The code works for {{minutes}} minutes. If you did not ask for it, you can ignore this message. Do not give it to anyone.

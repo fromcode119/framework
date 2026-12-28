@@ -5513,6 +5513,10 @@
           "label": "Tetapkan semula kata laluan anda",
           "trigger": "Apabila seseorang meminta kata laluan baharu, dari halaman log masuk atau rekod orangnya."
         },
+        "signInCode": {
+          "label": "Kod log masuk",
+          "trigger": "Apabila seseorang log masuk melalui penyedia yang tidak memberi e-mel; dihantar ke alamat yang ditaip."
+        },
         "emailChange": {
           "label": "Sahkan alamat e-mel baharu anda",
           "trigger": "Apabila seseorang menukar alamat e-melnya; dihantar ke alamat baharu."

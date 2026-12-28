@@ -1,10 +1,11 @@
 import { Request, Response } from 'express';
-import { ApiPathUtils, ApplicationUrlUtils, CoercionUtils, CookieConstants, RequestContextUtils, RouteConstants, ShownSites, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
+import { ApiPathUtils, AppPathConstants, ApplicationUrlUtils, CoercionUtils, CookieConstants, RequestContextUtils, RouteConstants, ShownSites, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { ApiUrlUtils } from '@api/utils/url';
 import { AuthControllerAnonymous } from '@api/controllers/auth/auth-controller-anonymous';
 import { SignupDetailsStep } from '@api/controllers/auth/signup-details-step';
 import { SsoOauthProvider } from '@api/controllers/auth/sso/enums/sso-oauth-provider.enum';
+import { SsoEmailTicket } from '@api/controllers/auth/sso/sso-email-ticket';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoOauthClientFactory } from '@api/controllers/auth/sso/sso-oauth-client-factory';
 import { SsoOauthState } from '@api/controllers/auth/sso/sso-oauth-state';
@@ -81,6 +82,9 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     }
 
     const user = await this.resolveSsoAccount(req, identity, provider.value, parsed.state.workspaceName);
+    if (user === SsoSignInError.NO_EMAIL) {
+      return res.redirect(302, await this.askForEmail(req, res, SsoEmailTicket.of(provider.value, identity, parsed.state.workspaceName), parsed.state.returnTo));
+    }
     if (user instanceof SsoSignInError) return this.refuse(res, errorTo, user);
     // A redirect cannot stop to ask for the second factor, and skipping it would make the provider a way
     // around it. The account signs in with its password and code instead.
@@ -97,8 +101,22 @@ export class AuthControllerSsoOauth extends AuthControllerAnonymous {
     return res.redirect(302, await this.afterSignIn(user, parsed.state.returnTo));
   }
 
+  /** Keeps who signed in at the provider, and says where the visitor goes to give the address it did not. */
+  private async askForEmail(req: Request, res: Response, ticket: SsoEmailTicket, returnTo: string): Promise<string> {
+    const grant = await this.auth.generateGrantToken(
+      { userId: ticket.provider, purpose: SsoEmailTicket.PURPOSE, scope: ticket.scope(RequestContextUtils.getTenantId() ?? null) },
+      { expiresIn: SsoEmailTicket.TTL_SECONDS },
+    );
+    res.cookie(CookieConstants.SSO_EMAIL, ticket.serialize(grant), this.emailTicketCookieOptions(req));
+    return `${AppPathConstants.AUTH.YOUR_EMAIL}/${ticket.provider}?next=${encodeURIComponent(returnTo)}`;
+  }
+
+  protected emailTicketCookieOptions(req: Request) {
+    return { ...this.getCookieOptions(req, false, SsoEmailTicket.TTL_SECONDS * 1000), path: ApiPathUtils.versioned(SystemConstants.API_PATH.AUTH.SSO_EMAIL) };
+  }
+
   /** Where the person goes now. They are signed in already: a failure here never keeps them from going on. */
-  private async afterSignIn(user: { id: number; email?: string }, returnTo: string): Promise<string> {
+  protected async afterSignIn(user: { id: number; email?: string }, returnTo: string): Promise<string> {
     const step = new SignupDetailsStep(this.db, (key) => this.getMetaValue(key), (key, value) => this.upsertMeta(key, value));
     try {
       return await step.pathFor(user, String(RequestContextUtils.getTenantId() ?? ''), returnTo);

@@ -7,6 +7,8 @@ export class AuthView extends Enum {
   static readonly REGISTER = new AuthView('register');
   /** The phone number and birth date still missing after a sign-in through a provider. */
   static readonly DETAILS = new AuthView('details');
+  /** The address a provider did not give. */
+  static readonly YOUR_EMAIL = new AuthView('your-email');
   static readonly FORGOT = new AuthView('forgot');
   /** A link for a new password was sent. */
   static readonly SENT = new AuthView('sent');

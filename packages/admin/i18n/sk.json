@@ -5513,6 +5513,10 @@
           "label": "Obnovte svoje heslo",
           "trigger": "Keď niekto požiada o nové heslo, zo stránky prihlásenia alebo zo svojej osobnej karty."
         },
+        "signInCode": {
+          "label": "Prihlasovací kód",
+          "trigger": "Keď sa niekto prihlási cez poskytovateľa, ktorý neposkytne e-mail; posiela sa na zadanú adresu."
+        },
         "emailChange": {
           "label": "Potvrďte novú e-mailovú adresu",
           "trigger": "Keď si niekto zmení e-mailovú adresu; posiela sa na novú adresu."

@@ -10,6 +10,7 @@ import { AuthResetForm } from '@react/auth/auth-reset-form';
 import { AuthVerifyForm } from '@react/auth/auth-verify-form';
 import { AuthEmailChangeForm } from '@react/auth/auth-email-change-form';
 import { AuthDetailsForm } from '@react/auth/auth-details-form';
+import { AuthYourEmailForm } from '@react/auth/auth-your-email-form';
 import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthWords } from '@react/auth/auth-words';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
@@ -154,14 +155,14 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
       <LayoutPageContext.context.Consumer>
         {(page) => (
           <AuthWords.context.Consumer>
-            {(words) => this.renderFormFor(words, this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true, this.props.signUpPath ?? (page?.signUpPath as string | undefined))}
+            {(words) => this.renderFormFor(words, this.props.ssoProviders ?? page?.ssoProviders, this.props.siteSignIn ?? page?.siteSignIn === true, this.props.signUpPath ?? (page?.signUpPath as string | undefined), this.props.signInProvider ?? page?.signInProvider)}
           </AuthWords.context.Consumer>
         )}
       </LayoutPageContext.context.Consumer>
     );
   }
 
-  private renderFormFor(words: Record<string, string>, ssoProviders: unknown, siteSignIn: boolean, signUpPath?: string): ReactNode {
+  private renderFormFor(words: Record<string, string>, ssoProviders: unknown, siteSignIn: boolean, signUpPath?: string, signInProvider?: unknown): ReactNode {
     const onSwitchMode = (mode: AuthMode) => this.switchMode(mode);
     switch (this.state.mode) {
       case AuthMode.REGISTER: return <AuthRegisterForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} />;
@@ -170,6 +171,7 @@ export class AuthShellImplementation extends AuthFormBase<IAuthShellProps, IAuth
       case AuthMode.VERIFY: return <AuthVerifyForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} />;
       case AuthMode.EMAIL_CHANGE: return <AuthEmailChangeForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} siteSignIn={siteSignIn} />;
       case AuthMode.DETAILS: return <AuthDetailsForm words={words} documentLocale={this.props.documentLocale} />;
+      case AuthMode.YOUR_EMAIL: return <AuthYourEmailForm provider={signInProvider} words={words} documentLocale={this.props.documentLocale} />;
       default: return <AuthLoginForm onSwitchMode={onSwitchMode} words={words} documentLocale={this.props.documentLocale} ssoProviders={ssoProviders} signUpPath={signUpPath} />;
     }
   }

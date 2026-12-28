@@ -5513,6 +5513,10 @@
           "label": "Atiestatiet savu paroli",
           "trigger": "Kad kāds pieprasa jaunu paroli pierakstīšanās lapā vai savā personas ierakstā."
         },
+        "signInCode": {
+          "label": "Pieteikšanās kods",
+          "trigger": "Kad kāds piesakās ar pakalpojumu, kas nedod e-pasta adresi; tiek sūtīts uz ierakstīto adresi."
+        },
         "emailChange": {
           "label": "Apstipriniet savu jauno e-pasta adresi",
           "trigger": "Kad kāds nomaina e-pasta adresi; tiek sūtīts uz jauno adresi."

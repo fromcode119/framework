@@ -135,7 +135,9 @@
       "phoneRequired": "Fyll i ditt telefonnummer.",
       "phoneInvalid": "Ange ett giltigt telefonnummer.",
       "birthDateRequired": "Fyll i ditt födelsedatum.",
-      "birthDateInvalid": "Ange ett riktigt datum, eller lämna fältet tomt."
+      "birthDateInvalid": "Ange ett riktigt datum, eller lämna fältet tomt.",
+      "codeInvalid": "Koden stämmer inte.",
+      "codeExpired": "Koden gäller inte längre. Be om en ny."
     },
     "verify": {
       "title": "Bekräfta din e-post",
@@ -189,6 +191,21 @@
       "submitting": "Sparar…",
       "skip": "Hoppa över",
       "failed": "Dina uppgifter kunde inte sparas. Försök igen."
+    },
+    "yourEmail": {
+      "with": "Du loggar in med {{provider}}",
+      "title": "Vart kan vi skriva till dig?",
+      "subtitle": "{{provider}} gav oss inte din e-postadress. Skriv den, så är din profil klar.",
+      "submit": "Fortsätt",
+      "otherWay": "Logga in på ett annat sätt",
+      "codeTitle": "Ange koden",
+      "sentTo": "Vi har skickat 6 siffror till {{email}}",
+      "codeLabel": "Kod från mejlet",
+      "codeSubmit": "Logga in",
+      "nothing": "Kom det inget?",
+      "again": "Ny kod",
+      "change": "En annan e-postadress",
+      "sentAgain": "Vi har skickat en ny kod."
     }
   }
 }

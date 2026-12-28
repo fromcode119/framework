@@ -135,7 +135,9 @@
       "phoneRequired": "Vul je telefoonnummer in.",
       "phoneInvalid": "Vul een geldig telefoonnummer in.",
       "birthDateRequired": "Vul je geboortedatum in.",
-      "birthDateInvalid": "Vul een bestaande datum in, of laat het veld leeg."
+      "birthDateInvalid": "Vul een bestaande datum in, of laat het veld leeg.",
+      "codeInvalid": "De code klopt niet.",
+      "codeExpired": "Deze code werkt niet meer. Vraag een nieuwe aan."
     },
     "verify": {
       "title": "Bevestig je e-mail",
@@ -189,6 +191,21 @@
       "submitting": "Opslaan…",
       "skip": "Overslaan",
       "failed": "Je gegevens konden niet worden opgeslagen. Probeer het opnieuw."
+    },
+    "yourEmail": {
+      "with": "Je logt in met {{provider}}",
+      "title": "Waar kunnen we je schrijven?",
+      "subtitle": "{{provider}} heeft ons je e-mailadres niet gegeven. Vul het in en je profiel is klaar.",
+      "submit": "Doorgaan",
+      "otherWay": "Op een andere manier inloggen",
+      "codeTitle": "Vul de code in",
+      "sentTo": "We hebben 6 cijfers gestuurd naar {{email}}",
+      "codeLabel": "Code uit de e-mail",
+      "codeSubmit": "Inloggen",
+      "nothing": "Niets ontvangen?",
+      "again": "Nieuwe code",
+      "change": "Ander e-mailadres",
+      "sentAgain": "We hebben een nieuwe code gestuurd."
     }
   }
 }

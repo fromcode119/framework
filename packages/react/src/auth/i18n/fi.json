@@ -135,7 +135,9 @@
       "phoneRequired": "Anna puhelinnumerosi.",
       "phoneInvalid": "Anna toimiva puhelinnumero.",
       "birthDateRequired": "Anna syntymäaikasi.",
-      "birthDateInvalid": "Anna oikea päivämäärä tai jätä kenttä tyhjäksi."
+      "birthDateInvalid": "Anna oikea päivämäärä tai jätä kenttä tyhjäksi.",
+      "codeInvalid": "Koodi ei ole oikein.",
+      "codeExpired": "Koodi ei enää toimi. Pyydä uusi."
     },
     "verify": {
       "title": "Vahvista sähköpostisi",
@@ -189,6 +191,21 @@
       "submitting": "Tallennetaan…",
       "skip": "Ohita",
       "failed": "Tietojasi ei voitu tallentaa. Yritä uudelleen."
+    },
+    "yourEmail": {
+      "with": "Kirjaudut palvelulla {{provider}}",
+      "title": "Mihin voimme kirjoittaa sinulle?",
+      "subtitle": "{{provider}} ei antanut meille sähköpostiosoitettasi. Kirjoita se, niin profiilisi on valmis.",
+      "submit": "Jatka",
+      "otherWay": "Kirjaudu toisella tavalla",
+      "codeTitle": "Kirjoita koodi",
+      "sentTo": "Lähetimme 6 numeroa osoitteeseen {{email}}",
+      "codeLabel": "Koodi sähköpostista",
+      "codeSubmit": "Kirjaudu",
+      "nothing": "Eikö tullut?",
+      "again": "Uusi koodi",
+      "change": "Toinen osoite",
+      "sentAgain": "Lähetimme uuden koodin."
     }
   }
 }

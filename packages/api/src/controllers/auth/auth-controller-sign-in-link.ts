@@ -2,7 +2,7 @@ import { Request, Response } from 'express';
 import { CoercionUtils, NetworkAddressUtils, PluginSignInLink, RequestContextUtils, SystemConstants } from '@fromcode119/core';
 import { ApiConfig } from '@api/config/api-config';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
-import { AuthControllerSsoOauth } from '@api/controllers/auth/auth-controller-sso-oauth';
+import { AuthControllerSsoEmail } from '@api/controllers/auth/auth-controller-sso-email';
 import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-access-denied-error';
 
 /**
@@ -14,7 +14,7 @@ import { WorkspaceAccessDeniedError } from '@api/services/request/workspace-acce
  * `signInLinkError=expired` and that page offers a fresh link; the person has no password to use instead.
  * Any other refusal lands on the sign-in page with `signInLinkError`, never a JSON page.
  */
-export class AuthControllerSignInLink extends AuthControllerSsoOauth {
+export class AuthControllerSignInLink extends AuthControllerSsoEmail {
   async signInWithLink(req: Request, res: Response) {
     const login = ApiConfig.getInstance().appRoutes.auth.LOGIN;
     const token = CoercionUtils.toString(req.query?.token);

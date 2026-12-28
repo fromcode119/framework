@@ -19,6 +19,8 @@ export class AppPathConstants {
     VERIFY_EMAIL_CHANGE: '/verify-email-change',
     /** The phone number and birth date the sign-up form asks for, after a sign-in through a provider. */
     YOUR_DETAILS: '/your-details',
+    /** The email address, after a sign-in through a provider that gave none: `/your-email/<provider>`. */
+    YOUR_EMAIL: '/your-email',
     /** An outside app asking for access to this site — see `OAuthPathConstants`. */
     OAUTH_AUTHORIZE: OAuthPathConstants.AUTHORIZE_PAGE,
     /**

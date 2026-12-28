@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.963] - 2026-12-28
+
+### Added
+
+- Somebody whose sign-in provider gives no email address (Facebook does this for some profiles) is asked for one on the
+  site's own page, `/your-email/<provider>`, instead of being turned away. Six digits go to the address they type; typed
+  back on the same page, they sign the person in, to the account that already has the address or to a new one. A code
+  works for ten minutes and five tries. Its email is in the email catalog as "Sign-in code".
+
 ## [0.2.962] - 2026-12-28
 
 ### Added

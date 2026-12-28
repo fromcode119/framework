@@ -5513,6 +5513,10 @@
           "label": "Passwort zurücksetzen",
           "trigger": "Wenn jemand ein neues Passwort anfordert, auf der Anmeldeseite oder in seinem Personeneintrag."
         },
+        "signInCode": {
+          "label": "Anmeldecode",
+          "trigger": "Wenn sich jemand über einen Anbieter anmeldet, der keine E-Mail-Adresse übergibt; geht an die eingegebene Adresse."
+        },
         "emailChange": {
           "label": "Bestätigen Sie Ihre neue E-Mail-Adresse",
           "trigger": "Wenn jemand seine E-Mail-Adresse ändert; sie geht an die neue Adresse."

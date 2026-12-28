@@ -5513,6 +5513,10 @@
           "label": "Ponovno postavite lozinku",
           "trigger": "Kada netko zatraži novu lozinku, sa stranice za prijavu ili iz svog zapisa o osobi."
         },
+        "signInCode": {
+          "label": "Kod za prijavu",
+          "trigger": "Kad se netko prijavi putem pružatelja koji ne daje e-adresu; šalje se na adresu koju upiše."
+        },
         "emailChange": {
           "label": "Potvrdite svoju novu adresu e-pošte",
           "trigger": "Kada netko promijeni adresu e-pošte; šalje se na novu adresu."

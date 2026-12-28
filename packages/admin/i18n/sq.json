@@ -5513,6 +5513,10 @@
           "label": "Rivendos fjalëkalimin",
           "trigger": "Kur dikush kërkon fjalëkalim të ri, nga faqja e hyrjes ose nga regjistrimi i personit."
         },
+        "signInCode": {
+          "label": "Kodi i hyrjes",
+          "trigger": "Kur dikush hyn përmes një ofruesi që nuk jep email; dërgohet në adresën që shkruan."
+        },
         "emailChange": {
           "label": "Konfirmo adresën e re të emailit",
           "trigger": "Kur dikush ndryshon adresën e emailit; dërgohet te adresa e re."

@@ -5513,6 +5513,10 @@
           "label": "Nulstil din adgangskode",
           "trigger": "Når nogen beder om en ny adgangskode, fra loginsiden eller fra deres personpost."
         },
+        "signInCode": {
+          "label": "Loginkode",
+          "trigger": "Når nogen logger ind via en udbyder, der ikke giver en e-mail; sendes til den adresse, de skriver."
+        },
         "emailChange": {
           "label": "Bekræft din nye e-mailadresse",
           "trigger": "Når nogen ændrer sin e-mailadresse; sendes til den nye adresse."

@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { CookieConstants, SiteBaseUrl, SystemConstants } from '@fromcode119/core';
-import { AuthControllerSsoOauth } from '@api/controllers/auth/auth-controller-sso-oauth';
+import { AuthControllerSsoEmail } from '@api/controllers/auth/auth-controller-sso-email';
 import { AccountStatus } from '@api/controllers/auth/enums/account-status.enum';
 import { SsoSignInError } from '@api/controllers/auth/sso/enums/sso-sign-in-error.enum';
 import { SsoIdentity } from '@api/controllers/auth/sso/sso-identity';
@@ -45,7 +45,7 @@ class DatabaseStub {
 
 const controller = (db = new DatabaseStub()) => {
   const manager: any = { db, hooks: { call: vi.fn(), emit: vi.fn(), on: vi.fn() }, writeLog: vi.fn(async () => undefined) };
-  const instance = new AuthControllerSsoOauth(manager, grants as any);
+  const instance = new AuthControllerSsoEmail(manager, grants as any);
   const self = instance as any;
   vi.spyOn(self, 'getSettingBoolean').mockResolvedValue(true);
   vi.spyOn(self, 'isFrontendAuthEnabledForRequest').mockResolvedValue(true);
@@ -329,6 +329,104 @@ describe('the redirect round trip', () => {
     expect(handoff?.[2]).toMatchObject({ httpOnly: false, domain: undefined });
     expect(JSON.parse(Buffer.from(handoff?.[1], 'base64url').toString('utf8'))).toEqual({ id: '7', email: 'owner@example.com', roles: ['customer'] });
     expect(res.redirect).toHaveBeenCalledWith(302, '/checkout');
+  });
+});
+
+describe('a provider that gives no address', () => {
+  /** A database that keeps the settings rows, so a code and its wrong tries are really stored. */
+  class Rows extends DatabaseStub {
+    readonly rows = new Map<string, string>();
+    withPlatformAdmin(run: () => unknown) { return run(); }
+    async find(_table: string, options: any) { const value = this.rows.get(options.where.key); return value === undefined ? [] : [{ key: options.where.key, value }]; }
+    async insert(table: string, row: any) { if (row.key) this.rows.set(row.key, row.value); return super.insert(table, row); }
+    async update(_table: string, where: any, data: any) {
+      if (!this.rows.has(where.key) || (where.value !== undefined && this.rows.get(where.key) !== where.value)) return null;
+      this.rows.set(where.key, data.value);
+      return data;
+    }
+    async delete(_table: string, where: any) { return this.rows.delete(where.key); }
+  }
+
+  const arrived = async (users: any[] = []) => {
+    const { instance, self } = controller(new Rows(users) as any);
+    self.auth = { ...grants, hashPassword: async (value: string) => `h:${value}`, comparePassword: async (value: string, hash: string) => hash === `h:${value}` };
+    const throttle = new Map<string, any>();
+    vi.spyOn(self, 'readLoginThrottleState').mockImplementation(async (key: any) => throttle.get(key) ?? { count: 0 });
+    vi.spyOn(self, 'upsertMeta').mockImplementation(async (key: any, value: any) => { throttle.set(key, value.startsWith('{') ? JSON.parse(value) : value); });
+    vi.spyOn(self, 'clearLoginThrottleState').mockImplementation(async (key: any) => { throttle.delete(key); });
+    for (const name of ['setEmailProven', 'joinStorefrontSite']) vi.spyOn(self, name).mockResolvedValue(undefined);
+    vi.spyOn(self, 'belongsToStorefrontSite').mockResolvedValue(true);
+    vi.spyOn(self, 'provenTeamAccount').mockResolvedValue(null);
+    vi.spyOn(self, 'afterSignIn').mockImplementation(async (_user: any, to: any) => to);
+    const sent: string[] = [];
+    vi.spyOn(self, 'sendSignInCodeEmail').mockImplementation(async (mail: any) => { sent.push(mail.code); return true; });
+    const signedIn = vi.spyOn(self, 'completeSsoSignIn').mockResolvedValue({ token: 't', user: { id: '7' } });
+    vi.spyOn(SsoOauthClientFactory.prototype, 'forProvider').mockResolvedValue(fakeClient(new SsoIdentity('', false, 'Ana', null, 'app:42')) as any);
+    const { state, cookie } = await startedCookie('google', '/checkout');
+    const res = response();
+    await instance.ssoCallback(request({ state: state.state, code: 'c' }, { [CookieConstants.SSO_STATE]: cookie }) as any, res as any);
+    const ticket = (res.cookie.mock.calls.find((call: any[]) => call[0] === CookieConstants.SSO_EMAIL) as any[])?.[1];
+    const post = async (body: any, as = ticket) => {
+      const answer = response();
+      await instance.ssoEmail({ ...request({}, { [CookieConstants.SSO_EMAIL]: as }), body } as any, answer as any);
+      return answer.json.mock.calls[0][0];
+    };
+    return { res, ticket, post, sent, signedIn, throttle };
+  };
+  const wrong = (code: string) => (code === '000000' ? '111111' : '000000');
+
+  it('asks for one, and the code sent there signs in to the account that already has the address', async () => {
+    const { res, post, sent, signedIn, throttle } = await arrived([{ id: 7, email: 'ana@example.com' }]);
+    expect(res.redirect).toHaveBeenCalledWith(302, '/your-email/google?next=%2Fcheckout');
+    expect(await post({ email: 'Ana@Example.com' })).toEqual({ sent: true });
+    expect(signedIn).not.toHaveBeenCalled();
+    expect(await post({ code: sent[0], next: '/checkout' })).toEqual({ next: '/checkout' });
+    expect((signedIn.mock.calls[0] as any[])[2]).toMatchObject({ id: 7 });
+    expect([...throttle.entries()].filter(([key, value]) => key.startsWith('sso:google:') && value === '7')).toHaveLength(1);
+    expect((await post({ code: sent[0] })).code).toBe('codeExpired');
+  });
+
+  it('never leaves the site for the page to go on to', async () => {
+    const { post, sent } = await arrived([{ id: 7, email: 'ana@example.com' }]);
+    await post({ email: 'ana@example.com' });
+    expect(await post({ code: sent[0], next: 'https://evil.example' })).toEqual({ next: '/account' });
+  });
+
+  it('stops a code after five wrong tries, even for the right digits', async () => {
+    const { post, sent, signedIn } = await arrived();
+    await post({ email: 'ana@example.com' });
+    for (let tries = 0; tries < 5; tries += 1) expect((await post({ code: wrong(sent[0]) })).code).toBe('codeInvalid');
+    expect((await post({ code: sent[0] })).code).toBe('codeExpired');
+    expect(signedIn).not.toHaveBeenCalled();
+  });
+
+  it('counts wrong tries that arrive together', async () => {
+    const { post, sent } = await arrived();
+    await post({ email: 'ana@example.com' });
+    await Promise.all(Array.from({ length: 20 }, () => post({ code: wrong(sent[0]) })));
+    let more = 0;
+    while ((await post({ code: wrong(sent[0]) })).code === 'codeInvalid') more += 1;
+    expect(more).toBeLessThan(5);
+  });
+
+  it('sends the code only so many times, and a code sent before the last one does not work', async () => {
+    const { post, sent } = await arrived();
+    await post({ email: 'ana@example.com' });
+    await post({ email: 'anna@example.com' });
+    if (sent[0] !== sent[1]) expect((await post({ code: sent[0] })).code).toBe('codeInvalid');
+    const answers = [];
+    for (let tries = 0; tries < 6; tries += 1) answers.push((await post({ email: 'ana@example.com' })).code);
+    expect(answers).toContain('tooManyAttempts');
+    expect(sent.length).toBeLessThanOrEqual(5);
+  });
+
+  it('refuses a ticket with somebody else written in it, or none at all', async () => {
+    const { ticket, post, sent } = await arrived();
+    const forged = { ...JSON.parse(Buffer.from(ticket, 'base64url').toString('utf8')), i: 'app:7' };
+    for (const as of [Buffer.from(JSON.stringify(forged)).toString('base64url'), '']) {
+      expect(await post({ email: 'ana@example.com' }, as)).toEqual({ error: 'invalid_state' });
+    }
+    expect(sent).toHaveLength(0);
   });
 });
 

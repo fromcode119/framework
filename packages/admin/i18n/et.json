@@ -5513,6 +5513,10 @@
           "label": "Lähtestage oma parool",
           "trigger": "Kui keegi küsib uut parooli, sisselogimislehelt või oma isikukirjest."
         },
+        "signInCode": {
+          "label": "Sisselogimiskood",
+          "trigger": "Kui keegi logib sisse teenusega, mis ei anna e-posti aadressi; saadetakse sisestatud aadressile."
+        },
         "emailChange": {
           "label": "Kinnitage oma uus e-posti aadress",
           "trigger": "Kui keegi muudab oma e-posti aadressi; saadetakse uuele aadressile."

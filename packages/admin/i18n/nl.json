@@ -5513,6 +5513,10 @@
           "label": "Stel je wachtwoord opnieuw in",
           "trigger": "Wanneer iemand een nieuw wachtwoord vraagt, vanaf de inlogpagina of vanuit zijn persoonsgegevens."
         },
+        "signInCode": {
+          "label": "Inlogcode",
+          "trigger": "Als iemand inlogt via een provider die geen e-mailadres geeft; gaat naar het ingevulde adres."
+        },
         "emailChange": {
           "label": "Bevestig je nieuwe e-mailadres",
           "trigger": "Wanneer iemand zijn e-mailadres wijzigt; verstuurd naar het nieuwe adres."

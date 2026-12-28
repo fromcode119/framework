@@ -5513,6 +5513,10 @@
           "label": "Athshocraigh do phasfhocal",
           "trigger": "Nuair a iarrann duine pasfhocal nua, ón leathanach sínithe isteach nó óna thaifead pearsanta."
         },
+        "signInCode": {
+          "label": "Cód sínithe isteach",
+          "trigger": "Nuair a shíníonn duine isteach trí sholáthraí nach dtugann seoladh ríomhphoist; seoltar chuig an seoladh a chlóscríobhann sé."
+        },
         "emailChange": {
           "label": "Deimhnigh do sheoladh ríomhphoist nua",
           "trigger": "Nuair a athraíonn duine a sheoladh ríomhphoist; seoltar chuig an seoladh nua é."

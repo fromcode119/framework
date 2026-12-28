@@ -89,6 +89,9 @@
       },
       "yourDetails": {
         "title": "Opplysningene dine"
+      },
+      "yourEmail": {
+        "title": "Hvor kan vi skrive til deg"
       }
     }
   }
