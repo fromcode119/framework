@@ -8,6 +8,7 @@ import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantResolverService } from '@core/tenant/tenant-resolver-service';
 import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantIdentity } from '@core/tenant/provisioning/tenant-identity';
+import { ServedAddressSettings } from '@core/tenant/provisioning/served-address-settings';
 
 /**
  * The writer of `_system_tenants` — the one `TenantResolverService` never had.
@@ -154,6 +155,8 @@ export class TenantRegistryService {
     if (!current) throw new Error(`Tenant "${id}" does not exist.`);
     const identity = TenantRegistryService.identityAfter(current, patch);
     await this.assertAvailable(identity, current.id);
+    // Before the write: if clearing fails nothing is half done, and the save can simply be repeated.
+    await this.forgetHosts(current, identity.hosts);
     await this.db.update(SystemConstants.TABLE.TENANTS, { id: current.id }, {
       slug: identity.slug,
       // NULL for a workspace with no address: the column is UNIQUE, and NULLs never collide.
@@ -193,15 +196,28 @@ export class TenantRegistryService {
   async remove(id: string): Promise<void> {
     const tenantId = CoercionUtils.toString(id);
     if (!tenantId) return;
-    const hosts = (await this.get(tenantId))?.storefrontHosts() ?? [];
+    const current = await this.get(tenantId);
+    const hosts = current?.storefrontHosts() ?? [];
     const shown = (await this.list()).find((site) => site.id !== tenantId && site.publicAddress && hosts.includes(site.publicAddress.host));
     if (shown) throw new Error(`"${shown.slug}" is shown at ${shown.publicAddress}: clear its public address first.`);
+    if (current) await this.forgetHosts(current, null);
     await this.db.delete(SystemConstants.TABLE.TENANT_PLUGINS, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_THEMES, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANT_MEMBERSHIPS, { tenant_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.CIRCLE_ADMIN_GRANTS, { site_id: tenantId });
     await this.db.delete(SystemConstants.TABLE.TENANTS, { id: tenantId });
     this.invalidate(tenantId);
+  }
+
+  /** Clears the settings that still name hosts this site is losing. `next` is null when the site itself goes. */
+  private async forgetHosts(current: TenantRecord, next: readonly string[] | null): Promise<void> {
+    const kept = next ?? [];
+    const gone = current.hosts().filter((host) => !kept.includes(host));
+    if (!gone.length) return;
+    const others = (await this.list()).filter((site) => site.id !== current.id);
+    // The last site going (a first adoption rolled back) leaves an installation without sites, whose own addresses these are.
+    if (!next && !others.length) return;
+    await new ServedAddressSettings(this.db).forget(gone, next ? current.id : null, kept, [...kept, ...others.flatMap((site) => site.hosts())]);
   }
 
   /** After a site's id changed underneath the registry (`TenantIdRenamer`): forget both. */
