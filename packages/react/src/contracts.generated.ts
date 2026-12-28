@@ -24,6 +24,7 @@ export * from '@react/account/interfaces/account-two-factor-panel-state.interfac
 export * from '@react/auth/enums/auth-mode.enum';
 export * from '@react/auth/enums/auth-verify-status.enum';
 export * from '@react/auth/enums/auth-view.enum';
+export * from '@react/auth/interfaces/auth-details-form-state.interface';
 export * from '@react/auth/interfaces/auth-email-change-form-state.interface';
 export * from '@react/auth/interfaces/auth-forgot-form-state.interface';
 export * from '@react/auth/interfaces/auth-form-props.interface';
@@ -40,6 +41,9 @@ export * from '@react/context/interfaces/plugin-state-context-value.interface';
 export * from '@react/context/interfaces/plugins-provider-props.interface';
 export * from '@react/context/interfaces/plugins-provider-runtime-values.interface';
 export * from '@react/context/interfaces/translation-context-value.interface';
+export * from '@react/controls/interfaces/date-calendar-props.interface';
+export * from '@react/controls/interfaces/date-input-props.interface';
+export * from '@react/controls/interfaces/phone-input-props.interface';
 export * from '@react/controls/interfaces/select-field-props.interface';
 export * from '@react/helpers/interfaces/import-map-sources.interface';
 export * from '@react/interfaces/async-data-controller-callbacks.interface';
