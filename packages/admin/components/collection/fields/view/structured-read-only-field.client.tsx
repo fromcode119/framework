@@ -121,6 +121,7 @@ export class StructuredReadOnlyField extends Reactor {
           rowHref={this.field?.admin?.tableRowHref}
           navigate={this.field?.admin?.navigate}
           toolbarTarget={this.field?.admin?.tableToolbar}
+          record={this.field?.admin?.tableRecord}
         />
       );
     }

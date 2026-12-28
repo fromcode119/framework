@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mails",
     "subtitleSite": "Elke e-mail die deze site heeft verstuurd, tegengehouden of niet kon versturen: naar wie, wanneer, welke extensie hem verstuurde en wat erin stond.",
-    "subtitlePlatform": "Elke e-mail die het platform zelf heeft verstuurd, tegengehouden of niet kon versturen. De e-mails van elke site staan op de pagina E-mails van die site.",
+    "subtitlePlatform": "Elke e-mail die het platform en zijn sites hebben verstuurd, tegengehouden of niet konden versturen.",
     "platform": "Platform",
     "noTemplate": "Geen sjabloon",
     "transactional": "Transactioneel (kan niet worden uitgeschakeld)",

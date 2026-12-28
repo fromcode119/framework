@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Emails",
     "subtitleSite": "Kull email li dan is-sit bagħat, żamm lura jew ma setax jibgħat: lil min, meta, liema estensjoni bagħtitu u x'kien fih.",
-    "subtitlePlatform": "Kull email li l-pjattaforma nnifisha bagħtet, żammet lura jew ma setgħetx tibgħat. L-emails ta' kull sit huma fuq il-paġna Emails ta' dak is-sit.",
+    "subtitlePlatform": "Kull email li l-pjattaforma u s-siti tagħha bagħtu, żammew lura jew ma setgħux jibagħtu.",
     "platform": "Pjattaforma",
     "noTemplate": "Bla mudell",
     "transactional": "Tranżazzjonali (ma jistax jintefa)",

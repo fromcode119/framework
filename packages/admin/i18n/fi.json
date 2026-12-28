@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Sähköpostit",
     "subtitleSite": "Kaikki sähköpostit, jotka tämä sivusto on lähettänyt, pidättänyt tai joita ei onnistuttu lähettämään: kenelle, milloin, mikä laajennus lähetti ja mitä viestissä luki.",
-    "subtitlePlatform": "Kaikki sähköpostit, jotka alusta itse on lähettänyt, pidättänyt tai joita ei onnistuttu lähettämään. Kunkin sivuston omat sähköpostit ovat sen sivuston Sähköpostit-sivulla.",
+    "subtitlePlatform": "Kaikki sähköpostit, jotka alusta ja sen sivustot ovat lähettäneet, pidättäneet tai joita ei onnistuttu lähettämään.",
     "platform": "Alusta",
     "noTemplate": "Ei pohjaa",
     "transactional": "Palveluviesti (ei voi poistaa käytöstä)",

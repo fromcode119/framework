@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-pasti",
     "subtitleSite": "Katrs e-pasts, ko šī vietne nosūtījusi, aizturējusi vai nav varējusi nosūtīt: kam, kad, kurš paplašinājums to nosūtīja un kas tajā bija rakstīts.",
-    "subtitlePlatform": "Katrs e-pasts, ko pati platforma nosūtījusi, aizturējusi vai nav varējusi nosūtīt. Katras vietnes e-pasti ir šīs vietnes lapā E-pasti.",
+    "subtitlePlatform": "Katrs e-pasts, ko platforma un tās vietnes nosūtījušas, aizturējušas vai nav varējušas nosūtīt.",
     "platform": "Platforma",
     "noTemplate": "Bez veidnes",
     "transactional": "Servisa (nevar izslēgt)",

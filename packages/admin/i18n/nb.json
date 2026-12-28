@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-poster",
     "subtitleSite": "Alle e-poster dette nettstedet har sendt, holdt tilbake eller ikke klart å sende: til hvem, når, hvilken utvidelse som sendte dem og hva de inneholdt.",
-    "subtitlePlatform": "Alle e-poster plattformen selv har sendt, holdt tilbake eller ikke klart å sende. Hvert nettsteds egne e-poster ligger på siden E-poster for det nettstedet.",
+    "subtitlePlatform": "Alle e-poster plattformen og nettstedene har sendt, holdt tilbake eller ikke klart å sende.",
     "platform": "Plattform",
     "noTemplate": "Ingen mal",
     "transactional": "Systemmelding (kan ikke slås av)",

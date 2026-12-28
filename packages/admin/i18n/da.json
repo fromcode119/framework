@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mails",
     "subtitleSite": "Alle e-mails, som dette websted har sendt, tilbageholdt eller ikke kunnet sende: til hvem, hvornår, hvilken udvidelse der sendte dem, og hvad de indeholdt.",
-    "subtitlePlatform": "Alle e-mails, som platformen selv har sendt, tilbageholdt eller ikke kunnet sende. Hvert websteds egne e-mails findes på dets side E-mails.",
+    "subtitlePlatform": "Alle e-mails, som platformen og dens websteder har sendt, tilbageholdt eller ikke kunnet sende.",
     "platform": "Platform",
     "noTemplate": "Ingen skabelon",
     "transactional": "Systemmail (kan ikke slås fra)",

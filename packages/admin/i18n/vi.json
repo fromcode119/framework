@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Email",
     "subtitleSite": "Mọi email mà trang này đã gửi, giữ lại hoặc không gửi được: gửi cho ai, khi nào, tiện ích nào đã gửi và nội dung ra sao.",
-    "subtitlePlatform": "Mọi email mà chính nền tảng đã gửi, giữ lại hoặc không gửi được. Email của từng trang nằm ở trang Email của trang đó.",
+    "subtitlePlatform": "Mọi email mà nền tảng và các trang của nó đã gửi, giữ lại hoặc không gửi được.",
     "platform": "Nền tảng",
     "noTemplate": "Không có mẫu",
     "transactional": "Email hệ thống (không thể tắt)",

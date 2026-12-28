@@ -216,7 +216,7 @@ export class EmailsPage extends AdminComponent {
             )}
             foot={this.more ? <Button variant={ButtonVariant.SECONDARY} isLoading={this.loading} onClick={this.loadOlder}>{AdminI18n.t('emails.loadOlder')}</Button> : null}
           >
-            <DataTable columns={EmailColumns.all(this.names) as any} data={this.emails} onRowClick={this.open} emptyMessage={this.emptyMessage} />
+            <DataTable columns={EmailColumns.all(this.names, this.platformScope) as any} data={this.emails} onRowClick={this.open} emptyMessage={this.emptyMessage} />
           </ListShell>
         </div>
       </div>

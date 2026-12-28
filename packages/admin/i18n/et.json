@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-kirjad",
     "subtitleSite": "Kõik e-kirjad, mille see sait on saatnud, kinni hoidnud või mida ei õnnestunud saata: kellele, millal, milline laiendus selle saatis ja mis seal oli.",
-    "subtitlePlatform": "Kõik e-kirjad, mille platvorm ise on saatnud, kinni hoidnud või mida ei õnnestunud saata. Iga saidi enda e-kirjad on selle saidi lehel E-kirjad.",
+    "subtitlePlatform": "Kõik e-kirjad, mille platvorm ja selle saidid on saatnud, kinni hoidnud või mida ei õnnestunud saata.",
     "platform": "Platvorm",
     "noTemplate": "Malli pole",
     "transactional": "Teenuskiri (ei saa välja lülitada)",

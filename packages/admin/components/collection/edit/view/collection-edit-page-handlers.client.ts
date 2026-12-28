@@ -227,7 +227,7 @@ export class CollectionEditPageHandlers {
     self.setState({ deleting: true });
     try {
       await AdminApi.delete(`${AdminConstants.ENDPOINTS.COLLECTIONS.BASE}/${resolvedSlug}/${self.props.id}`);
-      RecordPanels.shared.wrote();
+      RecordPanels.shared.wrote(); self.abandoned = true;
       self.props.router.push(`/${self.props.pluginSlug}/${self.props.slug}`);
     } catch (err: any) {
       // Refused: the banner says why. It is not a refused SAVE, so the save bar — "Unsaved changes",

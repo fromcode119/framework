@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-maile",
     "subtitleSite": "Każdy e-mail, który ta witryna wysłała, wstrzymała lub nie zdołała wysłać: do kogo, kiedy, które rozszerzenie go wysłało i co zawierał.",
-    "subtitlePlatform": "Każdy e-mail, który sama platforma wysłała, wstrzymała lub nie zdołała wysłać. E-maile każdej witryny są na stronie E-maile tej witryny.",
+    "subtitlePlatform": "Każdy e-mail, który platforma i jej witryny wysłały, wstrzymały lub nie zdołały wysłać.",
     "platform": "Platforma",
     "noTemplate": "Bez szablonu",
     "transactional": "Transakcyjny (nie można wyłączyć)",

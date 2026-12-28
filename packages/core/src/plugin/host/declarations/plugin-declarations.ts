@@ -37,6 +37,7 @@ export class PluginDeclarations {
     ['notifications', 'registerAdminAlert'],
     ['entityRecords', 'registerProvider'],
     ['entityFacts', 'registerProvider'],
+    ['attention', 'registerProvider'],
     ['integrations', 'registerType'],
     ['integrations', 'registerProvider'],
     ['sms', 'registerProvider'],

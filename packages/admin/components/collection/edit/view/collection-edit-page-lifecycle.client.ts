@@ -13,6 +13,7 @@ import { AdminSlug } from '@/lib/i18n/admin-slug';
 import { CollectionEditDerivations } from '@/components/collection/edit/view/collection-edit-derivations.client';
 import { CollectionEditPageHandlers } from '@/components/collection/edit/view/collection-edit-page-handlers.client';
 import { CollectionEditRecordReload } from '@/components/collection/edit/view/collection-edit-record-reload.client';
+import { UnsavedWork } from '@/lib/unsaved-work/unsaved-work';
 import { RecordPanels } from '@/components/record-panel/record-panels';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -38,7 +39,9 @@ export class CollectionEditPageLifecycle {
     // Something saved in the panel over this record can show on it: an invoice issued, a parcel sent.
     self.stopHearing = RecordPanels.shared.onWrite(() => { if (!CollectionEditPageLifecycle.isOnTop(self)) void CollectionEditRecordReload.reload(self); });
     self.panelGuard = self.props.panel?.guard;
-    self.panelGuard?.(() => self.touched || (self.props.id !== 'new' && CollectionEditDirtyState.isDirty(self.state.formData, self.state.pristineFormData, false)));
+    self.panelGuard?.(() => self.touched || CollectionEditPageLifecycle.isChanged(self));
+    // Without a panel this is the page itself, and leaving the page asks (UnsavedWork).
+    if (!self.props.panel) self.releaseHold = UnsavedWork.shared.hold(() => !self.abandoned && (self.props.id === 'new' ? self.touched : CollectionEditPageLifecycle.isChanged(self)));
     SiteStorefrontClient.current().then((siteStorefrontUrl) => self.setState({ siteStorefrontUrl }));
     CollectionEditPageLifecycle.run(self);
   }
@@ -48,6 +51,12 @@ export class CollectionEditPageLifecycle {
     if (self.slugValidationTimer) clearTimeout(self.slugValidationTimer);
     self.stopHearing?.();
     self.panelGuard?.(null);
+    self.releaseHold?.();
+  }
+
+  /** A saved record whose form differs from what was read. */
+  private static isChanged(self: any): boolean {
+    return self.props.id !== 'new' && CollectionEditDirtyState.isDirty(self.state.formData, self.state.pristineFormData, false);
   }
 
   /** Whether this record is the one being worked on, and not one the panel lies over. */

@@ -3,6 +3,8 @@ import { AttentionSeverity } from '@core/services/attention/enums/attention-seve
 import { PluginAttentionRegistryService } from '@core/services/attention/plugin-attention-registry-service';
 import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 import { AppPathConstants } from '@core/constants/app-path.constants';
+import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
+import { RequestContextUtils } from '@core/context/request-context';
 import { Logger } from '@core/logging';
 
 /**
@@ -59,7 +61,7 @@ export class AttentionResolutionService {
   }
 
   private async pluginItems(): Promise<AttentionItem[]> {
-    const results = await Promise.all(this.registry.list().map(async (provider) => {
+    const results = await Promise.all(this.registry.list().filter((provider) => this.runsHere(provider.pluginSlug)).map(async (provider) => {
       try {
         const raw = await this.withTimeout(provider.resolve(), provider.canonicalKey);
         return (Array.isArray(raw) ? raw : [])
@@ -71,6 +73,11 @@ export class AttentionResolutionService {
       }
     }));
     return results.flat();
+  }
+
+  /** A provider registers once for the installation; a site hears only from the plugins it runs. */
+  private runsHere(pluginSlug: string): boolean {
+    return !RequestContextUtils.getTenantId() || PluginTenantAccess.isEnabledForCurrentTenant(pluginSlug);
   }
 
   private async withTimeout(value: Promise<unknown[]> | unknown[], key: string): Promise<unknown[]> {

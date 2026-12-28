@@ -78,10 +78,19 @@ export class RegistrationStateReducers {
       }
       const next = [...existing];
       next[existingIndex] = componentObj;
-      return { ...prev, [slotName]: next.sort((a, b) => a.priority - b.priority) };
+      return { ...prev, [slotName]: next.sort(RegistrationStateReducers.bySlotOrder) };
     }
 
-    return { ...prev, [slotName]: [...existing, componentObj].sort((a, b) => a.priority - b.priority) };
+    return { ...prev, [slotName]: [...existing, componentObj].sort(RegistrationStateReducers.bySlotOrder) };
+  }
+
+  /**
+   * Priority first, then the extension and the component by name. Bundles arrive in whatever order the
+   * network brings them, so a tie left to arrival put the same buttons in another order on each load.
+   */
+  private static bySlotOrder(a: ISlotComponent, b: ISlotComponent): number {
+    const name = (item: ISlotComponent) => String(item.component?.displayName || item.component?.name || '');
+    return a.priority - b.priority || a.pluginSlug.localeCompare(b.pluginSlug) || name(a).localeCompare(name(b));
   }
 
   /** The slots without what the given extensions registered; a slot left empty goes with them. */

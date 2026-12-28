@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-Mails",
     "subtitleSite": "Jede E-Mail, die diese Website gesendet, zurückgehalten oder nicht senden konnte: an wen, wann, welche Erweiterung sie gesendet hat und was darin stand.",
-    "subtitlePlatform": "Jede E-Mail, die die Plattform selbst gesendet, zurückgehalten oder nicht senden konnte. Die E-Mails jeder Website stehen auf der Seite „E-Mails“ dieser Website.",
+    "subtitlePlatform": "Jede E-Mail, die die Plattform und ihre Websites gesendet, zurückgehalten oder nicht senden konnten.",
     "platform": "Plattform",
     "noTemplate": "Keine Vorlage",
     "transactional": "Systemmail (nicht abschaltbar)",

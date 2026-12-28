@@ -1,10 +1,12 @@
-import { CoercionUtils, SystemConstants } from '@fromcode119/core';
+import { CoercionUtils, SystemConstants, TenantMode } from '@fromcode119/core';
+import { SiteNames } from '@api/services/system/site-names';
 
 /**
  * What mail went out, as one site or the platform may see it.
  *
  * THE SCOPE DECIDES THE ROWS: the log is a journal, so inside a site the policy narrows every read to
- * that site's mail, and the platform scope sees the platform's own. Nothing here filters by site.
+ * that site's mail, and the platform scope sees every row, each named with the site it was sent for.
+ * Nothing here filters by site.
  */
 export class EmailLogOverviewService {
   private static readonly PAGE_LIMIT = 100;
@@ -23,15 +25,23 @@ export class EmailLogOverviewService {
     if (filters.until) created.lte = filters.until;
     if (Object.keys(created).length) where.created_at = created;
     if (filters.before) where.id = { lt: filters.before };
+    // An installation of one site keeps no `tenant_id` on its rows: asking for it fails the whole read.
     const rows = await this.db.find(SystemConstants.TABLE.EMAIL_LOG, {
       where,
       orderBy: { id: 'desc' },
       limit: EmailLogOverviewService.PAGE_LIMIT,
-      columns: { id: true, sender: true, template_key: true, category: true, to_address: true, subject: true, status: true, error: true, created_at: true, updated_at: true },
+      columns: { id: true, ...(TenantMode.isEnabled() ? { tenant_id: true } : {}), sender: true, template_key: true, category: true, to_address: true, subject: true, status: true, error: true, created_at: true, updated_at: true },
     });
     const groups: Array<Record<string, unknown>> = await this.db.groupCount(SystemConstants.TABLE.EMAIL_LOG, { where: {}, groupBy: ['sender'] });
     const senders = groups.map((group) => String(group?.sender ?? '') || EmailLogOverviewService.PLATFORM).sort();
-    return { emails: (rows || []).map((row: any) => EmailLogOverviewService.summary(row)), senders };
+    const sites = await SiteNames.read(this.db);
+    return {
+      emails: (rows || []).map((row: any) => {
+        const tenant = CoercionUtils.toString(row.tenant_id);
+        return { ...EmailLogOverviewService.summary(row), site: tenant ? sites.get(tenant) ?? tenant : null };
+      }),
+      senders,
+    };
   }
 
   /** One email, with its content when the content is still kept. */

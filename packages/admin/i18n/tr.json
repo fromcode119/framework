@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-postalar",
     "subtitleSite": "Bu sitenin gönderdiği, beklettiği veya gönderemediği her e-posta: kime, ne zaman, hangi uzantı gönderdi ve içinde ne yazıyordu.",
-    "subtitlePlatform": "Platformun kendisinin gönderdiği, beklettiği veya gönderemediği her e-posta. Her sitenin kendi e-postaları o sitenin E-postalar sayfasındadır.",
+    "subtitlePlatform": "Platformun ve sitelerinin gönderdiği, beklettiği veya gönderemediği her e-posta.",
     "platform": "Platform",
     "noTemplate": "Şablon yok",
     "transactional": "İşlemsel (kapatılamaz)",

@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Emails",
     "subtitleSite": "Every email this site sent, held back or failed to send: to whom, when, which extension sent it and what it said.",
-    "subtitlePlatform": "Every email the platform itself sent, held back or failed to send. Each site's own emails are on that site's Emails page.",
+    "subtitlePlatform": "Every email the platform and its sites sent, held back or failed to send.",
     "platform": "Platform",
     "noTemplate": "No template",
     "transactional": "Transactional (cannot be switched off)",

@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Emailet",
     "subtitleSite": "Çdo email që ky sajt ka dërguar, mbajtur ose nuk ka mundur ta dërgojë: kujt, kur, cila shtesë e dërgoi dhe çfarë thoshte.",
-    "subtitlePlatform": "Çdo email që vetë platforma ka dërguar, mbajtur ose nuk ka mundur ta dërgojë. Emailet e çdo sajti janë në faqen Emailet të atij sajti.",
+    "subtitlePlatform": "Çdo email që platforma dhe sajtet e saj kanë dërguar, mbajtur ose nuk kanë mundur ta dërgojnë.",
     "platform": "Platforma",
     "noTemplate": "Pa shabllon",
     "transactional": "Shërbimi (nuk mund të çaktivizohet)",

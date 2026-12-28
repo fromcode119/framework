@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Ríomhphoist",
     "subtitleSite": "Gach ríomhphost a sheol an suíomh seo, a choinnigh sé siar nó nár éirigh leis a sheoladh: chuig cé, cathain, cén síneadh a sheol é agus cad a bhí ann.",
-    "subtitlePlatform": "Gach ríomhphost a sheol an t-ardán féin, a choinnigh sé siar nó nár éirigh leis a sheoladh. Tá ríomhphoist gach suímh ar leathanach Ríomhphoist an tsuímh sin.",
+    "subtitlePlatform": "Gach ríomhphost a sheol an t-ardán agus a shuímh, a choinnigh siad siar nó nár éirigh leo a sheoladh.",
     "platform": "Ardán",
     "noTemplate": "Gan teimpléad",
     "transactional": "Idirbheartaíochta (ní féidir é a mhúchadh)",

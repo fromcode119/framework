@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mailuri",
     "subtitleSite": "Fiecare e-mail pe care acest site l-a trimis, reținut sau nu a reușit să-l trimită: către cine, când, ce extensie l-a trimis și ce scria în el.",
-    "subtitlePlatform": "Fiecare e-mail pe care platforma însăși l-a trimis, reținut sau nu a reușit să-l trimită. E-mailurile fiecărui site sunt pe pagina E-mailuri a acelui site.",
+    "subtitlePlatform": "Fiecare e-mail pe care platforma și site-urile ei l-au trimis, reținut sau nu au reușit să-l trimită.",
     "platform": "Platformă",
     "noTemplate": "Fără șablon",
     "transactional": "Tranzacțional (nu poate fi dezactivat)",

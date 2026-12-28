@@ -45,6 +45,7 @@ export class StructuredReadOnlyTableService {
       return children.length ? children : [key];
     };
     const badges = layout.filter((column) => column.badge).flatMap((column) => expand(column.key));
+    const cells = Object.fromEntries(layout.flatMap(({ key, cell }) => (cell ? expand(key).map((column) => [column, cell]) : [])));
     const columns = layout.flatMap(({ key }) => expand(key));
     const rows = (node.tableRows ?? []).map((row, index) => {
       const values = { ...row };
@@ -57,11 +58,19 @@ export class StructuredReadOnlyTableService {
       }
       // An empty cell the schema says means something reads as what it means, not as "Not recorded".
       for (const { key, empty } of layout) {
-        if (empty && !StructuredReadOnlyTableService.cellText(values[key]).trim()) values[key] = { kind: StructuredNodeKind.SCALAR, scalarValue: empty };
+        if (empty && !StructuredReadOnlyTableService.cellText(values[key]).trim()) values[key] = { kind: StructuredNodeKind.SCALAR, scalarValue: empty, standsForEmpty: true };
       }
       return values;
     });
-    return { ...node, tableColumns: columns, tableRows: rows, tableMediaColumns: media, tableBadgeColumns: badges, tableEmptyColumns: [] };
+    return { ...node, tableColumns: columns, tableRows: rows, tableMediaColumns: media, tableBadgeColumns: badges, tableCellComponents: cells, tableEmptyColumns: [] };
+  }
+
+  /** Rows in the order they are read: the record's own when no column is named, or the column the operator pressed. */
+  static ordered(rows: Array<Record<string, IStructuredNode>>, column: string, descending: boolean): Array<Record<string, IStructuredNode>> {
+    if (!column) return rows;
+    const text = (row: Record<string, IStructuredNode>): string => StructuredReadOnlyTableService.cellText(row[column]);
+    const sorted = [...rows].sort((left, right) => text(left).localeCompare(text(right), undefined, { numeric: true, sensitivity: 'base' }));
+    return descending ? sorted.reverse() : sorted;
   }
 
   /** Past this many distinct values a column is searched, not picked from. */
