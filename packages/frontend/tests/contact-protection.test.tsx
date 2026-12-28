@@ -76,6 +76,16 @@ describe('DocumentContactProtection', () => {
     expect(body).toContain('Price 1 234 567 AUD on 2026-10-02, ID 20260102123');
   });
 
+  it('writes the details in a stylesheet as escapes that read back the same', () => {
+    const css = ':root{--theme-contact-email: hello@regodue.com;--theme-phone: +61 2 9999 9999;--gap: calc(1px +2px)}'
+      + '.a{background:url(/uploads/logo@2x.png)}.a::after{content:"mail hello@regodue.com"}@media (min-width:1px){.a{margin:+12345678px}}';
+    const served = DocumentContactProtection.protect(`<html><head><style id="v">${css}</style></head><body></body></html>`);
+    expect(ContactPatterns.contains(served.replace('+12345678px', ''))).toBe(false);
+    expect(served).toContain('--gap: calc(1px +2px)');
+    expect(served).toContain('margin:+12345678px');
+    expect(served.replace(/\\([0-9a-f]{6})/g, (_all, code: string) => String.fromCodePoint(parseInt(code, 16)))).toContain(css);
+  });
+
   it('changes nothing in a document without contact details', () => {
     const plain = '<html><head></head><body><p>Nothing to see: 1 234 567 on 2026-10-02</p></body></html>';
     expect(DocumentContactProtection.protect(plain)).toBe(plain);
