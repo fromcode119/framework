@@ -53,14 +53,19 @@ export class SiteRecord {
     readonly publicAddress: string = '',
   ) {}
 
-  /** A workspace opened only in its seller's console for customers, with no address of its own. */
+  /** False for a workspace opened only in its seller's console, and a site shown only under another's domain. */
   get hasOwnHost(): boolean {
     return Boolean(this.primaryHost);
   }
 
-  /** The address to show: its own host, or where a workspace without one is opened. */
+  /** The address people know it by: where it is shown, else its own host; `''` for neither. */
+  get address(): string {
+    return this.publicAddress || this.primaryHost;
+  }
+
+  /** The address to show, or where a workspace without one is opened. */
   get addressLabel(): string {
-    if (this.hasOwnHost) return this.primaryHost;
+    if (this.address) return this.address;
     return this.opensAt ? AdminI18n.t('sites.opensAt', { host: this.opensAt }) : AdminI18n.t('sites.noOwnHost');
   }
 
@@ -88,7 +93,7 @@ export class SiteRecord {
 
   /** The site's storefront, for an "open" link. `http` in local development is the operator's business elsewhere — this only names the host. */
   get storefrontUrl(): string {
-    return `//${this.primaryHost}`;
+    return `//${this.address}`;
   }
 
   static from(raw: unknown): SiteRecord {

@@ -82,7 +82,7 @@ export class JobsOverviewService {
   private async siteNames(): Promise<Map<string, string>> {
     if (!TenantMode.isEnabled()) return new Map();
     const tenants = await TenantResolverService.shared(this.db).listActive();
-    return new Map(tenants.map((tenant) => [tenant.id, tenant.primaryHost || tenant.slug]));
+    return new Map(tenants.map((tenant) => [tenant.id, tenant.address || tenant.slug]));
   }
 
   private static run(row: any): Record<string, unknown> {

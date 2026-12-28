@@ -1,4 +1,4 @@
-import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SettingSource, SiteBaseUrl, SystemConstants, TenantMode, PluginTenantAccess, AdminScope } from '@fromcode119/core';
+import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SettingSource, SiteBaseUrl, SystemConstants, TenantMode, PluginTenantAccess, AdminScope, TenantRecord } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { SecretService } from '@fromcode119/core';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
@@ -48,7 +48,7 @@ export class SystemSiteOverviewController {
       const sites = await Promise.all((tenants || []).map(async (tenant: any) => ({
         id: String(tenant.id),
         slug: String(tenant.slug || ''),
-        host: String(tenant.primary_host || ''),
+        host: TenantRecord.from(tenant).address,
         state: String(tenant.state || ''),
         kind: String(tenant.kind || ''),
         // Read straight off the row. A blank means a row written before the column existed; the

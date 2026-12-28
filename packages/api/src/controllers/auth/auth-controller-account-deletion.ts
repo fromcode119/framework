@@ -118,7 +118,7 @@ export class AuthControllerAccountDeletion extends AuthControllerAccount {
     const held = new Set(memberships.map((row) => String(row?.tenant_id ?? '')));
     const sites = await new TenantRegistryService(this.db, TenantResolverService.shared(this.db)).list();
     return sites.filter((site) => site.id === here || held.has(site.id))
-      .map((site) => ({ host: site.primaryHost || site.slug, current: site.id === here }));
+      .map((site) => ({ host: site.address || site.slug, current: site.id === here }));
   }
 
   /** What the subject is told, per reason the account survived. Never "deleted" when it was not. */

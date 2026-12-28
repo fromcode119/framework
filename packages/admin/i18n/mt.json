@@ -4307,6 +4307,7 @@
     "consolePathHint": "Mhux obbligatorju. Jiftaħ ukoll il-console ta' dan is-sit fuq id-dominju tas-sit stess, f'dan il-path — {{example}}. Ittri żgħar, numri u strixxi; tagħżilx path li tuża l-console stess, bħal /settings. Il-console tal-pjattaforma tibqa' taħdem ukoll. Ħallih vojt jekk ma tridx.",
     "publicAddress": "Indirizz pubbliku",
     "publicAddressHint": "Mhux obbligatorju. Juri dan is-sit taħt mogħdija tad-dominju ta' sit ieħor, bħal example.com/de, u jibgħat lill-viżitaturi ta' {{host}} hemm. Vojt: is-sit jibqa' fuq id-dominju tiegħu.",
+    "publicAddressOnly": "Dan is-sit m'għandux dominju tiegħu u jinfetaħ biss f'dan l-indirizz.",
     "noThemeTheSiteRenders": "L-ebda tema — is-sit jidher sempliċi sakemm tiġi attivata waħda",
     "noPluginsAreInstalledOn": "Ma hemm l-ebda plugin installat fuq il-pjattaforma.",
     "nowAnswers503": "{{host}} issa jwieġeb 503.",

@@ -4307,6 +4307,7 @@
     "consolePathHint": "Neobligāti. Atver šīs vietnes konsoli arī pašas vietnes domēnā, šajā ceļā — {{example}}. Mazie burti, cipari un domuzīmes; neizvēlieties ceļu, ko izmanto pati konsole, piemēram, /settings. Platformas konsole turpina darboties. Atstājiet tukšu, ja nav nepieciešams.",
     "publicAddress": "Publiskā adrese",
     "publicAddressHint": "Neobligāti. Rāda šo vietni citas vietnes domēna ceļā, piemēram, example.com/de, un novirza tur {{host}} apmeklētājus. Tukšs: vietne paliek savā domēnā.",
+    "publicAddressOnly": "Vietnei nav sava domēna, un tā atveras tikai šajā adresē.",
     "noThemeTheSiteRenders": "Bez motīva — vietne tiek attēlota bez noformējuma, līdz tiek aktivizēts motīvs",
     "noPluginsAreInstalledOn": "Platformā nav instalēts neviens spraudnis.",
     "nowAnswers503": "{{host}} tagad atbild ar 503.",

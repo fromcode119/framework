@@ -1,4 +1,5 @@
 import { HostPermissionVerdict } from '@core/enums/host-permission-verdict.enum';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 import { TenantRecord } from '@core/tenant/tenant-record';
 import { TenantRouteMap } from '@core/tenant/tenant-route-map';
 
@@ -32,7 +33,8 @@ export class HostPermission {
    */
   static decide(host: unknown, tenants: readonly TenantRecord[], platform: { admin?: string; api?: string; frontend?: string; aliases?: readonly string[] }, consoles: ReadonlyMap<string, string> = new Map()): HostPermissionVerdict {
     const needle = HostPermission.normalize(host);
-    if (!needle) return HostPermissionVerdict.UNKNOWN;
+    // A name used inside the platform is no address, and no authority certifies one.
+    if (!needle || SitePublicAddress.isInnerHost(needle)) return HostPermissionVerdict.UNKNOWN;
 
     const route = TenantRouteMap.build(tenants, platform, false, consoles).resolve(needle);
     if (!route) return HostPermissionVerdict.UNKNOWN;

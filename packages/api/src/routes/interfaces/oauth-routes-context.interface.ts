@@ -9,7 +9,7 @@ export interface IOAuthRoutesContext {
   auth: IOAuthGrantSigner & { guard(roles?: string[]): (req: any, res: any, next: any) => void };
   /** The display name of an extension by slug, '' when the namespace is not an extension's. */
   extensionName(slug: string): string;
-  tenants: { get(id: string): Promise<{ primaryHost: string; slug: string } | null> };
+  tenants: { get(id: string): Promise<{ address: string; slug: string } | null> };
   memberships: { isPlatformAdminAccount(userId: string): Promise<boolean> };
   /** The checker every tool call uses, so the consent page offers exactly what the key will be able to do. */
   permissions: IMcpPermissionChecker;

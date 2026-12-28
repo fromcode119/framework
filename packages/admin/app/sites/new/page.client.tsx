@@ -58,7 +58,7 @@ export class NewSitePageClient extends AdminComponent {
         this.runtime.notify.addNotification({ title: AdminI18n.t('sites.siteCreated'), message: AdminI18n.t('sites.turningOn.explained'), type: NotificationType.INFO });
         return;
       }
-      this.runtime.notify.addNotification({ title: AdminI18n.t('sites.siteCreated'), message: AdminI18n.t('sites.isLiveForRoutingNo', { primaryHost: site.primaryHost }), type: NotificationType.INFO });
+      this.runtime.notify.addNotification({ title: AdminI18n.t('sites.siteCreated'), message: AdminI18n.t('sites.isLiveForRoutingNo', { primaryHost: site.address }), type: NotificationType.INFO });
       this.router.push(AdminConstants.ROUTES.SITES.DETAIL(site.id));
     } catch (err: any) {
       this.labels = SiteLabelsQuestion.fromError(err);

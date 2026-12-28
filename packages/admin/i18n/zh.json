@@ -4307,6 +4307,7 @@
     "consolePathHint": "可选。同时在站点自身域名的此路径下打开该站点的控制台 — {{example}}。仅限小写字母、数字和短横线；请勿选择控制台自身使用的路径，例如 /settings。平台控制台仍可正常使用。留空则不启用。",
     "publicAddress": "公开地址",
     "publicAddressHint": "可选。将此网站显示在另一个网站域名的路径下，例如 example.com/de，并将 {{host}} 的访客转到那里。留空则使用自己的域名。",
+    "publicAddressOnly": "此网站没有自己的域名，只能通过此地址打开。",
     "noThemeTheSiteRenders": "无主题 — 在激活主题前，站点将以无样式方式呈现",
     "noPluginsAreInstalledOn": "平台上未安装任何插件。",
     "nowAnswers503": "{{host}} 现在返回 503。",

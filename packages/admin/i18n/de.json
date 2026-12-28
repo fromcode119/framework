@@ -4307,6 +4307,7 @@
     "consolePathHint": "Optional. Öffnet die Konsole dieser Website zusätzlich auf der eigenen Domain der Website unter diesem Pfad – {{example}}. Kleinbuchstaben, Ziffern und Bindestriche; wählen Sie keinen Pfad, den die Konsole selbst verwendet, etwa /settings. Die Plattformkonsole funktioniert weiterhin. Leer lassen, wenn nicht gewünscht.",
     "publicAddress": "Öffentliche Adresse",
     "publicAddressHint": "Optional. Zeigt diese Website unter einem Pfad auf der Domain einer anderen Website, z. B. example.com/de, und leitet Besucher von {{host}} dorthin. Leer: Die Website bleibt auf ihrer eigenen Domain.",
+    "publicAddressOnly": "Die Website hat keine eigene Domain und ist nur unter dieser Adresse erreichbar.",
     "noThemeTheSiteRenders": "Kein Theme – die Website wird ohne Gestaltung angezeigt, bis eines aktiviert wird",
     "noPluginsAreInstalledOn": "Auf der Plattform sind keine Plugins installiert.",
     "nowAnswers503": "{{host}} antwortet jetzt mit 503.",

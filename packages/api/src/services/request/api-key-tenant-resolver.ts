@@ -21,7 +21,7 @@ export class ApiKeyTenantResolver {
 
   constructor(
     private readonly lookup: McpTokenLookupService,
-    private readonly tenants: { resolveById(id: string): Promise<TenantRecord | null>; resolveByHost(host: string): Promise<TenantRecord | null> },
+    private readonly tenants: { resolveById(id: string): Promise<TenantRecord | null>; resolveByHost(host: string): Promise<TenantRecord | null>; resolveByAddress(address: string): Promise<TenantRecord | null> },
   ) {}
 
   static hasKey(req: any): boolean {
@@ -43,7 +43,7 @@ export class ApiKeyTenantResolver {
     }
 
     if (!requested) return { tenant: null, reason: String(ApiKeyRefusalReason.SITE_REQUIRED.value) };
-    const tenant = (await this.tenants.resolveById(requested)) ?? (await this.tenants.resolveByHost(requested));
+    const tenant = (await this.tenants.resolveById(requested)) ?? (await this.tenants.resolveByHost(requested)) ?? (await this.tenants.resolveByAddress(requested));
     return tenant ? { tenant } : { tenant: null, reason: String(ApiKeyRefusalReason.UNKNOWN_SITE.value) };
   }
 
@@ -52,7 +52,7 @@ export class ApiKeyTenantResolver {
   }
 
   private static names(tenant: TenantRecord, value: string): boolean {
-    return tenant.id.toLowerCase() === value || tenant.slug.toLowerCase() === value || tenant.primaryHost.toLowerCase() === value
+    return tenant.id.toLowerCase() === value || tenant.slug.toLowerCase() === value || tenant.primaryHost.toLowerCase() === value || tenant.publicAddress?.toString() === value
       || tenant.hostAliases.some((alias) => alias.toLowerCase() === value);
   }
 }

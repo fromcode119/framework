@@ -13,7 +13,7 @@ export class UnnamedSiteName {
     const tenantId = String(RequestContextUtils.getTenantId() ?? '').trim();
     if (!tenantId) return '';
     const tenant = await TenantResolverService.shared(db).resolveById(tenantId);
-    if (tenant && !tenant.isWorkspace) return tenant.primaryHost;
+    if (tenant && !tenant.isWorkspace) return tenant.address;
     const seller = tenant ? (await WorkspaceSale.read(db, tenant.id))?.sellerSiteId : '';
     return (seller ? await UnnamedSiteName.nameOf(db, seller) : '') || UnnamedSiteName.platformName(db);
   }

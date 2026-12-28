@@ -4307,6 +4307,7 @@
     "consolePathHint": "Opsionale. Hap gjithashtu konsolën e këtij sajti në domenin e vetë sajtit, në këtë shteg — {{example}}. Shkronja të vogla, shifra dhe viza; mos zgjidhni një shteg që e përdor vetë konsola, si /settings. Konsola e platformës vazhdon të funksionojë. Lëreni bosh nëse nuk dëshironi.",
     "publicAddress": "Adresa publike",
     "publicAddressHint": "Opsionale. E shfaq këtë sajt nën një shteg të domenit të një sajti tjetër, si example.com/de, dhe i dërgon atje vizitorët e {{host}}. Bosh: sajti mbetet në domenin e vet.",
+    "publicAddressOnly": "Sajti nuk ka domen të vetin dhe hapet vetëm në këtë adresë.",
     "noThemeTheSiteRenders": "Pa temë — sajti shfaqet bosh derisa të aktivizohet një temë",
     "noPluginsAreInstalledOn": "Në platformë nuk ka shtojca të instaluara.",
     "nowAnswers503": "{{host}} tani përgjigjet me 503.",

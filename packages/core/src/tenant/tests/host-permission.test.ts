@@ -24,6 +24,11 @@ describe('HostPermission — may an edge issue a certificate for this host', () 
     expect(decide('acme.test')).toBe(HostPermissionVerdict.PERMITTED);
   });
 
+  it('refuses the name a site with no host of its own goes by inside the platform', () => {
+    const shown = tenant({ id: 'de', slug: 'de', primary_host: null, host_aliases: '[]', public_address: 'acme.test/de' });
+    expect(decide('de.site.internal', [tenant(), shown])).toBe(HostPermissionVerdict.UNKNOWN);
+  });
+
   it('permits a tenant alias', () => {
     expect(decide('shop.acme.test')).toBe(HostPermissionVerdict.PERMITTED);
   });

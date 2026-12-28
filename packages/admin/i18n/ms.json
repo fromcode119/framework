@@ -4307,6 +4307,7 @@
     "consolePathHint": "Pilihan. Turut membuka konsol tapak ini pada domain tapak itu sendiri, di laluan ini — {{example}}. Huruf kecil, digit dan sengkang; jangan pilih laluan yang digunakan oleh konsol itu sendiri, seperti /settings. Konsol platform terus berfungsi seperti biasa. Biarkan kosong jika tidak perlu.",
     "publicAddress": "Alamat awam",
     "publicAddressHint": "Pilihan. Memaparkan laman ini di bawah laluan domain laman lain, seperti example.com/de, dan menghantar pelawat {{host}} ke sana. Kosongkan untuk kekal pada domainnya sendiri.",
+    "publicAddressOnly": "Laman ini tiada domain sendiri dan hanya dibuka di alamat ini.",
     "noThemeTheSiteRenders": "Tiada tema — tapak dipaparkan tanpa gaya sehingga tema diaktifkan",
     "noPluginsAreInstalledOn": "Tiada pemalam dipasang pada platform.",
     "nowAnswers503": "{{host}} kini membalas 503.",

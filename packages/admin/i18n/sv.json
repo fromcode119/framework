@@ -4307,6 +4307,7 @@
     "consolePathHint": "Valfritt. Öppnar även webbplatsens konsol på webbplatsens egen domän, under den här sökvägen – {{example}}. Gemener, siffror och bindestreck; välj inte en sökväg som konsolen själv använder, till exempel /settings. Plattformskonsolen fortsätter också att fungera. Lämna tomt om du inte vill använda någon.",
     "publicAddress": "Offentlig adress",
     "publicAddressHint": "Valfritt. Visar webbplatsen under en sökväg på en annan webbplats domän, t.ex. example.com/de, och skickar besökare på {{host}} dit. Tomt: webbplatsen visas på sin egen domän.",
+    "publicAddressOnly": "Webbplatsen har ingen egen domän och öppnas bara på den här adressen.",
     "noThemeTheSiteRenders": "Inget tema – webbplatsen visas utan formgivning tills ett tema aktiveras",
     "noPluginsAreInstalledOn": "Inga tillägg är installerade på plattformen.",
     "nowAnswers503": "{{host}} svarar nu med 503.",

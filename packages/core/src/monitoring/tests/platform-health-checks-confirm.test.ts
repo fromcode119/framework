@@ -12,7 +12,7 @@ import { EnvUtils } from '@core/utils/env-utils';
 describe('PlatformHealthChecks — a site is down only after it fails twice', () => {
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-  const sites = [{ id: 'shop', slug: 'shop', primaryHost: 'shop.example', isWorkspace: false, isReadable: true }];
+  const sites = [{ id: 'shop', slug: 'shop', address: 'shop.example', isWorkspace: false, isReadable: true }];
   const run = () => {
     vi.spyOn(HostResourceService, 'read').mockResolvedValue({} as any);
     vi.spyOn(PlatformSettingsService, 'getSetting').mockResolvedValue(null);

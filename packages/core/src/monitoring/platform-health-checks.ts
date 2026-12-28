@@ -81,7 +81,7 @@ export class PlatformHealthChecks {
 
   private async sitesDown(): Promise<Array<Omit<IMonitoringIncident, 'openedAt'>>> {
     const scheme = EnvUtils.isProduction() ? 'https' : 'http';
-    const watched = (await this.sites()).filter((site) => !site.isWorkspace && site.isReadable && site.primaryHost);
+    const watched = (await this.sites()).filter((site) => !site.isWorkspace && site.isReadable && site.address);
     // A few at a time. One after another, a handful of unanswering sites outlasted the request that asked;
     // all at once, every check fired a render of every site in the same moment — on a small box, a burst
     // that helped tip the api's database pool into the 2026-10-01 storefront stall.
@@ -90,7 +90,7 @@ export class PlatformHealthChecks {
     const worker = async (): Promise<void> => {
       while (next < watched.length) {
         const site = watched[next++];
-        const url = `${scheme}://${site.primaryHost}/`;
+        const url = `${scheme}://${site.address}/`;
         const problem = await this.probeConfirmed(url);
         results[watched.indexOf(site)] = problem ? { key: `${MonitoringIncidentKind.SITE_DOWN.value}:${site.id}`, kind: MonitoringIncidentKind.SITE_DOWN.value, subject: site.slug, values: { url, ...problem } } : null;
       }

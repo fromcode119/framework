@@ -96,12 +96,12 @@ describe('auth settings on a site', () => {
       [SystemConstants.META_KEY.SIGNUP_EMAIL_FOOTER_TEXT]: 'First site Ltd',
     }, {});
     const resolver = vi.spyOn(TenantResolverService, 'shared');
-    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: false, primaryHost: 'second.example' }) } as any);
+    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: false, address: 'second.example' }) } as any);
     expect(await onSite(() => probe(adopted).name())).toBe('second.example');
     expect(await onSite(() => probe(adopted).value(SystemConstants.META_KEY.EMAIL_LOGO))).toBeNull();
     expect(await onSite(() => probe(adopted).value(SystemConstants.META_KEY.SIGNUP_EMAIL_FOOTER_TEXT))).toBeNull();
 
-    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: true, primaryHost: 'w1.example' }) } as any);
+    resolver.mockReturnValue({ resolveById: async () => ({ isWorkspace: true, address: 'w1.example' }) } as any);
     expect(await onSite(() => probe(adopted).name())).toBe('First site');
     resolver.mockRestore();
   });
@@ -112,7 +112,7 @@ describe('auth settings on a site', () => {
       [SystemConstants.META_KEY.PLATFORM_NAME]: 'Seller',
     });
     const resolver = vi.spyOn(TenantResolverService, 'shared');
-    resolver.mockReturnValue({ resolveById: async () => ({ id: 'w1', isWorkspace: true, primaryHost: 'w1.example' }) } as any);
+    resolver.mockReturnValue({ resolveById: async () => ({ id: 'w1', isWorkspace: true, address: 'w1.example' }) } as any);
     expect(await onSite(() => probe(sold).name())).toBe('Seller');
     expect(await onSite(() => new TwoFactorRecoveryCodes(sold, {}, {}, () => null).resolveFrameworkAppName())).toBe('Seller');
     resolver.mockRestore();

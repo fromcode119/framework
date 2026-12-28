@@ -25,7 +25,7 @@ export class McpSitesController {
     const all = token.allSites ? await this.tenants.list() : [await this.tenants.get(token.tenantId as string)];
     const sites = all
       .filter((tenant): tenant is TenantRecord => Boolean(tenant) && (tenant as TenantRecord).isActive)
-      .map((tenant) => ({ id: tenant.id, slug: tenant.slug, host: tenant.primaryHost }));
+      .map((tenant) => ({ id: tenant.id, slug: tenant.slug, host: tenant.address }));
     res.json({ multiTenant: true, allSites: token.allSites, current: String(req?.tenantId || '') || null, sites });
   }
 }

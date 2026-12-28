@@ -13,6 +13,13 @@ export class SitePublicAddressField extends PureReactor {
     this.onChange({ publicAddress: e.target.value });
   }
 
+  /** With no host of its own the site is reached here alone, and the field says so. */
+  private get hint(): string {
+    const host = this.values.primaryHost.trim();
+    if (!host && this.values.publicAddress.trim()) return AdminI18n.t('sites.publicAddressOnly');
+    return AdminI18n.t('sites.publicAddressHint', { host: host || AdminI18n.t('sites.slugExample') });
+  }
+
   render(): ReactNode {
     return (
       <div className="fc-site-form__block">
@@ -24,7 +31,7 @@ export class SitePublicAddressField extends PureReactor {
           spellCheck={false}
           autoCapitalize="off"
         />
-        <p className="fc-site-form__hint">{AdminI18n.t('sites.publicAddressHint', { host: this.values.primaryHost.trim() || AdminI18n.t('sites.slugExample') })}</p>
+        <p className="fc-site-form__hint">{this.hint}</p>
       </div>
     );
   }

@@ -18,7 +18,7 @@ export class CircleSignInDirectory {
     const site = all.find((entry) => entry.id === siteId);
     if (!site?.circleId || !site.isReadable) return null;
     const members = all.filter((entry) => entry.circleId === site.circleId);
-    const open = members.filter((entry) => entry.isReadable && entry.primaryHost);
+    const open = members.filter((entry) => entry.isReadable && entry.address);
     if (open.length < 2) return null;
     const row = await this.db.findOne(SystemConstants.TABLE.SITE_CIRCLES, { id: site.circleId });
     if (!row) return null;

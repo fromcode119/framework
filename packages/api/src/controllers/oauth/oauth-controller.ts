@@ -30,7 +30,7 @@ export class OAuthController {
     private readonly codes: OAuthCodeStore,
     private readonly exchange: OAuthTokenExchange,
     private readonly memberships: { isPlatformAdminAccount(userId: string): Promise<boolean> },
-    private readonly tenants: { get(id: string): Promise<{ primaryHost: string; slug: string } | null> },
+    private readonly tenants: { get(id: string): Promise<{ address: string; slug: string } | null> },
     private readonly permissions: IMcpPermissionChecker,
   ) {}
 
@@ -113,7 +113,7 @@ export class OAuthController {
     if (!TenantMode.isEnabled()) return null;
     const view = await McpTokenView.for(req, this.memberships);
     const tenant = view.tenantId ? await this.tenants.get(view.tenantId) : null;
-    return view.tenantId && tenant ? { id: view.tenantId, host: tenant.primaryHost || tenant.slug } : null;
+    return view.tenantId && tenant ? { id: view.tenantId, host: tenant.address || tenant.slug } : null;
   }
 
   private async answer(res: any, work: () => Promise<void>): Promise<void> {

@@ -2,6 +2,7 @@ import { ProcessSignals } from '@core/signals/process-signals';
 import { ProcessSignal } from '@core/signals/enums/process-signal.enum';
 import { SystemConstants } from '@core/constants/system.constants';
 import { TenantRecord } from '@core/tenant/tenant-record';
+import { SitePublicAddress } from '@core/tenant/site-public-address';
 
 /**
  * Host → tenant.
@@ -66,6 +67,12 @@ export class TenantResolverService {
    */
   async listActive(): Promise<TenantRecord[]> {
     return [...(await this.tenants()).byId.values()].filter((tenant) => tenant.isActive);
+  }
+
+  /** The site shown at `address`, a path of another site's domain (`example.com/de`). */
+  async resolveByAddress(address: string): Promise<TenantRecord | null> {
+    const wanted = SitePublicAddress.read(address)?.toString();
+    return (wanted && (await this.list()).find((tenant) => tenant.publicAddress?.toString() === wanted)) || null;
   }
 
   /** Every tenant, once each, suspended ones included: for a rule about how sites stand to each other. */

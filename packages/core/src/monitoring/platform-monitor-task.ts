@@ -91,8 +91,8 @@ export class PlatformMonitorTask {
     const targets: IMonitoringTarget[] = [];
     const themed = await this.sitesWithTheme();
     for (const site of await this.sites()) {
-      if (site.isWorkspace || !site.isReadable || !site.primaryHost) continue;
-      const origin = `${scheme}://${site.primaryHost}`;
+      if (site.isWorkspace || !site.isReadable || !site.address) continue;
+      const origin = `${scheme}://${site.address}`;
       // A site with no theme has no website: its home page is a 404 by design (a private marketplace
       // answers nothing without a key), so watching `/` reported it down forever. Watch the api that
       // serves it instead — the same health check the platform target uses, on the site's own host.

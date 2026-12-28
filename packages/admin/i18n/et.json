@@ -4307,6 +4307,7 @@
     "consolePathHint": "Valikuline. Avab selle saidi konsooli ka saidi enda domeenil sellel teel — {{example}}. Väiketähed, numbrid ja sidekriipsud; ärge valige teed, mida konsool ise kasutab, näiteks /settings. Platvormi konsool töötab samuti edasi. Jätke tühjaks, kui seda pole vaja.",
     "publicAddress": "Avalik aadress",
     "publicAddressHint": "Valikuline. Näitab seda saiti teise saidi domeeni teel, näiteks example.com/de, ja suunab {{host}} külastajad sinna. Tühi: sait on oma domeenil.",
+    "publicAddressOnly": "Saidil ei ole oma domeeni ja see avaneb ainult sellel aadressil.",
     "noThemeTheSiteRenders": "Teema puudub — sait kuvatakse kujundamata, kuni mõni teema aktiveeritakse",
     "noPluginsAreInstalledOn": "Platvormile pole pistikprogramme paigaldatud.",
     "nowAnswers503": "{{host}} vastab nüüd koodiga 503.",

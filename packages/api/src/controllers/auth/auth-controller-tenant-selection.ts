@@ -21,7 +21,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
    * The tenants this account may enter. Empty on a single-tenant deployment, where tenancy is off
    * entirely and there is nothing to choose between.
    */
-  protected async resolveAvailableTenants(userId: string): Promise<Array<{ id: string; slug: string; primaryHost: string; platformAccess: boolean; kind: string; appearance: string }>> {
+  protected async resolveAvailableTenants(userId: string): Promise<Array<{ id: string; slug: string; primaryHost: string; address: string; platformAccess: boolean; kind: string; appearance: string }>> {
     if (!TenantMode.isEnabled()) return [];
     const memberships = new TenantMembershipService(this.db);
     // The sites this account may ADMINISTER, not every site it belongs to: a customer membership
@@ -33,6 +33,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
       id: entry.tenant.id,
       slug: entry.tenant.slug,
       primaryHost: entry.tenant.primaryHost,
+      address: entry.tenant.address,
       platformAccess: entry.viaPlatformRole,
       kind: entry.tenant.kind.value,
       appearance: entry.tenant.appearance,
@@ -202,7 +203,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
     const brand = this.boundBrand(appearance);
     return res.json({
       multiTenant: TenantMode.isEnabled(),
-      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || (own?.kind.isSite && ((await this.readOwnerMetaValue(SystemConstants.META_KEY.SITE_NAME, own.id, false)) || own.primaryHost)) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand, a site by its name or address
+      workspace: workspace ? { id: workspace.id, slug: workspace.slug, name: (customerConsole && brand?.name) || (own?.kind.isSite && ((await this.readOwnerMetaValue(SystemConstants.META_KEY.SITE_NAME, own.id, false)) || own.address)) || workspace.slug, appearance, brand } : null, // a customers' console is named by its brand, a site by its name or address
       accountHost: Boolean(customerConsole), signIn: customerConsole ? await WorkspaceHostService.signInOf(customerConsole.id) : '', // its people sign in on the selling site
       consoleLocale: await this.readOwnerMetaValue(SystemConstants.META_KEY.ADMIN_DEFAULT_LOCALE, workspace?.id ?? null), // what the sign-in page speaks
       searchIndexing: await PlatformSettingsService.readFlag(SystemConstants.META_KEY.ADMIN_SEARCH_INDEXING), // read before sign-in, as robots.txt is

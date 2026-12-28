@@ -1,7 +1,7 @@
 import {
   AcmeChallengeType, AcmeCloudflareTokenStore, AcmeDnsTokenResolver, AdminScope, ApplicationUrlUtils, CertificateAutomationUnavailableError,
   CertificateHostRole, CertificateRecord, CertificateRejection, CertificateSource, AcmeSettings, CertificateStoreService,
-  CertificateValidationError, PlatformAddressDetection, SecretService, TenantRegistryService,
+  CertificateValidationError, PlatformAddressDetection, SecretService, SitePublicAddress, TenantRegistryService,
 } from '@fromcode119/core';
 import { SingleSiteAliasHosts } from '@api/services/certificates/single-site-alias-hosts';
 import { CertificateAutomationStatus } from '@api/services/certificates/certificate-automation-status';
@@ -258,7 +258,8 @@ export class CertificateAdminService {
     for (const tenant of tenants) {
       for (const host of tenant.hosts()) {
         const normalized = CertificateAdminService.normalize(host);
-        if (!normalized || hosts.has(normalized)) continue;
+        // A site with no host of its own answers inside another's address, under that address's certificate.
+        if (!normalized || hosts.has(normalized) || SitePublicAddress.isInnerHost(normalized)) continue;
         const role = normalized === CertificateAdminService.normalize(tenant.primaryHost)
           ? CertificateHostRole.PRIMARY
           : CertificateHostRole.ALIAS;

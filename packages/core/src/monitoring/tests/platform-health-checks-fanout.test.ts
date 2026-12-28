@@ -21,7 +21,7 @@ describe('PlatformHealthChecks site probes', () => {
     vi.spyOn(HostResourceService, 'read').mockResolvedValue({} as any);
     vi.spyOn(PlatformSettingsService, 'getSetting').mockResolvedValue(null);
     vi.spyOn(EnvUtils, 'isProduction').mockReturnValue(true);
-    const sites = ['a', 'down1', 'b', 'c', 'down2', 'd'].map((slug) => ({ id: slug, slug, primaryHost: `${slug}.example`, isWorkspace: false, isReadable: true }));
+    const sites = ['a', 'down1', 'b', 'c', 'down2', 'd'].map((slug) => ({ id: slug, slug, address: `${slug}.example`, isWorkspace: false, isReadable: true }));
 
     const found = await new PlatformHealthChecks({ plugins: new Map() }, async () => sites as any, 0).run();
 
