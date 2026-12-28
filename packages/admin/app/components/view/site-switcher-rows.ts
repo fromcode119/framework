@@ -13,12 +13,17 @@ export class SiteSwitcherRows {
   /** Past this many sites the list is searched rather than read, and opens with the ones used last. */
   static readonly READABLE = 7;
 
+  /**
+   * `mode` is how the session opened a workspace, '' when nobody chose: the console then draws its default
+   * look (AppearanceRuntimeLoader), so the row marked is the one that configures it here.
+   */
   static of(site: TenantOption, current: TenantOption | null, mode: string): SiteSwitcherRow[] {
     const here = site.id === current?.id;
+    const asItsOwn = mode === SiteSwitcherRows.APPEARANCE;
     if (!site.isWorkspace) return [new SiteSwitcherRow(site, site.label, site.primaryHost, '', here)];
     return [
-      new SiteSwitcherRow(site, `${site.label} · ${site.appearanceLabel}`, AdminI18n.t('shell.site.appearanceHint'), SiteSwitcherRows.APPEARANCE, here && mode !== SiteSwitcherRows.CONFIGURE),
-      new SiteSwitcherRow(site, `${site.label} · ${AdminI18n.t('shell.site.configure')}`, AdminI18n.t('shell.site.configureHint'), SiteSwitcherRows.CONFIGURE, here && mode === SiteSwitcherRows.CONFIGURE),
+      new SiteSwitcherRow(site, `${site.label} · ${site.appearanceLabel}`, AdminI18n.t('shell.site.appearanceHint'), SiteSwitcherRows.APPEARANCE, here && asItsOwn),
+      new SiteSwitcherRow(site, `${site.label} · ${AdminI18n.t('shell.site.configure')}`, AdminI18n.t('shell.site.configureHint'), SiteSwitcherRows.CONFIGURE, here && !asItsOwn),
     ];
   }
 

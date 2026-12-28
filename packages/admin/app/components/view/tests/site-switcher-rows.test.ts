@@ -19,6 +19,10 @@ describe('SiteSwitcherRows', () => {
     expect(SiteSwitcherRows.of(hub, hub, 'appearance').map((row) => row.selected)).toEqual([true, false]);
   });
 
+  it('marks the default console for a workspace opened without a choice, since that is the one drawn', () => {
+    expect(SiteSwitcherRows.of(hub, hub, '').map((row) => [row.mode, row.selected])).toEqual([['appearance', false], ['configure', true]]);
+  });
+
   it('finds a site by its name or its address, in the order of the names', () => {
     const find = (query: string) => SiteSwitcherRows.matching([shop, book, hub], query).map((site) => site.slug);
     expect(find('')).toEqual(['book', 'hub', 'shop']);
