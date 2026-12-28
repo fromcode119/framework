@@ -33,7 +33,10 @@ const record = (host: string, tenantId: string | null = null) => CertificateReco
 
 const service = (tenants: TenantRecord[], stored: Array<Record<string, unknown>>): CertificateAdminService =>
   new CertificateAdminService(
-    { list: async () => stored } as never,
+    {
+      list: async () => stored,
+      find: async (host: string) => stored.find((entry) => entry.host === host) ?? null,
+    } as never,
     { list: async () => tenants } as never,
     { readCiphertext: async () => '' } as never,
     { notify: async () => undefined } as never,
@@ -94,5 +97,17 @@ describe('CertificateAdminService — certificates for hosts the platform does n
 
     const rows = result.hosts as Array<Record<string, unknown>>;
     expect(rows.find((r) => r.host === 'example.com')?.isPlatformHost).toBe(false);
+  });
+
+  it('names the site a leftover certificate was stored for as its owner, so that site can remove it', async () => {
+    const certificates = service(
+      [tenant('shop', 'example.com'), tenant('other', 'other.example')],
+      [record('old.example.com', 'shop'), record('other.example', 'shop')],
+    );
+
+    expect(await certificates.hostTenantId('OLD.example.com')).toBe('shop');
+    // Who serves the host now outranks whoever the certificate was stored for.
+    expect(await certificates.hostTenantId('other.example')).toBe('other');
+    expect(await certificates.hostTenantId('nowhere.example')).toBeUndefined();
   });
 });

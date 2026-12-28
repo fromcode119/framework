@@ -96,8 +96,15 @@ export class CertificatesPageClient extends AdminComponent {
   }
 
   @bound private async removeHost(host: string): Promise<void> {
-    await CertificatesClient.remove(host).catch(() => undefined);
+    let refusal = '';
+    try {
+      await CertificatesClient.remove(host);
+    } catch (error: any) {
+      refusal = String(error?.message || error);
+    }
+    // After the reload, which clears the message: a refused removal must not look like nothing happened.
     await this.load();
+    if (refusal) this.loadError = refusal;
   }
 
   /** Hand a host to the platform. A refusal carries the api's reason, which is shown as-is. */

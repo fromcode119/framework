@@ -73,18 +73,17 @@ export class CertificateAdminService {
   }
 
   /**
-   * Which tenant owns a served host, resolved the same way the list itself is built.
+   * Which tenant owns a host, resolved the same way the list itself is built: whoever serves it, else
+   * the site its leftover certificate was stored for — that site's screen lists it, so must own it.
    *
-   * `undefined` means the platform does not serve this host at all; `null` means it serves it but the
-   * host belongs to no tenant (one of the platform's own three). Both are "not this site" to a
-   * tenant-scoped caller — the distinction exists only so `servedHosts()` stays the single place that
-   * decides host ownership, instead of a second lookup a write route could get out of sync with.
+   * `undefined` means the platform neither serves this host nor holds a certificate for it; `null`
+   * means it does, but no tenant owns it. Both are "not this site" to a tenant-scoped caller.
    */
   async hostTenantId(host: string): Promise<string | null | undefined> {
-    const served = (await this.servedHosts()).get(CertificateAdminService.normalize(host));
-    return served ? served.tenantId : undefined;
+    const normalized = CertificateAdminService.normalize(host);
+    const served = (await this.servedHosts()).get(normalized);
+    return served ? served.tenantId : (await this.certificates.find(normalized))?.tenantId;
   }
-
 
   /**
    * Store a pasted certificate for a host this platform serves.

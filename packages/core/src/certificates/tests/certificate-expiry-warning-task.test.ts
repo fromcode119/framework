@@ -101,4 +101,28 @@ describe('CertificateExpiryWarningTask', () => {
     expect(one.subject).toContain('1 day');
     expect(one.subject).not.toContain('1 days');
   });
+
+  it.each(['en', 'bg'])('tells the reader of a platform-managed warning what blocks the renewal, never to upload (%s)', (language) => {
+    const base = {
+      host: 'shop.test', issuer: 'CN=Test', notAfter: '2026-10-01',
+      daysRemaining: 30, isSingleDay: false, isExpired: false, siteSlug: 'shop',
+    };
+    const upload = language === 'bg' ? 'Качете нов' : 'Upload a replacement';
+    const nothingToDo = language === 'bg' ? 'Не е нужно да правите нищо' : 'nothing you need to do';
+
+    const blocked = PluginEmailTemplateFileService.renderEmail('certificate-expiry', { ...base, isUploaded: false, renewalProblem: 'Points somewhere else (192.0.2.1)' }, language);
+    const healthy = PluginEmailTemplateFileService.renderEmail('certificate-expiry', { ...base, isUploaded: false, renewalProblem: '' }, language);
+    const uploaded = PluginEmailTemplateFileService.renderEmail('certificate-expiry', { ...base, isUploaded: true, renewalProblem: '' }, language);
+
+    for (const part of ['text', 'html'] as const) {
+      expect(blocked[part]).toContain('Points somewhere else (192.0.2.1)');
+      expect(blocked[part]).not.toContain(upload);
+      expect(blocked[part]).not.toContain(nothingToDo);
+      expect(healthy[part]).toContain(nothingToDo);
+      expect(healthy[part]).not.toContain(upload);
+      expect(uploaded[part]).toContain(upload);
+      expect(uploaded[part]).not.toContain(nothingToDo);
+      for (const mail of [blocked, healthy, uploaded]) expect(mail[part]).not.toContain('{{');
+    }
+  });
 });

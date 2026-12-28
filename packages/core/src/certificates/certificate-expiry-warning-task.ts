@@ -64,6 +64,8 @@ export class CertificateExpiryWarningTask {
       isSingleDay: Math.max(daysRemaining, 0) === 1,
       isExpired: daysRemaining < 0,
       isUploaded: record.source === CertificateSource.UPLOADED,
+      // Why the last renewal did not happen — the one thing the reader of this warning can act on.
+      renewalProblem: record.lastError,
     }, await PlatformAlertLanguage.resolve());
 
     try {

@@ -10,7 +10,15 @@ The TLS certificate for {{host}} expires on {{notAfter}} — {{daysRemaining}} d
 This certificate was uploaded by an operator, so nothing renews it automatically. Someone has to
 upload a replacement before the date above.
 {{else}}
-This certificate is managed by the platform.
+{{#if renewalProblem}}
+The platform renews this certificate itself, but the last attempt did not succeed:
+
+{{renewalProblem}}
+
+Once this is fixed the platform tries again by itself. If the address is no longer used, remove it from the site and remove its certificate.
+{{else}}
+The platform renews this certificate itself. There is nothing you need to do.
+{{/if}}
 {{/if}}
 
 Host: {{host}}
@@ -18,4 +26,6 @@ Host: {{host}}
 {{/if}}Issuer: {{issuer}}
 Valid until: {{notAfter}}
 
+{{#if isUploaded}}
 Upload a replacement in the admin, under Platform - Certificates.
+{{/if}}
