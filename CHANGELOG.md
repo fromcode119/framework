@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.953] - 2026-12-28
+
+### Fixed
+
+- The text version of a page, the one AI assistants read, writes a comparison drawn with boxes as a table; its column
+  names used to run into one word. Contact details a site hides from harvesters are put back the right way round there:
+  they were read backwards. An email keeps its @ in words, so there is still no address for a harvester to pick up.
+  A price paid by the month or year says so.
+
 ## [0.2.951] - 2026-12-28
 
 ### Fixed
