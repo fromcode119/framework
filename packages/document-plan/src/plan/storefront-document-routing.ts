@@ -83,7 +83,7 @@ export class StorefrontDocumentRouting {
       });
       if (canonicalTarget) throw new DocumentRedirect(canonicalTarget, true);
       return DocumentRoute.document({
-        content: resolution.doc, resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: '', contentPreview: resolution.preview === true,
+        content: FrameworkSitePage.withFormFacts(resolution.doc, frameworkPage), resolutionType: resolution.type, resolutionPlugin: resolution.plugin, url: `/${contentSlug}`, requestPath, requestOrigin: request.origin, requestSearch: AdvertisingParams.without(request.search), layoutName: '', contentPreview: resolution.preview === true,
         pageKind: StorefrontPageKind.CONTENT, locale, unlisted: credential,
       });
     }

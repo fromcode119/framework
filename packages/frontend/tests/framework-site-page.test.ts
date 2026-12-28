@@ -77,6 +77,15 @@ describe('FrameworkSitePage', () => {
     expect(await FrameworkSitePage.resolve('login', 'en', FrontendCopy)).not.toHaveProperty('ssoProviders');
   });
 
+  it('gives the site\'s own sign-in page what the form on it needs, and leaves every other page as it is', async () => {
+    settings(true, true);
+    const own = { id: 7, slug: 'login', title: 'Welcome back' };
+    expect(FrameworkSitePage.withFormFacts(own, await FrameworkSitePage.resolve('login', 'en', FrontendCopy)))
+      .toEqual({ ...own, ssoProviders: listed, signUpPath: '/register' });
+    expect(FrameworkSitePage.withFormFacts(own, await FrameworkSitePage.resolve('account', 'en', FrontendCopy))).toBe(own);
+    expect(FrameworkSitePage.withFormFacts(own, null)).toBe(own);
+  });
+
   it('leads the framework\'s own sign-up to the page the operator chose for it', async () => {
     settings(true, true, listed, '/start');
     expect(await FrameworkSitePage.signUpElsewhere({ recipe: FrameworkPageRecipe.REGISTER })).toBe('/start');

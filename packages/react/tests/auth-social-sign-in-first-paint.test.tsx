@@ -8,6 +8,7 @@ import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { AuthShellImplementation } from '@react/auth/auth-shell-implementation';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { LayoutPageContext } from '@react/theme-runtime/layout-page-context';
+import { PageStyleProvider } from '@react/page-style-provider';
 
 /**
  * The provider buttons ("Continue with Google") were asked for in the browser after the form had painted,
@@ -40,6 +41,15 @@ describe('social sign-in buttons in the first paint', () => {
       <LayoutPageContext.context.Provider value={{ slug: 'login', ssoProviders: listed }}>
         <AuthShellImplementation mode={AuthMode.LOGIN} />
       </LayoutPageContext.context.Provider>,
+    ));
+    expect(html).toContain('fc-auth__social-button--google');
+  });
+
+  it('reads them through the page wrapper of a theme that has a layout shell of its own', () => {
+    const html = renderToString(tree(
+      <PageStyleProvider page={{ slug: 'login', ssoProviders: listed } as any} themeStyleVariants={undefined}>
+        <AuthShellImplementation mode={AuthMode.LOGIN} />
+      </PageStyleProvider>,
     ));
     expect(html).toContain('fc-auth__social-button--google');
   });

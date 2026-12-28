@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.959] - 2026-12-28
+
+### Fixed
+
+- The "Continue with Google / Apple" buttons are there at once on a site whose sign-in and sign-up pages are
+  its own pages. They arrived seconds after the form and pushed it down.
+- The sample text in the sign-in fields is lighter than typed text from the first moment.
+
 ## [0.2.958] - 2026-12-28
 
 ### Fixed
