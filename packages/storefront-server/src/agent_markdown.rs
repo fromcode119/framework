@@ -3,7 +3,8 @@
 //! without the menu and footer every page repeats. Who gets it is decided by the api (`DocumentFormat`), from the
 //! site's settings: an agent the site lists, or a client that asks for `text/markdown`.
 
-use htmd::element_handler::{Element, HandlerResult, Handlers};
+use htmd::element_handler::{Context, Element, HandlerResult, Handlers};
+use htmd::node::Node;
 use htmd::HtmlToMarkdown;
 
 pub const CONTENT_TYPE: &str = "text/markdown; charset=utf-8";
@@ -42,8 +43,8 @@ pub fn from_html(html: &str) -> String {
     for (key, value) in crate::agent_facts::of(html, &lower) {
         front.push(format!("{key}: {}", yaml_string(&value)));
     }
-    let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).add_handler(vec!["button"], disclosure_words).build();
-    let body = converter.convert(html).unwrap_or_default();
+    let converter = HtmlToMarkdown::builder().skip_tags(SKIPPED.to_vec()).add_handler(HIDEABLE.to_vec(), unless_hidden).add_handler(vec!["button"], disclosure_words).add_handler(vec!["div"], table_row).build();
+    let body = converter.convert(&crate::agent_contacts::readable(html)).unwrap_or_default();
     let body = collapse_blank_lines(&without_empty_links(&tidy_links(body.trim())));
     if front.is_empty() {
         return format!("{body}\n");
@@ -84,6 +85,30 @@ fn disclosure_words(handlers: &dyn Handlers, element: &Element) -> Option<Handle
         return None;
     }
     unless_hidden(handlers, element)
+}
+
+/// A table drawn with plain boxes and named as one for a screen reader (`role="table"`, rows, cells) is written as the
+/// table it is: without this its cells, set apart only by the design, run into one word.
+fn table_row(handlers: &dyn Handlers, element: &Element) -> Option<HandlerResult> {
+    let node = element.node;
+    if !node.attr("role").is_some_and(|role| role.trim().eq_ignore_ascii_case("row")) {
+        return unless_hidden(handlers, element);
+    }
+    let role = |cell: &Node| cell.attr("role").map(|role| role.trim().to_ascii_lowercase()).unwrap_or_default();
+    let children = node.children();
+    let cells: Vec<_> = children.iter().filter(|cell| matches!(role(cell).as_str(), "cell" | "gridcell" | "columnheader" | "rowheader")).collect();
+    if cells.is_empty() {
+        return unless_hidden(handlers, element);
+    }
+    let words = |cell: &Node| {
+        let text = handlers.walk_children_content(cell, Context::INLINE);
+        text.split_whitespace().collect::<Vec<_>>().join(" ").replace('|', "\\|")
+    };
+    let mut row = format!("| {} |\n", cells.iter().map(|cell| words(cell)).collect::<Vec<_>>().join(" | "));
+    if cells.iter().any(|cell| role(cell) == "columnheader") {
+        row = format!("\n\n{row}|{}\n", " --- |".repeat(cells.len()));
+    }
+    Some(row.into())
 }
 
 /// A link left with no words once its picture is gone (a logo linking home) says nothing to a reader.
@@ -227,6 +252,19 @@ fn collapse_blank_lines(text: &str) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn a_table_drawn_with_boxes_reads_as_a_table() {
+        let html = r#"<body><h2>Compared</h2><div class="t" role="table"><div role="row"><span role="columnheader"></span><span role="columnheader">Ours</span><span role="columnheader">An agency</span></div><div role="row"><b role="rowheader">Ready in</b><span role="cell"><i aria-hidden="true"><svg></svg></i>72 hours</span><span role="cell">Weeks</span></div><div role="row"><b role="rowheader">Changes</b><span role="cell">Included</span><span role="cell">Billed</span></div></div><p>After.</p></body>"#;
+        let markdown = from_html(html);
+        assert!(markdown.contains("| | Ours | An agency |\n| --- | --- | --- |\n| Ready in | 72 hours | Weeks |\n| Changes | Included | Billed |\n\nAfter."), "{markdown}");
+    }
+
+    #[test]
+    fn a_protected_contact_reads_the_right_way_round() {
+        let html = r#"<body><p>Email: <span data-fc-c="a900c100cc00c500c500c600e900cc00d100c800c400d900c500cc008700dd00cc00da00dd"><bdo dir="rtl">tset.elpmaxe@olleh</bdo></span></p></body>"#;
+        assert!(from_html(html).contains("Email: hello (at) example.test"), "{}", from_html(html));
+    }
 
     #[test]
     fn the_page_becomes_its_text_with_its_head_as_front_matter() {
