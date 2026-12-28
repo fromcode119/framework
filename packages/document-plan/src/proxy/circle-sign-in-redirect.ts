@@ -12,7 +12,7 @@ import { IApiTransport } from '../interfaces/api-transport.interface';
  * first. The api does everything else and sends the visitor back to the address they asked for.
  */
 export class CircleSignInRedirect {
-  private static readonly ROBOT = /bot|crawl|spider|slurp|facebookexternalhit|whatsapp/i;
+  private static readonly ROBOT = /bot|crawl|spider|slurp|google-inspectiontool|googleother|facebookexternalhit|whatsapp/i;
 
   static async target(request: IProxyRequest, verdict: ISiteProxyVerdict, host: string, api: IApiTransport): Promise<string | null> {
     const circle = verdict.circle;

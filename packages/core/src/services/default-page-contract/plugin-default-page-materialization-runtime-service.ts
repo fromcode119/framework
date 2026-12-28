@@ -1,4 +1,3 @@
-import { PublicListing } from '@core/public-listing/public-listing';
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { ICollectionQueryInterface } from '@core/collections/interfaces/collection-query-interface.interface';
 import { IPluginDefaultPageContractCreatePayload } from '@core/default-page-contract/interfaces/plugin-default-page-contract-create-payload.interface';
@@ -19,6 +18,7 @@ import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-
 import { PluginDefaultPageContractMaterializationExecutionOutcome } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-execution-outcome.enum';
 import { PluginDefaultPageContractMaterializationMode } from '@core/default-page-contract/enums/plugin-default-page-contract-materialization-mode.enum';
 import { DefaultPageContentValues } from '@core/services/default-page-contract/default-page-content-values';
+import { DefaultPageSearchListing } from '@core/services/default-page-contract/default-page-search-listing';
 import { DefaultPageSiteTitle } from '@core/services/default-page-contract/default-page-site-title';
 
 export class PluginDefaultPageMaterializationRuntimeService extends BaseService {
@@ -197,9 +197,7 @@ export class PluginDefaultPageMaterializationRuntimeService extends BaseService 
       pagePayload.themeLayout = payload.themeLayout;
     }
 
-    if (payload.emailOnly && fieldNames.has(PublicListing.FIELD)) pagePayload[PublicListing.FIELD] = PublicListing.HIDDEN.value;
-
-    return pagePayload;
+    return { ...pagePayload, ...DefaultPageSearchListing.of(payload, fieldNames) };
   }
 
   private createCollectionQuery(collection: ICollection): ICollectionQueryInterface {

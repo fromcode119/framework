@@ -47,6 +47,7 @@ describe('CircleSignInRedirect', () => {
     ['a script request', { ...PAGE, 'sec-fetch-mode': 'cors' }],
     ['a prefetch', { ...PAGE, 'sec-purpose': 'prefetch' }],
     ['a search engine', { ...PAGE, 'user-agent': 'Googlebot/2.1' }],
+    ['a search engine\'s own testing tool', { ...PAGE, 'user-agent': 'Mozilla/5.0 (compatible; Google-InspectionTool/1.0;)' }],
     ['a client that sends no fetch headers', { 'user-agent': 'curl/8' }],
   ])('leaves %s alone', async (_case, headers) => {
     expect(await target('/cart', {}, 'immediate', headers as Record<string, string>)).toBeNull();
