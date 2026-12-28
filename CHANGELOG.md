@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.961] - 2026-12-28
+
+### Fixed
+
+- A phone number in brackets, `(414) 555-0188`, on a site that hides its contact details from harvesters shows its brackets
+  the right way round from the first moment. They stood turned around until the page's script had run.
+- A page whose only contact detail is a phone link with a number in local form has it hidden from harvesters too. It was
+  hidden only on pages that also carried an email address or an international number.
+- The words of a phone link that hold an apostrophe or an ampersand read as written on such a site, not as HTML codes.
+
 ## [0.2.960] - 2026-12-28
 
 ### Added

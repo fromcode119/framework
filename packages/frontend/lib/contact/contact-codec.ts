@@ -9,6 +9,9 @@
  * Format: two hex digits of key, then each UTF-16 code unit XOR-ed with it, four hex digits apiece.
  */
 export class ContactCodec {
+  /** Right-to-left text draws these turned around, so a reversed value carries the other one of the pair. */
+  private static readonly MIRRORED: Readonly<Record<string, string>> = { '(': ')', ')': '(', '[': ']', ']': '[', '{': '}', '}': '{', '<': '>', '>': '<' };
+
   static encode(value: string): string {
     const text = String(value ?? '');
     const key = ContactCodec.keyFor(text);
@@ -33,7 +36,7 @@ export class ContactCodec {
 
   /** The value with its characters in reverse order — set right on screen by `<bdo dir="rtl">`. */
   static reversed(value: string): string {
-    return Array.from(String(value ?? '')).reverse().join('');
+    return Array.from(String(value ?? '')).reverse().map((character) => ContactCodec.MIRRORED[character] ?? character).join('');
   }
 
   /** 1..255, from the value itself. */
