@@ -161,6 +161,7 @@ export class ApiConfig {
         ANONYMOUS_LINK: withVersion(SystemConstants.API_PATH.AUTH.ANONYMOUS_LINK),
         SSO_START: withVersion(SystemConstants.API_PATH.AUTH.SSO_START),
         SSO_CALLBACK: withVersion(SystemConstants.API_PATH.AUTH.SSO_CALLBACK),
+        SSO_EMAIL: withVersion(SystemConstants.API_PATH.AUTH.SSO_EMAIL),
         LOGIN: withVersion(SystemConstants.API_PATH.AUTH.LOGIN),
         LOGOUT: withVersion(SystemConstants.API_PATH.AUTH.LOGOUT),
         SESSIONS: withVersion(SystemConstants.API_PATH.AUTH.SESSIONS),

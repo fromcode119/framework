@@ -19,6 +19,11 @@ export class SystemAuthClient {
     return this.requester.get(SystemApiPaths.ALL.AUTH.SSO_PROVIDERS, options);
   }
 
+  /** For somebody whose provider gave no address: `{ email }` mails a code there, `{ code, next }` signs in with it. */
+  giveSsoEmail(payload: { email: string } | { code: string; next: string }, options?: any): Promise<any> {
+    return this.requester.post(SystemApiPaths.ALL.AUTH.SSO_EMAIL, payload, options);
+  }
+
   login(payload: { email: string; password: string; captchaToken?: string }, options?: any): Promise<any> {
     return this.requester.post(SystemApiPaths.ALL.AUTH.LOGIN, payload, options);
   }

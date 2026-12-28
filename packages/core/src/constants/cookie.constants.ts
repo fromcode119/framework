@@ -45,6 +45,12 @@ export class CookieConstants {
   static readonly SSO_STATE = CookieConstants.cookie('sso_state');
 
   /**
+   * Who a provider said signed in, while the page asks for the address that provider did not give. Sealed by
+   * a signed grant, httpOnly, and sent only to the endpoint that takes the address.
+   */
+  static readonly SSO_EMAIL = CookieConstants.cookie('sso_email');
+
+  /**
    * The signed-in user summary a social sign-in hands to the storefront, which cannot read the httpOnly
    * session cookie: the same object a password login returns in its response body. Read once and deleted.
    */

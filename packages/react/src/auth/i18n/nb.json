@@ -135,7 +135,9 @@
       "phoneRequired": "Skriv telefonnummeret ditt.",
       "phoneInvalid": "Skriv et gyldig telefonnummer.",
       "birthDateRequired": "Skriv fødselsdatoen din.",
-      "birthDateInvalid": "Skriv en gyldig dato, eller la feltet stå tomt."
+      "birthDateInvalid": "Skriv en gyldig dato, eller la feltet stå tomt.",
+      "codeInvalid": "Koden er ikke riktig.",
+      "codeExpired": "Koden virker ikke lenger. Be om en ny."
     },
     "verify": {
       "title": "Bekreft e-posten din",
@@ -189,6 +191,21 @@
       "submitting": "Lagrer…",
       "skip": "Hopp over",
       "failed": "Opplysningene dine kunne ikke lagres. Prøv igjen."
+    },
+    "yourEmail": {
+      "with": "Du logger inn med {{provider}}",
+      "title": "Hvor kan vi skrive til deg?",
+      "subtitle": "{{provider}} ga oss ikke e-posten din. Skriv den inn, så er profilen din klar.",
+      "submit": "Fortsett",
+      "otherWay": "Logg inn på en annen måte",
+      "codeTitle": "Skriv inn koden",
+      "sentTo": "Vi sendte 6 sifre til {{email}}",
+      "codeLabel": "Kode fra e-posten",
+      "codeSubmit": "Logg inn",
+      "nothing": "Har du ikke fått noe?",
+      "again": "Ny kode",
+      "change": "En annen e-post",
+      "sentAgain": "Vi sendte en ny kode."
     }
   }
 }

@@ -89,6 +89,9 @@
       },
       "yourDetails": {
         "title": "Je gegevens"
+      },
+      "yourEmail": {
+        "title": "Waar kunnen we je schrijven"
       }
     }
   }

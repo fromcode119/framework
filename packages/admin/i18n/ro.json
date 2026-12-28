@@ -5513,6 +5513,10 @@
           "label": "Resetează-ți parola",
           "trigger": "Când cineva cere o parolă nouă, din pagina de autentificare sau din fișa sa de persoană."
         },
+        "signInCode": {
+          "label": "Cod de conectare",
+          "trigger": "Când cineva se conectează printr-un furnizor care nu oferă e-mailul; se trimite la adresa pe care o scrie."
+        },
         "emailChange": {
           "label": "Confirmă-ți noua adresă de e-mail",
           "trigger": "Când cineva își schimbă adresa de e-mail; se trimite la noua adresă."

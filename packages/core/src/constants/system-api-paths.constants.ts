@@ -88,6 +88,7 @@ export class SystemApiPaths {
       ANONYMOUS_LINK: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.ANONYMOUS_LINK),
       SSO_START: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SSO_START),
       SSO_CALLBACK: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SSO_CALLBACK),
+      SSO_EMAIL: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SSO_EMAIL),
       SIGN_IN_LINK: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.SIGN_IN_LINK),
       WORKSPACE_CONSOLE: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.WORKSPACE_CONSOLE),
       WORKSPACE_CONSOLE_ENTER: SystemApiPaths.joinPath(SystemApiPaths.AUTH_BASE, SystemApiPaths.ROUTE_SEGMENTS.WORKSPACE_CONSOLE_ENTER),

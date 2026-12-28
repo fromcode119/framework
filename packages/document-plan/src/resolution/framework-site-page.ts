@@ -39,11 +39,14 @@ export class FrameworkSitePage {
   private static readonly SEARCHED_FOR: string[] = [FrameworkPageRecipe.LOGIN, FrameworkPageRecipe.REGISTER];
 
   /** What `resolve` reads for the sign-in form, as the form takes it (`IAuthShellProps`). */
-  private static readonly FORM_FACTS: string[] = ['ssoProviders', 'signUpPath', 'siteSignIn'];
+  private static readonly FORM_FACTS: string[] = ['ssoProviders', 'signInProvider', 'signUpPath', 'siteSignIn'];
 
   private static readonly ACCOUNT_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.ACCOUNT, titleKey: 'account', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
 
   private static readonly FILE_SHARE_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.FILE_SHARE, titleKey: 'fileShare', needsAuth: false, needsRegistration: false, listsProviders: false, reportsSignIn: false };
+
+  /** `/your-email/<provider>`: the page names the provider the person came from in its first paint. */
+  private static readonly YOUR_EMAIL_ROUTE: IFrameworkSitePageRoute = { recipe: FrameworkPageRecipe.YOUR_EMAIL, titleKey: 'yourEmail', needsAuth: true, needsRegistration: false, listsProviders: false, reportsSignIn: false };
 
   /**
    * The content slug a theme seeds to brand the page at `slug` (no leading slash): `files` for a share link,
@@ -72,6 +75,8 @@ export class FrameworkSitePage {
     if (!route) return null;
     if (route.needsAuth && !(await FrontendAuthUtils.isFrontendAuthEnabled())) return null;
     if (route.needsRegistration && !(await FrontendAuthUtils.isFrontendRegistrationEnabled())) return null;
+    const signInProvider = route === FrameworkSitePage.YOUR_EMAIL_ROUTE ? await FrameworkSitePage.provider(path) : undefined;
+    if (signInProvider === null) return null;
     return {
       slug: FrameworkSitePage.contentSlug(path.slice(1)),
       title: copy.t(locale, `frontend.frameworkPages.${route.titleKey}.title`),
@@ -80,6 +85,7 @@ export class FrameworkSitePage {
       ...(FrameworkSitePage.SEARCHED_FOR.includes(route.recipe) ? {} : { metaRobots: 'noindex,follow' }),
       ...(route.listsProviders ? await FrameworkSitePage.providers() : {}),
       ...(route.recipe === FrameworkPageRecipe.LOGIN ? { signUpPath: await FrontendAuthUtils.signUpPath() } : {}),
+      ...(signInProvider ? { signInProvider } : {}),
       ...(route.reportsSignIn ? { siteSignIn: await FrontendAuthUtils.isFrontendAuthEnabled() } : {}),
     };
   }
@@ -107,6 +113,7 @@ export class FrameworkSitePage {
   private static routeFor(path: string): IFrameworkSitePageRoute | null {
     if (path === AccountRouteUtils.base() || AccountRouteUtils.parseSection(path)) return FrameworkSitePage.ACCOUNT_ROUTE;
     if (FrameworkSitePage.shareToken(path.slice(1))) return FrameworkSitePage.FILE_SHARE_ROUTE;
+    if (path.startsWith(`${AppPathConstants.AUTH.YOUR_EMAIL}/`)) return FrameworkSitePage.YOUR_EMAIL_ROUTE;
     return FrameworkSitePage.ROUTES[path] ?? null;
   }
 
@@ -114,6 +121,13 @@ export class FrameworkSitePage {
   private static shareToken(slug: string): string {
     const segments = String(slug || '').split('/').filter(Boolean);
     return segments.length === 2 && segments[0].toLowerCase() === FileSharePageSlug.PATH ? segments[1] : '';
+  }
+
+  /** The provider `/your-email/<provider>` names, or null when the site does not offer it. */
+  private static async provider(path: string): Promise<unknown | null> {
+    const key = path.slice(AppPathConstants.AUTH.YOUR_EMAIL.length + 1);
+    const listed = (await FrameworkSitePage.providers()).ssoProviders as { providers?: Array<{ key?: string }> } | undefined;
+    return listed?.providers?.find((provider) => provider.key === key) ?? null;
   }
 
   /**

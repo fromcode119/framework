@@ -135,7 +135,9 @@
       "phoneRequired": "Introduce tu número de teléfono.",
       "phoneInvalid": "Introduce un número de teléfono válido.",
       "birthDateRequired": "Introduce tu fecha de nacimiento.",
-      "birthDateInvalid": "Introduce una fecha real o deja el campo vacío."
+      "birthDateInvalid": "Introduce una fecha real o deja el campo vacío.",
+      "codeInvalid": "El código no es correcto.",
+      "codeExpired": "Este código ya no sirve. Pide uno nuevo."
     },
     "verify": {
       "title": "Confirma tu correo electrónico",
@@ -189,6 +191,21 @@
       "submitting": "Guardando…",
       "skip": "Omitir",
       "failed": "No se han podido guardar tus datos. Inténtalo de nuevo."
+    },
+    "yourEmail": {
+      "with": "Entras con {{provider}}",
+      "title": "¿Dónde podemos escribirte?",
+      "subtitle": "{{provider}} no nos ha dado tu correo. Escríbelo y tu perfil estará listo.",
+      "submit": "Continuar",
+      "otherWay": "Entrar de otra forma",
+      "codeTitle": "Introduce el código",
+      "sentTo": "Hemos enviado 6 cifras a {{email}}",
+      "codeLabel": "Código del correo",
+      "codeSubmit": "Entrar",
+      "nothing": "¿No llega?",
+      "again": "Nuevo código",
+      "change": "Otro correo",
+      "sentAgain": "Hemos enviado un código nuevo."
     }
   }
 }

@@ -135,7 +135,9 @@
       "phoneRequired": "Bitte geben Sie Ihre Telefonnummer ein.",
       "phoneInvalid": "Bitte geben Sie eine gültige Telefonnummer ein.",
       "birthDateRequired": "Bitte geben Sie Ihr Geburtsdatum ein.",
-      "birthDateInvalid": "Geben Sie ein gültiges Datum ein oder lassen Sie das Feld leer."
+      "birthDateInvalid": "Geben Sie ein gültiges Datum ein oder lassen Sie das Feld leer.",
+      "codeInvalid": "Der Code ist nicht richtig.",
+      "codeExpired": "Dieser Code gilt nicht mehr. Fordern Sie einen neuen an."
     },
     "verify": {
       "title": "E-Mail bestätigen",
@@ -189,6 +191,21 @@
       "submitting": "Wird gespeichert…",
       "skip": "Überspringen",
       "failed": "Ihre Angaben konnten nicht gespeichert werden. Bitte versuchen Sie es erneut."
+    },
+    "yourEmail": {
+      "with": "Sie melden sich mit {{provider}} an",
+      "title": "Wohin dürfen wir Ihnen schreiben?",
+      "subtitle": "{{provider}} hat uns Ihre E-Mail-Adresse nicht gegeben. Geben Sie sie ein, und Ihr Profil ist fertig.",
+      "submit": "Weiter",
+      "otherWay": "Anders anmelden",
+      "codeTitle": "Code eingeben",
+      "sentTo": "Wir haben 6 Ziffern an {{email}} geschickt",
+      "codeLabel": "Code aus der E-Mail",
+      "codeSubmit": "Anmelden",
+      "nothing": "Nichts angekommen?",
+      "again": "Neuer Code",
+      "change": "Andere E-Mail-Adresse",
+      "sentAgain": "Wir haben einen neuen Code geschickt."
     }
   }
 }

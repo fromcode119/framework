@@ -135,7 +135,9 @@
       "phoneRequired": "Skriv dit telefonnummer.",
       "phoneInvalid": "Skriv et gyldigt telefonnummer.",
       "birthDateRequired": "Skriv din fødselsdato.",
-      "birthDateInvalid": "Skriv en rigtig dato, eller lad feltet stå tomt."
+      "birthDateInvalid": "Skriv en rigtig dato, eller lad feltet stå tomt.",
+      "codeInvalid": "Koden er ikke rigtig.",
+      "codeExpired": "Koden virker ikke længere. Bed om en ny."
     },
     "verify": {
       "title": "Bekræft din e-mail",
@@ -189,6 +191,21 @@
       "submitting": "Gemmer…",
       "skip": "Spring over",
       "failed": "Dine oplysninger kunne ikke gemmes. Prøv igen."
+    },
+    "yourEmail": {
+      "with": "Du logger ind med {{provider}}",
+      "title": "Hvor kan vi skrive til dig?",
+      "subtitle": "{{provider}} gav os ikke din e-mail. Skriv den, så er din profil klar.",
+      "submit": "Fortsæt",
+      "otherWay": "Log ind på en anden måde",
+      "codeTitle": "Indtast koden",
+      "sentTo": "Vi har sendt 6 cifre til {{email}}",
+      "codeLabel": "Kode fra e-mailen",
+      "codeSubmit": "Log ind",
+      "nothing": "Er der ikke kommet noget?",
+      "again": "Ny kode",
+      "change": "En anden e-mail",
+      "sentAgain": "Vi har sendt en ny kode."
     }
   }
 }

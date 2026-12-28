@@ -5513,6 +5513,10 @@
           "label": "Atur ulang kata sandi Anda",
           "trigger": "Saat seseorang meminta kata sandi baru, dari halaman masuk atau dari data orangnya."
         },
+        "signInCode": {
+          "label": "Kode masuk",
+          "trigger": "Saat seseorang masuk lewat penyedia yang tidak memberikan email; dikirim ke alamat yang ia ketik."
+        },
         "emailChange": {
           "label": "Konfirmasi alamat email baru Anda",
           "trigger": "Saat seseorang mengubah alamat emailnya; dikirim ke alamat yang baru."

@@ -27,6 +27,8 @@ export class AuthErrorCode extends Enum {
   static readonly CAPTCHA_REQUIRED = new AuthErrorCode('captchaRequired');
   static readonly CAPTCHA_FAILED = new AuthErrorCode('captchaFailed');
   static readonly INVALID_TWO_FACTOR = new AuthErrorCode('invalidTwoFactor');
+  static readonly CODE_INVALID = new AuthErrorCode('codeInvalid');
+  static readonly CODE_EXPIRED = new AuthErrorCode('codeExpired');
   static readonly TOKEN_REQUIRED = new AuthErrorCode('tokenRequired');
   static readonly TOKEN_EXPIRED = new AuthErrorCode('tokenExpired');
   static readonly TOKEN_INVALID = new AuthErrorCode('tokenInvalid');

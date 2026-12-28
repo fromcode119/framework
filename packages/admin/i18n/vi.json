@@ -5513,6 +5513,10 @@
           "label": "Đặt lại mật khẩu của bạn",
           "trigger": "Khi ai đó yêu cầu mật khẩu mới, từ trang đăng nhập hoặc từ hồ sơ của họ."
         },
+        "signInCode": {
+          "label": "Mã đăng nhập",
+          "trigger": "Khi có người đăng nhập qua nhà cung cấp không cho biết email; được gửi đến địa chỉ họ nhập."
+        },
         "emailChange": {
           "label": "Xác nhận địa chỉ email mới của bạn",
           "trigger": "Khi ai đó đổi địa chỉ email; gửi đến địa chỉ mới."

@@ -5513,6 +5513,10 @@
           "label": "Ponastavite geslo",
           "trigger": "Ko nekdo zahteva novo geslo, na strani za prijavo ali iz svojega zapisa osebe."
         },
+        "signInCode": {
+          "label": "Koda za prijavo",
+          "trigger": "Ko se nekdo prijavi prek ponudnika, ki ne posreduje e-naslova; pošlje se na vpisani naslov."
+        },
         "emailChange": {
           "label": "Potrdite svoj novi e-poštni naslov",
           "trigger": "Ko nekdo spremeni e-poštni naslov; pošlje se na novi naslov."

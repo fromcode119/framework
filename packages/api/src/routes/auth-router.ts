@@ -72,6 +72,8 @@ export class AuthRouter extends BaseRouter {
     this.get(RouteConstants.SEGMENTS.SSO_CALLBACK, this.controller.ssoCallback);
     // Apple's answer arrives as a form POST to the same address.
     this.post(RouteConstants.SEGMENTS.SSO_CALLBACK, this.controller.ssoCallback);
+    // The provider gave no address: the one the person types, proved by the code sent to it.
+    this.post(RouteConstants.SEGMENTS.SSO_EMAIL, this.controller.ssoEmail);
     // A sign-in link a plugin emailed: public, the visitor is signing in.
     this.get(RouteConstants.SEGMENTS.SIGN_IN_LINK, this.controller.signInWithLink);
     // Signed in on the site that sold a workspace: a key into that workspace's console, spent on its own host.

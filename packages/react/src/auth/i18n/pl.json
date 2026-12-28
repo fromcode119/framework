@@ -135,7 +135,9 @@
       "phoneRequired": "Podaj numer telefonu.",
       "phoneInvalid": "Podaj poprawny numer telefonu.",
       "birthDateRequired": "Podaj datę urodzenia.",
-      "birthDateInvalid": "Podaj prawdziwą datę albo zostaw pole puste."
+      "birthDateInvalid": "Podaj prawdziwą datę albo zostaw pole puste.",
+      "codeInvalid": "Kod jest nieprawidłowy.",
+      "codeExpired": "Ten kod już nie działa. Poproś o nowy."
     },
     "verify": {
       "title": "Potwierdź swój e-mail",
@@ -189,6 +191,21 @@
       "submitting": "Zapisywanie…",
       "skip": "Pomiń",
       "failed": "Nie udało się zapisać danych. Spróbuj ponownie."
+    },
+    "yourEmail": {
+      "with": "Logujesz się przez {{provider}}",
+      "title": "Dokąd możemy do ciebie pisać?",
+      "subtitle": "{{provider}} nie podał nam twojego adresu e-mail. Wpisz go, a twój profil będzie gotowy.",
+      "submit": "Dalej",
+      "otherWay": "Zaloguj się inaczej",
+      "codeTitle": "Wpisz kod",
+      "sentTo": "Wysłaliśmy 6 cyfr na {{email}}",
+      "codeLabel": "Kod z e-maila",
+      "codeSubmit": "Zaloguj się",
+      "nothing": "Nic nie przyszło?",
+      "again": "Nowy kod",
+      "change": "Inny e-mail",
+      "sentAgain": "Wysłaliśmy nowy kod."
     }
   }
 }

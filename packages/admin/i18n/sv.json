@@ -5513,6 +5513,10 @@
           "label": "Återställ ditt lösenord",
           "trigger": "När någon ber om ett nytt lösenord, från inloggningssidan eller från sin personpost."
         },
+        "signInCode": {
+          "label": "Inloggningskod",
+          "trigger": "När någon loggar in via en leverantör som inte ger e-postadressen; skickas till adressen de skriver."
+        },
         "emailChange": {
           "label": "Bekräfta din nya e-postadress",
           "trigger": "När någon ändrar sin e-postadress; skickas till den nya adressen."

@@ -5513,6 +5513,10 @@
           "label": "I-reset ang iyong password",
           "trigger": "Kapag may humiling ng bagong password, mula sa pahina ng pag-sign in o sa talaan ng tao."
         },
+        "signInCode": {
+          "label": "Code sa pag-sign in",
+          "trigger": "Kapag may nag-sign in gamit ang provider na hindi nagbibigay ng email; ipinapadala sa address na inilagay niya."
+        },
         "emailChange": {
           "label": "Kumpirmahin ang iyong bagong email address",
           "trigger": "Kapag may nagpalit ng email address; ipinapadala sa bagong address."

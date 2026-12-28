@@ -5513,6 +5513,10 @@
           "label": "Restablece tu contraseña",
           "trigger": "Cuando alguien pide una contraseña nueva, desde la página de inicio de sesión o desde su ficha de persona."
         },
+        "signInCode": {
+          "label": "Código de acceso",
+          "trigger": "Cuando alguien entra con un proveedor que no da su correo; se envía a la dirección que escribe."
+        },
         "emailChange": {
           "label": "Confirma tu nueva dirección de correo",
           "trigger": "Cuando alguien cambia su dirección de correo; se envía a la nueva dirección."

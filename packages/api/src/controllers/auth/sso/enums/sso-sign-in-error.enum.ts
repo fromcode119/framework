@@ -19,7 +19,7 @@ export class SsoSignInError extends Enum {
   static readonly CONFIRM_EMAIL = new SsoSignInError('confirm_email', 403);
   /** The account waits for a confirmation link that could not be emailed. */
   static readonly EMAIL_NOT_SENT = new SsoSignInError('email_not_sent', 500);
-  /** The provider gave no address, so there is nothing to open an account with. */
+  /** The provider gave no address, so there is nothing to open an account with; a redirect sign-in asks the visitor for one. */
   static readonly NO_EMAIL = new SsoSignInError('no_email', 403);
   /** Somebody already has an account with this address, and the provider cannot prove it is the same person. */
   static readonly ACCOUNT_EXISTS = new SsoSignInError('account_exists', 409);

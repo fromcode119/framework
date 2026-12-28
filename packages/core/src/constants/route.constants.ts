@@ -49,6 +49,7 @@ export class RouteConstants {
     RouteConstants.SEGMENTS.ANONYMOUS,
     RouteConstants.SEGMENTS.SSO_START,
     RouteConstants.SEGMENTS.SSO_CALLBACK,
+    RouteConstants.SEGMENTS.SSO_EMAIL,
     RouteConstants.SEGMENTS.SIGN_IN_LINK,
     RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_ENTER,
     RouteConstants.SEGMENTS.WORKSPACE_CONSOLE_OPEN,

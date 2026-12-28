@@ -5513,6 +5513,10 @@
           "label": "Redefina a sua palavra-passe",
           "trigger": "Quando alguém pede uma nova palavra-passe, na página de início de sessão ou na sua ficha de pessoa."
         },
+        "signInCode": {
+          "label": "Código de entrada",
+          "trigger": "Quando alguém entra através de um fornecedor que não dá o email; enviado para o endereço que escreve."
+        },
         "emailChange": {
           "label": "Confirme o seu novo endereço de e-mail",
           "trigger": "Quando alguém altera o seu endereço de e-mail; enviado para o novo endereço."

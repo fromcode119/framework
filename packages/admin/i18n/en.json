@@ -5513,6 +5513,10 @@
           "label": "Reset your password",
           "trigger": "When someone asks for a new password, from the sign-in page or from their person record."
         },
+        "signInCode": {
+          "label": "Sign-in code",
+          "trigger": "When someone signs in through a provider that gives no email address, sent to the address they type."
+        },
         "emailChange": {
           "label": "Confirm your new email address",
           "trigger": "When someone changes their email address, sent to the new address."

@@ -135,7 +135,9 @@
       "phoneRequired": "Please enter your phone number.",
       "phoneInvalid": "Please enter a valid phone number.",
       "birthDateRequired": "Please enter your birth date.",
-      "birthDateInvalid": "Please enter a real date, or leave the field empty."
+      "birthDateInvalid": "Please enter a real date, or leave the field empty.",
+      "codeInvalid": "That code is not correct.",
+      "codeExpired": "That code no longer works. Ask for a new one."
     },
     "verify": {
       "title": "Confirm your email",
@@ -189,6 +191,21 @@
       "submitting": "Saving…",
       "skip": "Skip",
       "failed": "Your details could not be saved. Please try again."
+    },
+    "yourEmail": {
+      "with": "Signing in with {{provider}}",
+      "title": "Where can we write to you?",
+      "subtitle": "{{provider}} did not give us your email. Enter it and your profile is ready.",
+      "submit": "Continue",
+      "otherWay": "Sign in another way",
+      "codeTitle": "Enter the code",
+      "sentTo": "We sent 6 digits to {{email}}",
+      "codeLabel": "Code from the email",
+      "codeSubmit": "Sign in",
+      "nothing": "Nothing there?",
+      "again": "New code",
+      "change": "Another email",
+      "sentAgain": "We sent a new code."
     }
   }
 }

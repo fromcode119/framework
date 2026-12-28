@@ -3,6 +3,7 @@ import { FileShareEmailTemplate } from '@api/controllers/auth/email-templates/fi
 import { EmailChangeVerificationTemplate } from '@api/controllers/auth/email-templates/email-change-verification-template';
 import { PasswordResetEmailTemplate } from '@api/controllers/auth/email-templates/password-reset-email-template';
 import { SecurityNotificationEmailTemplate } from '@api/controllers/auth/email-templates/security-notification-email-template';
+import { SignInCodeEmailTemplate } from '@api/controllers/auth/email-templates/sign-in-code-email-template';
 import { VerifyEmailFallbackTemplate } from '@api/controllers/auth/email-templates/verify-email-fallback-template';
 import { AuthEmailThemeOverride } from '@api/controllers/auth/email-templates/auth-email-theme-override';
 import { IAuthEmailCommonData } from '@api/controllers/auth/interfaces/auth-email-common-data.interface';
@@ -31,6 +32,14 @@ export class AuthControllerEmailInfrastructure extends AuthControllerSignupEmail
     const email = await PasswordResetEmailTemplate.build({ ...common, resetUrl: options.resetUrl });
 
     return this.sendEmail({ to: options.to, ...email, from: fromAddress, sensitive: true, template: 'password-reset' }, '[AuthController] Failed to send password reset email');
+  }
+
+  protected async sendSignInCodeEmail(options: { to: string; code: string; minutes: number; firstName?: string }): Promise<boolean> {
+    const common = await this.emailCommonData(options.to, options.firstName);
+    const fromAddress = (await this.resolveFrameworkSender()).identity;
+    const email = await SignInCodeEmailTemplate.build({ ...common, code: options.code, minutes: options.minutes });
+
+    return this.sendEmail({ to: options.to, ...email, from: fromAddress, sensitive: true, template: 'sign-in-code' }, '[AuthController] Failed to send sign-in code');
   }
 
   protected async sendEmailChangeVerificationEmail(options: { to: string; confirmUrl: string; firstName?: string }): Promise<boolean> {
@@ -110,6 +119,7 @@ export class AuthControllerEmailInfrastructure extends AuthControllerSignupEmail
           || VerifyEmailFallbackTemplate.build({ ...base, verificationUrl: sample.url });
       }],
       ['password-reset', 'passwordReset', async () => PasswordResetEmailTemplate.build({ ...(await common()), resetUrl: sample.url })],
+      ['sign-in-code', 'signInCode', async () => SignInCodeEmailTemplate.build({ ...(await common()), code: '482615', minutes: 10 })],
       ['email-change', 'emailChange', async () => EmailChangeVerificationTemplate.build({ ...(await common()), confirmUrl: sample.url, newEmail: sample.to })],
       ['security-notification', 'securityNotification', async () => SecurityNotificationEmailTemplate.build({ ...(await common()), event: SecurityNotificationEvent.PASSWORD_CHANGED, facts: {} })],
       ['file-share', 'fileShare', async () => {

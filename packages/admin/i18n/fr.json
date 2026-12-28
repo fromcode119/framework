@@ -5513,6 +5513,10 @@
           "label": "Réinitialisez votre mot de passe",
           "trigger": "Quand quelqu'un demande un nouveau mot de passe, depuis la page de connexion ou depuis sa fiche personne."
         },
+        "signInCode": {
+          "label": "Code de connexion",
+          "trigger": "Quand une personne se connecte via un fournisseur qui ne donne pas d’e-mail ; envoyé à l’adresse qu’elle saisit."
+        },
         "emailChange": {
           "label": "Confirmez votre nouvelle adresse e-mail",
           "trigger": "Quand quelqu'un change son adresse e-mail ; envoyé à la nouvelle adresse."

@@ -5513,6 +5513,10 @@
           "label": "Atstatykite slaptažodį",
           "trigger": "Kai kas nors paprašo naujo slaptažodžio prisijungimo puslapyje arba savo asmens įraše."
         },
+        "signInCode": {
+          "label": "Prisijungimo kodas",
+          "trigger": "Kai kas nors prisijungia per teikėją, kuris nepateikia el. pašto; siunčiama įvestu adresu."
+        },
         "emailChange": {
           "label": "Patvirtinkite naują el. pašto adresą",
           "trigger": "Kai kas nors pakeičia el. pašto adresą; siunčiama naujuoju adresu."

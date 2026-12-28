@@ -5513,6 +5513,10 @@
           "label": "Parolanızı sıfırlayın",
           "trigger": "Biri yeni parola istediğinde, giriş sayfasından veya kişi kaydından."
         },
+        "signInCode": {
+          "label": "Giriş kodu",
+          "trigger": "Biri e-posta vermeyen bir sağlayıcıyla giriş yaptığında, yazdığı adrese gönderilir."
+        },
         "emailChange": {
           "label": "Yeni e-posta adresinizi onaylayın",
           "trigger": "Biri e-posta adresini değiştirdiğinde; yeni adrese gönderilir."

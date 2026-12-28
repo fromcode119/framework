@@ -5513,6 +5513,10 @@
           "label": "Nollaa salasanasi",
           "trigger": "Kun joku pyytää uutta salasanaa kirjautumissivulta tai henkilötiedoistaan."
         },
+        "signInCode": {
+          "label": "Kirjautumiskoodi",
+          "trigger": "Kun joku kirjautuu palvelulla, joka ei anna sähköpostiosoitetta; lähetetään hänen kirjoittamaansa osoitteeseen."
+        },
         "emailChange": {
           "label": "Vahvista uusi sähköpostiosoitteesi",
           "trigger": "Kun joku vaihtaa sähköpostiosoitettaan; lähetetään uuteen osoitteeseen."

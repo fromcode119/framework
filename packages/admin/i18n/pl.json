@@ -5513,6 +5513,10 @@
           "label": "Zresetuj hasło",
           "trigger": "Gdy ktoś prosi o nowe hasło, ze strony logowania lub ze swojej karty osoby."
         },
+        "signInCode": {
+          "label": "Kod logowania",
+          "trigger": "Gdy ktoś loguje się przez dostawcę, który nie podaje e-maila; wysyłany na wpisany adres."
+        },
         "emailChange": {
           "label": "Potwierdź nowy adres e-mail",
           "trigger": "Gdy ktoś zmienia adres e-mail; wysyłany na nowy adres."

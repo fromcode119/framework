@@ -5513,6 +5513,10 @@
           "label": "Erġa' ssettja l-password tiegħek",
           "trigger": "Meta xi ħadd jitlob password ġdida, mill-paġna biex tidħol jew mir-rekord tal-persuna."
         },
+        "signInCode": {
+          "label": "Kodiċi tad-dħul",
+          "trigger": "Meta xi ħadd jidħol permezz ta’ fornitur li ma jagħtix indirizz tal-email; jintbagħat fl-indirizz li jikteb."
+        },
         "emailChange": {
           "label": "Ikkonferma l-indirizz tal-email il-ġdid tiegħek",
           "trigger": "Meta xi ħadd jbiddel l-indirizz tal-email tiegħu; jinbagħat lill-indirizz il-ġdid."
