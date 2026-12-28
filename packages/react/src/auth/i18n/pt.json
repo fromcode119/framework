@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dia",
-      "month": "Mês",
-      "year": "Ano"
-    },
     "signedIn": {
       "title": "Tem a sessão iniciada",
       "bodyNamed": "Sessão iniciada como {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Introduza o seu número de telefone.",
       "phoneInvalid": "Introduza um número de telefone válido.",
       "birthDateRequired": "Introduza a sua data de nascimento.",
-      "birthDateInvalid": "Introduza uma data real ou deixe os três campos vazios."
+      "birthDateInvalid": "Introduza uma data real ou deixe o campo vazio."
     },
     "verify": {
       "title": "Confirme o seu email",

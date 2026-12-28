@@ -3,7 +3,9 @@ import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthSentView } from '@react/auth/auth-sent-view';
 import { AuthMode } from '@react/auth/enums/auth-mode.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
-import { AuthBirthDateField } from '@react/auth/auth-birth-date-field';
+import { AuthControlField } from '@react/auth/auth-control-field';
+import { DateInput } from '@react/controls/date-input';
+import { PhoneInput } from '@react/controls/phone-input';
 import { AuthSocialSignIn } from '@react/auth/auth-social-sign-in';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 import { IAuthRegisterFormState } from '@react/auth/interfaces/auth-register-form-state.interface';
@@ -44,7 +46,7 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
     const { phone, birthDate } = this.state;
     if (this.phoneMode === SignupFieldMode.REQUIRED && !phone.trim()) return this.tr('auth.errors.phoneRequired', 'Please enter your phone number.');
     if (this.birthDateMode === SignupFieldMode.OFF) return '';
-    if (birthDate === null) return this.tr('auth.errors.birthDateInvalid', 'Please enter a real birth date, or leave all three fields empty.');
+    if (birthDate === null) return this.tr('auth.errors.birthDateInvalid', 'Please enter a real birth date, or leave the field empty.');
     return this.birthDateMode === SignupFieldMode.REQUIRED && !birthDate ? this.tr('auth.errors.birthDateRequired', 'Please enter your birth date.') : '';
   }
 
@@ -100,9 +102,8 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
     }
   }
 
-  private profileLabel(key: string, fallback: string, mode: string): string {
-    const label = this.tr(key, fallback);
-    return mode === SignupFieldMode.OPTIONAL ? `${label} (${this.tr('auth.register.optional', 'optional')})` : label;
+  private optionalWord(mode: string): string {
+    return mode === SignupFieldMode.OPTIONAL ? this.tr('auth.register.optional', 'optional') : '';
   }
 
   private switchToLogin(event: ReactMouseEvent): void {
@@ -176,8 +177,16 @@ export class AuthRegisterForm extends AuthFormBase<IAuthFormProps, IAuthRegister
           </div>
           {this.renderField(this.tr('auth.email', 'Email'), 'email', email, (v) => this.setState({ email: v }), { autoComplete: 'email', name: 'email', placeholder: this.tr('auth.emailPlaceholder', 'you@example.com') })}
           {this.renderField(this.tr('auth.password', 'Password'), 'password', password, (v) => this.setState({ password: v }), { autoComplete: 'new-password', name: 'password' })}
-          {this.phoneMode !== SignupFieldMode.OFF ? this.renderField(this.profileLabel('auth.register.phone', 'Phone', this.phoneMode), 'tel', phone, (v) => this.setState({ phone: v }), { autoComplete: 'tel', name: 'phone' }) : null}
-          {this.birthDateMode !== SignupFieldMode.OFF ? <AuthBirthDateField label={this.profileLabel('auth.register.birthDate', 'Birth date', this.birthDateMode)} onChange={(value: string | null) => this.setState({ birthDate: value })} /> : null}
+          {this.phoneMode !== SignupFieldMode.OFF ? (
+            <AuthControlField id="fc-auth-phone" label={this.tr('auth.register.phone', 'Phone')} optional={this.optionalWord(this.phoneMode)}>
+              <PhoneInput id="fc-auth-phone" name="phone" inputClass="fc-auth__input" value={phone} onChange={(value: string) => this.setState({ phone: value })} />
+            </AuthControlField>
+          ) : null}
+          {this.birthDateMode !== SignupFieldMode.OFF ? (
+            <AuthControlField id="fc-auth-birth-date" label={this.tr('auth.register.birthDate', 'Birth date')} optional={this.optionalWord(this.birthDateMode)}>
+              <DateInput id="fc-auth-birth-date" inputClass="fc-auth__input" autoComplete="bday" value={this.state.birthDate || ''} onChange={(value: string | null) => this.setState({ birthDate: value })} />
+            </AuthControlField>
+          ) : null}
           <button type="submit" disabled={loading || !this.ready} className="fc-auth__button">
             {loading ? this.tr('auth.register.submitting', 'Creating account…') : this.tr('auth.register.submit', 'Create account')}
           </button>

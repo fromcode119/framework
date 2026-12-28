@@ -191,18 +191,26 @@
   min-width: 0;
 }
 
-.fc-auth__date {
+.fc-auth__label--ends {
   display: flex;
-  gap: 8px;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
 }
 
-.fc-auth__date-part {
-  flex: 1;
-  min-width: 0;
+.fc-auth__optional {
+  font-size: inherit;
+  font-weight: 400;
+  opacity: 0.8;
 }
 
-.fc-auth__date-part--year {
-  flex: 1.4;
+/* A list or calendar opened in the form may reach past the card; its picture keeps the card's corners itself. */
+.fc-auth__split:has(.fc-pop) {
+  overflow: visible;
+}
+
+.fc-auth__split .fc-auth__aside {
+  border-radius: 23px 0 0 23px;
 }
 
 .fc-auth__input:focus {

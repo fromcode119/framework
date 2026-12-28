@@ -24,6 +24,18 @@ import AUTH_SV from '@react/auth/i18n/sv.json';
 import AUTH_DA from '@react/auth/i18n/da.json';
 import AUTH_NB from '@react/auth/i18n/nb.json';
 import AUTH_FI from '@react/auth/i18n/fi.json';
+import CONTROLS_BG from '@react/controls/i18n/bg.json';
+import CONTROLS_ES from '@react/controls/i18n/es.json';
+import CONTROLS_PT from '@react/controls/i18n/pt.json';
+import CONTROLS_DE from '@react/controls/i18n/de.json';
+import CONTROLS_FR from '@react/controls/i18n/fr.json';
+import CONTROLS_IT from '@react/controls/i18n/it.json';
+import CONTROLS_NL from '@react/controls/i18n/nl.json';
+import CONTROLS_PL from '@react/controls/i18n/pl.json';
+import CONTROLS_SV from '@react/controls/i18n/sv.json';
+import CONTROLS_DA from '@react/controls/i18n/da.json';
+import CONTROLS_NB from '@react/controls/i18n/nb.json';
+import CONTROLS_FI from '@react/controls/i18n/fi.json';
 import FILES_BG from '@react/files/i18n/bg.json';
 import FILES_ES from '@react/files/i18n/es.json';
 import FILES_PT from '@react/files/i18n/pt.json';
@@ -74,18 +86,18 @@ import VIEW_FI from '@react/view/i18n/fi.json';
  */
 export class FrameworkLocalePacks {
   private static readonly PACKS: Record<string, Record<string, unknown>[]> = {
-    bg: [ACCOUNT_BG, AUTH_BG, FILES_BG, NOTICE_BG, VIEW_BG],
-    es: [ACCOUNT_ES, AUTH_ES, FILES_ES, NOTICE_ES, VIEW_ES],
-    pt: [ACCOUNT_PT, AUTH_PT, FILES_PT, NOTICE_PT, VIEW_PT],
-    de: [ACCOUNT_DE, AUTH_DE, FILES_DE, NOTICE_DE, VIEW_DE],
-    fr: [ACCOUNT_FR, AUTH_FR, FILES_FR, NOTICE_FR, VIEW_FR],
-    it: [ACCOUNT_IT, AUTH_IT, FILES_IT, NOTICE_IT, VIEW_IT],
-    nl: [ACCOUNT_NL, AUTH_NL, FILES_NL, NOTICE_NL, VIEW_NL],
-    pl: [ACCOUNT_PL, AUTH_PL, FILES_PL, NOTICE_PL, VIEW_PL],
-    sv: [ACCOUNT_SV, AUTH_SV, FILES_SV, NOTICE_SV, VIEW_SV],
-    da: [ACCOUNT_DA, AUTH_DA, FILES_DA, NOTICE_DA, VIEW_DA],
-    nb: [ACCOUNT_NB, AUTH_NB, FILES_NB, NOTICE_NB, VIEW_NB],
-    fi: [ACCOUNT_FI, AUTH_FI, FILES_FI, NOTICE_FI, VIEW_FI],
+    bg: [ACCOUNT_BG, AUTH_BG, CONTROLS_BG, FILES_BG, NOTICE_BG, VIEW_BG],
+    es: [ACCOUNT_ES, AUTH_ES, CONTROLS_ES, FILES_ES, NOTICE_ES, VIEW_ES],
+    pt: [ACCOUNT_PT, AUTH_PT, CONTROLS_PT, FILES_PT, NOTICE_PT, VIEW_PT],
+    de: [ACCOUNT_DE, AUTH_DE, CONTROLS_DE, FILES_DE, NOTICE_DE, VIEW_DE],
+    fr: [ACCOUNT_FR, AUTH_FR, CONTROLS_FR, FILES_FR, NOTICE_FR, VIEW_FR],
+    it: [ACCOUNT_IT, AUTH_IT, CONTROLS_IT, FILES_IT, NOTICE_IT, VIEW_IT],
+    nl: [ACCOUNT_NL, AUTH_NL, CONTROLS_NL, FILES_NL, NOTICE_NL, VIEW_NL],
+    pl: [ACCOUNT_PL, AUTH_PL, CONTROLS_PL, FILES_PL, NOTICE_PL, VIEW_PL],
+    sv: [ACCOUNT_SV, AUTH_SV, CONTROLS_SV, FILES_SV, NOTICE_SV, VIEW_SV],
+    da: [ACCOUNT_DA, AUTH_DA, CONTROLS_DA, FILES_DA, NOTICE_DA, VIEW_DA],
+    nb: [ACCOUNT_NB, AUTH_NB, CONTROLS_NB, FILES_NB, NOTICE_NB, VIEW_NB],
+    fi: [ACCOUNT_FI, AUTH_FI, CONTROLS_FI, FILES_FI, NOTICE_FI, VIEW_FI],
   };
 
   private static registered = false;

@@ -3,7 +3,9 @@ import { Platform } from '@fromcode119/react-class-components';
 import { RouteConstants, SdkClient, SignupFieldMode, SignupPhone, SitePathUtils, SystemConstants } from '@fromcode119/core/client';
 import { AuthView } from '@react/auth/enums/auth-view.enum';
 import { AuthFormBase } from '@react/auth/auth-form-base';
-import { AuthBirthDateField } from '@react/auth/auth-birth-date-field';
+import { AuthControlField } from '@react/auth/auth-control-field';
+import { DateInput } from '@react/controls/date-input';
+import { PhoneInput } from '@react/controls/phone-input';
 import { IAuthDetailsFormState } from '@react/auth/interfaces/auth-details-form-state.interface';
 import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface';
 
@@ -13,7 +15,7 @@ import { IAuthFormProps } from '@react/auth/interfaces/auth-form-props.interface
  * person here (`SignupDetailsStep`); while the site requires a field there is no skipping it.
  */
 export class AuthDetailsForm extends AuthFormBase<IAuthFormProps, IAuthDetailsFormState> {
-  state: IAuthDetailsFormState = { phone: '', birthDate: '', knownBirthDate: '', loaded: false, loading: false, error: '' };
+  state: IAuthDetailsFormState = { phone: '', birthDate: '', loaded: false, loading: false, error: '' };
 
   componentDidMount(): void {
     super.componentDidMount();
@@ -39,7 +41,7 @@ export class AuthDetailsForm extends AuthFormBase<IAuthFormProps, IAuthDetailsFo
       const res = await new SdkClient(this.api).getAuth().get(RouteConstants.SEGMENTS.ME_PERSON, { silent: true });
       const person = res?.person ?? {};
       const birthDate = String(person.birthDate || '').slice(0, 10);
-      this.setState((state) => ({ loaded: true, phone: state.phone || String(person.phone || ''), birthDate: state.birthDate || birthDate, knownBirthDate: birthDate }));
+      this.setState((state) => ({ loaded: true, phone: state.phone || String(person.phone || ''), birthDate: state.birthDate || birthDate }));
     } catch (error: any) { // eslint-disable-line @typescript-eslint/no-explicit-any
       if (error?.statusCode === 401 && Platform.isBrowser) window.location.assign(SitePathUtils.href(this.loginHref));
       else this.setState({ loaded: true });
@@ -51,7 +53,7 @@ export class AuthDetailsForm extends AuthFormBase<IAuthFormProps, IAuthDetailsFo
     if (this.phoneMode === SignupFieldMode.REQUIRED && !phone) return this.tr('auth.errors.phoneRequired', 'Please enter your phone number.');
     if (this.phoneMode !== SignupFieldMode.OFF && phone && !SignupPhone.isValid(phone)) return this.tr('auth.errors.phoneInvalid', 'Please enter a valid phone number.');
     if (this.birthDateMode === SignupFieldMode.OFF) return '';
-    if (this.state.birthDate === null) return this.tr('auth.errors.birthDateInvalid', 'Please enter a real birth date, or leave all three fields empty.');
+    if (this.state.birthDate === null) return this.tr('auth.errors.birthDateInvalid', 'Please enter a real birth date, or leave the field empty.');
     return this.birthDateMode === SignupFieldMode.REQUIRED && !this.state.birthDate ? this.tr('auth.errors.birthDateRequired', 'Please enter your birth date.') : '';
   }
 
@@ -77,24 +79,26 @@ export class AuthDetailsForm extends AuthFormBase<IAuthFormProps, IAuthDetailsFo
     }
   }
 
-  private label(key: string, fallback: string, mode: string): string {
-    const label = this.tr(key, fallback);
-    return mode === SignupFieldMode.OPTIONAL ? `${label} (${this.tr('auth.register.optional', 'optional')})` : label;
+  private optionalWord(mode: string): string {
+    return mode === SignupFieldMode.OPTIONAL ? this.tr('auth.register.optional', 'optional') : '';
   }
 
   render(): ReactNode {
-    const { phone, knownBirthDate, loaded, loading, error } = this.state;
+    const { phone, birthDate, loaded, loading, error } = this.state;
     return (
       <div className="fc-auth__card" data-auth-view={AuthView.DETAILS.value} {...this.bootNowAttributes}>
         <h1 className="fc-auth__title">{this.tr('auth.details.title', 'Your details')}</h1>
         <form method="post" onSubmit={(event) => void this.save(event)}>
           {error ? <div className="fc-auth__error" role="alert">{error}</div> : null}
-          {this.phoneMode !== SignupFieldMode.OFF ? this.renderField(this.label('auth.register.phone', 'Phone', this.phoneMode), 'tel', phone, (value) => this.setState({ phone: value }), { autoComplete: 'tel', name: 'phone' }) : null}
+          {this.phoneMode !== SignupFieldMode.OFF ? (
+            <AuthControlField id="fc-auth-phone" label={this.tr('auth.register.phone', 'Phone')} optional={this.optionalWord(this.phoneMode)}>
+              <PhoneInput id="fc-auth-phone" name="phone" inputClass="fc-auth__input" value={phone} onChange={(value: string) => this.setState({ phone: value })} />
+            </AuthControlField>
+          ) : null}
           {this.birthDateMode !== SignupFieldMode.OFF ? (
-            <AuthBirthDateField
-              key={knownBirthDate} value={knownBirthDate} label={this.label('auth.register.birthDate', 'Birth date', this.birthDateMode)}
-              onChange={(value: string | null) => this.setState({ birthDate: value })}
-            />
+            <AuthControlField id="fc-auth-birth-date" label={this.tr('auth.register.birthDate', 'Birth date')} optional={this.optionalWord(this.birthDateMode)}>
+              <DateInput id="fc-auth-birth-date" inputClass="fc-auth__input" autoComplete="bday" value={birthDate || ''} onChange={(value: string | null) => this.setState({ birthDate: value })} />
+            </AuthControlField>
           ) : null}
           <button type="submit" disabled={loading || !loaded} className="fc-auth__button">
             {loading ? this.tr('auth.details.submitting', 'Saving…') : this.tr('auth.details.submit', 'Save')}

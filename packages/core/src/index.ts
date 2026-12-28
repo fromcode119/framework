@@ -143,6 +143,7 @@ export { NumberUtils } from '@core/utils/number-utils';
 export { MeasurementSystemUtils } from '@core/utils/measurement-system-utils';
 export { TimeFormatUtils } from '@core/utils/time-format-utils';
 export { PlatformCountryUtils } from '@core/utils/platform-country-utils';
+export { CountryDialCodes } from '@core/utils/country-dial-codes';
 export { FormatUtils } from '@core/utils/format-utils';
 export { ApiRequestError, ApiRequestService, ApiQueryUtils, ApiPathUtils } from '@core/api';
 export { AdminUserClient, ApiScopeClient, CollectionScopeClient, SettingsScopeClient, SdkClient, AdminGlobalClient, AdminResourceClient, AdminSdkClient, BrowserStateClient, BrowserFileDownload, StorefrontNoticeClient, SystemAuthClient, SystemAuthSession } from '@core/clients';

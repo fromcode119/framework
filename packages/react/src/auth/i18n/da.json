@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dag",
-      "month": "Måned",
-      "year": "År"
-    },
     "signedIn": {
       "title": "Du er logget ind",
       "bodyNamed": "Logget ind som {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Skriv dit telefonnummer.",
       "phoneInvalid": "Skriv et gyldigt telefonnummer.",
       "birthDateRequired": "Skriv din fødselsdato.",
-      "birthDateInvalid": "Skriv en rigtig fødselsdato, eller lad alle tre felter stå tomme."
+      "birthDateInvalid": "Skriv en rigtig dato, eller lad feltet stå tomt."
     },
     "verify": {
       "title": "Bekræft din e-mail",

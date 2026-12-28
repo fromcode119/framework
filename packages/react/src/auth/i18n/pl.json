@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dzień",
-      "month": "Miesiąc",
-      "year": "Rok"
-    },
     "signedIn": {
       "title": "Logowanie gotowe",
       "bodyNamed": "Konto: {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Podaj numer telefonu.",
       "phoneInvalid": "Podaj poprawny numer telefonu.",
       "birthDateRequired": "Podaj datę urodzenia.",
-      "birthDateInvalid": "Podaj prawdziwą datę urodzenia albo zostaw wszystkie trzy pola puste."
+      "birthDateInvalid": "Podaj prawdziwą datę albo zostaw pole puste."
     },
     "verify": {
       "title": "Potwierdź swój e-mail",

@@ -1,10 +1,5 @@
 {
   "account": {
-    "date": {
-      "day": "Giorno",
-      "month": "Mese",
-      "year": "Anno"
-    },
     "section": {
       "overview": "Panoramica",
       "profile": "Profilo",
@@ -67,7 +62,7 @@
       "firstName": "Nome",
       "lastName": "Cognome",
       "birthDate": "Data di nascita",
-      "birthDateInvalid": "Inserisci una data valida o lascia vuoti tutti e tre i campi.",
+      "birthDateInvalid": "Inserisci una data reale o lascia vuoto il campo.",
       "phone": "Telefono",
       "save": "Salva",
       "saving": "Salvataggio…",

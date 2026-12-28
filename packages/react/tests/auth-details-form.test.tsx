@@ -8,6 +8,7 @@ import { SystemConstants } from '@fromcode119/core/client';
 /** The page after a provider sign-in writes only what was given, refuses what is not a number or a date, and is skipped only where nothing is required. */
 describe('AuthDetailsForm', () => {
   AuthTranslations.register();
+  Element.prototype.scrollIntoView = vi.fn();
   const t = (_key: string, _params?: unknown, fallback?: string) => fallback ?? '';
   afterEach(() => window.history.replaceState({}, '', '/'));
 
@@ -27,19 +28,17 @@ describe('AuthDetailsForm', () => {
 
   it('saves the phone and the birth date on the person', async () => {
     const api = await mount(OPTIONAL);
-    fireEvent.change(screen.getByLabelText('Phone (optional)'), { target: { value: '+359 88 123 4567' } });
-    fireEvent.change(screen.getByLabelText('Day'), { target: { value: '12' } });
-    fireEvent.change(screen.getByLabelText('Month'), { target: { value: '4' } });
-    fireEvent.change(screen.getByLabelText('Year'), { target: { value: '1980' } });
+    fireEvent.change(screen.getByLabelText('Phone optional'), { target: { value: '+359 88 123 4567' } });
+    fireEvent.change(screen.getByLabelText('Birth date optional'), { target: { value: '04/12/1980' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await waitFor(() => expect(api.patch).toHaveBeenCalled());
-    expect((api.patch.mock.calls as any)[0][1]).toEqual({ phone: '+359 88 123 4567', birthDate: '1980-04-12' });
+    expect((api.patch.mock.calls as any)[0][1]).toEqual({ phone: '+359881234567', birthDate: '1980-04-12' });
     await screen.findByText('Your details could not be saved. Please try again.');
   });
 
   it('refuses a phone that is not one, without sending it', async () => {
     const api = await mount(OPTIONAL);
-    fireEvent.change(screen.getByLabelText('Phone (optional)'), { target: { value: 'call me' } });
+    fireEvent.change(screen.getByLabelText('Phone optional'), { target: { value: '12' } });
     fireEvent.click(screen.getByRole('button', { name: 'Save' }));
     await screen.findByText('Please enter a valid phone number.');
     expect(api.patch).not.toHaveBeenCalled();
@@ -47,7 +46,26 @@ describe('AuthDetailsForm', () => {
 
   it('starts from the date the record has, and offers no way past a required field', async () => {
     await mount({ signup_phone_field: 'required', signup_birth_date_field: 'optional' }, { birthDate: '1980-04-12T00:00:00.000Z' });
-    expect((screen.getByLabelText('Year') as HTMLInputElement).value).toBe('1980');
+    expect((screen.getByLabelText('Birth date optional') as HTMLInputElement).value).toBe('04/12/1980');
     expect(screen.queryByText('Skip')).toBeNull();
+  });
+
+  it('reads the number with the site\'s own country, or with the one it is pasted with', async () => {
+    const api = await mount({ ...OPTIONAL, country: 'BG' });
+    const phone = screen.getByLabelText('Phone optional') as HTMLInputElement;
+    fireEvent.change(phone, { target: { value: '088 123 4567' } });
+    fireEvent.click(screen.getByRole('button', { name: 'Save' }));
+    await waitFor(() => expect((api.patch.mock.calls as any)[0][1]).toEqual({ phone: '+359881234567' }));
+    fireEvent.change(phone, { target: { value: '+49 1512 3456789' } });
+    fireEvent.blur(phone);
+    expect(phone.value).toBe('1512 3456789');
+    screen.getByRole('button', { name: 'Country code: Germany +49' });
+  });
+
+  it('picks a birth date by year, month and day', async () => {
+    await mount(OPTIONAL);
+    fireEvent.click(screen.getByRole('button', { name: 'Open the calendar' }));
+    for (const name of ['1980', 'April', 'April 12, 1980']) fireEvent.click(screen.getByRole('button', { name }));
+    expect((screen.getByLabelText('Birth date optional') as HTMLInputElement).value).toBe('04/12/1980');
   });
 });

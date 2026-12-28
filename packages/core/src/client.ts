@@ -84,6 +84,7 @@ export { TimeFormatUtils } from '@core/utils/time-format-utils';
 export { PlatformCountryUtils } from '@core/utils/platform-country-utils';
 export { DefaultLocaleOnlyPaths } from '@core/utils/default-locale-only-paths';
 export { CountryCodes } from '@core/utils/country-codes';
+export { CountryDialCodes } from '@core/utils/country-dial-codes';
 export { FormatUtils } from '@core/utils/format-utils';
 export { ApiRequestError, ApiRequestService, ApiQueryUtils, ApiPathUtils } from '@core/api';
 export { ServerRestartWait } from '@core/api/server-restart-wait';

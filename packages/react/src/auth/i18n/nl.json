@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Dag",
-      "month": "Maand",
-      "year": "Jaar"
-    },
     "signedIn": {
       "title": "Je bent ingelogd",
       "bodyNamed": "Ingelogd als {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Vul je telefoonnummer in.",
       "phoneInvalid": "Vul een geldig telefoonnummer in.",
       "birthDateRequired": "Vul je geboortedatum in.",
-      "birthDateInvalid": "Vul een bestaande geboortedatum in, of laat alle drie de velden leeg."
+      "birthDateInvalid": "Vul een bestaande datum in, of laat het veld leeg."
     },
     "verify": {
       "title": "Bevestig je e-mail",

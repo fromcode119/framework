@@ -1,0 +1,20 @@
+{
+  "controls": {
+    "date": {
+      "day": "TT",
+      "month": "MM",
+      "year": "JJJJ",
+      "open": "Kalender öffnen",
+      "calendar": "Kalender",
+      "chooseYear": "Jahr wählen",
+      "chooseMonth": "Monat wählen",
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat"
+    },
+    "phone": {
+      "country": "Ländervorwahl",
+      "search": "Land oder Vorwahl suchen",
+      "none": "Kein passendes Land"
+    }
+  }
+}

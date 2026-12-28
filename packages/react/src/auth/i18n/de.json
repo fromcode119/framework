@@ -1,10 +1,5 @@
 {
   "auth": {
-    "date": {
-      "day": "Tag",
-      "month": "Monat",
-      "year": "Jahr"
-    },
     "signedIn": {
       "title": "Sie sind angemeldet",
       "bodyNamed": "Angemeldet als {{name}}.",
@@ -140,7 +135,7 @@
       "phoneRequired": "Bitte geben Sie Ihre Telefonnummer ein.",
       "phoneInvalid": "Bitte geben Sie eine gültige Telefonnummer ein.",
       "birthDateRequired": "Bitte geben Sie Ihr Geburtsdatum ein.",
-      "birthDateInvalid": "Geben Sie ein gültiges Datum ein oder lassen Sie alle drei Felder leer."
+      "birthDateInvalid": "Geben Sie ein gültiges Datum ein oder lassen Sie das Feld leer."
     },
     "verify": {
       "title": "E-Mail bestätigen",
