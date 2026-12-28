@@ -5,6 +5,7 @@ import { AppRouterContext } from 'next/dist/shared/lib/app-router-context.shared
 import { NavigationPromisesContext, PathnameContext } from 'next/dist/shared/lib/hooks-client-context.shared-runtime';
 import { ConsoleMountUtils } from '@fromcode119/core/utils/console-mount-utils';
 import { ConsoleMountContext } from '@/components/view/console-mount-context.client';
+import { UnsavedWorkRouter } from '@/lib/unsaved-work/unsaved-work-router';
 import { ConsoleMountRouter } from '@/lib/console-mount/console-mount-router';
 import { IConsoleMountProviderProps } from '@/components/interfaces/console-mount-provider-props.interface';
 import { IConsoleMountProviderValues } from '@/components/interfaces/console-mount-provider-values.interface';
@@ -24,7 +25,9 @@ import { IConsoleMountProviderValues } from '@/components/interfaces/console-mou
  * navigation promises first; they hold the browser address, so they are cleared here and the hook falls
  * back to the context set above.
  *
- * Not mounted: the provider only publishes `''` and changes nothing.
+ * Every push and replace also asks first when the page holds something unsaved (`UnsavedWorkRouter`).
+ *
+ * Not mounted: the provider publishes `''` and the addresses stay as they are.
  */
 export class ConsoleMountProvider extends Bridge<IConsoleMountProviderValues, IConsoleMountProviderProps> {
   @prop declare mount: string;
@@ -35,7 +38,7 @@ export class ConsoleMountProvider extends Bridge<IConsoleMountProviderValues, IC
     const pathname = React.useContext(PathnameContext);
     const mount = this.mount;
     const wrapped = React.useMemo(
-      () => (router && mount ? ConsoleMountRouter.wrap(router, mount) : router),
+      () => { const asking = router ? UnsavedWorkRouter.wrap(router) : router; return asking && mount ? ConsoleMountRouter.wrap(asking, mount) : asking; },
       [router, mount],
     );
     return { router: wrapped, pathname };
@@ -44,7 +47,11 @@ export class ConsoleMountProvider extends Bridge<IConsoleMountProviderValues, IC
   protected present({ router, pathname }: IConsoleMountProviderValues): ReactElement {
     const mount = this.mount || '';
     if (!mount) {
-      return <ConsoleMountContext.context.Provider value="">{this.children}</ConsoleMountContext.context.Provider>;
+      return (
+        <ConsoleMountContext.context.Provider value="">
+          <AppRouterContext.Provider value={router}>{this.children}</AppRouterContext.Provider>
+        </ConsoleMountContext.context.Provider>
+      );
     }
     return (
       <ConsoleMountContext.context.Provider value={mount}>

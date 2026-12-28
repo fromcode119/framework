@@ -4,6 +4,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { CommandBar } from '@/components/ui/view/command-bar.client';
 import { CommandBarCommand } from '@/components/ui/view/command-bar-command.client';
 import { Spinner } from '@/components/ui/view/spinner.client';
+import { UnsavedWork } from '@/lib/unsaved-work/unsaved-work';
 import { AdminClass } from '@/lib/admin-class';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -22,6 +23,10 @@ export class SettingsSaveBar extends PureReactor {
   @prop declare onSave: () => void | Promise<void>;
   /** Puts back what was read. Without it the bar offers only Save. */
   @prop declare onDiscard?: () => void;
+
+  componentDidMount(): void {
+    this.onUnmount(UnsavedWork.shared.hold(() => Boolean(this.dirty) && !this.saving));
+  }
 
   render(): ReactNode {
     const open = Boolean(this.dirty || this.saving);

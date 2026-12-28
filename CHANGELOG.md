@@ -6,6 +6,26 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.962] - 2026-12-28
+
+### Added
+
+- Leaving a page of the console with something unsaved on it asks first: a menu item, a link, the browser's Back or closing
+  the tab. A half-written record used to be lost without a word.
+- The platform's list of emails names the site each message was sent for.
+- A trend chart that draws money beside counts can say each series' peak in its own words.
+- An extension that runs isolated can report what needs attention on the dashboard, and is asked only on the sites that run it.
+- A column of a recorded table can name the component that draws it, as a list's column does, so an amount reads in its currency.
+
+### Changed
+
+- The platform's email page says that it holds the mail of the platform and of its sites, as it does.
+
+### Fixed
+
+- Panels that extensions add to the same place of a page keep one order. It followed whichever file loaded first, so a page
+  could be drawn differently on every visit.
+
 ## [0.2.961] - 2026-12-28
 
 ### Fixed

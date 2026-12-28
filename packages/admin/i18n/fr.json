@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mails",
     "subtitleSite": "Tous les e-mails que ce site a envoyés, retenus ou n'a pas pu envoyer : à qui, quand, quelle extension l'a envoyé et ce qu'il disait.",
-    "subtitlePlatform": "Tous les e-mails que la plateforme elle-même a envoyés, retenus ou n'a pas pu envoyer. Les e-mails de chaque site se trouvent sur la page E-mails de ce site.",
+    "subtitlePlatform": "Tous les e-mails que la plateforme et ses sites ont envoyés, retenus ou n'ont pas pu envoyer.",
     "platform": "Plateforme",
     "noTemplate": "Aucun modèle",
     "transactional": "Transactionnel (ne peut pas être désactivé)",

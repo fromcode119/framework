@@ -18,6 +18,7 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
 
 import { AdminPluginRuntimeProvider } from '@/app/components/view/admin-plugin-runtime-provider.client';
 import { AppearanceShellHostShim } from '@/app/components/view/appearance-shell-host-shim.client';
+import { UnsavedWorkPrompt } from '@/components/unsaved-work/view/unsaved-work-prompt.client';
 import { RecordPanelHost } from '@/components/record-panel/view/record-panel-host.client';
 import { PlatformWorkCards } from '@/app/components/view/platform-work-cards.client';
 import { AppearanceRuntimeLoader } from '@/app/components/view/appearance-runtime-loader.client';
@@ -102,6 +103,7 @@ export class ClientLayout extends Reactor {
               <AdminPluginRuntimeProvider>
                 <AppearanceShellHostShim key={this.locale}>{this.children}</AppearanceShellHostShim>
                 <PlatformWorkCards />
+                <UnsavedWorkPrompt />
                 {/* Records opened over whatever page is on screen. It reads the address's query, so it waits by itself. */}
                 <ReactPrimitives.Suspense fallback={null}><RecordPanelHost key={this.locale} /></ReactPrimitives.Suspense>
               </AdminPluginRuntimeProvider>

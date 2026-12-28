@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Mga Email",
     "subtitleSite": "Bawat email na ipinadala, pinigilan o hindi naipadala ng site na ito: kanino, kailan, aling extension ang nagpadala at ano ang laman.",
-    "subtitlePlatform": "Bawat email na ipinadala, pinigilan o hindi naipadala ng platform mismo. Ang mga email ng bawat site ay nasa pahina ng Mga Email ng site na iyon.",
+    "subtitlePlatform": "Bawat email na ipinadala, pinigilan o hindi naipadala ng platform at ng mga site nito.",
     "platform": "Platform",
     "noTemplate": "Walang template",
     "transactional": "Transactional (hindi maaaring i-off)",

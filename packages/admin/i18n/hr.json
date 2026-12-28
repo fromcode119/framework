@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-pošta",
     "subtitleSite": "Svaka e-poruka koju je ovo web-mjesto poslalo, zadržalo ili je nije uspjelo poslati: kome, kada, koje ju je proširenje poslalo i što je pisalo u njoj.",
-    "subtitlePlatform": "Svaka e-poruka koju je sama platforma poslala, zadržala ili je nije uspjela poslati. E-poruke svakog web-mjesta nalaze se na stranici E-pošta tog web-mjesta.",
+    "subtitlePlatform": "Svaka e-poruka koju su platforma i njezina web-mjesta poslali, zadržali ili nisu uspjeli poslati.",
     "platform": "Platforma",
     "noTemplate": "Bez predloška",
     "transactional": "Servisna (ne može se isključiti)",

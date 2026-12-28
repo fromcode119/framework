@@ -93,7 +93,7 @@ export class PluginTrendChart extends PureReactor {
                 <span key={i} className="fc-chart__key">
                   <span className="h-1.5 w-1.5 rounded-full" style={{ backgroundColor: color }} />
                   {s.label}
-                  <span className="fc-chart__quiet">{AdminI18n.t('ui.peak', { value: formatValue(peak) })}</span>
+                  <span className="fc-chart__quiet">{AdminI18n.t('ui.peak', { value: (s.formatValue ?? formatValue)(peak) })}</span>
                 </span>
               );
             })}

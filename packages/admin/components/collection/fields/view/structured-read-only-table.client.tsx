@@ -33,6 +33,8 @@ export class StructuredReadOnlyTable extends PureReactor {
    * head is above the field in the page, so a field cannot render into it from where it stands.
    */
   @prop declare toolbarTarget?: HTMLElement;
+  /** The record this table is read from: what a column's own component needs beside the cell (its currency). */
+  @prop declare record?: Record<string, unknown>;
   @ref declare private toolsRef: RefObject<HTMLDivElement | null>;
   @state private search = '';
 
@@ -130,15 +132,6 @@ export class StructuredReadOnlyTable extends PureReactor {
     this.sortDescending = false;
   }
 
-  /** Rows in the order they are read: the record's own, or the column the operator pressed. */
-  private ordered(rows: Array<Record<string, IStructuredNode>>): Array<Record<string, IStructuredNode>> {
-    const column = this.sortColumn;
-    if (!column) return rows;
-    const text = (row: Record<string, IStructuredNode>): string => StructuredReadOnlyTableService.cellText(row[column]);
-    const sorted = [...rows].sort((left, right) => text(left).localeCompare(text(right), undefined, { numeric: true, sensitivity: 'base' }));
-    return this.sortDescending ? sorted.reverse() : sorted;
-  }
-
   /**
    * One ⋯ per row. Where the field says what identifies a row (`tableRowKey`), the edit is given THAT
    * row and the editor opens on it alone; without one it opens the whole field, which is right for
@@ -220,7 +213,7 @@ export class StructuredReadOnlyTable extends PureReactor {
     const all = this.node.tableRows ?? [];
     const needle = (this.toolbarTarget ? this.search : this.searchLower ?? '').trim().toLowerCase();
     const matching = needle ? all.filter((row) => StructuredReadOnlyTableService.tableRowMatches(row, needle, columns)) : all;
-    const rows = this.ordered(this.narrowed(matching));
+    const rows = StructuredReadOnlyTableService.ordered(this.narrowed(matching), this.sortColumn, this.sortDescending);
     const size = this.toolbarTarget ? 10 : StructuredReadOnlyTable.PAGE_SIZE;
     const pages = Math.max(1, Math.ceil(rows.length / size));
     const page = Math.min(this.page, pages);
@@ -272,7 +265,7 @@ export class StructuredReadOnlyTable extends PureReactor {
                     <td key={column} className={media.includes(column) ? 'fc-sro-table__media-cell' : undefined}>
                       {badges.includes(column) && StructuredReadOnlyTableService.cellText(row[column])
                         ? <span className="fc-sro__chip">{StructuredReadOnlyTableService.cellText(row[column])}</span>
-                        : <StructuredReadOnlyCell node={row[column]} media={media.includes(column)} />}
+                        : <StructuredReadOnlyCell node={row[column]} media={media.includes(column)} component={this.node.tableCellComponents?.[column]} record={this.record} />}
                     </td>
                   ))}
                   {this.editRow ? <td className="fc-sro-table__menu-cell" onClick={(event) => event.stopPropagation()}>{this.renderRowMenu(row)}</td> : null}

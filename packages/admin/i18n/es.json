@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Correos",
     "subtitleSite": "Todos los correos que este sitio envió, retuvo o no pudo enviar: a quién, cuándo, qué extensión lo envió y qué decía.",
-    "subtitlePlatform": "Todos los correos que la propia plataforma envió, retuvo o no pudo enviar. Los correos de cada sitio están en la página Correos de ese sitio.",
+    "subtitlePlatform": "Todos los correos que la plataforma y sus sitios enviaron, retuvieron o no pudieron enviar.",
     "platform": "Plataforma",
     "noTemplate": "Sin plantilla",
     "transactional": "Transaccional (no se puede desactivar)",

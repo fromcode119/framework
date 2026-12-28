@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-post",
     "subtitleSite": "Alla e-postmeddelanden som den här webbplatsen har skickat, hållit tillbaka eller inte kunnat skicka: till vem, när, vilket tillägg som skickade dem och vad de innehöll.",
-    "subtitlePlatform": "Alla e-postmeddelanden som plattformen själv har skickat, hållit tillbaka eller inte kunnat skicka. Varje webbplats egna meddelanden finns på webbplatsens sida E-post.",
+    "subtitlePlatform": "Alla e-postmeddelanden som plattformen och dess webbplatser har skickat, hållit tillbaka eller inte kunnat skicka.",
     "platform": "Plattform",
     "noTemplate": "Ingen mall",
     "transactional": "Systemmeddelande (kan inte stängas av)",

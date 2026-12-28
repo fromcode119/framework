@@ -129,6 +129,8 @@ export interface IField {
        * from `fields.<field>.tableEmpty.<key>` in the plugin's dictionary.
        */
       readonly empty?: string;
+      /** The registered component that draws this column, as `admin.cell` does in a list: the cell is its `value`, the RECORD its `row`. */
+      readonly cell?: string;
     }[];
     /**
      * Where a row of a structured data table LEADS, as a path with `{key}` standing for that row's

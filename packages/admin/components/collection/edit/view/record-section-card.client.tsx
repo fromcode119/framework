@@ -205,6 +205,8 @@ export class RecordSectionCard extends RecordSectionCardEditing {
           // the record and the sheet edits that field whole.
           onEditRow: RecordSectionFields.canEdit([field]) ? this.openSheet : undefined,
           tableToolbar: withToolbar ? this.tableToolbar : undefined,
+          // What a column's own cell component reads beside its value, such as the record's currency.
+          tableRecord: this.formData,
           // Where a ROW leads, straight from the field's own declaration, plus the way to get there.
           tableRowHref: field?.admin?.tableRowHref,
           navigate: this.navigate,

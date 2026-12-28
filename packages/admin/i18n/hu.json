@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mailek",
     "subtitleSite": "Minden e-mail, amelyet ez a webhely elküldött, visszatartott vagy nem tudott elküldeni: kinek, mikor, melyik bővítmény küldte és mi állt benne.",
-    "subtitlePlatform": "Minden e-mail, amelyet maga a platform elküldött, visszatartott vagy nem tudott elküldeni. Az egyes webhelyek saját e-mailjei az adott webhely E-mailek oldalán vannak.",
+    "subtitlePlatform": "Minden e-mail, amelyet a platform és webhelyei elküldtek, visszatartottak vagy nem tudtak elküldeni.",
     "platform": "Platform",
     "noTemplate": "Nincs sablon",
     "transactional": "Rendszerüzenet (nem kapcsolható ki)",

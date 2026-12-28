@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Email",
     "subtitleSite": "Setiap email yang dikirim, ditahan, atau gagal dikirim oleh situs ini: kepada siapa, kapan, ekstensi mana yang mengirim, dan apa isinya.",
-    "subtitlePlatform": "Setiap email yang dikirim, ditahan, atau gagal dikirim oleh platform sendiri. Email tiap situs ada di halaman Email situs tersebut.",
+    "subtitlePlatform": "Setiap email yang dikirim, ditahan, atau gagal dikirim oleh platform dan situs-situsnya.",
     "platform": "Platform",
     "noTemplate": "Tanpa templat",
     "transactional": "Transaksional (tidak bisa dimatikan)",

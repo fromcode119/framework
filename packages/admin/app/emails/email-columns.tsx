@@ -5,12 +5,14 @@ import { EmailNames } from '@/app/emails/email-names';
 
 /** The email log as table columns: what happened, when, to whom, what it was and who sent it. */
 export class EmailColumns {
-  static all(names: EmailNames = EmailNames.EMPTY): Array<{ header: string; id: string; className?: string; accessor: (row: any) => ReactNode }> {
+  /** `sites` adds which site a message was sent for: the platform's list holds the mail of all of them. */
+  static all(names: EmailNames = EmailNames.EMPTY, sites = false): Array<{ header: string; id: string; className?: string; accessor: (row: any) => ReactNode }> {
     return [
       { header: AdminI18n.t('emails.columns.status'), id: 'status', accessor: (row) => <EmailStatusBadge status={String(row.status)} /> },
       { header: AdminI18n.t('emails.columns.sentAt'), id: 'sentAt', accessor: (row) => EmailColumns.time(row.createdAt) },
       { header: AdminI18n.t('emails.columns.to'), id: 'to', accessor: (row) => <span className="fc-dt-strong">{row.to}</span> },
       { header: AdminI18n.t('emails.columns.subject'), id: 'subject', className: 'fc-dt-fill fc-dt-wrap', accessor: (row) => EmailColumns.subject(row, names) },
+      ...(sites ? [{ header: AdminI18n.t('shell.site.site'), id: 'site', accessor: (row: any) => row.site || AdminI18n.t('emails.platform') }] : []),
       { header: AdminI18n.t('emails.columns.sender'), id: 'sender', accessor: (row) => names.sender(row.sender) },
     ];
   }

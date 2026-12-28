@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "邮件",
     "subtitleSite": "此站点发送、暂扣或发送失败的每一封邮件：发给谁、何时、由哪个扩展发送，以及内容是什么。",
-    "subtitlePlatform": "平台自身发送、暂扣或发送失败的每一封邮件。各站点自己的邮件在该站点的“邮件”页面。",
+    "subtitlePlatform": "平台及其站点发送、暂扣或发送失败的每一封邮件。",
     "platform": "平台",
     "noTemplate": "无模板",
     "transactional": "事务性邮件（无法关闭）",

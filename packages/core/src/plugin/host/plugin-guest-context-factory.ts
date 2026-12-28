@@ -109,7 +109,7 @@ export class PluginGuestContextFactory {
       paths: locals.paths,
     };
     for (const name of ['collections', 'settings', 'meta', 'signing', 'realtime', 'sms', 'platform', 'geo', 'documents', 'users', 'people', 'roles', 'notifications', 'email', 'media', 'redirects', 'recordVersions', 'secrets',
-      'entityRecords', 'entityFacts', 'entities', 'theme', 'ui', 'integrations', 'storage', 'cache', 'redis', 'extensions']) {
+      'entityRecords', 'entityFacts', 'attention', 'entities', 'theme', 'ui', 'integrations', 'storage', 'cache', 'redis', 'extensions']) {
       context[name] = ctx(name);
     }
     context.settings = new PluginGuestSettings(context.settings as Record<string, any>).proxy();

@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "El. laiškai",
     "subtitleSite": "Kiekvienas el. laiškas, kurį ši svetainė išsiuntė, sulaikė arba nepavyko išsiųsti: kam, kada, kuris plėtinys jį išsiuntė ir kas jame buvo parašyta.",
-    "subtitlePlatform": "Kiekvienas el. laiškas, kurį pati platforma išsiuntė, sulaikė arba nepavyko išsiųsti. Kiekvienos svetainės el. laiškai yra tos svetainės puslapyje El. laiškai.",
+    "subtitlePlatform": "Kiekvienas el. laiškas, kurį platforma ir jos svetainės išsiuntė, sulaikė arba nepavyko išsiųsti.",
     "platform": "Platforma",
     "noTemplate": "Be šablono",
     "transactional": "Paslaugos (negalima išjungti)",

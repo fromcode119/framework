@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "Email",
     "subtitleSite": "Tutte le email che questo sito ha inviato, trattenuto o non è riuscito a inviare: a chi, quando, quale estensione le ha inviate e cosa dicevano.",
-    "subtitlePlatform": "Tutte le email che la piattaforma stessa ha inviato, trattenuto o non è riuscita a inviare. Le email di ogni sito sono nella pagina Email di quel sito.",
+    "subtitlePlatform": "Tutte le email che la piattaforma e i suoi siti hanno inviato, trattenuto o non sono riusciti a inviare.",
     "platform": "Piattaforma",
     "noTemplate": "Nessun modello",
     "transactional": "Di servizio (non si può disattivare)",

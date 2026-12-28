@@ -4,6 +4,7 @@ import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { StructuredReadOnlyValue } from '@/components/collection/fields/view/structured-read-only-value.client';
 import { StructuredReadOnlyFieldService } from '@/components/collection/fields/structured-read-only-field-service';
 import { StructuredTableThumbnail } from '@/components/collection/fields/view/structured-table-thumbnail.client';
+import { PluginCellValue } from '@/components/collection/list/view/plugin-cell-value.client';
 import { IStructuredNode } from '@/components/collection/fields/interfaces/structured-node.interface';
 
 /**
@@ -24,6 +25,9 @@ export class StructuredReadOnlyCell extends PureReactor {
   @prop declare node?: IStructuredNode;
   /** Whether this cell's column holds pictures, as its values showed. */
   @prop declare media?: boolean;
+  /** The registered component this cell's column names (`tableLayout.cell`), and the record it reads beside the value. */
+  @prop declare component?: string;
+  @prop declare record?: Record<string, unknown>;
 
   /** The entries a table cell draws as chips — present only on a value folded from an object. */
   private get chips(): Array<{ key: string; text: string }> | null {
@@ -62,6 +66,10 @@ export class StructuredReadOnlyCell extends PureReactor {
       const value = this.node?.scalarValue;
       return <StructuredTableThumbnail value={value == null ? '' : String(value).trim()} />;
     }
-    return <StructuredReadOnlyValue node={this.node ?? { kind: StructuredNodeKind.EMPTY }} />;
+    const plain = <StructuredReadOnlyValue node={this.node ?? { kind: StructuredNodeKind.EMPTY }} />;
+    // An empty cell, or one saying what empty means, holds no value for the component to format.
+    const value = this.node?.kind === StructuredNodeKind.SCALAR && !this.node.standsForEmpty ? this.node.scalarValue : undefined;
+    if (!this.component || value === undefined || value === null || value === '') return plain;
+    return <PluginCellValue componentName={this.component} value={value} row={this.record ?? {}} field={undefined} fallback={plain} />;
   }
 }

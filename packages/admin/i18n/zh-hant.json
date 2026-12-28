@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "電子郵件",
     "subtitleSite": "此網站傳送、暫扣或傳送失敗的每一封郵件：寄給誰、何時、由哪個擴充功能傳送，以及內容是什麼。",
-    "subtitlePlatform": "平台本身傳送、暫扣或傳送失敗的每一封郵件。各網站自己的郵件在該網站的「電子郵件」頁面。",
+    "subtitlePlatform": "平台及其網站傳送、暫扣或傳送失敗的每一封郵件。",
     "platform": "平台",
     "noTemplate": "無範本",
     "transactional": "交易類郵件（無法關閉）",

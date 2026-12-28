@@ -14,6 +14,8 @@ export class EditFooter extends PureReactor {
   @prop declare theme: ThemeMode;
   @prop declare isNew: boolean;
   @prop declare discardHref?: string;
+  /** Told before leaving on purpose, so the page does not ask again. */
+  @prop declare onAbandon?: () => void;
   @prop declare handleSubmit: (e: any, summary: string) => void;
   @prop declare changeSummary: string;
   @prop declare setChangeSummary: (val: string) => void;
@@ -57,6 +59,7 @@ export class EditFooter extends PureReactor {
   @bound
   private onDiscard(): void {
     this.asking = false;
+    this.onAbandon?.();
     if (this.discardHref) {
       this.router.push(this.discardHref);
       return;

@@ -38,8 +38,8 @@ class AdminNextConfig {
   allowedDevOrigins: NextConfigEnvironment.getAllowedDevOrigins(),
   reactStrictMode: true,
   experimental: { turbopackFileSystemCacheForDev: false }, // dev cache in memory: on disk it has no size bound (one console reached 33 GB)
-  // Names the framework to every visitor and helps nobody.
-  poweredByHeader: false,
+  instrumentationClientInject: ['./lib/unsaved-work/browser-back.ts'], // before the router's own listener (see BrowserBack)
+  poweredByHeader: false, // names the framework to every visitor and helps nobody
   env: {
     // The version the console SHOWS, read from the root package.json this build came from — the same
     // number auto-tag turns into the release tag and the image tag. It used to be a literal in

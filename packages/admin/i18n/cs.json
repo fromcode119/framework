@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-maily",
     "subtitleSite": "Každý e-mail, který tento web odeslal, zadržel nebo se ho nepodařilo odeslat: komu, kdy, které rozšíření ho poslalo a co v něm stálo.",
-    "subtitlePlatform": "Každý e-mail, který odeslala, zadržela nebo nedokázala odeslat sama platforma. E-maily jednotlivých webů jsou na stránce E-maily daného webu.",
+    "subtitlePlatform": "Každý e-mail, který platforma a její weby odeslaly, zadržely nebo nedokázaly odeslat.",
     "platform": "Platforma",
     "noTemplate": "Bez šablony",
     "transactional": "Provozní (nelze vypnout)",

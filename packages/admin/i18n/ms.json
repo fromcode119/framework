@@ -5408,7 +5408,7 @@
   "emails": {
     "title": "E-mel",
     "subtitleSite": "Setiap e-mel yang dihantar, ditahan atau gagal dihantar oleh tapak ini: kepada siapa, bila, sambungan mana yang menghantarnya dan apa isinya.",
-    "subtitlePlatform": "Setiap e-mel yang dihantar, ditahan atau gagal dihantar oleh platform itu sendiri. E-mel setiap tapak ada pada halaman E-mel tapak tersebut.",
+    "subtitlePlatform": "Setiap e-mel yang dihantar, ditahan atau gagal dihantar oleh platform dan tapak-tapaknya.",
     "platform": "Platform",
     "noTemplate": "Tiada templat",
     "transactional": "Transaksi (tidak boleh dimatikan)",

@@ -50,6 +50,8 @@ export class CollectionEditPageView extends Reactor {
   @prop declare panel?: IRecordPanel;
   /** Something on a new record was typed or chosen by hand, so closing it would lose work. */
   touched = false;
+  /** The operator discarded the form, or deleted the record: leaving asks nothing. */
+  abandoned = false;
 
   @state pluginSettings: Record<string, any> = {};
   /** The bound site's storefront, for the Preview link; '' until known. See SiteStorefrontClient. */
@@ -259,7 +261,7 @@ export class CollectionEditPageView extends Reactor {
 
         {!edit.hideFooter && canSave && (
           <EditFooter
-            collection={collection} theme={edit.theme} isNew={edit.isNew} discardHref={`/${pluginSlug}/${slug}`}
+            collection={collection} theme={edit.theme} isNew={edit.isNew} onAbandon={() => { this.abandoned = true; }} discardHref={`/${pluginSlug}/${slug}`}
             handleSubmit={edit.handleSubmit} changeSummary={edit.changeSummary} setChangeSummary={edit.setChangeSummary} saving={edit.saving}
             router={edit.router} isDirty={edit.isDirty} inPanel={Boolean(this.panel)}
             saveError={edit.status?.type === NotificationType.ERROR && !edit.status.deleteRefused ? edit.status.message : ''}

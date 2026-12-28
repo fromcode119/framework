@@ -1,4 +1,5 @@
-import { PluginTenantAccess, SystemConstants, TenantMode, TenantResolverService } from '@fromcode119/core';
+import { PluginTenantAccess, SystemConstants, TenantMode } from '@fromcode119/core';
+import { SiteNames } from '@api/services/system/site-names';
 
 /**
  * What the background jobs are and what they did, as one site or the platform may see it.
@@ -55,7 +56,7 @@ export class JobsOverviewService {
       orderBy: { started_at: 'asc' },
       limit: 5000,
     });
-    const sites = await this.siteNames();
+    const sites = await SiteNames.read(this.db);
     return runs.map((run: any) => ({
       ...run,
       sites: (children || []).filter((child: any) => Number(child.parent_id) === run.id).map((child: any) => ({
@@ -77,12 +78,6 @@ export class JobsOverviewService {
    */
   private ownRuns(tenantId: string, where: Record<string, unknown>): Record<string, unknown> {
     return tenantId ? where : { ...where, parent_id: null };
-  }
-
-  private async siteNames(): Promise<Map<string, string>> {
-    if (!TenantMode.isEnabled()) return new Map();
-    const tenants = await TenantResolverService.shared(this.db).listActive();
-    return new Map(tenants.map((tenant) => [tenant.id, tenant.address || tenant.slug]));
   }
 
   private static run(row: any): Record<string, unknown> {

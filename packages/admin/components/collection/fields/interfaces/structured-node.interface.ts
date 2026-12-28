@@ -32,4 +32,8 @@ export interface IStructuredNode {
   tableMediaColumns?: string[];
   /** Columns whose value is read as a tag rather than as text. */
   tableBadgeColumns?: string[];
+  /** The registered component that draws a column's values, by column. */
+  tableCellComponents?: Record<string, string>;
+  /** Set on a SCALAR that says what an empty cell MEANS: words, not a value for a cell component to format. */
+  standsForEmpty?: boolean;
 }

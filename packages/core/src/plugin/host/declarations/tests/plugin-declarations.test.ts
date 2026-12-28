@@ -10,13 +10,12 @@ import { PluginHostRegistrations } from '@core/plugin/host/plugin-host-registrat
 /**
  * Every registration-named method on the plugin context — and `extend`, which declares fields onto
  * another plugin's collection — must be accounted for: declared (recorded and
- * replayable), persisted by the api itself, already its own registration kind, or not offered to an
- * isolated plugin. A new one that is none of these would be missing, silently, from an api that takes
+ * replayable), persisted by the api itself, or already its own registration
+ * kind. A new one that is none of these would be missing, silently, from an api that takes
  * over a running plugin process — this is the test that says so.
  */
 describe('PluginDeclarations coverage', () => {
   const OWN_KINDS = [['api', 'registerMiddleware'], ['mcp', 'registerTools'], ['scheduler', 'register']];
-  const NOT_OFFERED_TO_ISOLATED = [['attention', 'registerProvider']];
 
   it('accounts for every register* and extend method on the plugin context', () => {
     const dir = path.resolve(__dirname, '../../../context');
@@ -26,7 +25,7 @@ describe('PluginDeclarations coverage', () => {
       for (const match of fs.readFileSync(path.join(dir, file), 'utf8').matchAll(/^\s+(register[A-Za-z]*|extend)\s*[:(]/gm)) found.push(`${namespace}.${match[1]}`);
     }
     // A nested namespace is found by its file's name; that the nested call is really intercepted is below.
-    const accounted = new Set([...PluginDeclarations.CALLS, ...PluginDeclarations.PERSISTED, ...OWN_KINDS, ...NOT_OFFERED_TO_ISOLATED].map(([ns, m]) => `${ns.split('.')[0]}.${m}`));
+    const accounted = new Set([...PluginDeclarations.CALLS, ...PluginDeclarations.PERSISTED, ...OWN_KINDS].map(([ns, m]) => `${ns.split('.')[0]}.${m}`));
     expect(found.length).toBeGreaterThan(10);
     expect(found.filter((name) => !accounted.has(name))).toEqual([]);
   });
