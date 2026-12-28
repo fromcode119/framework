@@ -32,6 +32,11 @@ export class LocalDeploymentLock {
     fs.rmSync(this.file, { force: true });
   }
 
+  /** Clears a mark of this same owner whose process is known to be gone; another deployer's stays. */
+  releaseLeftBehind(): void {
+    if (this.holder() === this.owner) this.release();
+  }
+
   private holder(): string {
     let content = '';
     try { content = fs.readFileSync(this.file, 'utf8'); } catch { return ''; }

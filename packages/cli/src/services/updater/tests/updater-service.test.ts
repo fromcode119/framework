@@ -169,6 +169,35 @@ describe('UpdaterService', () => {
     expect(api.reported.length).toBeGreaterThan(reports);
   });
 
+  it('stays running after it handed over, so its container is not started again as a second updater', async () => {
+    vi.useFakeTimers({ toFake: ['setInterval', 'clearInterval'] });
+    try {
+      const { updater, engine } = withUpdater('0.2.392');
+      updater.start();
+      await vi.waitFor(() => expect(updaters(engine)).toHaveLength(2));
+      await new Promise((resolve) => setImmediate(resolve));
+
+      expect(vi.getTimerCount()).toBe(1);
+    } finally {
+      vi.useRealTimers();
+    }
+  });
+
+  it('frees the folder from the mark of an updater it retired, and never from the deploy command\'s', async () => {
+    for (const [owner, left] of [[DeploymentLock.UPDATER, ''], [DeploymentLock.CLI, DeploymentLock.CLI]]) {
+      const { updater, engine, api, folder } = withUpdater('0.2.392');
+      await updater.tick();
+      const [successorId] = updaters(engine).find(([, c]) => c.name === 'site-updater-2')!;
+      new LocalDeploymentLock(folder, owner).acquire();
+
+      const lock = new LocalDeploymentLock(folder);
+      await new UpdaterService(engine, api as any, {} as any, new ComposeDirectory(folder), 'site',
+        new UpdaterHandover(engine, 'site', successorId, folder), lock).retirePredecessors();
+
+      expect(lock.acquire()).toBe(left);
+    }
+  });
+
   it('waits while the deploy command holds the deployment folder, and installs once it is free', async () => {
     const base = setup('0.2.392');
     const lock = new LocalDeploymentLock(base.folder);

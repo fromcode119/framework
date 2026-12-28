@@ -44,7 +44,7 @@ export class UpdaterService {
     /** Moves the updater itself onto each version it installs; absent when it does not run in a container. */
     private readonly handover: UpdaterHandover | null = null,
     /** The deployment folder's lock, shared with the deploy command; absent, nothing else deploys here. */
-    private readonly lock: Pick<LocalDeploymentLock, 'acquire' | 'release'> | null = null,
+    private readonly lock: Pick<LocalDeploymentLock, 'acquire' | 'release' | 'releaseLeftBehind'> | null = null,
   ) {}
 
   static async fromEnvironment(): Promise<UpdaterService> {
@@ -91,7 +91,10 @@ export class UpdaterService {
       console.error(`[updater] could not retire the previous updater: ${error.message}`);
       return 0;
     });
-    if (retired) console.log(`[updater] took over from the previous updater (${retired} retired)`);
+    if (!retired) return;
+    // One stopped in the middle of its work left its mark on the folder, and nothing else would clear it for half an hour.
+    this.lock?.releaseLeftBehind();
+    console.log(`[updater] took over from the previous updater (${retired} retired)`);
   }
 
   async tick(): Promise<void> {
@@ -153,7 +156,11 @@ export class UpdaterService {
     if (outcome.state === UpdaterState.SUCCEEDED.value) await this.handOver(SelfUpdateRun.tag(to));
   }
 
-  /** The installed version's updater takes over; this one stops acting and is retired by it. */
+  /**
+   * The installed version's updater takes over; this one stops acting and is retired by it. Its timer stays:
+   * without one the process ends, its container is started again, and that fresh process, which knows of no
+   * handover, takes the next version a moment before it is stopped.
+   */
   private async handOver(tag: string): Promise<void> {
     if (!this.handover) return;
     const handed = await this.handover.handTo(tag).catch((error: Error) => {
@@ -163,7 +170,6 @@ export class UpdaterService {
     if (!handed) return;
     console.log(`[updater] the updater of ${tag} takes over`);
     this.handedOver = true;
-    this.stop();
   }
 
   private static status(state: string): IUpdaterStatus {
