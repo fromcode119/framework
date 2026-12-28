@@ -27,7 +27,7 @@ pub fn of(html: &str, lower: &str) -> Vec<(String, String)> {
     put("category", text(main.get("category")));
     put("sku", text(main.get("sku")));
     let offer = first(main.get("offers"));
-    put("price", offer.and_then(price));
+    put("price", prices(main.get("offers")));
     put("availability", offer.and_then(|o| text(o.get("availability"))).map(|a| a.rsplit('/').next().unwrap_or(&a).to_string()));
     put("rating", main.get("aggregateRating").and_then(rating));
     put("author", name(main.get("author")));
@@ -122,6 +122,29 @@ fn first(value: Option<&Value>) -> Option<&Value> {
     }
 }
 
+/// The price of the first offer; a plan sold by the month and by the year states each: "149 GBP a month, 1490 GBP a year".
+fn prices(offers: Option<&Value>) -> Option<String> {
+    let periods: Vec<String> = match offers? {
+        Value::Array(items) => items.iter().filter_map(|offer| Some(format!("{} {}", price(offer)?, period(offer)?))).collect(),
+        offer => period(offer).and_then(|period| Some(format!("{} {period}", price(offer)?))).into_iter().collect(),
+    };
+    if periods.is_empty() {
+        return first(offers).and_then(price);
+    }
+    Some(periods.join(", "))
+}
+
+/// How often an offer's price is paid, from the UN/CEFACT code of its price specification.
+fn period(offer: &Value) -> Option<&'static str> {
+    match text(first(offer.get("priceSpecification"))?.get("unitCode"))?.as_str() {
+        "DAY" => Some("a day"),
+        "WEE" => Some("a week"),
+        "MON" => Some("a month"),
+        "ANN" => Some("a year"),
+        _ => None,
+    }
+}
+
 /// "63.00 EUR", or a range "20.00–40.00 EUR" for an aggregate offer.
 fn price(offer: &Value) -> Option<String> {
     let currency = text(offer.get("priceCurrency")).unwrap_or_default();
@@ -161,6 +184,12 @@ mod tests {
 
     fn facts(html: &str) -> Vec<(String, String)> {
         of(html, &html.to_ascii_lowercase())
+    }
+
+    #[test]
+    fn a_plan_states_its_price_for_each_period() {
+        let html = r#"<script type="application/ld+json">{"@type":"Service","name":"Sites","offers":[{"@type":"Offer","price":149,"priceCurrency":"GBP","priceSpecification":{"@type":"UnitPriceSpecification","unitCode":"MON"}},{"@type":"Offer","price":1490,"priceCurrency":"GBP","priceSpecification":{"@type":"UnitPriceSpecification","unitCode":"ANN"}}]}</script>"#;
+        assert!(facts(html).contains(&("price".into(), "149 GBP a month, 1490 GBP a year".into())), "{:?}", facts(html));
     }
 
     #[test]

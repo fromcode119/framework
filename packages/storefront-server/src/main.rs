@@ -8,6 +8,7 @@
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod agent_markdown;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
+mod agent_contacts;
 mod agent_facts;
 #[allow(dead_code)]
 mod compression;
