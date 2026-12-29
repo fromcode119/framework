@@ -36,6 +36,7 @@
       "intro": "Styr din profil og dine kontoindstillinger ét sted.",
       "loading": "Henter din konto…",
       "manage": "Administrer din konto",
+      "add": "Føj til din profil",
       "stats": {
         "orders": "Ordrer",
         "totalSpent": "{{amount}} brugt i alt",

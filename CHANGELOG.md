@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.966] - 2026-12-29
+
+### Changed
+
+- My account lists a section once the person has something in it, instead of leading to a row of empty pages. A section
+  declares it (`whenFilled`) and its summary says when it is empty. Its own address still opens it, and a list that could
+  not be read keeps its entry. The menu is right in the page the server sends.
+
+### Added
+
+- "Add to your profile" on the account overview offers the empty sections a person can start themselves (`invite`).
+- A page record declared for the section `*` is read on every section of the account.
+
 ## [0.2.965] - 2026-12-29
 
 ### Changed

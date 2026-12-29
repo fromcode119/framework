@@ -42,6 +42,17 @@ export class AccountSection {
    */
   aliases: string[] = [];
 
+  /**
+   * The menu lists this section only once the person has something in it (`whenFilled` on the descriptor; every panel
+   * sharing the section must say so). Its address opens it either way. See {@link AccountSectionVisibility}.
+   */
+  whenFilled = false;
+
+  /** How the overview offers the section while it is empty: what can be added and why. '' = it is not offered. */
+  inviteLabelKey = '';
+
+  inviteTextKey = '';
+
   /** Bare SVG children supplied by the owning panel; the framework wraps them (AccountSectionIcons). */
   icon?: ReactNode;
 

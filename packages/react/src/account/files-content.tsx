@@ -4,7 +4,7 @@ import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
-import { FrameworkShareFileSource } from '@react/account/framework-share-file-source';
+import { AccountFilesSummary } from '@react/account/account-files-summary';
 import { IAccountFileBlock } from '@react/account/interfaces/account-file-block.interface';
 import { IAccountFileSourceContext } from '@react/account/interfaces/account-file-source-context.interface';
 import { IAccountFileGroup } from '@react/account/interfaces/account-file-group.interface';
@@ -46,7 +46,7 @@ export class AccountFilesContent extends PluginComponent {
 
   /** The framework's own shares, contributed exactly like a plugin's rather than special-cased. */
   private get allContributors(): any[] {
-    return [{ component: FrameworkShareFileSource, pluginSlug: 'framework' }, ...(this.contributors || [])];
+    return AccountFilesSummary.all(this.contributors);
   }
 
   componentWillUnmount(): void {

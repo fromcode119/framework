@@ -31,7 +31,9 @@ export interface IPluginPagePrefetchEntry {
   collection?: string;
   /** Or: a block type — the entry applies to any page whose content holds a block of this type. */
   block?: string;
-  /** Or: the account sections (`accountSection.key`) that open with these records of the signed-in person. */
+  /** Or: the account sections (`accountSection.key`) that open with these records of the signed-in person.
+   * `'*'` names every section: for a record the account's MENU is made from (a section's count, or whether it has
+   * anything in it at all), which has to be right on whichever section the page opens. */
   account?: string[];
   /** Where the payload lands, after the plugin's slug: `<pluginSlug>:<key>`. */
   key: string;

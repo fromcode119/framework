@@ -39,6 +39,7 @@ export { SelectField } from '@react/controls/select-field';
 export { AccountClass } from '@react/account/account-class';
 export { AccountTranslations } from '@react/account/account-translations';
 export { AccountSummaryStore } from '@react/account/account-summary-store';
+export { AccountSectionVisibility } from '@react/account/account-section-visibility';
 export { AccountSummaryLoader } from '@react/account/account-summary-loader';
 // The token-authenticated email-preferences surface. Exported because a THEME renders it: `/unsubscribe`
 // resolves a themed content page, and the theme's layout renders this panel for that page's slug — the same

@@ -14,6 +14,8 @@ import { IAccountOverviewStatContext } from '@react/account/interfaces/account-o
 import { AccountClass } from '@react/account/account-class';
 import { AccountSectionIcons } from '@react/account/account-section-icons';
 import { AccountPageRecords } from '@react/account/account-page-records';
+import { AccountOverviewInvites } from '@react/account/account-overview-invites';
+import { AccountSectionVisibility } from '@react/account/account-section-visibility';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
 
 /**
@@ -173,7 +175,7 @@ export class AccountOverviewContent extends PluginComponent {
     // Only sections with something to SAY about this person ("2 addresses", "Two-factor: off") earn a tile.
     // Every section is already one click away in the menu; a grid repeating the menu with empty tiles
     // buried the few that carried a fact.
-    const links = (this.sections || []).filter((section) => section.key !== AccountOverviewContent.OWN_SECTION && Boolean(AccountSummaryStore.section(section.key)?.text));
+    const links = (this.sections || []).filter((section) => section.key !== AccountOverviewContent.OWN_SECTION && !AccountSectionVisibility.isEmpty(section) && Boolean(AccountSummaryStore.section(section.key)?.text));
     if (links.length === 0) return null;
     return (
       <section className={AccountClass.of('card')}>
@@ -258,6 +260,7 @@ export class AccountOverviewContent extends PluginComponent {
               {(slots) => this.renderPrimary(slots?.[AccountOverviewContent.PRIMARY_SLOT] || [])}
             </SlotsContext.Context.Consumer>
             {stats.length > 0 ? <div className={AccountClass.of('stats')}>{stats.map((stat) => this.renderStatCard(stat))}</div> : null}
+            <AccountOverviewInvites sections={this.sections || []} navigate={this.navigate} />
             {this.renderQuickLinks()}
           </>
         )}

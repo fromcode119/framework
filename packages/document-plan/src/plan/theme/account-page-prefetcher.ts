@@ -25,11 +25,11 @@ export class AccountPagePrefetcher {
   /** Whether the account stays on this page, and the person it belongs to. */
   static readonly SESSION_KEY = 'account:session';
 
-  /** The framework's own records, by the sections that show them. A plugin's are declared in its manifest. */
+  /** The framework's own records, by the sections that show them (every section for one the menu speaks from). A plugin's are declared in its manifest. */
   private static readonly OWN: ReadonlyArray<{ key: string; sections: readonly string[]; path: string }> = [
-    { key: 'account:two-factor', sections: ['overview', 'security'], path: SystemConstants.API_PATH.AUTH.TWO_FACTOR_STATUS },
+    { key: 'account:two-factor', sections: [PluginPagePrefetcher.EVERY_SECTION], path: SystemConstants.API_PATH.AUTH.TWO_FACTOR_STATUS },
     { key: 'account:sessions', sections: ['security'], path: `${RouteConstants.SEGMENTS.AUTH}${RouteConstants.SEGMENTS.SESSIONS_ME}` },
-    { key: 'account:shares', sections: ['files'], path: FileRoutePaths.myShares() },
+    { key: 'account:shares', sections: [PluginPagePrefetcher.EVERY_SECTION], path: FileRoutePaths.myShares() },
     { key: 'account:email-preferences', sections: ['notifications'], path: `${RouteConstants.SEGMENTS.SYSTEM}${RouteConstants.SEGMENTS.EMAIL_PREFERENCES}` },
     { key: 'account:notification-preferences', sections: ['notifications'], path: `${RouteConstants.SEGMENTS.SYSTEM}${RouteConstants.SEGMENTS.NOTIFICATION_PREFERENCES}` },
   ];
@@ -81,7 +81,7 @@ export class AccountPagePrefetcher {
     const [stays, records] = await Promise.all([
       AccountPagePrefetcher.staysHere(),
       AccountPagePrefetcher.pluginRecords(section, locale),
-      ...AccountPagePrefetcher.OWN.filter((own) => own.sections.includes(section)).map(async (own) => {
+      ...AccountPagePrefetcher.OWN.filter((own) => own.sections.includes(section) || own.sections.includes(PluginPagePrefetcher.EVERY_SECTION)).map(async (own) => {
         const data = await ServerApi.serverFetchJson(own.path);
         if (data) results[own.key] = { query: '', data };
       }),

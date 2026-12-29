@@ -27,6 +27,9 @@ import { IResolvedDocOrigin } from '../../interfaces/resolved-doc-origin.interfa
  * framework names no plugin and knows nothing about what the records are.
  */
 export class PluginPagePrefetcher {
+  /** In an entry's `account`: the record is behind the account's menu, which every section draws. */
+  static readonly EVERY_SECTION = '*';
+
   static async prefetch(
     doc: unknown,
     plugins: unknown,
@@ -75,8 +78,8 @@ export class PluginPagePrefetcher {
   }
 
   /**
-   * What the account section `section` opens with: each plugin's entries that name it (`account`), as `<slug>:<key>`
-   * and the plugin's route.
+   * What the account section `section` opens with: each plugin's entries that name it or every section (`account`), as
+   * `<slug>:<key>` and the plugin's route.
    */
   static accountRequests(plugins: unknown, section: string): IAccountRecordRequest[] {
     const requests: IAccountRecordRequest[] = [];
@@ -88,7 +91,7 @@ export class PluginPagePrefetcher {
       for (const raw of entries) {
         const entry = PluginPagePrefetcher.asRecord(raw);
         const key = PluginPagePrefetcher.token(entry?.key);
-        if (!key || !Array.isArray(entry?.account) || !entry.account.includes(section)) continue;
+        if (!key || !Array.isArray(entry?.account) || ![section, PluginPagePrefetcher.EVERY_SECTION].some((name) => (entry.account as unknown[]).includes(name))) continue;
         const path = PluginPagePrefetcher.routeFor(String(entry.path ?? '').trim(), null);
         if (path) requests.push({ slug, key, path, query: PluginPagePrefetcher.queryOf(entry, new URLSearchParams()).toString() });
       }

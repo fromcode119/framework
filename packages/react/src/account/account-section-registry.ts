@@ -82,7 +82,15 @@ export class AccountSectionRegistry {
       if (existing) {
         existing.absorb(item, priority, icon);
         existing.assignGroup(group, groupLabelKey);
-      } else byKey.set(key, AccountSection.from(key, labelKey, priority, item, icon, descriptionKey, group, groupLabelKey));
+        existing.whenFilled = existing.whenFilled && meta.whenFilled === true;
+      } else {
+        const section = AccountSection.from(key, labelKey, priority, item, icon, descriptionKey, group, groupLabelKey);
+        const invite = meta.invite as { labelKey: string; textKey: string } | undefined;
+        section.whenFilled = meta.whenFilled === true;
+        section.inviteLabelKey = invite?.labelKey ?? '';
+        section.inviteTextKey = invite?.textKey ?? '';
+        byKey.set(key, section);
+      }
     });
     // Folded after every section exists, so a merge does not depend on registration order. A merge
     // whose target is not installed keeps the panel reachable as a section of its own.

@@ -36,6 +36,7 @@
       "intro": "Beheer je profiel en accountinstellingen op één plek.",
       "loading": "Je account wordt geladen…",
       "manage": "Beheer je account",
+      "add": "Toevoegen aan je profiel",
       "stats": {
         "orders": "Bestellingen",
         "totalSpent": "{{amount}} in totaal uitgegeven",

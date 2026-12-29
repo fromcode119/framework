@@ -36,6 +36,7 @@
       "intro": "Trate do seu perfil e das definições da conta num só lugar.",
       "loading": "A carregar a sua conta…",
       "manage": "Gerir a sua conta",
+      "add": "Adicionar ao seu perfil",
       "stats": {
         "orders": "Encomendas",
         "totalSpent": "{{amount}} gastos no total",

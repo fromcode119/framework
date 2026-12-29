@@ -1,7 +1,7 @@
 import { ComponentType, MouseEvent as ReactMouseEvent, ReactNode } from 'react';
 import { bound, state } from '@fromcode119/react-class-components';
 import { AccountRouteUtils, RuntimeLocationUtils } from '@fromcode119/core/client';
-import { AccountSection, AccountSectionRegistry, AccountSummaryLoader, AccountSummaryStore, AccountTranslations, PluginRuntimeContext, PluginRuntimeValue, SlotsContext } from '@fromcode119/react';
+import { AccountSection, AccountSectionRegistry, AccountSectionVisibility, AccountSummaryLoader, AccountSummaryStore, AccountTranslations, PluginRuntimeContext, PluginRuntimeValue, SlotsContext } from '@fromcode119/react';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
 import { Loader } from '@/components/ui/view/loader.client';
@@ -30,6 +30,8 @@ export class ConsoleAccountPage extends RouteParamsPage<{ section?: string[] }> 
   }
 
   protected beforeRoute(): void {
+    // Which sections have a tab depends on what each of them says it holds.
+    this.subscribe((onChange) => AccountSummaryStore.subscribe(onChange));
     void this.open();
   }
 
@@ -79,7 +81,7 @@ export class ConsoleAccountPage extends RouteParamsPage<{ section?: string[] }> 
           {(slots) => (
             <>
               {/* The counts and the greeting the overview and the sections show come from these. */}
-              <AccountSummaryLoader contributors={slots?.['account.overview.stats'] || []} />
+              <AccountSummaryLoader contributors={slots?.['account.overview.stats'] || []} fileSources={slots?.['account.files.sources'] || []} />
               {this.renderSections(AccountSectionRegistry.buildAll(slots?.['account.panels'], value.globalSettings), value, title)}
             </>
           )}
@@ -95,7 +97,7 @@ export class ConsoleAccountPage extends RouteParamsPage<{ section?: string[] }> 
     return (
       <div className="flex flex-col h-full">
         <CompactPageHeader theme={this.theme} title={title} subtitle={description || undefined} />
-        <Tabs variant="second" label={title} value={active?.key || ''} onChange={this.show} tabs={sections.map((section) => ({ id: section.key, label: t(section.labelKey) }))} />
+        <Tabs variant="second" label={title} value={active?.key || ''} onChange={this.show} tabs={AccountSectionVisibility.listed(sections, active?.key || '').map((section) => ({ id: section.key, label: t(section.labelKey) }))} />
         <div className="py-6 w-full pb-24 fc-console-account fc-acct-tokens">
           {(active?.items || []).map((item, index) => {
             const Panel = item?.component as ComponentType<any> | undefined;

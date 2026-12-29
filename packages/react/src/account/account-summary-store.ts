@@ -12,6 +12,10 @@ export class AccountSummaryStore {
   private static current: IAccountSummaries | null = null;
   /** What the page itself came with, kept per drawn page: two people's pages never share an entry. */
   private static readonly onPage = new WeakMap<object, IAccountSummaries>();
+  /** The drawn pages whose own records answered every contributor. */
+  private static readonly settledPages = new WeakSet<object>();
+  /** Browser only: every contributor registered so far has answered or failed. Null until the loader first says. */
+  private static answered: boolean | null = null;
   private static readonly listeners = new Set<() => void>();
   private static readonly reloaders = new Set<() => void>();
 
@@ -19,9 +23,20 @@ export class AccountSummaryStore {
     return AccountSummaryStore.current ?? AccountSummaryStore.onPage.get(AccountPageRecords.page()) ?? {};
   }
 
-  /** The summaries made of the page's own records, for the page's first draw. */
-  static open(parts: IAccountSummaries[]): void {
+  /** The summaries made of the page's own records, for the page's first draw; `complete` when no contributor is left to ask. */
+  static open(parts: IAccountSummaries[], complete = false): void {
     AccountSummaryStore.onPage.set(AccountPageRecords.page(), AccountSummaryStore.merge(parts));
+    if (complete) AccountSummaryStore.settledPages.add(AccountPageRecords.page());
+  }
+
+  /** Whether a section without a summary is one nobody could tell about, and not one whose answer is on its way. */
+  static settled(): boolean {
+    return AccountSummaryStore.answered ?? AccountSummaryStore.settledPages.has(AccountPageRecords.page());
+  }
+
+  /** A contributor registered after the others answered: its sections wait for it. Called in the browser only. */
+  static await(): void {
+    AccountSummaryStore.answered = false;
   }
 
   static section(key: string): IAccountSectionSummary | undefined {
@@ -50,6 +65,7 @@ export class AccountSummaryStore {
 
   static set(parts: IAccountSummaries[]): void {
     AccountSummaryStore.current = AccountSummaryStore.merge(parts);
+    AccountSummaryStore.answered = true;
     AccountSummaryStore.listeners.forEach((listener) => listener());
   }
 
