@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.965] - 2026-12-29
+
+### Changed
+
+- Times on the platform's own pages (emails, an email, a job's runs) name their time zone, since a site's pages show the site's.
+- The edge relay sends the first part of a page in one go.
+
+### Fixed
+
+- A list that is still being read says so. A table or card list with no rows yet was blank, which on a slow connection
+  looked like a page that had failed.
+- The groups of a grouped list follow the order their own list opens on. The second chapter could stand before the first.
+- On a narrow screen a yes/no value drawn by its own cell no longer has the switch's name in front of it ("Active Expired").
+
 ## [0.2.964] - 2026-12-28
 
 ### Fixed
