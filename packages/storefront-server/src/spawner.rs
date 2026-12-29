@@ -108,6 +108,10 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     // groups, gid, uid in that order (a process that drops uid first can no longer drop gid).
     unsafe {
         command.pre_exec(move || {
+            // A session of its own: within one, any user may wake (SIGCONT) another user's process that is held still.
+            if libc::setsid() < 0 {
+                return Err(io::Error::last_os_error());
+            }
             if max_tasks > 0 {
                 set_task_limit(max_tasks, max_tasks)?;
             }
@@ -290,12 +294,30 @@ pub fn usage_of_user(uid: u32) -> (f64, u64) {
     let mut rss_kb = 0u64;
     let mut ticks = 0u64;
     for pid in pids_of(uid) {
-        if let Ok(status) = fs::read_to_string(format!("/proc/{pid}/status")) {
-            rss_kb += status.lines().find_map(|l| l.strip_prefix("VmRSS:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
-        }
+        rss_kb += resident_kb(pid);
         ticks += ticks_of_pid(pid).unwrap_or(0);
     }
     (rss_kb as f64 / 1024.0, ticks)
+}
+
+/// Resident memory in KB: the threads of a process share it, and one that ended shows none.
+fn resident_kb(pid: u32) -> u64 {
+    let shown = |status: &String| field(status, "VmRSS:").split_whitespace().next().and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
+    match fs::read_to_string(format!("/proc/{pid}/status")).as_ref().map_or(0, shown) {
+        0 => threads_of(pid).iter().map(shown).max().unwrap_or(0),
+        kb => kb,
+    }
+}
+
+/// The status of each thread of a process; none once it is gone. A program may end its first thread and go on in
+/// another: the process then reads as ended and as using no memory, while all of it is still there.
+fn threads_of(pid: u32) -> Vec<String> {
+    let Ok(threads) = fs::read_dir(format!("/proc/{pid}/task")) else { return Vec::new() };
+    threads.flatten().filter_map(|thread| fs::read_to_string(thread.path().join("status")).ok()).collect()
+}
+
+fn field<'a>(status: &'a str, name: &str) -> &'a str {
+    status.lines().find_map(|line| line.strip_prefix(name)).map_or("", str::trim)
 }
 
 pub fn pids_of(uid: u32) -> Vec<u32> {
@@ -317,7 +339,7 @@ pub fn pids_of(uid: u32) -> Vec<u32> {
 pub fn running_pids_of(uid: u32) -> Vec<u32> {
     pids_of(uid)
         .into_iter()
-        .filter(|pid| !matches!(state_of(*pid), None | Some('Z')))
+        .filter(|pid| threads_of(*pid).iter().any(|status| !field(status, "State:").starts_with(['Z', 'X'])))
         .collect()
 }
 
@@ -334,17 +356,16 @@ pub fn hold_user(uid: u32) -> bool {
 }
 
 /// The processes of the user that are not held.
-pub fn moving_pids_of(uid: u32) -> Vec<u32> {
+fn moving_pids_of(uid: u32) -> Vec<u32> {
     pids_of(uid).into_iter().filter(|pid| !is_held(*pid)).collect()
 }
 
-/// Stopped, ended, or with the stop waiting for it: a process inside the kernel (starting another, say, which may be
-/// held itself) takes it before it runs anything of its own again.
+/// With the stop waiting for it, or every one of its threads stopped or ended. A stop that waits is enough: a process
+/// inside the kernel (starting another, say, which may be held itself) takes it before it runs anything of its own.
 fn is_held(pid: u32) -> bool {
-    let Ok(status) = fs::read_to_string(format!("/proc/{pid}/status")) else { return true };
-    let field = |name: &str| status.lines().find_map(|line| line.strip_prefix(name)).map_or("", str::trim);
-    let waiting = u64::from_str_radix(field("ShdPnd:"), 16).unwrap_or(0);
-    field("State:").starts_with(['T', 'Z', 'X']) || waiting >> (libc::SIGSTOP - 1) & 1 == 1
+    let threads = threads_of(pid);
+    let stop_waits = |status: &String| u64::from_str_radix(field(status, "ShdPnd:"), 16).unwrap_or(0) >> (libc::SIGSTOP - 1) & 1 == 1;
+    threads.iter().all(|status| field(status, "State:").starts_with(['T', 'Z', 'X'])) || threads.iter().any(stop_waits)
 }
 
 /// Lets a held user go on. Once over the list: nobody held has started anything, and who goes on may start many.
@@ -380,12 +401,6 @@ fn signal(pids: &[u32], number: i32) {
 /// Never root or the spawner's user: a guest uid is only a guest.
 fn is_guest(uid: u32) -> bool {
     uid != 0 && uid != unsafe { libc::getuid() }
-}
-
-/// The state letter of a process; none once it is gone.
-fn state_of(pid: u32) -> Option<char> {
-    let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
-    stat[stat.rfind(')')? + 1..].trim_start().chars().next()
 }
 
 /// One watchdog sample: the user's resident memory against its limit. Returns the reason on a breach and

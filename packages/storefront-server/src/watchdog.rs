@@ -62,6 +62,11 @@ pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
 }
 
 pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
+    measure_disk_since(uid, dirs, max_visits, now() - CLOCK_STEP.as_nanos() as i128)
+}
+
+/// `changed`: whether a directory changed at `since` or later.
+fn measure_disk_since(uid: u32, dirs: &[PathBuf], max_visits: u64, since: i128) -> DiskUsage {
     let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false, changed: false };
     // Only the guest's own directories (its TMPDIR is one): the shared places are never walked, so what other
     // tenants keep there can neither stall the walk nor be blamed on the guest. Every entry here is the guest's own,
@@ -69,7 +74,6 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
     let mut pending: Vec<PathBuf> = dirs.to_vec();
     let mut visits = 0u64;
     let mut read: Vec<PathBuf> = Vec::new();
-    let since = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().saturating_sub(CLOCK_STEP).as_nanos() as i128;
     while let Some(dir) = pending.pop() {
         let entries = match fs::read_dir(&dir) {
             Ok(entries) => entries,
@@ -113,19 +117,35 @@ fn changed_since(dir: &Path, since: i128) -> bool {
 }
 
 /// What a running guest keeps on disk. What it moves while its directories are read may be in none of them, so where
-/// a directory changed meanwhile the guest is held still for the moment it takes to read them again. A guest that cannot
-/// be held cannot be measured, which is a breach.
+/// a directory changed meanwhile the guest is held still and they are read again. Only a reading nothing changed during
+/// counts: a guest that does not hold still for one in `TRIES` cannot be measured, which is a breach.
 fn measure_running(uid: u32, dirs: &[PathBuf]) -> DiskUsage {
-    let moving = measure_disk_bounded(uid, dirs, MAX_VISITS);
-    if !moving.changed || moving.exhausted {
-        return moving;
+    /// What a held guest was in the middle of (one call to the kernel) may still end during the first.
+    const TRIES: u32 = 3;
+    /// Longer than a step of the kernel's clock for file times, so a change from now on shows a later time.
+    const SETTLE: Duration = Duration::from_millis(12);
+    let mut usage = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    if !usage.changed || usage.exhausted {
+        return usage;
     }
-    let held = spawner::hold_user(uid);
-    let mut still = measure_disk_bounded(uid, dirs, MAX_VISITS);
-    // Held at first and moving now: something woke it while it was measured.
-    still.exhausted |= !held || !spawner::moving_pids_of(uid).is_empty();
+    let mut unread = true;
+    for _ in 0..TRIES {
+        let held = spawner::hold_user(uid);
+        let since = now() + 1;
+        std::thread::sleep(SETTLE);
+        usage = measure_disk_since(uid, dirs, MAX_VISITS, since);
+        unread = !held || usage.changed;
+        if !unread {
+            break;
+        }
+    }
     spawner::resume_user(uid);
-    still
+    usage.exhausted |= unread;
+    usage
+}
+
+fn now() -> i128 {
+    SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos() as i128
 }
 
 /// A user's CPU over time, surviving the exit of its processes: the live processes' ticks (their own and their reaped
@@ -323,6 +343,28 @@ mod tests {
         child.wait().ok();
         std::thread::sleep(Duration::from_millis(100));
         assert!(spawner::running_pids_of(20207).is_empty());
+    }
+
+    #[test]
+    fn a_guest_that_goes_on_after_its_first_thread_ended_is_held_and_counted() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let (source, program) = (dir.path().join("t.c"), dir.path().join("t"));
+        std::fs::write(&source, include_str!("../tests/first_thread_ended.c")).unwrap();
+        // The linker Rust itself needs is a C compiler.
+        assert!(std::process::Command::new("cc").args(["-O1", "-pthread", "-o"]).arg(&program).arg(&source).status().unwrap().success());
+        let script: &'static str = Box::leak(format!("cd {}; mkdir a b a/d; head -c 3000000 /dev/zero > a/d/big; exec ./t", dir.path().display()).into_boxed_str());
+        let mut child = spawn(&guest(script, 20208), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(600));
+        assert!(!spawner::running_pids_of(20208).is_empty());
+        assert!(spawner::usage_of_user(20208).0 > 55.0, "{} MB", spawner::usage_of_user(20208).0);
+        for _ in 0..40 {
+            let usage = measure_running(20208, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 && !usage.exhausted, "{} bytes, exhausted {}", usage.bytes, usage.exhausted);
+        }
+        spawner::kill_user(20208);
+        child.wait().ok();
     }
 
     #[test]

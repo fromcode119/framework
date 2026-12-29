@@ -1,5 +1,5 @@
-import fs from 'fs';
 import os from 'os';
+import { GuestProcessThreads } from '@core/process/guest-process-threads';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 
 /**
@@ -30,7 +30,7 @@ export class GuestUserSignals {
   }
 
   /** The processes of `uid` that are not held. */
-  static moving(uid: number): number[] {
+  private static moving(uid: number): number[] {
     return GuestResourceWatchdog.pidsOf(uid).filter((pid) => !GuestUserSignals.isHeld(pid));
   }
 
@@ -61,15 +61,16 @@ export class GuestUserSignals {
   }
 
   /**
-   * Stopped, ended, or with the stop waiting for it: a process inside the kernel (starting another, say, which may be
-   * held itself) takes it before it runs anything of its own again.
+   * With the stop waiting for it, or every one of its threads stopped or ended. A stop that waits is enough: a process
+   * inside the kernel (starting another, say, which may be held itself) takes it before it runs anything of its own.
    */
   private static isHeld(pid: number): boolean {
-    try {
-      const status = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
-      if (/^State:\s+[TZX]/m.test(status)) return true;
-      const waiting = BigInt(`0x${/^ShdPnd:\s+([0-9a-f]+)/m.exec(status)?.[1] ?? '0'}`);
-      return ((waiting >> BigInt(os.constants.signals.SIGSTOP - 1)) & 1n) === 1n;
-    } catch { return true; }
+    const threads = GuestProcessThreads.statusesOf(pid);
+    return threads.every((status) => /^State:\s+[TZX]/m.test(status)) || threads.some(GuestUserSignals.stopWaits);
+  }
+
+  private static stopWaits(status: string): boolean {
+    const waiting = BigInt(`0x${/^ShdPnd:\s+([0-9a-f]+)/m.exec(status)?.[1] ?? '0'}`);
+    return ((waiting >> BigInt(os.constants.signals.SIGSTOP - 1)) & 1n) === 1n;
   }
 }

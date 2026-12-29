@@ -223,6 +223,11 @@ impl RenderParent {
             .stderr(Stdio::piped());
         unsafe {
             command.pre_exec(|| {
+                // Apart from the guests started alone (see `spawner::spawn`). Those made here share its session, and what
+                // they run is drawn by the renderer, which offers a program no way to signal a process.
+                if libc::setsid() < 0 {
+                    return Err(std::io::Error::last_os_error());
+                }
                 // Nothing the spawner holds open reaches the parent (see `spawner::spawn`).
                 const CLOSE_RANGE_CLOEXEC: u32 = 4;
                 if libc::syscall(libc::SYS_close_range, 3u32, u32::MAX, CLOSE_RANGE_CLOEXEC) != 0 {

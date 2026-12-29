@@ -172,6 +172,8 @@ export class PrivilegedSpawner {
       cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
       env: GuestEnvironment.build(process.env, path.join(this.runtimeDir, id, 'guest', 'tmp')),
+      // A session of its own: within one, any user may wake (SIGCONT) what another user's process was held with.
+      detached: true,
       uid: args.identity.uid,
       gid: args.identity.gid,
       stdio: ['ignore', 'pipe', 'pipe'],

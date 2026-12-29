@@ -22,20 +22,20 @@ describe('a guest that does not hold still', () => {
   });
 
   it('is measured again while held, and goes on', () => {
-    const signals = { hold: vi.fn(() => true), moving: () => [], resume: vi.fn() };
-    const measure = vi.fn().mockReturnValueOnce(usage(0, true)).mockReturnValueOnce(usage(900, true));
+    const signals = { hold: vi.fn(() => true), resume: vi.fn() };
+    const measure = vi.fn().mockReturnValueOnce(usage(0, true)).mockReturnValueOnce(usage(900, false));
     expect(GuestDiskMeasurement.of(20032, ['/x'], measure, signals)).toMatchObject({ bytes: 900, exhausted: false });
     expect(signals.resume).toHaveBeenCalledTimes(1);
     GuestDiskMeasurement.of(20032, ['/x'], measure.mockReturnValueOnce(usage(5, false)), signals);
     expect(signals.hold).toHaveBeenCalledTimes(1);
   });
 
-  it('that cannot be held, or was woken while it was measured, is over its limit', () => {
+  it('that does not hold still for one whole reading is over its limit', () => {
     const resume = vi.fn();
-    const measured = (hold: boolean, woken: number[]) => GuestDiskMeasurement.of(20034, ['/x'], () => usage(1, true), { hold: () => hold, moving: () => woken, resume });
-    expect(measured(false, []).exhausted).toBe(true);
-    expect(measured(true, [5]).exhausted).toBe(true);
-    expect(measured(true, []).exhausted).toBe(false);
+    const measured = (hold: boolean, readings: boolean[]) => GuestDiskMeasurement.of(20034, ['/x'], () => usage(1, readings.shift() ?? true), { hold: () => hold, resume });
+    expect(measured(false, [true, false, false, false]).exhausted).toBe(true);
+    expect(measured(true, [true, true, true, true]).exhausted).toBe(true);
+    expect(measured(true, [true, true, false]).exhausted).toBe(false);
     expect(resume).toHaveBeenCalledTimes(3);
   });
 });

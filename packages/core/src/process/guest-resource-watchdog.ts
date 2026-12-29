@@ -3,6 +3,7 @@ import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-li
 
 import { IGuestResourceTarget } from '@core/process/interfaces/guest-resource-target.interface';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
+import { GuestProcessThreads } from '@core/process/guest-process-threads';
 import { GuestDiskMeasurement } from '@core/process/guest-disk-measurement';
 
 /**
@@ -154,7 +155,7 @@ export class GuestResourceWatchdog {
       // children already reaped, so a worker that ran and exited is still counted.
       const cpuTicks = Number(fields[11]) + Number(fields[12]) + Number(fields[13]) + Number(fields[14]);
       const status = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
-      const rssKb = Number(/^VmRSS:\s+(\d+)\s+kB/m.exec(status)?.[1] ?? 0);
+      const rssKb = GuestProcessThreads.residentKb(pid, status);
       const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1] ?? -1);
       if (!Number.isFinite(cpuTicks)) return null;
       return { cpuTicks, rssMb: rssKb / 1024, uid };

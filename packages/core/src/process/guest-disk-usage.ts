@@ -21,16 +21,15 @@ export class GuestDiskUsage {
    * Counts every file AND directory the user owns in `dirs` — its own directories and its own TMPDIR, nothing
    * shared. Every entry there is the guest's own, so both bounds are breaches: more than `maxVisits` entries
    * walked means `exhausted`, and the watchdog also stops it past MAX_FILES owned files. `changed`: a directory
-   * changed while they were read, so what was moved between two of them may be missing.
+   * changed `since` (by default, while they were read), so what was moved between two of them may be missing.
    */
-  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS): { bytes: number; files: number; exhausted: boolean; changed: boolean } {
+  static measure(uid: number, dirs: string[], maxVisits = GuestDiskUsage.MAX_VISITS, since = Date.now() - GuestDiskUsage.CLOCK_STEP_MS): { bytes: number; files: number; exhausted: boolean; changed: boolean } {
     let bytes = 0;
     let files = 0;
     let visits = 0;
     // As bytes: a name that is not text would come back as another name, and what it names would not be counted.
     const pending = [...new Set(dirs)].map((dir) => Buffer.from(dir));
     const read: Buffer[] = [];
-    const since = Date.now() - GuestDiskUsage.CLOCK_STEP_MS;
     const separator = Buffer.from(path.sep);
     while (pending.length) {
       const dir = pending.pop() as Buffer;

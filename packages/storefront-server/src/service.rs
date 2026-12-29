@@ -281,6 +281,7 @@ mod tests {
         std::thread::sleep(Duration::from_millis(200));
         let owner = std::fs::read_to_string(format!("/proc/{pid}/status")).unwrap();
         assert!(owner.lines().any(|l| l.starts_with("Uid:") && l.contains("20601")), "the guest runs as its own user: {owner}");
+        assert_eq!(unsafe { libc::getsid(pid as i32) }, pid as i32, "in a session of its own");
         assert!(runtime.path().join("svc.1").join("guest").join("tmp").is_dir(), "its TMPDIR was made");
         assert!(client.kill("svc.1").unwrap());
         std::thread::sleep(Duration::from_millis(200));
