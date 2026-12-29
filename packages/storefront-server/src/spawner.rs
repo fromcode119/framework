@@ -89,6 +89,12 @@ pub fn preflight<'a>(spec: &GuestSpec<'a>) -> Result<&'a str, String> {
     Ok(program)
 }
 
+/// When the container is out of memory the kernel stops the largest process it finds; told so, it takes a guest, which
+/// is started again, and not the server every page comes from. Where the system refuses, its own choice stays.
+pub fn prefer_to_stop(pid: u32) {
+    let _ = fs::write(format!("/proc/{pid}/oom_score_adj"), "500");
+}
+
 /// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
 pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
     let program = preflight(spec)?;
@@ -308,7 +314,6 @@ pub fn pids_of(uid: u32) -> Vec<u32> {
 
 /// The processes of `uid` that still run: a killed process stays in the table as a zombie until its parent (the
 /// server's reaper) collects it, which is no longer running anything. Tests check what a kill left running with it.
-#[cfg(test)]
 pub fn running_pids_of(uid: u32) -> Vec<u32> {
     pids_of(uid)
         .into_iter()

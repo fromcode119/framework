@@ -55,8 +55,8 @@ export class ThemeRouter extends BaseRouter {
     // A SITE's OWN theme. Gated on the site's admin, NOT on a platform admin, because this writes
     // into that site's own directory and nothing else can see it — the reason the platform tier
     // exists ("these files are what every site renders from") does not apply to a package only one
-    // site can reach. What stands in its place is `TenantThemePackagePolicy`: no server code, no
-    // taking a slug someone else holds, and a quota on the shared disk.
+    // site can reach. What stands in its place is `TenantThemePackagePolicy`: nothing the
+    // platform would install or run as itself, no taking a slug someone else holds, and a quota on the shared disk.
     this.get(RouteConstants.SEGMENTS.THEMES_MINE_QUOTA, this.auth.guard(['admin']), this.controller.mineQuota);
     // Adding a MARKETPLACE theme to this site: reviewed packages only, installed once and shared, never
     // an update of the shared copy (`addToSite`).

@@ -4749,7 +4749,7 @@
     "stateActive": "активан",
     "groupProtocols": "{{group}} – протоколи",
     "configureGroupVariables": "Подесите дизајнерске променљиве групе {{group}}.",
-    "onlyThisSiteSeesIt": "Види га само овај сајт. Приказује се у прегледачу и не сме да садржи серверски код.",
+    "onlyThisSiteSeesIt": "Види га само овај сајт.",
     "aboutName": "О теми {{name}}",
     "releasedOn": "Објављено {{date}}",
     "requiresVersion": "Захтева {{version}}",

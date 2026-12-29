@@ -4749,7 +4749,7 @@
     "stateActive": "aktiivne",
     "groupProtocols": "{{group}} seaded",
     "configureGroupVariables": "Seadistage rühma {{group}} kujundusmuutujad.",
-    "onlyThisSiteSeesIt": "Seda näeb ainult see sait. See renderdatakse brauseris ega tohi sisaldada serverikoodi.",
+    "onlyThisSiteSeesIt": "Seda näeb ainult see sait.",
     "aboutName": "Teave: {{name}}",
     "releasedOn": "Välja antud {{date}}",
     "requiresVersion": "Nõuab versiooni {{version}}",

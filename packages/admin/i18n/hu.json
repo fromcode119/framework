@@ -4749,7 +4749,7 @@
     "stateActive": "aktív",
     "groupProtocols": "{{group}} beállítások",
     "configureGroupVariables": "A(z) {{group}} csoport tervezési változóinak beállítása.",
-    "onlyThisSiteSeesIt": "Csak ez a webhely látja. A böngészőben fut, és nem tartalmazhat szerveroldali kódot.",
+    "onlyThisSiteSeesIt": "Csak ez a webhely látja.",
     "aboutName": "Névjegy: {{name}}",
     "releasedOn": "Kiadva: {{date}}",
     "requiresVersion": "Szükséges: {{version}}",

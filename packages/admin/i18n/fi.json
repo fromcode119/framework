@@ -4749,7 +4749,7 @@
     "stateActive": "käytössä",
     "groupProtocols": "{{group}}-asetukset",
     "configureGroupVariables": "Määritä ryhmän {{group}} suunnittelumuuttujat.",
-    "onlyThisSiteSeesIt": "Näkyy vain tälle sivustolle. Se suoritetaan selaimessa eikä saa sisältää palvelinkoodia.",
+    "onlyThisSiteSeesIt": "Näkyy vain tälle sivustolle.",
     "aboutName": "Tietoja: {{name}}",
     "releasedOn": "Julkaistu {{date}}",
     "requiresVersion": "Vaatii version {{version}}",

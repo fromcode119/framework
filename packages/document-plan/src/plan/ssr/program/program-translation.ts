@@ -1,12 +1,12 @@
-import { execFile, spawn } from 'node:child_process';
-import { existsSync, lstatSync, mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
-import { NativeProgramRoot } from '@fromcode119/core/process';
+import { existsSync, lstatSync, mkdirSync, renameSync, rmSync, writeFileSync } from 'node:fs';
+import { IGuestFile, NativeProgramRoot } from '@fromcode119/core/process';
 import path from 'node:path';
 import { ThemeSsrBundles } from '../theme-ssr-bundles';
 import { ThemeSsrGeneration } from '../theme-ssr-generation';
 import { ProgramTranslationBudget } from './program-translation-budget';
 import { ProgramProblems } from './program-problems';
 import { ProgramNativeReport } from './program-native-report';
+import { ProgramTranslator } from './program-translator';
 import { TemplateRenderHost } from '../template/template-render-host';
 import { IPluginProvisions } from '../../../interfaces/plugin-provisions.interface';
 
@@ -15,9 +15,9 @@ import { IPluginProvisions } from '../../../interfaces/plugin-provisions.interfa
  *
  * The framework's own part of the world (`ProgramWorld`, the SDK) is translated once, when the framework is
  * built, into the prelude (`dist-host/lyite-prelude/`). Each generation is translated against it, so only the
- * bundles are read, by the native renderer's own binary (`template-renderer build`), in a process of its own that
- * ends with it. One
- * translation runs at a time. The program is kept on disk for the generation's token, so a restart reuses it.
+ * bundles are read, by the native renderer's own binary, in a closed process of its own that ends with it
+ * (`ProgramTranslator`). One translation runs at a time. The program is
+ * kept on disk for the generation's token, so a restart reuses it.
  */
 export class ProgramTranslation {
   /** The prelude, shipped with the storefront build. The translator is the native renderer's own binary. */
@@ -25,12 +25,8 @@ export class ProgramTranslation {
   /** The module the prelude exposes for a generation's program to call. */
   static readonly WORLD = '@/lib/ssr/program/program-world';
   static readonly DOCUMENT = '@/lib/ssr/program/program-document';
-  private static readonly TIMEOUT_MS = 120_000;
-  private static readonly INDEX_TIMEOUT_MS = 30_000;
   /** The translator's exit code when it passed its memory limit and stopped itself. */
   private static readonly OUT_OF_MEMORY_EXIT = 3;
-  /** What `run` answers when the translator did not run to an exit: it could not be started, or was killed. */
-  private static readonly NOT_RUN = -1;
   /**
    * How much more memory than the failed attempt had a signature must be offered before it is tried again.
    * A translation that ran out of memory at one limit fails the same way at the same limit, and each attempt
@@ -64,7 +60,7 @@ export class ProgramTranslation {
     const dir = path.join(root, generation.token);
     const program = path.join(dir, 'program.json');
     // A program kept from before its problems were written beside it is translated again, so it has a list.
-    if (existsSync(program) && ProgramProblems.read(dir)) return ProgramTranslation.withAbsoluteLink(frontendDir, program).then(() => program);
+    if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
     const size = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug)).length;
     return ProgramTranslation.enqueue(size, async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
   }
@@ -129,14 +125,16 @@ export class ProgramTranslation {
     mkdirSync(work, { recursive: true });
     const frameworkRoot = path.resolve(frontendDir, '..', '..');
     const plugins = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug));
+    // A site's own theme is read from the copy its translator is given, one of the platform's from where it is.
+    const themeEntry = generation.theme.owner ? ThemeSsrBundles.entryIn(`{hostDir}/${generation.themeSlug}`) : ThemeSsrBundles.themeEntry(generation.theme);
     const imports = [
-      `  theme: () => import(${JSON.stringify(ThemeSsrBundles.themeEntry(generation.themeSlug))}),`,
+      `  theme: () => import(${JSON.stringify(themeEntry)}),`,
       '  plugins: {',
       ...plugins.map((slug) => `    ${JSON.stringify(slug)}: { load: () => import(${JSON.stringify(ThemeSsrBundles.pluginEntry(slug))}) },`),
       '  },',
       `  provisions: ${JSON.stringify(provisions)},`,
     ];
-    writeFileSync(path.join(work, 'entry.ts'), [
+    const entry = [
       `import { ProgramWorld } from '${ProgramTranslation.WORLD}';`,
       'const IMPORTS = {', ...imports, '};',
       'export function page(request: any): Promise<unknown> {',
@@ -148,24 +146,30 @@ export class ProgramTranslation {
       '  return ProgramWorld.probe(request, IMPORTS);',
       '}',
       '',
-    ].join('\n'));
+    ].join('\n');
     // The document around the page, in the same program: the page's markup parts go in with the plan, the HTML comes out.
-    writeFileSync(path.join(work, 'document.ts'), `import { ProgramDocument } from '${ProgramTranslation.DOCUMENT}';\nexport function document(request: any): string {\n  return ProgramDocument.render(request);\n}\n`);
+    const document = `import { ProgramDocument } from '${ProgramTranslation.DOCUMENT}';\nexport function document(request: any): string {\n  return ProgramDocument.render(request);\n}\n`;
     // Only the bundles are opened: what the prelude exposes is never resolved, and no type library is read.
-    writeFileSync(path.join(work, 'tsconfig.json'), JSON.stringify({
+    const tsconfig = JSON.stringify({
       compilerOptions: {
         module: 'esnext', moduleResolution: 'bundler', target: 'esnext', allowJs: true, jsx: 'react-jsx', skipLibCheck: true,
         resolveJsonModule: true, noLib: true, types: [], baseUrl: frameworkRoot, paths: { '*': [path.join(frameworkRoot, 'node_modules', '*')] },
       },
-      include: [path.join(work, 'entry.ts'), path.join(work, 'document.ts')],
-    }));
-    writeFileSync(path.join(work, 'build.json'), JSON.stringify({
+      include: ['entry.ts', 'document.ts'],
+    });
+    const prelude = path.join(frontendDir, ProgramTranslation.PRELUDE);
+    const build = JSON.stringify({
       tsconfig: 'tsconfig.json',
-      root: ProgramTranslation.commonRoot([frameworkRoot, path.dirname(ThemeSsrBundles.themeEntry(generation.themeSlug)), ...plugins.map((slug) => path.dirname(ThemeSsrBundles.pluginEntry(slug)))]),
+      // A copy's place is known only once its process has a directory: the root is then the one above everything.
+      root: generation.theme.owner ? path.sep : ProgramTranslation.commonRoot([frameworkRoot, path.dirname(themeEntry), ...plugins.map((slug) => path.dirname(ThemeSsrBundles.pluginEntry(slug)))]),
       entries: [{ file: 'entry.ts', export: 'page' }, { file: 'entry.ts', export: 'probe' }, { file: 'document.ts', export: 'document' }],
-      link: path.join(frontendDir, ProgramTranslation.PRELUDE),
-      out: 'program.json',
-    }));
+      link: prelude,
+      out: `{socketDir}/${ProgramTranslator.OUT}/${ProgramTranslator.PROGRAM}`,
+    });
+    const files: IGuestFile[] = [
+      { name: 'entry.ts', text: entry }, { name: 'document.ts', text: document }, { name: 'tsconfig.json', text: tsconfig }, { name: 'build.json', text: build },
+      ...generation.theme.guestFiles(ThemeSsrBundles.THEME_PARTS),
+    ];
     // Translations run one at a time (the queue in `programFor`), each with what the container has free now.
     const limitMb = ProgramTranslationBudget.limitMb();
     const failedAt = ProgramTranslation.outOfMemoryAt.get(generation.signature);
@@ -181,9 +185,9 @@ export class ProgramTranslation {
     }
     ProgramTranslation.lackReported.delete(generation.signature);
     const started = Date.now();
-    const result = await ProgramTranslation.run(frontendDir, work, generation, limitMb);
-    if (result !== 0) {
-      if (result === ProgramTranslation.OUT_OF_MEMORY_EXIT) ProgramTranslation.outOfMemoryAt.set(generation.signature, limitMb);
+    const code = await ProgramTranslation.run({ frontendDir, prelude, work, generation, files, limitMb });
+    if (code !== 0) {
+      if (code === ProgramTranslation.OUT_OF_MEMORY_EXIT) ProgramTranslation.outOfMemoryAt.set(generation.signature, limitMb);
       rmSync(work, { recursive: true, force: true });
       return null;
     }
@@ -191,83 +195,29 @@ export class ProgramTranslation {
     rmSync(dir, { recursive: true, force: true });
     renameSync(work, dir);
     console.info(`[frontend] native program for ${generation.signature} translated in ${Date.now() - started} ms`);
-    const program = path.join(dir, 'program.json');
-    await ProgramTranslation.withAbsoluteLink(frontendDir, program, true);
-    return program;
+    return path.join(dir, ProgramTranslator.PROGRAM);
   }
 
   /**
-   * The translator writes the prelude's place as a path relative to the program, so a program only runs from a
-   * directory at the depth it was made in. A native guest reads its own copy, in a directory of its own, where
-   * that path leads nowhere: the link is made absolute (and the index rewritten for the changed program) once,
-   * here, so the program runs wherever it is copied to. Idempotent.
-   */
-  private static async withAbsoluteLink(frontendDir: string, program: string, forceIndex = false): Promise<void> {
-    const wanted = path.join(frontendDir, ProgramTranslation.PRELUDE);
-    const text = readFileSync(program, 'utf8');
-    // Replaced in the text, not through JSON.parse and stringify: a program holds numbers a double cannot keep exactly.
-    const current = /"link":"((?:[^"\\]|\\.)*)"/.exec(text);
-    if (current && current[1] !== JSON.stringify(wanted).slice(1, -1)) {
-      writeFileSync(program, text.slice(0, current.index) + `"link":${JSON.stringify(wanted)}` + text.slice(current.index + current[0].length));
-    } else if (!forceIndex) return;
-    await ProgramTranslation.writeIndex(frontendDir, program);
-  }
-
-  /**
-   * The index of where each declaration sits, written beside the program, so the process that serves it maps the
-   * index instead of building it in its own memory. Without it the program still runs: the index is then made in
-   * memory, so a failure here is reported and nothing more.
-   */
-  private static writeIndex(frontendDir: string, program: string): Promise<void> {
-    return new Promise((resolve) => {
-      execFile(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['image', program], { timeout: ProgramTranslation.INDEX_TIMEOUT_MS }, (error, _stdout, stderr) => {
-        if (error) console.warn(`[frontend] native program index not written for ${program}: ${(stderr || error.message).trim().slice(0, 300)}`);
-        resolve();
-      });
-    });
-  }
-
-  /**
-   * The translator, as its own process (answering its exit code): what it parses is gone when it exits. Code it cannot translate is
+   * One run of the translator, answering its exit code (null: it did not run to its end). Code it cannot translate is
    * written as code that fails the render if reached, and listed (`ProgramProblems`): a program with a list
    * is still compared with Node's pages, but never served in their place.
    */
-  private static run(frontendDir: string, work: string, generation: ThemeSsrGeneration, limitMb: number): Promise<number> {
-    const signature = generation.signature;
-    return new Promise((resolve) => {
-      const child = spawn(path.join(frontendDir, TemplateRenderHost.PROGRAM), ['build', path.join(work, 'build.json'), '--allow-problems', '--max-memory', String(limitMb)], {
-        cwd: work,
-        stdio: ['ignore', 'pipe', 'pipe'],
-      });
-      const output: string[] = [];
-      const printed: string[] = [];
-      child.stdout.on('data', (chunk: Buffer) => {
-        const text = chunk.toString('utf8');
-        output.push(text);
-        printed.push(text);
-      });
-      child.stderr.on('data', (chunk: Buffer) => output.push(chunk.toString('utf8')));
-      const timer = setTimeout(() => child.kill('SIGKILL'), ProgramTranslation.TIMEOUT_MS);
-      child.on('error', (error) => {
-        ProgramNativeReport.translationFailed(generation.token, error.message);
-        resolve(ProgramTranslation.NOT_RUN);
-      });
-      child.on('close', (code) => {
-        clearTimeout(timer);
-        const text = output.join('').trim();
-        const translated = code === 0 && existsSync(path.join(work, 'program.json'));
-        if (!translated) {
-          console.warn(`[frontend] native program for ${signature} not translated (exit ${code}): ${text.slice(-2000)}`);
-          ProgramNativeReport.translationFailed(generation.token, ProgramTranslation.lastLine(text) || `exit ${code}`);
-          resolve(code || ProgramTranslation.NOT_RUN);
-          return;
-        }
-        const problems = ProgramProblems.parse(printed.join(''));
-        ProgramProblems.write(work, problems);
-        if (problems.length) console.info(`[frontend] native program for ${signature}: ${problems.length} part(s) lyite.js cannot run, so native does not serve it: ${problems.slice(0, 5).join(' | ')}`);
-        resolve(0);
-      });
-    });
+  private static async run(args: { frontendDir: string; prelude: string; work: string; generation: ThemeSsrGeneration; files: IGuestFile[]; limitMb: number }): Promise<number | null> {
+    const { frontendDir, prelude, work, generation, files, limitMb } = args;
+    const { signature, token } = generation;
+    const result = await ProgramTranslator.run({ id: `translate-${token}`, identity: `translate:${signature}`, frontendDir, prelude, files, limitMb, into: work });
+    if (result.code !== 0 || !existsSync(path.join(work, ProgramTranslator.PROGRAM))) {
+      const text = `${result.printed}${result.said}`.trim();
+      console.warn(`[frontend] native program for ${signature} not translated (exit ${result.code}): ${text.slice(-2000)}`);
+      ProgramNativeReport.translationFailed(token, ProgramTranslation.lastLine(text) || `exit ${result.code}`);
+      return result.code || null;
+    }
+    if (result.unindexed) console.warn(`[frontend] native program index not written for ${signature}: ${result.unindexed.trim().slice(0, 300)}`);
+    const problems = ProgramProblems.parse(result.printed);
+    ProgramProblems.write(work, problems);
+    if (problems.length) console.info(`[frontend] native program for ${signature}: ${problems.length} part(s) lyite.js cannot run, so native does not serve it: ${problems.slice(0, 5).join(' | ')}`);
+    return 0;
   }
 
   /**

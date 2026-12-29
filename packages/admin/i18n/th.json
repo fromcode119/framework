@@ -4749,7 +4749,7 @@
     "stateActive": "ใช้งานอยู่",
     "groupProtocols": "การตั้งค่า {{group}}",
     "configureGroupVariables": "กำหนดค่าตัวแปรการออกแบบของ {{group}}",
-    "onlyThisSiteSeesIt": "เฉพาะไซต์นี้เท่านั้นที่เห็น ทำงานในเบราว์เซอร์และต้องไม่มีโค้ดฝั่งเซิร์ฟเวอร์",
+    "onlyThisSiteSeesIt": "เฉพาะไซต์นี้เท่านั้นที่เห็น",
     "aboutName": "เกี่ยวกับ {{name}}",
     "releasedOn": "เผยแพร่เมื่อ {{date}}",
     "requiresVersion": "ต้องใช้ {{version}}",

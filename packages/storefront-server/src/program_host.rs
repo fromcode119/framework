@@ -56,9 +56,13 @@ use std::path::{Path, PathBuf};
 use std::sync::{Arc, Mutex};
 use std::time::Duration;
 
-/// The upper half of the theme range of the guest users (the egress rule covers the range; the Node spawner hands out the lower half while both run).
+/// The upper half of the theme range of the guest users (the egress rule covers the range; the Node spawner hands out the lower half while both run), less the translator's (`translator_guest`).
 const UID_FIRST: u32 = 21500;
-const UID_COUNT: u32 = 500;
+const UID_COUNT: u32 = crate::translator_guest::UID - UID_FIRST;
+/// What a Node host holds beside its heap, and what any host may keep on disk and run (`ThemeRenderLimits`).
+const NODE_OVERHEAD_MB: u64 = 128;
+const NODE_CPU_PERCENT: f64 = 150.0;
+const DISK_MB: f64 = 64.0;
 const PROVISIONS: &str = "provisions.json";
 const SOCKET: &str = "render.sock";
 const READY_TIMEOUT: Duration = Duration::from_secs(10);
@@ -228,7 +232,7 @@ fn own_kb(pid: u32) -> Option<u64> {
 /// Two generations of one theme with the same plugins.
 fn same_parts(one: &Render, other: &Render) -> bool {
     let plugins = |render: &Render| render.plugins.as_ref().map(|list| list.iter().cloned().collect::<HashSet<String>>());
-    one.theme_slug == other.theme_slug && one.plugins.is_some() && plugins(one) == plugins(other)
+    one.theme_slug == other.theme_slug && one.theme_owner == other.theme_owner && one.plugins.is_some() && plugins(one) == plugins(other)
 }
 
 /// Why a host of `kind` unused for `unused` is stopped now, or None while it is kept. `visited`: how long ago it drew a
@@ -423,8 +427,10 @@ impl Programs {
 
     async fn start(self: &Arc<Self>, id: &str, kind: Kind, render: &Render, program: Option<&Path>, provisions: Value) -> Result<Host, String> {
         let this = self.clone();
-        let (id, token, program, timeout, memory) = (id.to_string(), render.generation_token.clone(), program.map(Path::to_path_buf), Duration::from_millis(render.timeout_ms), render.memory_mb);
-        tokio::task::spawn_blocking(move || this.launch(&id, kind, &token, program.as_deref(), timeout, memory, provisions)).await.map_err(|e| e.to_string())?
+        // Only what names the generation goes along: its request is most of a page's memory.
+        let render = render.without_request();
+        let (id, program) = (id.to_string(), program.map(Path::to_path_buf));
+        tokio::task::spawn_blocking(move || this.launch(&id, kind, &render, program.as_deref(), provisions)).await.map_err(|e| e.to_string())?
     }
 
     fn stop(&self, id: &str, host: &Host) {
@@ -501,9 +507,9 @@ impl Programs {
         Err(format!("no free render-host user: {UID_COUNT} hosts are resident"))
     }
 
-    #[allow(clippy::too_many_arguments)]
-    fn launch(&self, id: &str, kind: Kind, token: &str, program: Option<&Path>, timeout: Duration, memory_mb: Option<u64>, provisions: Value) -> Result<Host, String> {
-        let uid = self.free_uid(token)?;
+    fn launch(&self, id: &str, kind: Kind, render: &Render, program: Option<&Path>, provisions: Value) -> Result<Host, String> {
+        let (timeout, memory_mb) = (Duration::from_millis(render.timeout_ms), render.memory_mb);
+        let uid = self.free_uid(&render.generation_token)?;
         let started = (|| {
             let id = id.to_string();
             let (host_dir, guest_dir) = self.client.prepare(&id, uid, uid)?;
@@ -530,6 +536,12 @@ impl Programs {
                 }
                 (Kind::Node, _) => {
                     let node = self.node.as_ref().ok_or("this process cannot start a Node render host")?;
+                    // A site's own theme is read from a copy only this host can enter.
+                    let themes = if render.theme_owner.is_empty() { node.themes.clone() } else {
+                        clear(&host_dir);
+                        crate::theme_location::copy(&node.themes, render, &host_dir)?;
+                        host_dir.clone()
+                    };
                     let mut args: Vec<String> = NODE_LEAN_ARGS.iter().map(|a| a.to_string()).collect();
                     if let Some(mb) = memory_mb {
                         args.push(format!("--max-old-space-size={mb}"));
@@ -538,7 +550,7 @@ impl Programs {
                         self.app_dir.join(NODE_SERVE).to_string_lossy().to_string(),
                         "--listen".into(), socket,
                         "--socket-mode".into(), "666".into(),
-                        "--themes".into(), node.themes.to_string_lossy().to_string(),
+                        "--themes".into(), themes.to_string_lossy().to_string(),
                         "--plugins".into(), node.plugins.to_string_lossy().to_string(),
                         "--app".into(), self.app_dir.to_string_lossy().to_string(),
                     ]);
@@ -550,7 +562,7 @@ impl Programs {
                 id,
                 executable: executable.to_string_lossy().to_string(),
                 args,
-                uid, gid: uid, max_tasks: 0, cwd: Some(self.app_dir.to_string_lossy().to_string()), writable: vec![], limits: Limits::default(),
+                uid, gid: uid, max_tasks: crate::translator_guest::MAX_TASKS, cwd: Some(self.app_dir.to_string_lossy().to_string()), writable: vec![], limits: limits(kind, memory_mb),
             };
             let pid = self.client.spawn(&order)?;
             Ok::<_, String>(Host {
@@ -576,6 +588,14 @@ impl Programs {
     }
 }
 
+/// What a host may use of the machine, the same for every theme. The memory is the operator's setting, none from an api
+/// that does not say. A program guest stops each render at its deadline itself and draws several at once, so its CPU is
+/// not bounded here.
+fn limits(kind: Kind, memory_mb: Option<u64>) -> Limits {
+    let (overhead, cpu_percent) = if kind == Kind::Node { (NODE_OVERHEAD_MB, NODE_CPU_PERCENT) } else { (0, 0.0) };
+    Limits { cpu_percent, memory_mb: memory_mb.map_or(0.0, |mb| (mb + overhead) as f64), disk_mb: DISK_MB, max_inodes: 0 }
+}
+
 /// A guest's answer as JSON. A program that returns `null` answers with no bytes, as React draws `null` as nothing: a
 /// page the theme has no layout for (its "not found") is that, not a failure.
 fn json_or_null(route: &str, answer: &[u8]) -> Result<Value, String> {
@@ -586,7 +606,7 @@ fn json_or_null(route: &str, answer: &[u8]) -> Result<Value, String> {
 }
 
 /// Deletes what is in `dir`, a directory of this process's, and leaves the directory. What cannot be deleted stays.
-fn clear(dir: &Path) {
+pub fn clear(dir: &Path) {
     for entry in fs::read_dir(dir).into_iter().flatten().flatten() {
         let path = entry.path();
         let _ = if entry.file_type().is_ok_and(|kind| kind.is_dir()) { fs::remove_dir_all(&path) } else { fs::remove_file(&path) };
@@ -745,6 +765,7 @@ mod tests {
         assert!(!same_parts(&shop, &render("other", Some(&["cart", "forms"]))));
         assert!(!same_parts(&shop, &render("shop", Some(&["cart", "forms", "new"]))), "its blocks would be missing");
         assert!(!same_parts(&render("shop", None), &render("shop", None)));
+        assert!(!same_parts(&shop, &Render { theme_owner: "a".into(), ..shop.clone() }), "another's theme of the same name");
     }
 
     #[test]

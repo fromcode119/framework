@@ -57,7 +57,7 @@ export class GuestResourceWatchdog {
       if (!usage) return stop();
       if (limits.memoryMb > 0 && usage.rssMb > limits.memoryMb) {
         stop();
-        return onBreach(`used ${Math.round(usage.rssMb)} MB of memory; the limit for this plugin is ${limits.memoryMb} MB`);
+        return onBreach(`used ${Math.round(usage.rssMb)} MB of memory; the limit for this process is ${limits.memoryMb} MB`);
       }
       ticks += 1;
       const disk = limits.diskMb > 0 && target.uid !== undefined && target.uid !== null && ticks % GuestResourceWatchdog.DISK_EVERY === 0
@@ -73,7 +73,7 @@ export class GuestResourceWatchdog {
       }
       if (disk && disk.bytes > limits.diskMb * 1024 * 1024) {
         stop();
-        return onBreach(`stored ${Math.round(disk.bytes / (1024 * 1024))} MB on disk; the limit for this plugin is ${limits.diskMb} MB`);
+        return onBreach(`stored ${Math.round(disk.bytes / (1024 * 1024))} MB on disk; the limit for this process is ${limits.diskMb} MB`);
       }
       samples.push({ at: this.now(), cpuTicks: usage.cpuTicks });
       // WINDOW_SAMPLES intervals need one sample more than that to measure.
@@ -86,7 +86,7 @@ export class GuestResourceWatchdog {
       const percent = ((last.cpuTicks - first.cpuTicks) / GuestResourceWatchdog.TICKS_PER_SECOND / seconds) * 100;
       if (limits.cpuPercent > 0 && percent > limits.cpuPercent) {
         stop();
-        onBreach(`kept ${Math.round(percent)}% of a CPU core busy for ${Math.round(seconds)} s; the limit for this plugin is ${limits.cpuPercent}%`);
+        onBreach(`kept ${Math.round(percent)}% of a CPU core busy for ${Math.round(seconds)} s; the limit for this process is ${limits.cpuPercent}%`);
       }
     }, this.sampleMs);
     timer.unref();

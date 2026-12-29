@@ -4749,7 +4749,7 @@
     "stateActive": "aktīva",
     "groupProtocols": "{{group}} iestatījumi",
     "configureGroupVariables": "Konfigurējiet {{group}} dizaina mainīgos.",
-    "onlyThisSiteSeesIt": "Redzams tikai šai vietnei. Tiek atveidots pārlūkā un nedrīkst saturēt servera kodu.",
+    "onlyThisSiteSeesIt": "Redzams tikai šai vietnei.",
     "aboutName": "Par {{name}}",
     "releasedOn": "Izlaists {{date}}",
     "requiresVersion": "Nepieciešams {{version}}",

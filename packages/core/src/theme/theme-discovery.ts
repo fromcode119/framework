@@ -4,6 +4,7 @@ import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface'
 import { ManifestNormalizer } from '@core/manifest-normalizer';
 import { ProjectPaths } from '@core/config/paths';
 import { SystemConstants } from '@core/constants/system.constants';
+import { SiteThemesPrivacy } from '@core/theme/site-themes-privacy';
 import { TenantMode } from '@core/tenant/tenant-mode';
 import { ThemeState } from '@core/theme/enums/theme-state.enum';
 import { Logger } from '@core/logging';
@@ -63,6 +64,8 @@ export abstract class ThemeDiscovery extends ThemeManagerState {
   private discoverTenantThemes(): void {
     const tenantsRoot = ProjectPaths.tenantArtifactsRoot(this.themesRoot);
     if (!fs.existsSync(tenantsRoot)) return;
+    const open = SiteThemesPrivacy.close(tenantsRoot);
+    if (open) this.logger.warn(`Sites' own themes can be read by other processes of this server: ${open}.`);
 
     let tenantIds: string[] = [];
     try {

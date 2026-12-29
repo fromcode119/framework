@@ -11,7 +11,7 @@ import { TemplateRenderPool } from '@/lib/ssr/template/template-render-pool';
 import { ProgramRenderCheck } from '@/lib/ssr/program/program-render-check';
 import { ProgramRenderHost } from '@/lib/ssr/program/program-render-host';
 import { ProgramRenderPool } from '@/lib/ssr/program/program-render-pool';
-import { SystemConstants } from '@fromcode119/core/client';
+import { EnvUtils, SystemConstants } from '@fromcode119/core/client';
 
 /**
  * Renders the active theme's layout AND the page's block flow to HTML on the server, so the storefront
@@ -119,9 +119,9 @@ export class ThemeServerRenderer {
     // A theme that ships templates renders through the template renderer: no JavaScript runtime in that
     // process. A page whose templates are not all there yet, or a renderer failure, falls through to the
     // Node world below, exactly as before.
-    if (TemplateRenderHost.available(frontendDir) && TemplateRenderHost.themeHasTemplates(ThemeSsrRuntime.themesDir(), generation.themeSlug)) {
+    if (TemplateRenderHost.available(frontendDir) && TemplateRenderHost.themeHasTemplates(generation.theme)) {
       const templated = await timing.measure('themeTemplates', TemplateRenderPool.render({
-        generation, settings, frontendDir, themesDir: ThemeSsrRuntime.themesDir(), pluginsDir: ThemeSsrRuntime.pluginsDir(), request, siteId,
+        generation, settings, frontendDir, pluginsDir: ThemeSsrRuntime.pluginsDir(), request, siteId,
       }));
       if (templated && templated !== 'missing') return templated;
     }
@@ -138,6 +138,13 @@ export class ThemeServerRenderer {
       }));
     }
 
+    // Only a developer's own machine draws a theme inside the storefront: a theme is somebody's code, and there it
+    // would run as the app, for every site of the deployment.
+    if (EnvUtils.text('NODE_ENV') === 'production') {
+      if (!ThemeServerRenderer.inProcessWarned) console.error(`[frontend] NO SERVER RENDERING: ${ThemeRenderHost.GUEST_MAIN} is not in this build, and a theme is never run inside the storefront.`);
+      ThemeServerRenderer.inProcessWarned = true;
+      return null;
+    }
     if (!ThemeServerRenderer.inProcessWarned) {
       ThemeServerRenderer.inProcessWarned = true;
       console.warn(`[frontend] theme render hosts are not available (${ThemeRenderHost.GUEST_MAIN} not built): worlds render INSIDE the storefront process, so a theme fault can take the storefront down.`);

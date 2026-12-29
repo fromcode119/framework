@@ -510,6 +510,7 @@ export * from '@core/plugin/tenant/interfaces/tenant-plugin-host.interface';
 export * from '@core/process/enums/guest-output-stream.enum';
 export * from '@core/process/enums/message-port-event.enum';
 export * from '@core/process/enums/spawner-message.enum';
+export * from '@core/process/interfaces/guest-file.interface';
 export * from '@core/process/interfaces/guest-identity.interface';
 export * from '@core/process/interfaces/guest-process-handle.interface';
 export * from '@core/process/interfaces/guest-process-spec.interface';

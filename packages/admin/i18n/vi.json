@@ -4749,7 +4749,7 @@
     "stateActive": "đang hoạt động",
     "groupProtocols": "Thiết lập {{group}}",
     "configureGroupVariables": "Cấu hình các biến thiết kế {{group}}.",
-    "onlyThisSiteSeesIt": "Chỉ trang web này thấy được. Nội dung được hiển thị trong trình duyệt và không được chứa mã máy chủ.",
+    "onlyThisSiteSeesIt": "Chỉ trang web này thấy được.",
     "aboutName": "Giới thiệu {{name}}",
     "releasedOn": "Phát hành {{date}}",
     "requiresVersion": "Yêu cầu {{version}}",

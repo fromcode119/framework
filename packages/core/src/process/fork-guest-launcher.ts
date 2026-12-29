@@ -28,6 +28,7 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
     for (const dir of spec.writableDirs) fs.mkdirSync(dir, { recursive: true });
     const socketDir = path.join(os.tmpdir(), `fromcode-${spec.id}`);
     GuestProcessLauncher.ownDirectory(socketDir);
+    GuestProcessLauncher.installFiles(spec, socketDir, socketDir);
     const child = fork(spec.entryPath, spec.args, {
       cwd: spec.cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
@@ -41,7 +42,7 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
     const unwatch = spec.resourceLimits && child.pid
       ? this.watchdog.watch({ pid: child.pid }, spec.resourceLimits, (reason) => {
         stoppedFor = reason;
-        console.warn(`[guest] ${spec.id}: [resource limit] this plugin ${reason} — stopping it`);
+        console.warn(`[guest] ${spec.id}: [resource limit] this process ${reason} — stopping it`);
         child.kill('SIGKILL');
       })
       : null;
@@ -57,7 +58,7 @@ export class ForkGuestLauncher extends GuestProcessLauncher {
     for (const dir of spec.writableDirs) fs.mkdirSync(dir, { recursive: true });
     const socketDir = path.join(os.tmpdir(), `fromcode-${spec.id}`);
     GuestProcessLauncher.ownDirectory(socketDir);
-    GuestProcessLauncher.installFiles(spec, socketDir);
+    GuestProcessLauncher.installFiles(spec, socketDir, socketDir);
     const child = spawn(spec.executable, GuestProcessLauncher.nativeArgsFor(spec, socketDir, socketDir), {
       cwd: spec.cwd,
       env: GuestEnvironment.build(),

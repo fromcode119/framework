@@ -3,6 +3,7 @@ import path from 'path';
 import { ThemeRequirements } from '@core/theme/theme-requirements';
 import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface';
 import { ProjectPaths } from '@core/config/paths';
+import { SiteThemesPrivacy } from '@core/theme/site-themes-privacy';
 import { TenantThemePackagePolicy } from '@core/theme/tenant-theme-package-policy';
 import { ExtensionDirectorySwap } from '@core/extensions/extension-directory-swap';
 
@@ -50,8 +51,7 @@ export class ThemeTenantPlacement {
     const violations = TenantThemePackagePolicy.violations(contentDir, manifest);
     if (violations.length) {
       throw new Error(
-        `This theme cannot be installed for a site because it ${violations.join(' It ')} `
-        + 'A site\'s theme renders in the browser only.',
+        `This theme cannot be installed for a site because it ${violations.join(' It ')}`,
       );
     }
 
@@ -71,6 +71,7 @@ export class ThemeTenantPlacement {
     const targetDir = path.join(tenantRoot, slug);
     this.assertWithinQuota(tenantRoot, targetDir, contentDir, quota);
 
+    SiteThemesPrivacy.close(path.dirname(tenantRoot));
     ExtensionDirectorySwap.replaceSync(targetDir, (stagingDir) => this.moveDir(contentDir, stagingDir));
 
     await this.discoverThemes();

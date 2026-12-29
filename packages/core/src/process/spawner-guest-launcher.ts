@@ -39,6 +39,7 @@ export class SpawnerGuestLauncher extends GuestProcessLauncher {
     });
     for (const warning of prepared.warnings) console.warn(`[spawner] ${spec.id}: ${warning}`);
 
+    GuestProcessLauncher.installFiles(spec, prepared.hostDir, prepared.guestDir);
     const hostSocket = path.join(prepared.hostDir, SpawnerGuestLauncher.CHANNEL_SOCKET);
     // Listening BEFORE the guest exists, so its connect cannot find nothing there.
     const accepting = SocketMessagePort.listenOnce(hostSocket, 0o666, SpawnerGuestLauncher.CONNECT_TIMEOUT_MS);
@@ -77,7 +78,10 @@ export class SpawnerGuestLauncher extends GuestProcessLauncher {
       rejectFor(code, signal);
     });
 
-    const { pid } = await this.spawner.spawn(spec, hostSocket);
+    // The files are in place: the spawner, which is root, is told nothing of them.
+    const { files: _files, ...order } = spec;
+    void _files;
+    const { pid } = await this.spawner.spawn(order, hostSocket);
     spawnedPid = pid;
     spawnedPidKnown = true;
     // Replay whatever arrived during the window, now that we know which pid is ours; anything for a
@@ -103,9 +107,11 @@ export class SpawnerGuestLauncher extends GuestProcessLauncher {
       writableDirs: spec.writableDirs,
     });
     for (const warning of prepared.warnings) console.warn(`[spawner] ${spec.id}: ${warning}`);
-    GuestProcessLauncher.installFiles(spec, prepared.hostDir);
+    GuestProcessLauncher.installFiles(spec, prepared.hostDir, prepared.guestDir);
     this.spawner.forget(spec.id);
-    const resolved: INativeGuestSpec = { ...spec, args: GuestProcessLauncher.nativeArgsFor(spec, prepared.guestDir, prepared.hostDir) };
+    const { files: _files, ...order } = spec;
+    void _files;
+    const resolved: INativeGuestSpec = { ...order, args: GuestProcessLauncher.nativeArgsFor(spec, prepared.guestDir, prepared.hostDir) };
     const { pid } = await this.spawner.spawnNative(resolved);
     return new SpawnedGuestHandle(this.spawner, spec.id, pid, prepared.guestDir);
   }

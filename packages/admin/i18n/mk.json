@@ -4749,7 +4749,7 @@
     "stateActive": "активен",
     "groupProtocols": "Протоколи за {{group}}",
     "configureGroupVariables": "Конфигурирајте ги дизајнерските променливи за {{group}}.",
-    "onlyThisSiteSeesIt": "Го гледа само ова мрежно место. Се прикажува во прелистувачот и не смее да содржи серверски код.",
+    "onlyThisSiteSeesIt": "Го гледа само ова мрежно место.",
     "aboutName": "За {{name}}",
     "releasedOn": "Објавено на {{date}}",
     "requiresVersion": "Бара {{version}}",

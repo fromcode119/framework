@@ -11,6 +11,11 @@ export class ForkedGuestHandle implements IGuestProcessHandle {
   /** `stoppedFor`: why the launcher stopped it, when it did (a resource limit), for the exit to carry. */
   constructor(protected readonly child: ChildProcess, readonly socketDir: string, private readonly stoppedFor: () => string | null = () => null) {}
 
+  /** Host and guest are one user here, and one directory serves both. */
+  get filesDir(): string {
+    return this.socketDir;
+  }
+
   get pid(): number | null {
     return this.child.pid ?? null;
   }

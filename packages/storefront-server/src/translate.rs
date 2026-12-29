@@ -1,19 +1,20 @@
 //! A generation's program, translated here from the theme's and plugins' server bundles the plan names
-//! (`render.generation`): the files `ProgramTranslation` writes for the translator, the translator itself
-//! (`build::Translator`, one at a time, with the memory free now), and the program put in place whole, its link to
-//! the prelude made absolute and its index written, its problem list beside it.
+//! (`render.generation`): the files `ProgramTranslation` writes for the translator, the translator itself (one at a time,
+//! with the memory free now, `build::Translator`; in a guest of its own, `translator_guest`), and the program put in
+//! place whole, its problem list beside it.
 //!
 //! The program is translated without the index of what each plugin provides: a guest of the program measures that
 //! (`probe`) and it is sent with every render (`program_host`), so nothing here needs a Node render host.
 
 use crate::build::{Outcome, Translator};
 use crate::plan::{Program, Render};
+use crate::theme_location;
+use crate::translator_guest::TranslatorGuest;
 use serde_json::json;
 use std::collections::HashMap;
 use std::fs;
 use std::os::unix::fs::{DirBuilderExt, MetadataExt, PermissionsExt};
 use std::path::{Path, PathBuf};
-use std::process::Command;
 use std::sync::Mutex;
 use std::time::{Duration, Instant};
 
@@ -23,12 +24,12 @@ const TRANSLATOR: &str = "dist-host/template-renderer";
 const WORLD: &str = "@/lib/ssr/program/program-world";
 const DOCUMENT: &str = "@/lib/ssr/program/program-document";
 const TIMEOUT: Duration = Duration::from_secs(120);
-const INDEX_TIMEOUT: Duration = Duration::from_secs(30);
 /// A generation whose translation failed is not tried again before this.
 const RETRY_AFTER: Duration = Duration::from_secs(60);
 
 pub struct Translation {
     translator: Translator,
+    guest: Option<TranslatorGuest>,
     app: PathBuf,
     themes: PathBuf,
     plugins: PathBuf,
@@ -42,7 +43,7 @@ pub struct Translation {
 impl Translation {
     /// What translating needs: the translator and prelude in the app, and the directories the bundles are in
     /// (`THEMES_DIR`, `PLUGINS_DIR`, as the storefront reads them). None when any is missing: nothing is translated here.
-    pub fn new(app: &Path, env: &dyn Fn(&str) -> Option<String>, report: std::sync::Arc<crate::native_report::NativeReport>) -> Result<Translation, String> {
+    pub fn new(client: Option<std::sync::Arc<crate::service::Client>>, app: &Path, env: &dyn Fn(&str) -> Option<String>, report: std::sync::Arc<crate::native_report::NativeReport>) -> Result<Translation, String> {
         let dir = |key: &str| env(key).map(|v| v.trim().to_string()).filter(|v| !v.is_empty()).map(PathBuf::from).ok_or(format!("{key} is not set"));
         let (themes, plugins) = (dir("THEMES_DIR")?, dir("PLUGINS_DIR")?);
         for needed in [TRANSLATOR, PRELUDE] {
@@ -50,7 +51,7 @@ impl Translation {
                 return Err(format!("{} is missing", app.join(needed).display()));
             }
         }
-        Ok(Translation { translator: Translator::new(&app.join(TRANSLATOR).to_string_lossy(), TIMEOUT), app: app.to_path_buf(), themes, plugins, failed_at: Mutex::new(HashMap::new()), report, running: tokio::sync::Mutex::new(()) })
+        Ok(Translation { translator: Translator::default(), guest: client.map(|client| TranslatorGuest::new(client, app, &app.join(TRANSLATOR), &app.join(PRELUDE), TIMEOUT)), app: app.to_path_buf(), themes, plugins, failed_at: Mutex::new(HashMap::new()), report, running: tokio::sync::Mutex::new(()) })
     }
 
     /// Whether `ensure` would translate this generation now, and the caller wait for it.
@@ -94,8 +95,8 @@ impl Translation {
         }
     }
 
-    fn theme_entry(&self, slug: &str) -> PathBuf {
-        self.themes.join(slug).join("ui-ssr").join("entry.mjs")
+    fn theme_entry(&self, render: &Render) -> PathBuf {
+        theme_location::dir(&self.themes, render).join("ui-ssr").join("entry.mjs")
     }
 
     fn plugin_entry(&self, slug: &str) -> PathBuf {
@@ -108,7 +109,7 @@ impl Translation {
             if !Render::is_slug(&render.theme_slug) {
                 return Err(format!("theme {:?} is not a slug", render.theme_slug));
             }
-            for entry in std::iter::once(self.theme_entry(&render.theme_slug)).chain(plugins.iter().map(|slug| self.plugin_entry(slug))) {
+            for entry in std::iter::once(self.theme_entry(render)).chain(plugins.iter().map(|slug| self.plugin_entry(slug))) {
                 if !entry.is_file() {
                     return Err(format!("{} is not here", entry.display()));
                 }
@@ -121,9 +122,10 @@ impl Translation {
         let _ = fs::remove_dir_all(&work);
         fs::create_dir_all(&work).map_err(|e| format!("{}: {e}", work.display()))?;
         let result = (|| {
-            self.write_build(render, plugins, &work)?;
+            let guest = self.guest.as_ref().ok_or("no spawner to start the translator")?;
+            let put = |host: &Path, out: &Path| self.write_build(render, plugins, host, out);
             let started = Instant::now();
-            match self.translator.translate(&render.generation_signature, &work, &crate::build::read_file) {
+            match self.translator.translate(&render.generation_signature, &work, &crate::build::read_file, &|limit| guest.run(&put, limit, &work)) {
                 Outcome::Translated { problems_output } => {
                     let problems = problems(&problems_output);
                     fs::write(work.join("problems.json"), serde_json::to_vec(&problems).map_err(|e| e.to_string())?).map_err(|e| e.to_string())?;
@@ -133,7 +135,7 @@ impl Translation {
                     if !problems.is_empty() {
                         println!("[storefront-server] native program for {}: {} part(s) lyite.js cannot run, so native does not serve it: {}", render.generation_signature, problems.len(), problems.iter().take(5).cloned().collect::<Vec<_>>().join(" | "));
                     }
-                    self.with_absolute_link(&dir.join("program.json"))
+                    Ok(())
                 }
                 Outcome::TooLittleMemory => Err("too little memory free to translate".into()),
                 Outcome::OutOfMemoryBefore(at) => Err(format!("translator ran out of memory at {at} MiB")),
@@ -145,12 +147,18 @@ impl Translation {
     }
 
     /// `entry.ts` (the page, the probe and the boot of the world, with the generation's bundles), `document.ts`, and the translator's
-    /// `tsconfig.json` and `build.json`, as `ProgramTranslation` writes them. The document alone has no `entry.ts`.
-    fn write_build(&self, render: &Render, plugins: &[String], work: &Path) -> Result<(), String> {
+    /// `tsconfig.json` and `build.json`, as `ProgramTranslation` writes them, for a program written into `out`. The
+    /// document alone has no `entry.ts`. A site's own theme is copied beside them: the translator cannot read the original.
+    fn write_build(&self, render: &Render, plugins: &[String], work: &Path, out: &Path) -> Result<(), String> {
+        let own = !render.theme_owner.is_empty();
+        if own {
+            theme_location::copy(&self.themes, render, work)?;
+        }
+        let theme_entry = if own { work.join(&render.theme_slug).join("ui-ssr").join("entry.mjs") } else { self.theme_entry(render) };
         let quoted = |path: &Path| serde_json::to_string(&path.to_string_lossy()).unwrap_or_default();
         let framework = self.app.parent().and_then(Path::parent).ok_or("the app has no framework directory")?.to_path_buf();
         let themed = !render.is_document_only();
-        let mut entry = vec![format!("import {{ ProgramWorld }} from '{WORLD}';"), "const IMPORTS = {".into(), format!("  theme: () => import({}),", quoted(&self.theme_entry(&render.theme_slug))), "  plugins: {".into()];
+        let mut entry = vec![format!("import {{ ProgramWorld }} from '{WORLD}';"), "const IMPORTS = {".into(), format!("  theme: () => import({}),", quoted(&theme_entry)), "  plugins: {".into()];
         for slug in plugins {
             entry.push(format!("    {}: {{ load: () => import({}) }},", serde_json::to_string(slug).unwrap_or_default(), quoted(&self.plugin_entry(slug))));
         }
@@ -171,7 +179,7 @@ impl Translation {
         }).to_string())?;
         let mut dirs = vec![framework.clone()];
         if themed {
-            dirs.push(self.theme_entry(&render.theme_slug).parent().unwrap_or(Path::new("/")).to_path_buf());
+            dirs.push(theme_entry.parent().unwrap_or(Path::new("/")).to_path_buf());
         }
         dirs.extend(plugins.iter().map(|slug| self.plugin_entry(slug).parent().unwrap_or(Path::new("/")).to_path_buf()));
         let mut entries = vec![json!({ "file": "document.ts", "export": "document" })];
@@ -183,37 +191,8 @@ impl Translation {
             "root": common_root(&dirs),
             "entries": entries,
             "link": self.app.join(PRELUDE),
-            "out": "program.json",
+            "out": out.join("program.json"),
         }).to_string())
-    }
-
-    /// The program's link to the prelude is made absolute (`program_link`), then the index of where each declaration
-    /// sits is written beside it (without it the program still runs, building the index in memory, so a failure there
-    /// is only reported).
-    fn with_absolute_link(&self, program: &Path) -> Result<(), String> {
-        let wanted = serde_json::to_string(&self.app.join(PRELUDE).to_string_lossy()).map_err(|e| e.to_string())?;
-        crate::program_link::set(program, &wanted)?;
-        let mut index = Command::new(self.app.join(TRANSLATOR));
-        index.arg("image").arg(program).stdout(std::process::Stdio::null()).stderr(std::process::Stdio::piped());
-        let (mut child, _ours) = crate::reaper::spawn_waited(&mut index).map_err(|e| e.to_string())?;
-        let started = Instant::now();
-        loop {
-            match child.try_wait() {
-                Ok(Some(status)) if status.success() => return Ok(()),
-                Ok(Some(status)) => {
-                    eprintln!("[storefront-server] native program index not written for {}: exit {status}", program.display());
-                    return Ok(());
-                }
-                Ok(None) if started.elapsed() > INDEX_TIMEOUT => {
-                    let _ = child.kill();
-                    let _ = child.wait();
-                    eprintln!("[storefront-server] native program index not written for {}: timed out", program.display());
-                    return Ok(());
-                }
-                Ok(None) => std::thread::sleep(Duration::from_millis(20)),
-                Err(error) => return Err(error.to_string()),
-            }
-        }
     }
 }
 
@@ -285,11 +264,11 @@ mod tests {
         fs::write(app.join(TRANSLATOR), "").unwrap();
         fs::write(app.join(PRELUDE), "{}").unwrap();
         let env = |key: &str| match key { "THEMES_DIR" => Some("/x/themes".to_string()), "PLUGINS_DIR" => Some("/x/plugins".to_string()), _ => None };
-        let translation = Translation::new(&app, &env, Default::default()).unwrap();
-        let render = Render { request: json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: Some(vec!["b".into(), "a".into()]), timeout_ms: 1, memory_mb: None };
+        let translation = Translation::new(None, &app, &env, Default::default()).unwrap();
+        let render = Render { request: json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), theme_owner: String::new(), plugins: Some(vec!["b".into(), "a".into()]), timeout_ms: 1, memory_mb: None };
         let work = dir.path().join("work");
         fs::create_dir(&work).unwrap();
-        translation.write_build(&render, render.plugins.as_deref().unwrap(), &work).unwrap();
+        translation.write_build(&render, render.plugins.as_deref().unwrap(), &work, Path::new("/out")).unwrap();
         let entry = fs::read_to_string(work.join("entry.ts")).unwrap();
         assert!(entry.contains("theme: () => import(\"/x/themes/shop/ui-ssr/entry.mjs\")"), "{entry}");
         assert!(entry.find("\"b\": { load").unwrap() < entry.find("\"a\": { load").unwrap(), "in the order the plan gives");
@@ -299,12 +278,13 @@ mod tests {
         let exports: Vec<&str> = build["entries"].as_array().unwrap().iter().filter_map(|e| e["export"].as_str()).collect();
         assert_eq!(exports, ["page", "probe", "boot", "document"]);
         assert_eq!(build["link"], json!(app.join(PRELUDE)));
+        assert_eq!(build["out"], json!("/out/program.json"));
         let alone = dir.path().join("alone");
         fs::create_dir(&alone).unwrap();
-        translation.write_build(&Render::document_only(), &[], &alone).unwrap();
+        translation.write_build(&Render::document_only(), &[], &alone, Path::new("/out")).unwrap();
         assert!(!alone.join("entry.ts").exists());
         let build: serde_json::Value = serde_json::from_slice(&fs::read(alone.join("build.json")).unwrap()).unwrap();
         assert_eq!(build["entries"], json!([{ "file": "document.ts", "export": "document" }]), "the document alone: no theme, no plugins");
-        assert!(Translation::new(&app, &|_| None, Default::default()).is_err(), "no bundle directories, nothing translated here");
+        assert!(Translation::new(None, &app, &|_| None, Default::default()).is_err(), "no bundle directories, nothing translated here");
     }
 }

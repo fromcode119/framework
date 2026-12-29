@@ -1,3 +1,4 @@
+import path from 'path';
 import { SpawnerClient } from '@core/process/spawner-client';
 import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
 import { GuestOutputStream } from '@core/process/enums/guest-output-stream.enum';
@@ -15,6 +16,11 @@ export class SpawnedGuestHandle implements IGuestProcessHandle {
     readonly pid: number,
     readonly socketDir: string,
   ) {}
+
+  /** The `host` directory beside its own (`PrivilegedSpawner.prepare`). */
+  get filesDir(): string {
+    return path.join(path.dirname(this.socketDir), 'host');
+  }
 
   get launcher(): SpawnerClient {
     return this.spawner;

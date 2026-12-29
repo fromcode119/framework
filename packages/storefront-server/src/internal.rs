@@ -17,7 +17,7 @@ use bytes::Bytes;
 use hyper::header::{HeaderMap, HeaderName, HeaderValue};
 use hyper::{Method, Response, StatusCode};
 use serde_json::{json, Map, Value};
-use std::path::PathBuf;
+use std::path::{Path, PathBuf};
 use std::sync::Arc;
 use std::time::Duration;
 
@@ -136,8 +136,8 @@ impl Internal {
     }
 
     async fn ssr_status(&self, headers: &HeaderMap) -> Value {
-        let theme = self.active_theme(headers).await;
-        let entry = if !theme.is_empty() && !self.themes_dir.is_empty() { PathBuf::from(&self.themes_dir).join(&theme).join("ui-ssr").join("entry.mjs").to_string_lossy().to_string() } else { String::new() };
+        let (theme, dir) = self.active_theme(headers).await;
+        let entry = if !theme.is_empty() && !self.themes_dir.is_empty() { dir.join("ui-ssr").join("entry.mjs").to_string_lossy().to_string() } else { String::new() };
         let runtime_hash = self.runtime_script.rsplit('/').next().and_then(|file| file.strip_prefix("runtime-")).and_then(|rest| rest.strip_suffix(".js")).filter(|hash| !hash.is_empty() && hash.bytes().all(|b| b.is_ascii_alphanumeric() || b == b'_' || b == b'-')).unwrap_or("");
         json!({
             "app": APP,
@@ -153,9 +153,10 @@ impl Internal {
         })
     }
 
-    /// The active theme of the api's frontend config, asked as the request names its host; '' when none resolves.
-    async fn active_theme(&self, headers: &HeaderMap) -> String {
-        let Some(url) = self.config_url.as_deref() else { return String::new() };
+    /// The active theme of the api's frontend config, asked as the request names its host, and where it is: the platform's,
+    /// or that site's own. '' when none resolves.
+    async fn active_theme(&self, headers: &HeaderMap) -> (String, PathBuf) {
+        let Some(url) = self.config_url.as_deref() else { return Default::default() };
         let mut ask: Vec<(HeaderName, HeaderValue)> = Vec::new();
         if let Some(secret) = self.secret().and_then(|s| HeaderValue::from_str(&s).ok()) {
             ask.push((HeaderName::from_static(HEADER), secret));
@@ -164,9 +165,25 @@ impl Internal {
             ask.push((HeaderName::from_static("x-forwarded-host"), host.clone()));
         }
         match crate::warm::get(url, &ask, CONFIG_TIMEOUT).await {
-            Ok((status, body)) if status.is_success() => serde_json::from_slice::<Value>(&body).ok().and_then(|config| config.get("activeTheme").and_then(|t| t.get("slug")).and_then(Value::as_str).map(str::to_string)).unwrap_or_default(),
-            _ => String::new(),
+            Ok((status, body)) if status.is_success() => serde_json::from_slice::<Value>(&body).ok().map(|config| self.located(&config)).unwrap_or_default(),
+            _ => Default::default(),
         }
+    }
+
+    fn located(&self, config: &Value) -> (String, PathBuf) {
+        let slug = config["activeTheme"]["slug"].as_str().unwrap_or_default().to_string();
+        let site = match &config["site"]["id"] {
+            Value::String(id) => id.clone(),
+            Value::Number(id) => id.to_string(),
+            _ => String::new(),
+        };
+        let place = |owner: String| crate::theme_location::dir(Path::new(&self.themes_dir), &crate::plan::Render { theme_slug: slug.clone(), theme_owner: owner, ..crate::plan::Render::document_only() });
+        let shared = place(String::new());
+        if shared.exists() || !crate::theme_location::is_owner(&site) {
+            return (slug, shared);
+        }
+        let own = place(site);
+        if own.exists() { (slug, own) } else { (slug, shared) }
     }
 
     /// Plugin slugs that ship a server bundle this process can see, by name, as the storefront lists them.

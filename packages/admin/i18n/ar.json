@@ -4749,7 +4749,7 @@
     "stateActive": "مفعّل",
     "groupProtocols": "بروتوكولات {{group}}",
     "configureGroupVariables": "تهيئة متغيرات التصميم لـ {{group}}.",
-    "onlyThisSiteSeesIt": "يظهر لهذا الموقع فقط. يُعرض في المتصفح ولا يجوز أن يحتوي على شيفرة خادم.",
+    "onlyThisSiteSeesIt": "يظهر لهذا الموقع فقط.",
     "aboutName": "حول {{name}}",
     "releasedOn": "تاريخ الإصدار {{date}}",
     "requiresVersion": "يتطلب {{version}}",

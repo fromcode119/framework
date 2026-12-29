@@ -4749,7 +4749,7 @@
     "stateActive": "etkin",
     "groupProtocols": "{{group}} Protokolleri",
     "configureGroupVariables": "{{group}} tasarım değişkenlerini yapılandırın.",
-    "onlyThisSiteSeesIt": "Yalnızca bu site görür. Tarayıcıda işlenir ve sunucu kodu içeremez.",
+    "onlyThisSiteSeesIt": "Yalnızca bu site görür.",
     "aboutName": "{{name}} Hakkında",
     "releasedOn": "Yayınlanma: {{date}}",
     "requiresVersion": "Gereken: {{version}}",

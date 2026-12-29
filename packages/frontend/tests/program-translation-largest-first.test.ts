@@ -1,4 +1,4 @@
-import { ProgramTranslation } from '@fromcode119/document-plan';
+import { ProgramTranslation, ThemeLocation } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -16,7 +16,7 @@ describe('ProgramTranslation order', () => {
     // Each translation says which entry it was asked to translate, then fails: only the order matters here.
     writeFileSync(binary, `#!${process.execPath}\nconst fs = require('node:fs');\nconst build = JSON.parse(fs.readFileSync(process.argv[3], 'utf8'));\nfs.appendFileSync(${JSON.stringify(order)}, build.entries.length + ':' + fs.readFileSync(require('node:path').join(require('node:path').dirname(process.argv[3]), 'entry.ts'), 'utf8').split('\\n').filter((l) => l.includes('load:')).length + '\\n');\nprocess.exit(1);\n`);
     chmodSync(binary, 0o755);
-    const generation = (name: string, plugins: string[]) => ({ token: `${name}-${process.pid}`, signature: `${name}-${process.pid}`, themeSlug: 'none', pluginSlugs: new Set(plugins) }) as never;
+    const generation = (name: string, plugins: string[]) => ({ token: `${name}-${process.pid}`, signature: `${name}-${process.pid}`, themeSlug: 'none', theme: ThemeLocation.of('/none', 'none', ''), pluginSlugs: new Set(plugins) }) as never;
     const slow = new Promise<null>((resolve) => setTimeout(() => resolve(null), 0));
     const all = ['a', 'b', 'c'];
     const small = ProgramTranslation.programFor(generation('small', ['a']), frontendDir, all, () => slow);

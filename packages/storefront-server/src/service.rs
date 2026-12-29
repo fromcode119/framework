@@ -188,7 +188,7 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust
                 dirs.extend(writable.iter().cloned());
                 let watched_id = id.clone();
                 // The watchdog stops the whole user; the breach is the guest's own stderr's business here.
-                let _ = watchdog::watch(uid, dirs, limits, Duration::from_millis(watchdog::SAMPLE_MS), Box::new(move |reason| eprintln!("[spawner] {watched_id}: {reason} — stopped")));
+                guests.watched(&id, watchdog::watch(uid, dirs, limits, Duration::from_millis(watchdog::SAMPLE_MS), Box::new(move |reason| eprintln!("[spawner] {watched_id}: {reason} — stopped"))));
             }
             Ok(json!({"pid": pid, "warnings": prepared.warnings}))
         }

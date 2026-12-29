@@ -3,7 +3,9 @@ import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
 import { IGuestProcessHandle } from '@fromcode119/core/process';
 import { ThemeRenderIdentities } from '../host/theme-render-identities';
+import { ThemeRenderLimits } from '../host/theme-render-limits';
 import { ThemeRenderSettings } from '../host/theme-render-settings';
+import { ThemeLocation } from '../theme-location';
 import { ThemeSsrGeneration } from '../theme-ssr-generation';
 import { ITemplateRenderReport } from '../../../interfaces/template-render-report.interface';
 import { ISharedTemplateValue } from '../../../interfaces/shared-template-value.interface';
@@ -44,8 +46,8 @@ export class TemplateRenderHost {
   }
 
   /** Whether the active theme ships templates for its page. */
-  static themeHasTemplates(themesDir: string, themeSlug: string): boolean {
-    return Boolean(themesDir && themeSlug) && existsSync(path.join(themesDir, themeSlug, TemplateRenderHost.TEMPLATES_DIR, TemplateRenderHost.ENTRY));
+  static themeHasTemplates(theme: ThemeLocation): boolean {
+    return Boolean(theme.slug) && existsSync(path.join(theme.dir, TemplateRenderHost.TEMPLATES_DIR, TemplateRenderHost.ENTRY));
   }
 
   /** The template names active plugins ship for a storefront slot: `plugins/<slug>/slots/<slot>.html`. */
@@ -60,7 +62,8 @@ export class TemplateRenderHost {
     return this.alive;
   }
 
-  async start(themesDir: string, pluginsDir: string): Promise<boolean> {
+  async start(pluginsDir: string): Promise<boolean> {
+    const { theme } = this.generation;
     const mounts: string[] = [];
     for (const slug of this.generation.pluginSlugs) {
       const dir = path.join(pluginsDir, slug, TemplateRenderHost.TEMPLATES_DIR);
@@ -72,16 +75,18 @@ export class TemplateRenderHost {
       id: `template-${this.generation.token}`,
       executable: path.join(this.frontendDir, TemplateRenderHost.PROGRAM),
       args: [
-        'serve', path.join(themesDir, this.generation.themeSlug, TemplateRenderHost.TEMPLATES_DIR), ...mounts,
+        'serve', path.join(theme.owner ? `{hostDir}/${theme.slug}` : theme.dir, TemplateRenderHost.TEMPLATES_DIR), ...mounts,
         '--listen', `unix:{socketDir}/${TemplateRenderHost.SOCKET}`,
         // The renderer runs as its own user and the app connects as another: the socket must take a
         // connection from any user who can reach it, and only the app can enter its directory (0710).
         '--socket-mode', TemplateRenderHost.SOCKET_MODE,
         '--timeout', String(Math.max(1, this.settings.timeoutMs / 1000)),
       ],
+      files: theme.guestFiles([TemplateRenderHost.TEMPLATES_DIR]),
       cwd: this.frontendDir,
       identity: { uid, gid: uid },
       writableDirs: [],
+      resourceLimits: ThemeRenderLimits.forNative(this.settings),
     });
     this.guest = guest;
     this.launched = true;

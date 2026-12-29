@@ -4749,7 +4749,7 @@
     "stateActive": "activ",
     "groupProtocols": "Protocoale {{group}}",
     "configureGroupVariables": "Configurați variabilele de design {{group}}.",
-    "onlyThisSiteSeesIt": "Este vizibil doar pentru acest site. Se execută în browser și nu poate conține cod de server.",
+    "onlyThisSiteSeesIt": "Este vizibil doar pentru acest site.",
     "aboutName": "Despre {{name}}",
     "releasedOn": "Lansat {{date}}",
     "requiresVersion": "Necesită {{version}}",

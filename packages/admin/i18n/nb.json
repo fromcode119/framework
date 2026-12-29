@@ -4749,7 +4749,7 @@
     "stateActive": "aktivt",
     "groupProtocols": "{{group}} – innstillinger",
     "configureGroupVariables": "Konfigurer designvariabler for {{group}}.",
-    "onlyThisSiteSeesIt": "Bare dette nettstedet ser den. Den gjengis i nettleseren og kan ikke inneholde serverkode.",
+    "onlyThisSiteSeesIt": "Bare dette nettstedet ser den.",
     "aboutName": "Om {{name}}",
     "releasedOn": "Utgitt {{date}}",
     "requiresVersion": "Krever {{version}}",

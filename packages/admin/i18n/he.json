@@ -4749,7 +4749,7 @@
     "stateActive": "פעילה",
     "groupProtocols": "פרוטוקולים של {{group}}",
     "configureGroupVariables": "הגדרת משתני העיצוב של {{group}}.",
-    "onlyThisSiteSeesIt": "רק אתר זה רואה אותו. הוא מוצג בדפדפן ואסור שיכיל קוד שרת.",
+    "onlyThisSiteSeesIt": "רק אתר זה רואה אותו.",
     "aboutName": "אודות {{name}}",
     "releasedOn": "פורסם ב-{{date}}",
     "requiresVersion": "דורש {{version}}",

@@ -1,4 +1,4 @@
-import { ProgramTranslation } from '@fromcode119/document-plan';
+import { ProgramTranslation, ThemeLocation } from '@fromcode119/document-plan';
 import { describe, expect, it, vi } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -23,7 +23,7 @@ describe('ProgramTranslation after the translator ran out of memory', () => {
     const binary = path.join(frontendDir, 'dist-host', 'template-renderer');
     writeFileSync(binary, `#!${process.execPath}\nrequire('node:fs').appendFileSync(${JSON.stringify(attempts)}, 'x');\nprocess.exit(3);\n`);
     chmodSync(binary, 0o755);
-    const generation = { token: `oom-${process.pid}`, signature: `oom-${process.pid}`, themeSlug: 'none', pluginSlugs: new Set<string>() } as never;
+    const generation = { token: `oom-${process.pid}`, signature: `oom-${process.pid}`, themeSlug: 'none', theme: ThemeLocation.of('/none', 'none', ''), pluginSlugs: new Set<string>() } as never;
     const tried = () => readFileSync(attempts, 'utf8').length;
     const programFor = () => ProgramTranslation.programFor(generation, frontendDir, [], () => Promise.resolve(null));
 

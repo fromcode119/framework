@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { createHash } from 'node:crypto';
+import { ThemeLocation } from './theme-location';
 import { ThemeSsrRuntime } from './theme-ssr-runtime';
 
 /**
@@ -14,12 +15,20 @@ import { ThemeSsrRuntime } from './theme-ssr-runtime';
  * built beside the old one, and nothing has to restart.
  */
 export class ThemeSsrBundles {
-  static themeEntry(slug: string): string {
-    return join(ThemeSsrRuntime.themesDir(), slug, 'ui-ssr', 'entry.mjs');
+  /** What the server bundle is and what it imports at runtime: the parts of a theme a process that draws it reads. */
+  static readonly THEME_PARTS = ['ui-ssr', 'node_modules'];
+
+  /** The active theme's server bundle, wherever the theme is (`ThemeLocation`). */
+  static themeEntry(theme: ThemeLocation): string {
+    return ThemeSsrBundles.entryIn(theme.dir);
+  }
+
+  static entryIn(dir: string): string {
+    return join(dir, 'ui-ssr', 'entry.mjs');
   }
 
   static pluginEntry(slug: string): string {
-    return join(ThemeSsrRuntime.pluginsDir(), slug, 'ui-ssr', 'entry.mjs');
+    return ThemeSsrBundles.entryIn(join(ThemeSsrRuntime.pluginsDir(), slug));
   }
 
   /**

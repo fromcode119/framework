@@ -4749,7 +4749,7 @@
     "stateActive": "aktibo",
     "groupProtocols": "Mga Protocol ng {{group}}",
     "configureGroupVariables": "I-configure ang mga design variable ng {{group}}.",
-    "onlyThisSiteSeesIt": "Ang site lang na ito ang nakakakita nito. Nire-render ito sa browser at hindi maaaring maglaman ng server code.",
+    "onlyThisSiteSeesIt": "Ang site lang na ito ang nakakakita nito.",
     "aboutName": "Tungkol sa {{name}}",
     "releasedOn": "Inilabas noong {{date}}",
     "requiresVersion": "Nangangailangan ng {{version}}",

@@ -40,7 +40,10 @@ mod generations;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod render_body;
 #[cfg(target_os = "linux")]
-mod program_link;
+mod guest_output;
+mod theme_location;
+#[cfg(target_os = "linux")]
+mod translator_guest;
 #[cfg(target_os = "linux")]
 mod translate;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
@@ -268,11 +271,11 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
     let native = Arc::new(native_page::Native {
         api: api_plan::ApiPlans::new(&plan_url, &auth).unwrap_or_else(|e| exit(&e)),
         programs: Arc::new(program_host::Programs::new(
-            client,
+            client.clone(),
             runtime_dir,
             config.app.clone(),
             programs_dir,
-            translate::Translation::new(&config.app, &env, report.clone())
+            translate::Translation::new(Some(client), &config.app, &env, report.clone())
                 .inspect_err(|e| eprintln!("[storefront-server] no program is translated here, pages are drawn by Node render hosts: {e}"))
                 .ok(),
             program_host::NodeHosts::find(&config.app, &env)

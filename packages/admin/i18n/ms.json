@@ -4749,7 +4749,7 @@
     "stateActive": "aktif",
     "groupProtocols": "Protokol {{group}}",
     "configureGroupVariables": "Konfigurasikan pemboleh ubah reka bentuk {{group}}.",
-    "onlyThisSiteSeesIt": "Hanya tapak ini yang melihatnya. Ia dipaparkan dalam pelayar dan tidak boleh mengandungi kod pelayan.",
+    "onlyThisSiteSeesIt": "Hanya tapak ini yang melihatnya.",
     "aboutName": "Perihal {{name}}",
     "releasedOn": "Dikeluarkan {{date}}",
     "requiresVersion": "Memerlukan {{version}}",

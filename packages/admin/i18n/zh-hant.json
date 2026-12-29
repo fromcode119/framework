@@ -4749,7 +4749,7 @@
     "stateActive": "已啟用",
     "groupProtocols": "{{group}} 設定",
     "configureGroupVariables": "設定 {{group}} 設計變數。",
-    "onlyThisSiteSeesIt": "僅此網站可見。此內容在瀏覽器中轉譯，不得包含伺服器端程式碼。",
+    "onlyThisSiteSeesIt": "僅此網站可見。",
     "aboutName": "關於 {{name}}",
     "releasedOn": "發布於 {{date}}",
     "requiresVersion": "需要 {{version}}",

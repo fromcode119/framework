@@ -1,4 +1,4 @@
-import { ProgramTranslation, ProgramNativeReport } from '@fromcode119/document-plan';
+import { ProgramTranslation, ProgramNativeReport, ThemeLocation } from '@fromcode119/document-plan';
 import { describe, expect, it } from 'vitest';
 import { existsSync, mkdirSync, mkdtempSync, readdirSync, symlinkSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -16,7 +16,7 @@ describe('ProgramTranslation when the translator fails', () => {
     writeFileSync(path.join(frontendDir, 'dist-host', 'lyite-prelude', 'prelude.json'), '{}');
     // Node given `build` as a script file to run: it exits 1, as a translator that stopped would exit non-zero.
     symlinkSync(process.execPath, path.join(frontendDir, 'dist-host', 'template-renderer'));
-    const generation = { token: `failing-${process.pid}`, signature: 'failing', themeSlug: 'none', pluginSlugs: new Set<string>() } as never;
+    const generation = { token: `failing-${process.pid}`, signature: 'failing', themeSlug: 'none', theme: ThemeLocation.of('/none', 'none', ''), pluginSlugs: new Set<string>() } as never;
 
     const program = await ProgramTranslation.programFor(generation, frontendDir, [], () => Promise.resolve(null));
 

@@ -4749,7 +4749,7 @@
     "stateActive": "активна",
     "groupProtocols": "{{group}}: параметры",
     "configureGroupVariables": "Настройте переменные оформления группы «{{group}}».",
-    "onlyThisSiteSeesIt": "Доступно только этому сайту. Выполняется в браузере и не может содержать серверный код.",
+    "onlyThisSiteSeesIt": "Доступно только этому сайту.",
     "aboutName": "О теме {{name}}",
     "releasedOn": "Выпущена {{date}}",
     "requiresVersion": "Требуется {{version}}",

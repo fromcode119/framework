@@ -1,4 +1,4 @@
-import { PayloadFingerprint, ThemeRenderSettings, ThemeSsrGeneration, IThemeRenderRequest, ThemeRenderIdentities, IPluginProvisions } from '@fromcode119/document-plan';
+import { PayloadFingerprint, ThemeRenderLimits, ThemeRenderSettings, ThemeSsrBundles, ThemeSsrGeneration, IThemeRenderRequest, ThemeRenderIdentities, IPluginProvisions } from '@fromcode119/document-plan';
 import { existsSync } from 'node:fs';
 import path from 'node:path';
 import { SystemConstants } from '@fromcode119/core/client';
@@ -56,7 +56,7 @@ export class ThemeRenderHost {
     const uid = ThemeRenderIdentities.uidFor(this.generation.signature);
     const identity = { uid, gid: uid };
     await this.launch(`theme-${this.generation.token}`, uid, label);
-    const result = await this.channel!.request<{ ready: boolean }>('boot', boot, ThemeRenderHost.BOOT_TIMEOUT_MS);
+    const result = await this.channel!.request<{ ready: boolean }>('boot', this.own(boot), ThemeRenderHost.BOOT_TIMEOUT_MS);
     if (!result?.ready) {
       this.stop();
       return false;
@@ -76,11 +76,16 @@ export class ThemeRenderHost {
     const identity = `probe:${this.generation.signature}`;
     try {
       await this.launch(`probe-${this.generation.token}`, ThemeRenderIdentities.uidFor(identity), `render-probe:${this.generation.themeSlug}`);
-      return await this.channel!.request<IPluginProvisions | null>('probe', boot, ThemeRenderHost.BOOT_TIMEOUT_MS);
+      return await this.channel!.request<IPluginProvisions | null>('probe', this.own(boot), ThemeRenderHost.BOOT_TIMEOUT_MS);
     } finally {
       this.stop();
       ThemeRenderIdentities.release(identity);
     }
+  }
+
+  /** The boot message with the themes directory this process can read: a site's own theme is its copy. */
+  private own(boot: IThemeRenderBoot): IThemeRenderBoot {
+    return { ...boot, themesDir: this.generation.theme.themesDirFor(this.guest?.filesDir ?? '', boot.themesDir) };
   }
 
   private async launch(id: string, uid: number, label: string): Promise<void> {
@@ -92,6 +97,8 @@ export class ThemeRenderHost {
       execArgv: [...ThemeRenderHost.LEAN_ARGS, `--max-old-space-size=${this.settings.memoryMb}`],
       identity: { uid, gid: uid },
       writableDirs: [],
+      files: this.generation.theme.guestFiles(ThemeSsrBundles.THEME_PARTS),
+      resourceLimits: ThemeRenderLimits.forNode(this.settings),
     });
     this.guest = guest;
     this.channel = new PluginChannel(guest.port);

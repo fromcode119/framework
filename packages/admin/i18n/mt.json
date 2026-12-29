@@ -4749,7 +4749,7 @@
     "stateActive": "attiva",
     "groupProtocols": "Protokolli {{group}}",
     "configureGroupVariables": "Ikkonfigura l-varjabbli tad-disinn ta' {{group}}.",
-    "onlyThisSiteSeesIt": "Dan is-sit biss jarah. Jintwera fil-browser u ma jistax ikun fih kodiċi tas-server.",
+    "onlyThisSiteSeesIt": "Dan is-sit biss jarah.",
     "aboutName": "Dwar {{name}}",
     "releasedOn": "Ippubblikat {{date}}",
     "requiresVersion": "Jeħtieġ {{version}}",

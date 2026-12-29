@@ -4749,7 +4749,7 @@
     "stateActive": "active",
     "groupProtocols": "{{group}} Protocols",
     "configureGroupVariables": "Configure {{group}} design variables.",
-    "onlyThisSiteSeesIt": "Only this site sees it. It renders in the browser and may not contain server code.",
+    "onlyThisSiteSeesIt": "Only this site sees it.",
     "aboutName": "About {{name}}",
     "releasedOn": "Released {{date}}",
     "requiresVersion": "Requires {{version}}",

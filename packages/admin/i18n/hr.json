@@ -4749,7 +4749,7 @@
     "stateActive": "aktivan",
     "groupProtocols": "Protokoli: {{group}}",
     "configureGroupVariables": "Konfigurirajte varijable dizajna za {{group}}.",
-    "onlyThisSiteSeesIt": "Vidljivo je samo ovoj stranici. Prikazuje se u pregledniku i ne smije sadržavati poslužiteljski kôd.",
+    "onlyThisSiteSeesIt": "Vidljivo je samo ovoj stranici.",
     "aboutName": "O temi {{name}}",
     "releasedOn": "Objavljeno {{date}}",
     "requiresVersion": "Zahtijeva {{version}}",

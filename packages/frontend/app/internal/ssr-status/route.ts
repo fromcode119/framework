@@ -1,6 +1,6 @@
 // The document logic reads the api through the storefront host; loading the seam configures it.
 import '@/lib/server-api/server-api';
-import { FrontendConfigCache, ThemeSsrRuntime } from '@fromcode119/document-plan';
+import { FrontendConfigCache, ThemeSsrBundles, ThemeSsrGeneration, ThemeSsrRuntime } from '@fromcode119/document-plan';
 import { existsSync, readdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { ApplicationUrlUtils } from '@fromcode119/core/client';
@@ -34,7 +34,7 @@ export class InternalSsrStatusRoute {
     const pluginsDir = ThemeSsrRuntime.pluginsDir();
     const config = (await FrontendConfigCache.read()) || {};
     const themeSlug = String((config.activeTheme as Record<string, unknown> | null)?.slug || '');
-    const themeEntry = themeSlug && themesDir ? join(themesDir, themeSlug, 'ui-ssr', 'entry.mjs') : '';
+    const themeEntry = themeSlug && themesDir ? ThemeSsrBundles.themeEntry(ThemeSsrGeneration.from(config).theme) : '';
 
     return Response.json({
       // Names itself, exactly as the restart route does, so the caller knows the frontend answered.

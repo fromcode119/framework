@@ -10,6 +10,8 @@ export interface IGuestProcessHandle {
    * when identities are in force.
    */
   readonly socketDir: string;
+  /** Where the `files` of its spec were put: only this guest can enter it, and it cannot write there when identities are in force. */
+  readonly filesDir: string;
   /** `0o600` when guest and host are the same user, `0o666` when they are not (the directory guards it). */
   readonly socketMode: number;
   /** The spawner that started it — which `extension-host` it runs in — or null for the api's own child. */

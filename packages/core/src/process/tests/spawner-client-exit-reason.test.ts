@@ -12,11 +12,11 @@ describe('a guest stopped on purpose', () => {
     const exits: unknown[] = [];
     guest.onExit((code, signal, reason) => exits.push({ code, signal, reason }));
 
-    (client as any).notified(String(SpawnerMessage.EXIT.value), { id: 'plugin-hello-site.1', pid: 4321, code: null, signal: 'SIGKILL', reason: 'used 60 MB of memory; the limit for this plugin is 50 MB' });
+    (client as any).notified(String(SpawnerMessage.EXIT.value), { id: 'plugin-hello-site.1', pid: 4321, code: null, signal: 'SIGKILL', reason: 'used 60 MB of memory; the limit for this process is 50 MB' });
     (client as any).notified(String(SpawnerMessage.EXIT.value), { id: 'plugin-hello-site.1', pid: 4321, code: 1, signal: null });
 
     expect(exits).toEqual([
-      { code: null, signal: 'SIGKILL', reason: 'used 60 MB of memory; the limit for this plugin is 50 MB' },
+      { code: null, signal: 'SIGKILL', reason: 'used 60 MB of memory; the limit for this process is 50 MB' },
       { code: 1, signal: null, reason: null },
     ]);
   });

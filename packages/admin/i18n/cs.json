@@ -4749,7 +4749,7 @@
     "stateActive": "aktivní",
     "groupProtocols": "{{group}} – nastavení",
     "configureGroupVariables": "Nastavte proměnné vzhledu skupiny {{group}}.",
-    "onlyThisSiteSeesIt": "Vidí to pouze tento web. Vykresluje se v prohlížeči a nesmí obsahovat serverový kód.",
+    "onlyThisSiteSeesIt": "Vidí to pouze tento web.",
     "aboutName": "O motivu {{name}}",
     "releasedOn": "Vydáno {{date}}",
     "requiresVersion": "Vyžaduje {{version}}",
