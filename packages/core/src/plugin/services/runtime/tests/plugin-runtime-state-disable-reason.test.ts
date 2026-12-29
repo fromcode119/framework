@@ -14,11 +14,11 @@ describe('disabling a plugin with an error', () => {
     const db = { update: vi.fn(async () => null) };
     const service = new PluginRuntimeStateService({} as any, db, {} as any, new Map([['hello-site', plugin]]), new Map(), new Map(), new Map());
 
-    await service.disableWithError('hello-site', 'Isolated plugin process failed repeatedly: stopped because this plugin used 60 MB of memory; the limit for this plugin is 50 MB');
+    await service.disableWithError('hello-site', 'Isolated plugin process failed repeatedly: stopped because this plugin used 60 MB of memory; the limit for this process is 50 MB');
 
     expect(plugin.state).toBe(PluginState.ERROR);
     expect(plugin.healthStatus).toBe(PluginRegistryHealth.ERROR);
-    expect(plugin.error).toContain('the limit for this plugin is 50 MB');
+    expect(plugin.error).toContain('the limit for this process is 50 MB');
   });
 });
 

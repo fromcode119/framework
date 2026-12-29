@@ -4749,7 +4749,7 @@
     "stateActive": "aktywny",
     "groupProtocols": "{{group}} – ustawienia",
     "configureGroupVariables": "Skonfiguruj zmienne projektu w grupie {{group}}.",
-    "onlyThisSiteSeesIt": "Widoczne tylko dla tej witryny. Jest renderowane w przeglądarce i nie może zawierać kodu serwerowego.",
+    "onlyThisSiteSeesIt": "Widoczne tylko dla tej witryny.",
     "aboutName": "Informacje o {{name}}",
     "releasedOn": "Wydano {{date}}",
     "requiresVersion": "Wymaga {{version}}",

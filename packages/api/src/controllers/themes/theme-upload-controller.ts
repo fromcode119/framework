@@ -44,7 +44,7 @@ export class ThemeUploadController {
    *
    * Separate from {@link upload}, which installs onto the shared container for every site. The
    * refusals live in the installer, and each of them is a 4xx the operator can act on rather than a
-   * 500: "your package contains server code", "that slug is taken", "you are over your quota" are all
+   * 500: "your package contains plugins", "that slug is taken", "you are over your quota" are all
    * things the person uploading can fix, and reporting them as server errors would say the opposite.
    */
   async uploadMine(req: any, res: Response) {
@@ -60,7 +60,7 @@ export class ThemeUploadController {
 
     try {
       const manifest = await this.manager.installForTenant(req.file.path, tenantId);
-      res.json({ success: true, manifest, serverRendering: false });
+      res.json({ success: true, manifest });
     } catch (err: any) {
       const message = String(err?.message || 'The theme could not be installed.');
       this.logger.warn(`Site "${tenantId}" could not upload a theme: ${message}`);

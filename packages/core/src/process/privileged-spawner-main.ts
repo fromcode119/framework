@@ -1,3 +1,4 @@
+import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
 import { IpcMessagePort } from '@core/process/ipc-message-port';
 import { PrivilegedSpawner } from '@core/process/privileged-spawner';
 import { ProcessEntry } from '@core/process/process-entry';
@@ -12,6 +13,7 @@ export class PrivilegedSpawnerMain {
     if (typeof process.send !== 'function') throw new Error('must be forked with an IPC channel');
     const runtimeDir = argv[0];
     if (!runtimeDir) throw new Error('runtime directory argument missing');
+    GuestDirectoryRemoval.sweep(runtimeDir);
     const spawner = new PrivilegedSpawner(new IpcMessagePort(process), runtimeDir);
     void spawner;
     process.on('disconnect', () => process.exit(0));

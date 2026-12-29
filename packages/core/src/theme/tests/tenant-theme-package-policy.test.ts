@@ -5,11 +5,8 @@ import { afterEach, describe, expect, it } from 'vitest';
 import { TenantThemePackagePolicy } from '@core/theme/tenant-theme-package-policy';
 
 /**
- * A site's uploaded theme carries no server code.
- *
- * The reason is not fastidiousness: a theme's `ui-ssr/entry.mjs` is loaded by a native `import()`
- * inside the Next.js frontend process, so server code in an uploaded package runs with the
- * frontend's privileges for EVERY tenant on the box. These tests are the gate on that.
+ * A site may upload a whole theme, the part the server draws pages with included: that runs in processes of the
+ * theme's own. What it may not carry is what the platform would install or run as itself.
  */
 
 const DIRS: string[] = [];
@@ -38,27 +35,37 @@ describe('what a site may upload as a theme', () => {
     expect(TenantThemePackagePolicy.violations(dir, manifest())).toEqual([]);
   });
 
-  it('REFUSES ui-ssr/, and says why in the operator’s terms', () => {
+  it('accepts what the server draws the theme with: its bundle, the packages it imports, its templates', () => {
     const dir = packageDir((root) => {
-      fs.mkdirSync(path.join(root, 'ui-ssr'));
-      fs.writeFileSync(path.join(root, 'ui-ssr', 'entry.mjs'), 'export default 1;');
+      for (const file of ['ui-ssr/entry.mjs', 'node_modules/@scope/lib/index.js', 'ui-templates/page.html']) {
+        fs.mkdirSync(path.dirname(path.join(root, file)), { recursive: true });
+        fs.writeFileSync(path.join(root, file), '');
+      }
     });
 
-    const violations = TenantThemePackagePolicy.violations(dir, manifest());
+    expect(TenantThemePackagePolicy.violations(dir, manifest())).toEqual([]);
+  });
 
-    expect(violations).toHaveLength(1);
-    expect(violations[0]).toMatch(/ui-ssr/);
-    expect(violations[0]).toMatch(/browser only|no server code/i);
+  it('refuses links and machine code in the server part as anywhere else', () => {
+    const dir = packageDir((root) => {
+      fs.mkdirSync(path.join(root, 'node_modules', 'lib'), { recursive: true });
+      fs.writeFileSync(path.join(root, 'node_modules', 'lib', 'fast.node'), 'binary');
+      fs.mkdirSync(path.join(root, 'ui-ssr'));
+      fs.symlinkSync('/etc/passwd', path.join(root, 'ui-ssr', 'entry.mjs'));
+    });
+
+    const violations = TenantThemePackagePolicy.violations(dir, manifest()).join(' ');
+
+    expect(violations).toMatch(/native binary/i);
+    expect(violations).toMatch(/symbolic link/i);
   });
 
   it('refuses bundled plugin directories, which are code on the shared box', () => {
     const withPlugins = packageDir((root) => fs.mkdirSync(path.join(root, 'plugins')));
     const withBundled = packageDir((root) => fs.mkdirSync(path.join(root, 'bundled-plugins')));
-    const withModules = packageDir((root) => fs.mkdirSync(path.join(root, 'node_modules')));
 
     expect(TenantThemePackagePolicy.violations(withPlugins, manifest())).toHaveLength(1);
     expect(TenantThemePackagePolicy.violations(withBundled, manifest())).toHaveLength(1);
-    expect(TenantThemePackagePolicy.violations(withModules, manifest())).toHaveLength(1);
   });
 
   it('refuses a manifest that asks the platform to DO something at install time', () => {
@@ -110,20 +117,20 @@ describe('what a site may upload as a theme', () => {
     expect(TenantThemePackagePolicy.violations(dir, manifest())[0]).toMatch(/native binary/i);
   });
 
-  it('refuses executable source outside the two browser asset directories', () => {
+  it('refuses files outside what a built theme is made of', () => {
     const withRootServer = packageDir((root) => fs.writeFileSync(path.join(root, 'server.mjs'), 'export default process.env;'));
     const withSource = packageDir((root) => {
       fs.mkdirSync(path.join(root, 'src'));
       fs.writeFileSync(path.join(root, 'src', 'on-install.js'), 'module.exports = process;');
     });
 
-    expect(TenantThemePackagePolicy.violations(withRootServer, manifest())[0]).toMatch(/theme\.json, ui\/ and public\//);
-    expect(TenantThemePackagePolicy.violations(withSource, manifest())[0]).toMatch(/theme\.json, ui\/ and public\//);
+    expect(TenantThemePackagePolicy.violations(withRootServer, manifest())[0]).toMatch(/may contain only theme\.json, .*ui-ssr\//);
+    expect(TenantThemePackagePolicy.violations(withSource, manifest())[0]).toMatch(/may contain only theme\.json, .*ui-ssr\//);
   });
 
   it('reports EVERY reason at once, so an uploader does not find them one upload at a time', () => {
     const dir = packageDir((root) => {
-      fs.mkdirSync(path.join(root, 'ui-ssr'));
+      fs.mkdirSync(path.join(root, 'bundled-plugins'));
       fs.mkdirSync(path.join(root, 'plugins'));
       fs.writeFileSync(path.join(root, 'ui', 'fast.node'), 'binary');
     });

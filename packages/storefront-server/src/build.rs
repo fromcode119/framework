@@ -1,15 +1,11 @@
-//! The translation of a theme's program, as its own process (`template-renderer build`). What the translator parses is
-//! gone when it exits, so the server never holds it. One translation runs at a time, each with the memory the container
+//! When a theme's program is translated and with how much memory; the translator itself is a process of its own
+//! (`translator_guest`), so what it parses is gone when it exits and the server never holds it. One translation runs at a time, each with the memory the container
 //! has free now; a site that needs more is not translated (it renders in Node) and is not retried until there is room.
 
 use std::collections::HashMap;
 use std::fs;
-use std::io::Read;
 use std::path::Path;
-use std::os::unix::process::CommandExt;
-use std::process::{Command, Stdio};
 use std::sync::Mutex;
-use std::time::{Duration, Instant};
 
 /// The most a translation is given: the largest site measured peaks at about 300 MiB held, 312 MiB resident.
 pub const CEILING_MB: u64 = 384;
@@ -62,9 +58,16 @@ pub enum Outcome {
     Failed { code: Option<i32>, last_output: String },
 }
 
+/// How one run of the translator ended: its exit code (None: it did not run to its end), what it printed, and what it
+/// said on its error stream or why it did not finish.
+pub struct Ran {
+    pub code: Option<i32>,
+    pub printed: String,
+    pub said: String,
+}
+
+#[derive(Default)]
 pub struct Translator {
-    binary: String,
-    timeout: Duration,
     /// One translation at a time.
     gate: Mutex<()>,
     /// By signature: the limit a translation ran out of memory at.
@@ -72,12 +75,8 @@ pub struct Translator {
 }
 
 impl Translator {
-    pub fn new(binary: &str, timeout: Duration) -> Translator {
-        Translator { binary: binary.into(), timeout, gate: Mutex::new(()), out_of_memory_at: Mutex::new(HashMap::new()) }
-    }
-
-    /// `work` holds `build.json`; on success it holds `program.json`.
-    pub fn translate(&self, signature: &str, work: &Path, read: &dyn Fn(&str) -> Option<String>) -> Outcome {
+    /// `run` runs the translator once with the memory it is given, and leaves `program.json` in `work`.
+    pub fn translate(&self, signature: &str, work: &Path, read: &dyn Fn(&str) -> Option<String>, run: &dyn Fn(u64) -> Ran) -> Outcome {
         let _one_at_a_time = self.gate.lock().unwrap();
         let Some(limit) = limit_mb(read) else { return Outcome::TooLittleMemory };
         if let Some(&failed_at) = self.out_of_memory_at.lock().unwrap().get(signature) {
@@ -85,68 +84,23 @@ impl Translator {
                 return Outcome::OutOfMemoryBefore(failed_at);
             }
         }
-        let (code, printed, output) = self.run(work, limit);
-        let translated = code == Some(0) && work.join("program.json").exists();
-        if translated {
+        let Ran { code, printed, said } = run(limit);
+        if code == Some(0) && work.join("program.json").is_file() {
             self.out_of_memory_at.lock().unwrap().remove(signature);
-            // The problem list is what the translator printed; what it said on stderr is not part of it.
+            // The problem list is what the translator printed; what it said on its error stream is not part of it.
             return Outcome::Translated { problems_output: printed };
         }
         if code == Some(OUT_OF_MEMORY_EXIT) {
             self.out_of_memory_at.lock().unwrap().insert(signature.to_string(), limit);
         }
-        let last_output = output.lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("").to_string();
+        let last_output = format!("{printed}{said}").lines().rev().find(|l| !l.trim().is_empty()).unwrap_or("").to_string();
         Outcome::Failed { code, last_output }
-    }
-
-    /// The exit code (None: not started, or killed), what it printed, and that followed by what it said on stderr.
-    fn run(&self, work: &Path, limit_mb: u64) -> (Option<i32>, String, String) {
-        let mut command = Command::new(&self.binary);
-        command
-            .args(["build", work.join("build.json").to_str().unwrap_or(""), "--allow-problems", "--max-memory", &limit_mb.to_string()])
-            .current_dir(work)
-            // Its own process group: a timeout stops everything it started, not only the program the shell ran.
-            .process_group(0)
-            .stdin(Stdio::null())
-            .stdout(Stdio::piped())
-            .stderr(Stdio::piped());
-        // Waited for here, so the orphan reaper must not take its exit status first.
-        #[cfg(target_os = "linux")]
-        let spawned = crate::reaper::spawn_waited(&mut command);
-        #[cfg(not(target_os = "linux"))]
-        let spawned = command.spawn().map(|child| (child, ()));
-        let (mut child, _ours) = match spawned {
-            Ok(spawned) => spawned,
-            Err(error) => return (None, String::new(), error.to_string()),
-        };
-        // Both streams are drained while it runs, or a chatty translator would block on a full pipe.
-        let mut out = child.stdout.take().unwrap();
-        let mut err = child.stderr.take().unwrap();
-        let out_reader = std::thread::spawn(move || { let mut s = String::new(); let _ = out.read_to_string(&mut s); s });
-        let err_reader = std::thread::spawn(move || { let mut s = String::new(); let _ = err.read_to_string(&mut s); s });
-        let started = Instant::now();
-        let code = loop {
-            match child.try_wait() {
-                Ok(Some(status)) => break status.code(),
-                Ok(None) if started.elapsed() > self.timeout => {
-                    unsafe { libc::kill(-(child.id() as i32), libc::SIGKILL) };
-                    let _ = child.wait();
-                    break None;
-                }
-                Ok(None) => std::thread::sleep(Duration::from_millis(20)),
-                Err(_) => break None,
-            }
-        };
-        let printed = out_reader.join().unwrap_or_default();
-        let text = format!("{printed}{}", err_reader.join().unwrap_or_default());
-        (code, printed, text)
     }
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
-    use std::os::unix::fs::PermissionsExt;
 
     fn files<'a>(entries: &'a [(&'a str, &'a str)]) -> impl Fn(&str) -> Option<String> + 'a {
         move |path| entries.iter().find(|(p, _)| *p == path).map(|(_, v)| v.to_string())
@@ -167,72 +121,41 @@ mod tests {
         assert_eq!(limit_mb(&files(&cache)), Some(276), "page cache the system gives back is not held");
     }
 
-    fn translator(script: &str) -> (tempfile::TempDir, Translator, std::path::PathBuf) {
-        let dir = tempfile::tempdir().unwrap();
-        let binary = dir.path().join("template-renderer");
-        fs::write(&binary, format!("#!/bin/sh\n{script}\n")).unwrap();
-        fs::set_permissions(&binary, fs::Permissions::from_mode(0o755)).unwrap();
-        let work = dir.path().join("work");
-        fs::create_dir(&work).unwrap();
-        fs::write(work.join("build.json"), "{}").unwrap();
-        (dir, Translator::new(binary.to_str().unwrap(), Duration::from_millis(600)), work)
+    fn ran(code: i32, printed: &str) -> Ran {
+        Ran { code: Some(code), printed: printed.into(), said: String::new() }
+    }
+
+    fn at(mb: u64) -> Vec<(&'static str, &'static str)> {
+        vec![("/sys/fs/cgroup/memory.max", Box::leak(((mb + RESERVE_MB) << 20).to_string().into_boxed_str())), ("/sys/fs/cgroup/memory.current", "0")]
     }
 
     #[test]
-    fn a_translation_passes_the_budget_and_produces_the_program() {
-        let (_dir, t, work) = translator("echo \"args: $@\"; echo 'problem: x' ; echo '{}' > program.json");
-        match t.translate("sig", &work, &files(&[])) {
-            Outcome::Translated { problems_output } => {
-                assert!(problems_output.contains("build "), "{problems_output}");
-                assert!(problems_output.contains("--allow-problems --max-memory 384"), "{problems_output}");
-                assert!(problems_output.contains("problem: x"));
-            }
-            other => panic!("{other:?}"),
-        }
-        assert!(work.join("program.json").exists());
+    fn a_translation_is_given_the_budget_and_produces_the_program() {
+        let work = tempfile::tempdir().unwrap();
+        let program = |limit: u64| { fs::write(work.path().join("program.json"), "{}").unwrap(); ran(0, &format!("problem: x, {limit}")) };
+        assert_eq!(Translator::default().translate("sig", work.path(), &files(&[]), &program), Outcome::Translated { problems_output: "problem: x, 384".into() });
     }
 
     #[test]
     fn running_out_of_memory_is_not_retried_until_there_is_room() {
-        let (_dir, t, work) = translator("exit 3");
-        const MB: u64 = 1048576;
-        let at_200 = vec![("/sys/fs/cgroup/memory.max", Box::leak((224 * MB).to_string().into_boxed_str()) as &str), ("/sys/fs/cgroup/memory.current", "0")];
-        assert!(matches!(t.translate("sig", &work, &files(&at_200)), Outcome::Failed { code: Some(3), .. }));
-        assert_eq!(t.translate("sig", &work, &files(&at_200)), Outcome::OutOfMemoryBefore(200), "the same limit fails the same way");
-        let at_240 = vec![("/sys/fs/cgroup/memory.max", Box::leak((264 * MB).to_string().into_boxed_str()) as &str), ("/sys/fs/cgroup/memory.current", "0")];
-        assert!(matches!(t.translate("sig", &work, &files(&at_240)), Outcome::Failed { code: Some(3), .. }), "room for 32 MiB more: tried again");
-        assert!(matches!(t.translate("other", &work, &files(&at_200)), Outcome::Failed { .. }), "another signature has its own history");
+        let (t, work) = (Translator::default(), tempfile::tempdir().unwrap());
+        let run = |signature: &str, mb: u64| t.translate(signature, work.path(), &files(&at(mb)), &|_| ran(OUT_OF_MEMORY_EXIT, ""));
+        assert!(matches!(run("sig", 200), Outcome::Failed { code: Some(3), .. }));
+        assert_eq!(run("sig", 200), Outcome::OutOfMemoryBefore(200), "the same limit fails the same way");
+        assert!(matches!(run("sig", 240), Outcome::Failed { code: Some(3), .. }), "room for 32 MiB more: tried again");
+        assert!(matches!(run("other", 200), Outcome::Failed { .. }), "another signature has its own history");
     }
 
     #[test]
     fn too_little_memory_does_not_start_the_translator_at_all() {
-        let (_dir, t, work) = translator("touch started; echo '{}' > program.json");
-        let starved = vec![("/sys/fs/cgroup/memory.max", "52428800"), ("/sys/fs/cgroup/memory.current", "0")];
-        assert_eq!(t.translate("sig", &work, &files(&starved)), Outcome::TooLittleMemory);
-        assert!(!work.join("started").exists());
+        let work = tempfile::tempdir().unwrap();
+        assert_eq!(Translator::default().translate("sig", work.path(), &files(&at(FLOOR_MB - 1)), &|_| panic!("started")), Outcome::TooLittleMemory);
     }
 
     #[test]
-    fn a_translator_past_its_timeout_is_killed_and_reported() {
-        let (_dir, t, work) = translator("sleep 30");
-        let started = Instant::now();
-        let outcome = t.translate("sig", &work, &files(&[]));
-        assert!(matches!(outcome, Outcome::Failed { code: None, .. }), "{outcome:?}");
-        assert!(started.elapsed() < Duration::from_secs(5));
-    }
-
-    #[test]
-    fn a_translator_that_exits_zero_without_a_program_is_a_failure_and_one_at_a_time_holds() {
-        let (_dir, t, work) = translator("echo done");
-        assert!(matches!(t.translate("sig", &work, &files(&[])), Outcome::Failed { code: Some(0), .. }));
-        // Two translations never overlap: the second waits for the gate.
-        let (_d2, slow, work2) = translator("sleep 0.3; echo '{}' > program.json");
-        let slow = std::sync::Arc::new(slow);
-        let first = { let s = slow.clone(); let w = work2.clone(); std::thread::spawn(move || { let at = Instant::now(); s.translate("a", &w, &files(&[])); at }) };
-        std::thread::sleep(Duration::from_millis(50));
-        let begun = Instant::now();
-        slow.translate("b", &work2, &files(&[]));
-        assert!(begun.elapsed() >= Duration::from_millis(200), "waited for the first");
-        first.join().unwrap();
+    fn an_exit_of_zero_without_a_program_is_a_failure_that_says_the_last_line() {
+        let work = tempfile::tempdir().unwrap();
+        let outcome = Translator::default().translate("sig", work.path(), &files(&[]), &|_| Ran { code: Some(0), printed: "done\n".into(), said: "why\n\n".into() });
+        assert_eq!(outcome, Outcome::Failed { code: Some(0), last_output: "why".into() });
     }
 }

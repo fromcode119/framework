@@ -40,7 +40,11 @@ mod generations;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod render_body;
 #[cfg(target_os = "linux")]
-mod program_link;
+mod guest_dirs;
+mod guest_output;
+mod theme_location;
+#[cfg(target_os = "linux")]
+mod translator_guest;
 #[cfg(target_os = "linux")]
 mod translate;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
@@ -71,6 +75,7 @@ mod service;
 #[allow(dead_code)]
 mod build;
 #[cfg(target_os = "linux")]
+mod lanes;
 mod last_drawn;
 #[cfg(target_os = "linux")]
 mod listed_pages;
@@ -190,7 +195,7 @@ pub fn failure(status: StatusCode) -> Response<Body> {
 /// in the child, and the child must not inherit a half-built async runtime. The server then drops root inside
 /// `fork_spawner`, so everything after this line runs as the app.
 #[cfg(target_os = "linux")]
-fn start_spawner(app: &std::path::Path) -> (Arc<service::Client>, std::path::PathBuf) {
+fn start_spawner(app: &std::path::Path) -> Arc<service::Client> {
     let env = |key: &str| config::spawner_setting(key, app, &|key| std::env::var(key).ok());
     let config = match spawner_config::read(&env, &spawner_config::lookup_user) {
         Ok(Some(config)) => config,
@@ -205,7 +210,7 @@ fn start_spawner(app: &std::path::Path) -> (Arc<service::Client>, std::path::Pat
     if let Err(error) = reaper::adopt_orphans(std::time::Duration::from_millis(500)) {
         exit(&error);
     }
-    (Arc::new(client), config.runtime_dir)
+    Arc::new(client)
 }
 
 fn main() {
@@ -244,7 +249,7 @@ async fn await_secret(config: &config::Config) -> String {
 }
 
 #[cfg(target_os = "linux")]
-async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf), config: config::Config, started_at: u64) {
+async fn serve(client: Arc<service::Client>, config: config::Config, started_at: u64) {
     use tokio::signal::unix::{signal, SignalKind};
     // A stop (`docker stop`, a rolling deploy) ends the process at once; the spawner and every guest go with it.
     for kind in [SignalKind::terminate(), SignalKind::interrupt()] {
@@ -268,11 +273,10 @@ async fn serve((client, runtime_dir): (Arc<service::Client>, std::path::PathBuf)
     let native = Arc::new(native_page::Native {
         api: api_plan::ApiPlans::new(&plan_url, &auth).unwrap_or_else(|e| exit(&e)),
         programs: Arc::new(program_host::Programs::new(
-            client,
-            runtime_dir,
+            client.clone(),
             config.app.clone(),
             programs_dir,
-            translate::Translation::new(&config.app, &env, report.clone())
+            translate::Translation::new(Some(client), &config.app, &env, report.clone())
                 .inspect_err(|e| eprintln!("[storefront-server] no program is translated here, pages are drawn by Node render hosts: {e}"))
                 .ok(),
             program_host::NodeHosts::find(&config.app, &env)

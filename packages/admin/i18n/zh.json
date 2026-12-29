@@ -4749,7 +4749,7 @@
     "stateActive": "已启用",
     "groupProtocols": "{{group}} 设置",
     "configureGroupVariables": "配置 {{group}} 设计变量。",
-    "onlyThisSiteSeesIt": "仅此站点可见。它在浏览器中渲染，不能包含服务器端代码。",
+    "onlyThisSiteSeesIt": "仅此站点可见。",
     "aboutName": "关于 {{name}}",
     "releasedOn": "发布于 {{date}}",
     "requiresVersion": "需要 {{version}}",

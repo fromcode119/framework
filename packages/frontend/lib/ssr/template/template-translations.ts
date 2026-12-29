@@ -42,12 +42,11 @@ export class TemplateTranslations {
 
   static effective(args: {
     generation: ThemeSsrGeneration;
-    themesDir: string;
     pluginsDir: string;
     serverTranslations: Record<string, unknown>;
     locale: string;
   }): Record<string, unknown> {
-    const { generation, themesDir, pluginsDir, serverTranslations, locale } = args;
+    const { generation, pluginsDir, serverTranslations, locale } = args;
     const only = FrontendI18nService.localesFor(locale);
     const plugins = TemplateTranslations.layer(`plugins|${generation.signature}|${locale}`, () => {
       // Every language of the framework copy: the barrel carries English only (the browser runtime ships it).
@@ -59,7 +58,7 @@ export class TemplateTranslations {
       return folded;
     });
     const theme = TemplateTranslations.layer(`theme|${generation.signature}|${locale}`, () => {
-      const themeDir = path.join(themesDir, generation.themeSlug);
+      const themeDir = generation.theme.dir;
       return FrontendI18nService.foldRegistration({}, { ...TemplateTranslations.payload(themeDir, only), ...TemplateTranslations.ownWords(themeDir, only) }, only);
     });
     return FrontendI18nService.resolveEffective(serverTranslations, plugins, locale, theme);

@@ -34,6 +34,14 @@ export class SpawnerGuests<THolder> {
     if (entry) this.stopEntry(entry);
   }
 
+  /**
+   * The guest `child` ended: what it started and left running as its user ends too. Nobody watches its limits any
+   * more, and it would go on writing into a directory that is being deleted.
+   */
+  stopLeftBy(child: ChildProcess, uid: number): void {
+    this.killUser(uid, this.runningBeside({ child }, uid));
+  }
+
   private stopEntry(entry: { child: ChildProcess; uid: number | null }): void {
     entry.child.kill('SIGKILL');
     if (entry.uid !== null) this.killUser(entry.uid, this.runningBeside(entry, entry.uid));

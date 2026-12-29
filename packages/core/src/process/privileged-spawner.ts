@@ -6,6 +6,9 @@ import { LineSplitter } from '@core/process/line-splitter';
 import { SpawnerGuests } from '@core/process/spawner-guests';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 import { GuestLaunchCommand } from '@core/process/guest-launch-command';
+import { GuestUserSignals } from '@core/process/guest-user-signals';
+import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
+import { GuestStopOrder } from '@core/process/guest-stop-order';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
@@ -169,11 +172,14 @@ export class PrivilegedSpawner {
       cwd,
       // Nothing from this process: no database URL, no secrets — only the allocator setting.
       env: GuestEnvironment.build(process.env, path.join(this.runtimeDir, id, 'guest', 'tmp')),
+      // A session of its own: within one, any user may wake (SIGCONT) what another user's process was held with.
+      detached: true,
       uid: args.identity.uid,
       gid: args.identity.gid,
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (!child.pid) throw new Error(`spawner: could not start guest "${id}"`);
+    GuestStopOrder.beforeTheApp(child.pid);
     this.guests.add(id, child, this, args.label ?? null, args.identity.uid);
     // To every api that holds it now — the one that started it, and any that took it over since.
     const tell = (type: string, payload: Record<string, unknown>) => { for (const holder of this.guests.holders(id)) holder.channel.notify(type, payload); };
@@ -186,13 +192,14 @@ export class PrivilegedSpawner {
     const unwatch = args.resourceLimits
       ? this.watchdog.watch({ pid: child.pid, uid: args.identity.uid, dirs: [...writableDirs, path.join(this.runtimeDir, id, 'guest')] }, args.resourceLimits, (reason) => {
         stoppedFor = reason;
-        tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `[resource limit] this plugin ${reason} — stopping it` });
+        tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `[resource limit] this process ${reason} — stopping it` });
         PrivilegedSpawner.killUser(args.identity!.uid);
         child.kill('SIGKILL');
       })
       : null;
     child.on('exit', (code, signal) => {
       unwatch?.();
+      this.guests.stopLeftBy(child, args.identity!.uid);
       // A site plugin's temp files go with its LAST process — not while a replacement of it still runs.
       if (args.resourceLimits && args.identity && GuestResourceWatchdog.pidsOf(args.identity.uid).length === 0) {
         GuestDiskUsage.removeShared(args.identity.uid);
@@ -203,7 +210,7 @@ export class PrivilegedSpawner {
       this.guests.removeIf(id, child);
       // Every process of a plugin has its own id (`plugin-<slug>.<n>`), so its sockets' directory is its
       // alone: gone with it, or a plugin replaced a hundred times would leave a hundred behind.
-      if (!this.guests.child(id)) fs.rmSync(path.join(this.runtimeDir, id), { recursive: true, force: true });
+      if (!this.guests.child(id)) GuestDirectoryRemoval.remove(this.runtimeDir, id);
       for (const holder of holders) holder.channel.notify(String(SpawnerMessage.EXIT.value), { id, pid: child.pid, code, signal, reason: stoppedFor });
     });
     child.on('error', (error) => tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `spawn error: ${error.message}` }));
@@ -272,12 +279,9 @@ export class PrivilegedSpawner {
     return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid, spare) => PrivilegedSpawner.killUser(uid, spare));
   }
 
-  /** Every process running as a guest's own user, but for the trees of `spare`. Never the app's or root: a guest uid is only ever a guest. */
+  /** Every process running as a guest's own user, but for the trees of `spare`. */
   static killUser(uid: number, spare: number[] = []): void {
-    if (!(uid > 0) || uid === process.getuid?.()) return;
-    for (const pid of GuestResourceWatchdog.pidsOf(uid, spare)) {
-      try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
-    }
+    GuestUserSignals.kill(uid, spare);
   }
 
   /** A native guest's program: an absolute path to a file that exists — nothing resolved through PATH. */

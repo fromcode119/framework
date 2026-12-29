@@ -4749,7 +4749,7 @@
     "stateActive": "активна",
     "groupProtocols": "{{group}}: параметри",
     "configureGroupVariables": "Налаштуйте змінні дизайну {{group}}.",
-    "onlyThisSiteSeesIt": "Доступно лише цьому сайту. Виконується в браузері й не може містити серверний код.",
+    "onlyThisSiteSeesIt": "Доступно лише цьому сайту.",
     "aboutName": "Про {{name}}",
     "releasedOn": "Випущено {{date}}",
     "requiresVersion": "Потрібно {{version}}",

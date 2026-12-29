@@ -241,7 +241,7 @@ mod tests {
         let nowhere = std::path::PathBuf::from("/nonexistent");
         let native = Arc::new(crate::native_page::Native {
             api: crate::api_plan::ApiPlans::new(&api(says.clone()).await, &serde_json::Map::new()).unwrap(),
-            programs: Arc::new(crate::program_host::Programs::new(Arc::new(crate::service::Client::new(spawner).unwrap()), nowhere.clone(), nowhere.clone(), nowhere.clone(), None, None)),
+            programs: Arc::new(crate::program_host::Programs::new(Arc::new(crate::service::Client::new(spawner).unwrap()), nowhere.clone(), nowhere.clone(), None, None)),
             cache: DocumentCache::default(),
             openings: Default::default(),
             ready: Default::default(),

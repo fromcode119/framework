@@ -4749,7 +4749,7 @@
     "stateActive": "ενεργό",
     "groupProtocols": "{{group}}",
     "configureGroupVariables": "Ρύθμιση μεταβλητών σχεδίασης {{group}}.",
-    "onlyThisSiteSeesIt": "Είναι ορατό μόνο σε αυτόν τον ιστότοπο. Εκτελείται στο πρόγραμμα περιήγησης και δεν επιτρέπεται να περιέχει κώδικα διακομιστή.",
+    "onlyThisSiteSeesIt": "Είναι ορατό μόνο σε αυτόν τον ιστότοπο.",
     "aboutName": "Σχετικά με το {{name}}",
     "releasedOn": "Κυκλοφόρησε {{date}}",
     "requiresVersion": "Απαιτεί {{version}}",

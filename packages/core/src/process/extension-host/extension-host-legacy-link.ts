@@ -1,6 +1,7 @@
 import fs from 'fs';
 import net from 'net';
 import path from 'path';
+import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
 import { ExtensionHostSocket } from '@core/process/extension-host/extension-host-socket';
 
 /**
@@ -59,7 +60,7 @@ export class ExtensionHostLegacyLink {
   private static clearLeftovers(runtimeDir: string): void {
     for (const entry of fs.readdirSync(runtimeDir)) {
       if (entry === ExtensionHostSocket.HOSTS_DIR || entry === ExtensionHostSocket.FILE || ExtensionHostSocket.isHostDirName(entry) || entry.startsWith(`${ExtensionHostSocket.FILE}.`)) continue;
-      fs.rmSync(path.join(runtimeDir, entry), { recursive: true, force: true });
+      GuestDirectoryRemoval.remove(runtimeDir, entry);
     }
   }
 

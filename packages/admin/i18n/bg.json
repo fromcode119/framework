@@ -5437,7 +5437,7 @@
     "stateActive": "активна",
     "groupProtocols": "{{group}} — променливи",
     "configureGroupVariables": "Настройте променливите за дизайн „{{group}}“.",
-    "onlyThisSiteSeesIt": "Вижда се само от този сайт. Изобразява се в браузъра и не може да съдържа сървърен код.",
+    "onlyThisSiteSeesIt": "Вижда се само от този сайт.",
     "aboutName": "За {{name}}",
     "releasedOn": "Издадена {{date}}",
     "requiresVersion": "Изисква {{version}}",

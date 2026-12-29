@@ -4749,7 +4749,7 @@
     "stateActive": "gníomhach",
     "groupProtocols": "Prótacail {{group}}",
     "configureGroupVariables": "Cumraigh athróga dearaidh {{group}}.",
-    "onlyThisSiteSeesIt": "Ní fheiceann ach an suíomh seo é. Rindreáiltear sa bhrabhsálaí é agus ní féidir cód freastalaí a bheith ann.",
+    "onlyThisSiteSeesIt": "Ní fheiceann ach an suíomh seo é.",
     "aboutName": "Maidir le {{name}}",
     "releasedOn": "Eisithe {{date}}",
     "requiresVersion": "Teastaíonn {{version}}",

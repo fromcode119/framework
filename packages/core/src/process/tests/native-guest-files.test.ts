@@ -11,6 +11,15 @@ describe('a native guest\'s files', () => {
   afterEach(() => { while (dirs.length) fs.rmSync(dirs.pop() as string, { recursive: true, force: true }); });
   const spec = (files: INativeGuestSpec['files']): INativeGuestSpec => ({ id: 'program-x', executable: '/bin/true', args: ['serve', '{hostDir}/no-templates', '--program', '{hostDir}/program.json', '--listen', 'unix:{socketDir}/s'], cwd: '/', identity: null, writableDirs: [], files });
 
+  it('links to what the platform shares, in place of whatever was there', () => {
+    const [shared, host] = [temp(), temp()];
+    fs.writeFileSync(path.join(shared, 'library'), 'x');
+    fs.mkdirSync(path.join(host, 'node_modules'));
+    GuestProcessLauncher.installFiles(spec([{ name: 'node_modules', linkTo: shared }]), host, '/run/g/guest');
+    expect(fs.readlinkSync(path.join(host, 'node_modules'))).toBe(shared);
+    expect(fs.readFileSync(path.join(shared, 'library'), 'utf8')).toBe('x');
+  });
+
   it('are copied into the guest\'s own directory, and the arguments point there', () => {
     const source = temp();
     const host = temp();

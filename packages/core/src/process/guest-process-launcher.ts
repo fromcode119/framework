@@ -1,5 +1,6 @@
 import fs from 'fs';
 import path from 'path';
+import { IGuestFile } from '@core/process/interfaces/guest-file.interface';
 import { IGuestProcess } from '@core/process/interfaces/guest-process.interface';
 import { IGuestProcessSpec } from '@core/process/interfaces/guest-process-spec.interface';
 import { IGuestProcessHandle } from '@core/process/interfaces/guest-process-handle.interface';
@@ -24,7 +25,7 @@ export abstract class GuestProcessLauncher {
 
   /** `{socketDir}` and `{hostDir}` in a native guest's arguments, filled in. */
   static nativeArgsFor(spec: INativeGuestSpec, socketDir: string, hostDir: string): string[] {
-    return spec.args.map((arg) => arg.split('{socketDir}').join(socketDir).split('{hostDir}').join(hostDir));
+    return spec.args.map((arg) => GuestProcessLauncher.fill(arg, socketDir, hostDir));
   }
 
   /**
@@ -42,45 +43,54 @@ export abstract class GuestProcessLauncher {
     return dir;
   }
 
-  /** Copies a native guest's files into its directory, readable by whoever may enter it (the directory is what limits that). */
-  static installFiles(spec: INativeGuestSpec, hostDir: string): void {
+  /**
+   * Puts a guest's files into its directory, readable by whoever may enter it (the directory is what limits that).
+   * Nothing is written, or read, through a link.
+   */
+  static installFiles(spec: { id: string; files?: IGuestFile[] }, hostDir: string, socketDir: string): void {
     for (const file of spec.files ?? []) {
-      if (path.basename(file.name) !== file.name) throw new Error(`guest "${spec.id}": file name "${file.name}" is not a plain name`);
+      if (path.basename(file.name) !== file.name || file.name === '..' || file.name === '.') throw new Error(`guest "${spec.id}": file name "${file.name}" is not a plain name`);
       const target = path.join(hostDir, file.name);
       // Whatever was there, a planted link included, is removed first; nothing below is followed through a link.
       fs.rmSync(target, { force: true, recursive: true });
-      if (fs.lstatSync(file.from).isDirectory()) {
-        GuestProcessLauncher.copyTree(file.from, target);
-        continue;
-      }
-      const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
-      try {
-        fs.writeSync(fd, fs.readFileSync(file.from));
-        fs.fchmodSync(fd, 0o644);
-      } finally {
-        fs.closeSync(fd);
+      if (file.text !== undefined) {
+        GuestProcessLauncher.writeNew(target, GuestProcessLauncher.fill(file.text, socketDir, hostDir));
+      } else if (file.linkTo) {
+        fs.symlinkSync(file.linkTo, target);
+      } else if (!file.from) {
+        throw new Error(`guest "${spec.id}": file "${file.name}" has no source, text or link`);
+      } else if (fs.lstatSync(file.from).isDirectory()) {
+        GuestProcessLauncher.copyTree(file.from, target, file.only);
+      } else {
+        GuestProcessLauncher.writeNew(target, fs.readFileSync(file.from));
       }
     }
   }
 
+  private static fill(text: string, socketDir: string, hostDir: string): string {
+    return text.split('{socketDir}').join(socketDir).split('{hostDir}').join(hostDir);
+  }
+
+  private static writeNew(target: string, content: string | Buffer): void {
+    const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
+    try {
+      fs.writeFileSync(fd, content);
+      fs.fchmodSync(fd, 0o644);
+    } finally {
+      fs.closeSync(fd);
+    }
+  }
+
   /** A directory tree copied with fresh files: directories 0755, files 0644, nothing followed through a link. */
-  private static copyTree(from: string, to: string): void {
+  private static copyTree(from: string, to: string, only?: string[]): void {
     fs.mkdirSync(to, { mode: 0o755 });
     fs.chmodSync(to, 0o755);
     for (const entry of fs.readdirSync(from, { withFileTypes: true })) {
+      if (only && !only.includes(entry.name)) continue;
       const source = path.join(from, entry.name);
       const target = path.join(to, entry.name);
-      if (entry.isDirectory()) {
-        GuestProcessLauncher.copyTree(source, target);
-      } else if (entry.isFile()) {
-        const fd = fs.openSync(target, fs.constants.O_WRONLY | fs.constants.O_CREAT | fs.constants.O_EXCL | fs.constants.O_NOFOLLOW, 0o644);
-        try {
-          fs.writeSync(fd, fs.readFileSync(source));
-          fs.fchmodSync(fd, 0o644);
-        } finally {
-          fs.closeSync(fd);
-        }
-      }
+      if (entry.isDirectory()) GuestProcessLauncher.copyTree(source, target);
+      else if (entry.isFile()) GuestProcessLauncher.writeNew(target, fs.readFileSync(source));
     }
   }
 }

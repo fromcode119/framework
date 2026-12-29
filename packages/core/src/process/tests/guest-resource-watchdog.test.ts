@@ -21,7 +21,7 @@ describe('GuestResourceWatchdog', () => {
     expect(onBreach).not.toHaveBeenCalled();
     g.advance(5_000);
     expect(onBreach).toHaveBeenCalledTimes(1);
-    expect(onBreach.mock.calls[0][0]).toMatch(/kept 100% of a CPU core busy for 30 s; the limit for this plugin is 50%/);
+    expect(onBreach.mock.calls[0][0]).toMatch(/kept 100% of a CPU core busy for 30 s; the limit for this process is 50%/);
   });
 
   it('leaves a process under its share alone, however long it runs', () => {
@@ -39,7 +39,7 @@ describe('GuestResourceWatchdog', () => {
     const onBreach = vi.fn();
     new GuestResourceWatchdog(g.read, 5_000, g.now).watch({ pid: 1 }, { cpuPercent: 50, memoryMb: 384, diskMb: 0, maxTasks: 0 }, onBreach);
     g.advance(5_000);
-    expect(onBreach).toHaveBeenCalledWith(expect.stringMatching(/used 900 MB of memory; the limit for this plugin is 384 MB/));
+    expect(onBreach).toHaveBeenCalledWith(expect.stringMatching(/used 900 MB of memory; the limit for this process is 384 MB/));
   });
 
   it('stops a plugin past its disk, measured every second sample and only for a guest with a user of its own', () => {
@@ -52,7 +52,7 @@ describe('GuestResourceWatchdog', () => {
     expect(measure).not.toHaveBeenCalled();
     g.advance(5_000);
     expect(measure).toHaveBeenCalledWith(20024, ['/app/data/plugins/x']);
-    expect(onBreach).toHaveBeenCalledWith('stored 150 MB on disk; the limit for this plugin is 100 MB');
+    expect(onBreach).toHaveBeenCalledWith('stored 150 MB on disk; the limit for this process is 100 MB');
   });
 
   it('stops a plugin that keeps too many files, whatever their size', () => {

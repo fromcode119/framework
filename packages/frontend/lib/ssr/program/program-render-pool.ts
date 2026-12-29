@@ -36,6 +36,7 @@ export class ProgramRenderPool {
     const key = args.generation.token;
     ProgramRenderPool.touch(key);
     ProgramRenderPool.moveSite(args.siteId, key);
+    ThemeRenderHostPool.moveOn(args.siteId, args.generation.signature);
     if (args.refuseProblems) ProgramRenderPool.nativeSites.add(args.siteId);
     else ProgramRenderPool.nativeSites.delete(args.siteId);
     ProgramRenderPool.evictAbove(args.settings.generationCap, key);
@@ -154,6 +155,8 @@ export class ProgramRenderPool {
     ProgramRenderPool.siteKeys.set(siteId, key);
     if (!previous || previous === key || [...ProgramRenderPool.siteKeys.values()].includes(previous)) return;
     ProgramRenderPool.drop(previous);
+    ThemeRenderProbe.abandon(previous);
+    ProgramTranslation.discard(previous);
   }
 
   private static evictAbove(cap: number, keep: string): void {

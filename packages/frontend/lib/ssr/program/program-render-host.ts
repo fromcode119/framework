@@ -1,4 +1,4 @@
-import { ThemeRenderIdentities, ThemeRenderSettings, IThemeRenderRequest, IPluginProvisions, NativeRenderSocket, ThemeSsrGeneration, TemplateRenderHost, ProgramTranslation } from '@fromcode119/document-plan';
+import { ThemeRenderIdentities, ThemeRenderLimits, ThemeRenderSettings, IThemeRenderRequest, IPluginProvisions, NativeRenderSocket, ThemeSsrGeneration, TemplateRenderHost, ProgramTranslation, ProgramTranslator } from '@fromcode119/document-plan';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import path from 'node:path';
 import { GuestOutputStream, GuestProcessLaunchers } from '@fromcode119/core/process';
@@ -67,10 +67,11 @@ export class ProgramRenderHost {
       ],
       // The program, its index and its data, copied into this guest's own directory: only its group can enter it, so another
       // site's guest cannot read them (a world-readable path in /tmp would be readable by every guest that guessed it).
-      files: readdirSync(path.dirname(program)).filter((name) => name === path.basename(program) || name.startsWith(`${path.basename(program)}.`) || name === 'program.data').map((name) => ({ from: path.join(path.dirname(program), name), name })),
+      files: readdirSync(path.dirname(program)).filter((name) => ProgramTranslator.isProgramFile(name)).map((name) => ({ from: path.join(path.dirname(program), name), name })),
       cwd: this.frontendDir,
       identity: { uid, gid: uid },
       writableDirs: [],
+      resourceLimits: ThemeRenderLimits.forNative(this.settings),
     });
     this.guest = guest;
     this.launched = true;

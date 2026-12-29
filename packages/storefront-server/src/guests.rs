@@ -6,6 +6,7 @@
 
 use crate::render_parent::RenderParent;
 use crate::spawner::{self, GuestSpec};
+use crate::watchdog::Watch;
 use std::collections::HashMap;
 use std::process::Child;
 use std::sync::Mutex;
@@ -19,16 +20,32 @@ enum Started {
 #[derive(Default)]
 pub struct Guests {
     held: Mutex<HashMap<String, (Started, u32)>>,
+    watches: Mutex<HashMap<String, Watch>>,
     parent: Option<RenderParent>,
 }
 
 impl Guests {
     pub fn with_parent(parent: RenderParent) -> Guests {
-        Guests { held: Mutex::default(), parent: Some(parent) }
+        Guests { held: Mutex::default(), watches: Mutex::default(), parent: Some(parent) }
+    }
+
+    /// The watch on the guest held under `id`: it ends when that guest is stopped or replaced, so the next one given the
+    /// same user is not held to it.
+    pub fn watched(&self, id: &str, watch: Watch) {
+        if let Some(before) = self.watches.lock().unwrap().insert(id.to_string(), watch) {
+            before.stop();
+        }
+    }
+
+    fn unwatch(&self, id: &str) {
+        if let Some(watch) = self.watches.lock().unwrap().remove(id) {
+            watch.stop();
+        }
     }
 
     pub fn start(&self, spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<u32, String> {
         let id = spawner::safe_id(spec.id)?.to_string();
+        self.unwatch(&id);
         let mut held = self.held.lock().unwrap();
         if let Some((previous, previous_uid)) = held.remove(&id) {
             self.end(previous, previous_uid);
@@ -37,6 +54,7 @@ impl Guests {
             spawner::preflight(spec)?;
             match parent.start(spec, &spawner::guest_env(spec, source_env)) {
                 Ok((pid, name)) => {
+                    spawner::prefer_to_stop(pid);
                     held.insert(id, (Started::Made(name), spec.uid));
                     return Ok(pid);
                 }
@@ -45,6 +63,7 @@ impl Guests {
         }
         let mut child = spawner::spawn(spec, source_env)?;
         let pid = child.id();
+        spawner::prefer_to_stop(pid);
         // Its output is read for as long as it runs: a guest that writes into a pipe nobody empties stops at 64 KB.
         if let Some(out) = child.stdout.take() { Guests::forward(&id, "out", out); }
         if let Some(err) = child.stderr.take() { Guests::forward(&id, "err", err); }
@@ -80,6 +99,7 @@ impl Guests {
 
     /// Stops the guest held under `id`, if any.
     pub fn kill(&self, id: &str) -> bool {
+        self.unwatch(id);
         let removed = self.held.lock().unwrap().remove(id);
         match removed {
             Some((started, uid)) => {

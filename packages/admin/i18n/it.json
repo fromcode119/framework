@@ -4749,7 +4749,7 @@
     "stateActive": "attivo",
     "groupProtocols": "Impostazioni {{group}}",
     "configureGroupVariables": "Configura le variabili di design di {{group}}.",
-    "onlyThisSiteSeesIt": "Visibile solo a questo sito. Viene eseguito nel browser e non può contenere codice server.",
+    "onlyThisSiteSeesIt": "Visibile solo a questo sito.",
     "aboutName": "Informazioni su {{name}}",
     "releasedOn": "Rilasciato il {{date}}",
     "requiresVersion": "Richiede {{version}}",

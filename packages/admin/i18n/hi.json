@@ -4749,7 +4749,7 @@
     "stateActive": "सक्रिय",
     "groupProtocols": "{{group}} सेटिंग्स",
     "configureGroupVariables": "{{group}} डिज़ाइन वेरिएबल कॉन्फ़िगर करें।",
-    "onlyThisSiteSeesIt": "केवल यह साइट इसे देखती है। यह ब्राउज़र में रेंडर होता है और इसमें सर्वर कोड नहीं हो सकता।",
+    "onlyThisSiteSeesIt": "केवल यह साइट इसे देखती है।",
     "aboutName": "{{name}} के बारे में",
     "releasedOn": "{{date}} को जारी",
     "requiresVersion": "{{version}} आवश्यक",

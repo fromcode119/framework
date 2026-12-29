@@ -4749,7 +4749,7 @@
     "stateActive": "aktyvi",
     "groupProtocols": "{{group}} protokolai",
     "configureGroupVariables": "Konfigūruokite {{group}} dizaino kintamuosius.",
-    "onlyThisSiteSeesIt": "Tai mato tik ši svetainė. Vykdoma naršyklėje ir negali turėti serverio kodo.",
+    "onlyThisSiteSeesIt": "Tai mato tik ši svetainė.",
     "aboutName": "Apie {{name}}",
     "releasedOn": "Išleista {{date}}",
     "requiresVersion": "Reikalinga {{version}}",

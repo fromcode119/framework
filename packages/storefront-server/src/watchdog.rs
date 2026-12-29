@@ -8,7 +8,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// How often a guest is sampled.
 pub const SAMPLE_MS: u64 = 5_000;
@@ -21,6 +21,8 @@ const DISK_EVERY: u64 = 2;
 /// A guest's own files past this count are a limit of their own: inodes run out before bytes do.
 pub const MAX_FILES: u64 = 100_000;
 pub const MAX_VISITS: u64 = 1_000_000;
+/// The kernel's clock for file times moves in steps and lags by one: a change this recent may be from after the start.
+const CLOCK_STEP: Duration = Duration::from_millis(100);
 pub const SHARED_DIRS: [&str; 4] = ["/tmp", "/var/tmp", "/run/lock", "/dev/shm"];
 
 #[derive(Clone, Copy, Default)]
@@ -49,6 +51,8 @@ pub struct DiskUsage {
     pub inodes: u64,
     /// The user's own directories could not be walked to the end: a breach.
     pub exhausted: bool,
+    /// A directory changed while they were read, so what was moved between two of them may be missing.
+    pub changed: bool,
 }
 
 /// Bytes and inode count of everything `uid` owns in `dirs` and the shared places. Symlinks are never followed.
@@ -58,21 +62,36 @@ pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
 }
 
 pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
-    let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false };
+    measure_disk_since(uid, dirs, max_visits, now() - CLOCK_STEP.as_nanos() as i128)
+}
+
+/// `changed`: whether a directory changed at `since` or later.
+fn measure_disk_since(uid: u32, dirs: &[PathBuf], max_visits: u64, since: i128) -> DiskUsage {
+    let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false, changed: false };
     // Only the guest's own directories (its TMPDIR is one): the shared places are never walked, so what other
     // tenants keep there can neither stall the walk nor be blamed on the guest. Every entry here is the guest's own,
     // so more than `max_visits` entries walked is a breach, as is more than MAX_FILES owned.
     let mut pending: Vec<PathBuf> = dirs.to_vec();
     let mut visits = 0u64;
+    let mut read: Vec<PathBuf> = Vec::new();
     while let Some(dir) = pending.pop() {
-        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        let entries = match fs::read_dir(&dir) {
+            Ok(entries) => entries,
+            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => continue,
+            // Deeper than a path can name, or closed: what lies there could not be counted.
+            Err(_) => {
+                usage.exhausted = true;
+                return usage;
+            }
+        };
         for entry in entries.flatten() {
             visits += 1;
             if visits > max_visits || usage.inodes > MAX_FILES {
                 usage.exhausted = true;
                 return usage;
             }
-            let Ok(meta) = fs::symlink_metadata(entry.path()) else { continue };
+            // `metadata` of an entry follows no link and needs no path, so a name too long to join is still counted.
+            let Ok(meta) = entry.metadata() else { continue };
             if meta.file_type().is_symlink() {
                 continue;
             }
@@ -86,8 +105,47 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
                 pending.push(entry.path());
             }
         }
+        read.push(dir);
     }
+    usage.changed = read.iter().any(|dir| changed_since(dir, since));
     usage
+}
+
+/// By the time the kernel keeps of a directory's last change, which its owner cannot set.
+fn changed_since(dir: &Path, since: i128) -> bool {
+    fs::symlink_metadata(dir).map_or(true, |meta| meta.ctime() as i128 * 1_000_000_000 + meta.ctime_nsec() as i128 >= since)
+}
+
+/// What a running guest keeps on disk. What it moves while its directories are read may be in none of them, so where
+/// a directory changed meanwhile the guest is held still and they are read again. Only a reading nothing changed during
+/// counts: a guest that does not hold still for one in `TRIES` cannot be measured, which is a breach.
+fn measure_running(uid: u32, dirs: &[PathBuf]) -> DiskUsage {
+    /// What a held guest was in the middle of (one call to the kernel) may still end during the first.
+    const TRIES: u32 = 3;
+    /// Longer than a step of the kernel's clock for file times, so a change from now on shows a later time.
+    const SETTLE: Duration = Duration::from_millis(12);
+    let mut usage = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    if !usage.changed || usage.exhausted {
+        return usage;
+    }
+    let mut unread = true;
+    for _ in 0..TRIES {
+        let held = spawner::hold_user(uid);
+        let since = now() + 1;
+        std::thread::sleep(SETTLE);
+        usage = measure_disk_since(uid, dirs, MAX_VISITS, since);
+        unread = !held || usage.changed;
+        if !unread {
+            break;
+        }
+    }
+    spawner::resume_user(uid);
+    usage.exhausted |= unread;
+    usage
+}
+
+fn now() -> i128 {
+    SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().as_nanos() as i128
 }
 
 /// A user's CPU over time, surviving the exit of its processes: the live processes' ticks (their own and their reaped
@@ -149,11 +207,11 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
                 return on_breach(format!("used {} MB of memory; the limit for this guest is {} MB", rss_mb.round(), limits.memory_mb));
             }
             if limits.disk_mb > 0.0 && tick % DISK_EVERY == 0 {
-                let usage = measure_disk_bounded(uid, &dirs, MAX_VISITS);
+                let usage = measure_running(uid, &dirs);
                 let max_inodes = if limits.max_inodes > 0 { limits.max_inodes } else { MAX_FILES };
                 if usage.exhausted {
                     spawner::kill_user(uid);
-                    return on_breach(format!("left more than {MAX_VISITS} entries to look through on disk"));
+                    return on_breach("left more on disk than can be looked through".to_string());
                 }
                 if usage.inodes > max_inodes {
                     spawner::kill_user(uid);
@@ -246,6 +304,79 @@ mod tests {
         let (reason, status) = breach_of(20203, script, Limits { disk_mb: 1.0, ..Default::default() }, vec![dir.path().to_path_buf()]);
         assert!(reason.contains("on disk"), "{reason}");
         assert!(!status.success());
+    }
+
+    #[test]
+    fn disk_kept_in_a_directory_that_never_stops_moving_is_found_and_the_guest_goes_on() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let at = dir.path().display();
+        let script: &'static str = Box::leak(format!("cd {at}; mkdir d0; head -c 3000000 /dev/zero > d0/big; i=0; while :; do j=$((i+1)); mv d$i d$j; i=$j; done").into_boxed_str());
+        let mut child = spawn(&guest(script, 20205), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        for _ in 0..40 {
+            let usage = measure_running(20205, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 && !usage.exhausted, "{} bytes, exhausted {}", usage.bytes, usage.exhausted);
+        }
+        let before = spawner::usage_of_user(20205).1;
+        std::thread::sleep(Duration::from_millis(500));
+        assert!(!spawner::running_pids_of(20205).is_empty() && spawner::usage_of_user(20205).1 >= before);
+        spawner::kill_user(20205);
+        child.wait().ok();
+    }
+
+    #[test]
+    fn a_guest_whose_processes_wake_each_other_hides_nothing_and_is_stopped() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let at = dir.path().display();
+        let script: &'static str = Box::leak(format!("cd {at}; mkdir a b a/d; head -c 3000000 /dev/zero > a/d/big; for n in 1 2 3; do (while :; do kill -CONT -1; done) & done; while :; do mv a/d b/d; mv b/d a/d; done").into_boxed_str());
+        let mut child = spawn(&guest(script, 20207), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        for _ in 0..20 {
+            let usage = measure_running(20207, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 || usage.exhausted, "{} bytes passed", usage.bytes);
+        }
+        spawner::kill_user(20207);
+        child.wait().ok();
+        std::thread::sleep(Duration::from_millis(100));
+        assert!(spawner::running_pids_of(20207).is_empty());
+    }
+
+    #[test]
+    fn a_guest_that_goes_on_after_its_first_thread_ended_is_held_and_counted() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let (source, program) = (dir.path().join("t.c"), dir.path().join("t"));
+        std::fs::write(&source, include_str!("../tests/first_thread_ended.c")).unwrap();
+        // The linker Rust itself needs is a C compiler.
+        assert!(std::process::Command::new("cc").args(["-O1", "-pthread", "-o"]).arg(&program).arg(&source).status().unwrap().success());
+        let script: &'static str = Box::leak(format!("cd {}; mkdir a b a/d; head -c 3000000 /dev/zero > a/d/big; exec ./t", dir.path().display()).into_boxed_str());
+        let mut child = spawn(&guest(script, 20208), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(600));
+        assert!(!spawner::running_pids_of(20208).is_empty());
+        assert!(spawner::usage_of_user(20208).0 > 55.0, "{} MB", spawner::usage_of_user(20208).0);
+        for _ in 0..40 {
+            let usage = measure_running(20208, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 && !usage.exhausted, "{} bytes, exhausted {}", usage.bytes, usage.exhausted);
+        }
+        spawner::kill_user(20208);
+        child.wait().ok();
+    }
+
+    #[test]
+    fn a_user_whose_processes_keep_replacing_themselves_is_stopped_whole() {
+        if !root() { return; }
+        let script = "i=0; while [ $i -lt 5 ]; do (while :; do (sleep 0.001 &); done) & i=$((i+1)); done; wait";
+        let mut child = spawn(&guest(script, 20206), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        spawner::kill_user(20206);
+        child.wait().ok();
+        std::thread::sleep(Duration::from_millis(100));
+        assert!(spawner::running_pids_of(20206).is_empty());
     }
 
     #[test]

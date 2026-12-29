@@ -64,6 +64,7 @@ fn without_page(render: &Render) -> Render {
         generation_token: render.generation_token.clone(),
         generation_signature: render.generation_signature.clone(),
         theme_slug: render.theme_slug.clone(),
+        theme_owner: render.theme_owner.clone(),
         plugins: render.plugins.clone(),
         timeout_ms: render.timeout_ms,
         memory_mb: render.memory_mb,
@@ -76,7 +77,7 @@ mod tests {
 
     fn render(token: &str) -> Render {
         let config = json!({ "activeTheme": { "slug": "shop", "version": "1.2.3", "settings": { "a": 1 } }, "plugins": [{ "slug": "forms", "version": "2.0.0", "ui": {} }], "site": { "id": 7 } });
-        Render { request: json!({ "config": config, "path": "/account", "user": { "name": "x" } }), renderer: "native".into(), generation_token: token.into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: Some(vec!["forms".into()]), timeout_ms: 5, memory_mb: None }
+        Render { request: json!({ "config": config, "path": "/account", "user": { "name": "x" } }), renderer: "native".into(), generation_token: token.into(), generation_signature: "s".into(), theme_slug: "shop".into(), theme_owner: String::new(), plugins: Some(vec!["forms".into()]), timeout_ms: 5, memory_mb: None }
     }
 
     #[test]

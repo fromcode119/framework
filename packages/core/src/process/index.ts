@@ -7,6 +7,7 @@
  */
 export { GuestProcessLauncher } from '@core/process/guest-process-launcher';
 export { GuestProcessLaunchers } from '@core/process/guest-process-launchers';
+export { GuestOutputCollector } from '@core/process/guest-output-collector';
 export { ForkGuestLauncher } from '@core/process/fork-guest-launcher';
 export { SpawnerGuestLauncher } from '@core/process/spawner-guest-launcher';
 export { SpawnerClient } from '@core/process/spawner-client';

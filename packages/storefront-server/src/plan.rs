@@ -18,6 +18,8 @@ pub struct Render {
     pub generation_token: String,
     pub generation_signature: String,
     pub theme_slug: String,
+    /// The site that uploaded the theme; '' for one of the platform's, and from an api that does not say.
+    pub theme_owner: String,
     /// The generation's plugins that ship a server bundle, in the order its world loads them: what its program is
     /// translated from. None from an api that does not say, and then this side translates nothing.
     pub plugins: Option<Vec<String>>,
@@ -45,7 +47,22 @@ const DOCUMENT_TIMEOUT_MS: u64 = 10_000;
 
 impl Render {
     pub fn document_only() -> Render {
-        Render { request: Value::Object(Default::default()), renderer: "native".into(), generation_token: DOCUMENT_ONLY.into(), generation_signature: "the document alone".into(), theme_slug: String::new(), plugins: Some(Vec::new()), timeout_ms: DOCUMENT_TIMEOUT_MS, memory_mb: None }
+        Render { request: Value::Object(Default::default()), renderer: "native".into(), generation_token: DOCUMENT_ONLY.into(), generation_signature: "the document alone".into(), theme_slug: String::new(), theme_owner: String::new(), plugins: Some(Vec::new()), timeout_ms: DOCUMENT_TIMEOUT_MS, memory_mb: None }
+    }
+
+    /// What names the generation and bounds its host, without the page asked for.
+    pub fn without_request(&self) -> Render {
+        Render {
+            request: Value::Null,
+            renderer: self.renderer.clone(),
+            generation_token: self.generation_token.clone(),
+            generation_signature: self.generation_signature.clone(),
+            theme_slug: self.theme_slug.clone(),
+            theme_owner: self.theme_owner.clone(),
+            plugins: self.plugins.clone(),
+            timeout_ms: self.timeout_ms,
+            memory_mb: self.memory_mb,
+        }
     }
 
     pub fn is_document_only(&self) -> bool {
@@ -94,12 +111,17 @@ impl Render {
         if !Render::is_token(&token) {
             return Err("plan: render names a generation that is not a token".into());
         }
+        let theme_owner = generation.get("themeOwner").and_then(Value::as_str).unwrap_or_default().to_string();
+        if !theme_owner.is_empty() && !crate::theme_location::is_owner(&theme_owner) {
+            return Err("plan: render names a theme's site that is not a site id".into());
+        }
         Ok(Render {
             request,
             renderer: text(&value, "renderer")?,
             generation_token: token,
             generation_signature: text(generation, "signature")?,
             theme_slug: text(generation, "themeSlug")?,
+            theme_owner,
             plugins: match generation.get("plugins") {
                 None | Some(Value::Null) => None,
                 Some(Value::Array(list)) => Some(
@@ -221,7 +243,7 @@ mod tests {
     #[test]
     fn a_program_is_served_only_when_its_translation_left_it_whole() {
         let root = std::env::temp_dir().join(format!("plan-program-{}", std::process::id()));
-        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), plugins: None, timeout_ms: 1, memory_mb: None };
+        let render = Render { request: serde_json::json!({}), renderer: "native".into(), generation_token: "0123456789ab".into(), generation_signature: "s".into(), theme_slug: "shop".into(), theme_owner: String::new(), plugins: None, timeout_ms: 1, memory_mb: None };
         let dir = root.join("0123456789ab");
         std::fs::create_dir_all(&dir).unwrap();
         assert_eq!(render.program(&root), Program::Missing);

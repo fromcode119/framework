@@ -4749,7 +4749,7 @@
     "stateActive": "aktif",
     "groupProtocols": "Protokol {{group}}",
     "configureGroupVariables": "Konfigurasikan variabel desain {{group}}.",
-    "onlyThisSiteSeesIt": "Hanya situs ini yang melihatnya. Dirender di browser dan tidak boleh berisi kode server.",
+    "onlyThisSiteSeesIt": "Hanya situs ini yang melihatnya.",
     "aboutName": "Tentang {{name}}",
     "releasedOn": "Dirilis {{date}}",
     "requiresVersion": "Memerlukan {{version}}",

@@ -100,6 +100,20 @@ manifest may lower its own limits, never raise them.
 repository, it builds only commits GitHub itself merged through a pull request. A commit pushed around
 review — with a leaked token, or by rewriting a branch — is refused and the admin says why.
 
+## Themes a site uploads
+
+A theme is code as well: it draws the site's pages on the server before they reach the browser. A theme a
+site uploads is drawn there exactly as one of the platform's is, and changing it for another works the
+same the first time and the tenth. Every theme, the platform's included, is drawn in a process of its own:
+
+- It runs as a user of its own, with no network, no database, no secrets and an empty environment.
+- It reads a copy of its own files and the platform's libraries. The folder that holds the sites' themes
+  is closed to it, so it cannot open another site's theme.
+- It has a limit on memory, disk, processes and the time one page may take. A theme that hangs or grows is stopped,
+  and only the pages of its own site wait for it.
+- Where the server cannot give it such a process, a site's own theme is not drawn on the server at all. Its
+  pages are then built in the visitor's browser and the reason is in the log.
+
 ## What you must do
 
 The platform's isolation runs on top of your server's kernel. The kernel is the one thing every

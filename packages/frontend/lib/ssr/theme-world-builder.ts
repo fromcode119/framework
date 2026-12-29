@@ -55,7 +55,7 @@ export class ThemeWorldBuilder {
     // instead of a half-populated one.
     const state = ThemeServerRegistry.beginGeneration();
     const themeSlug = generation.themeSlug;
-    const themeEntry = ThemeSsrBundles.themeEntry(themeSlug);
+    const themeEntry = ThemeSsrBundles.themeEntry(generation.theme);
     if (!(await ThemeWorldBuilder.importBundle(themeEntry, cacheBuster)) || !state.payloadFor(themeSlug)) {
       ThemeServerRegistry.discardGeneration(state);
       // Say so, LOUDLY. Without the theme's server bundle there is no server rendering AT ALL — every
@@ -106,7 +106,7 @@ export class ThemeWorldBuilder {
     ThemeServerRegistry.install(runtime.contextBridge, new ServerApiBridge(publicApiBaseUrl));
     const theme = ThemeServerRegistry.beginGeneration();
     const themeSlug = generation.themeSlug;
-    if (!(await ThemeWorldBuilder.importBundle(ThemeSsrBundles.themeEntry(themeSlug), generation.token)) || !theme.payloadFor(themeSlug)) {
+    if (!(await ThemeWorldBuilder.importBundle(ThemeSsrBundles.themeEntry(generation.theme), generation.token)) || !theme.payloadFor(themeSlug)) {
       ThemeServerRegistry.discardGeneration(theme);
       return null;
     }

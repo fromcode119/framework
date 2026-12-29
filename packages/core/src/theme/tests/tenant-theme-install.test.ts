@@ -110,12 +110,21 @@ describe('installing a theme uploaded by a site', () => {
     expect(written.version).toBe('2.0.0');
   });
 
-  it('refuses a package carrying server code, naming the reason', async () => {
+  it('installs the server part with the theme, where only the app can read it', async () => {
     const themesRoot = tempDir('fc-themes-');
     const zip = themeZip({ slug: 'acme-two' }, { 'ui-ssr/entry.mjs': 'export default 1;' });
 
-    await expect(installerOn(themesRoot).installForTenant(zip, 'acme', new Map(), QUOTA))
-      .rejects.toThrow(/ui-ssr|browser only/i);
+    await installerOn(themesRoot).installForTenant(zip, 'acme', new Map(), QUOTA);
+
+    expect(fs.existsSync(path.join(themesRoot, 'tenants', 'acme', 'acme-two', 'ui-ssr', 'entry.mjs'))).toBe(true);
+    expect(fs.statSync(path.join(themesRoot, 'tenants')).mode & 0o777).toBe(0o700);
+  });
+
+  it('refuses a package carrying plugins, naming the reason', async () => {
+    const themesRoot = tempDir('fc-themes-');
+    const zip = themeZip({ slug: 'acme-two' }, { 'plugins/x/index.js': '1' });
+
+    await expect(installerOn(themesRoot).installForTenant(zip, 'acme', new Map(), QUOTA)).rejects.toThrow(/plugins/);
   });
 
   it('refuses a slug that is not a safe directory and URL name', async () => {

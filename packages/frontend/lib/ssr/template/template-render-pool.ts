@@ -30,7 +30,6 @@ export class TemplateRenderPool {
     generation: ThemeSsrGeneration;
     settings: ThemeRenderSettings;
     frontendDir: string;
-    themesDir: string;
     pluginsDir: string;
     request: IThemeRenderRequest;
     siteId: string;
@@ -53,7 +52,7 @@ export class TemplateRenderPool {
     }
 
     const { serverTranslations, ...rest } = request;
-    const t = TemplateTranslations.shared({ generation, themesDir: args.themesDir, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
+    const t = TemplateTranslations.shared({ generation, pluginsDir: args.pluginsDir, serverTranslations, locale: request.locale });
     const report = await host.render({ ...rest, platform: TemplateRenderPool.platform(generation, args.pluginsDir) }, { t });
     if (report === 'missing' || report === null) return report;
     // As `PluginUsageTracker` counts the owner of every component a slot or override renders: a plugin
@@ -124,7 +123,7 @@ export class TemplateRenderPool {
   private static async start(key: string, args: ITemplateHostStartArgs): Promise<TemplateRenderHost> {
     const host = new TemplateRenderHost(args.generation, args.settings, args.frontendDir);
     try {
-      if (await host.start(args.themesDir, args.pluginsDir)) return host;
+      if (await host.start(args.pluginsDir)) return host;
     } catch (error) {
       console.warn(`[frontend] template host for ${key} could not start: ${error instanceof Error ? error.message : String(error)}`);
     }

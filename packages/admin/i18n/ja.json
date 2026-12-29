@@ -4749,7 +4749,7 @@
     "stateActive": "有効",
     "groupProtocols": "{{group}} 設定",
     "configureGroupVariables": "{{group}} のデザイン変数を設定します。",
-    "onlyThisSiteSeesIt": "このサイトでのみ表示されます。ブラウザーで描画されるため、サーバーコードを含めることはできません。",
+    "onlyThisSiteSeesIt": "このサイトでのみ表示されます。",
     "aboutName": "{{name}} について",
     "releasedOn": "リリース日: {{date}}",
     "requiresVersion": "{{version}} が必要",

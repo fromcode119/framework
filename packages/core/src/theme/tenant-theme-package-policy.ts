@@ -4,21 +4,17 @@ import { IThemeManifest } from '@core/theme/interfaces/theme-manifest.interface'
 import { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-declaration';
 
 /**
- * What a SITE is allowed to put in a theme it uploads.
+ * What a SITE is allowed to put in a theme it uploads: a whole theme, what the browser loads and what the server
+ * draws its pages with, and nothing that acts on the platform.
  *
- * The platform's own themes are curated: an operator built or reviewed them, and they may carry
- * server code, database seeds and bundled plugins because someone decided to trust them. A site's
- * upload is none of those things, and the difference is not a matter of degree:
+ * SERVER CODE IS ALLOWED because it never runs in a process of the platform's. A theme's server bundle (`ui-ssr/`,
+ * with the packages it imports in `node_modules/`) and its templates (`ui-templates/`) are translated and drawn by
+ * processes of that theme's own: a user of their own, an empty environment, no network, a bound on memory, and no
+ * view of another site's theme (`SiteThemesPrivacy`). Every theme is drawn so, whoever made it, and one that fails
+ * fails its own site's pages.
  *
- *   A theme's `ui-ssr/entry.mjs` is loaded by a native `import()` INSIDE the Next.js frontend
- *   process. No vm, no worker, no module policy. Server code in an uploaded theme would therefore
- *   be arbitrary Node running with the frontend's full privileges — for every tenant on the box,
- *   not just the one who uploaded it.
- *
- * There is no cheap way to contain that, so an uploaded theme carries NO SERVER CODE AT ALL. What
- * survives is `theme.json` plus `ui/**` and `public/**`: files the visitor's browser fetches. A bad
- * one then breaks that site's own pages and nothing else, which is the property this whole policy
- * exists to buy.
+ * WHAT IS REFUSED is what would leave that process: plugins, seeds and dependencies the platform would install,
+ * modules put in the place of the platform's own, machine code, and links that lead out of the package.
  *
  * REFUSED, NOT STRIPPED. Quietly deleting half an uploaded package and reporting success would leave
  * an operator staring at a theme that renders wrong with nothing saying why — the magic this codebase
@@ -26,17 +22,18 @@ import { PluginNetworkDeclaration } from '@core/plugin/consent/plugin-network-de
  */
 export class TenantThemePackagePolicy {
 
-  /** Directories that only ever hold code the platform would run, rather than files a browser fetches. */
-  private static readonly FORBIDDEN_DIRS = ['ui-ssr', 'plugins', 'bundled-plugins', 'node_modules'] as const;
+  /** Directories that hold extensions the platform would install. */
+  private static readonly FORBIDDEN_DIRS = ['plugins', 'bundled-plugins'] as const;
 
   /** Manifest keys that ask the platform to DO something at install time, rather than describing the theme. */
   private static readonly FORBIDDEN_MANIFEST_KEYS = ['bundledPlugins', 'dependencies', 'seeds', 'runtimeModules'] as const;
 
-  /** Native addons are machine code; nothing about a browser-rendered theme needs one. */
+  /** Native addons are machine code, which no process here loads for a site's theme. */
   private static readonly FORBIDDEN_EXTENSIONS = ['.node'] as const;
 
-  /** A site's archive is a built browser package, not a place to store dormant executable source. */
-  private static readonly ALLOWED_ROOTS = ['public', 'ui'] as const;
+  /** What a built theme is made of; anything else in the archive is read by nothing. */
+  private static readonly ALLOWED_ROOTS = ['node_modules', 'public', 'ui', 'ui-ssr', 'ui-templates'] as const;
+  private static readonly CONTENTS = `theme.json, ${TenantThemePackagePolicy.ALLOWED_ROOTS.map((name) => `${name}/`).join(', ')}`;
 
   /**
    * Every reason this package may not be installed for a site. Empty means it may.
@@ -73,11 +70,7 @@ export class TenantThemePackagePolicy {
     const found: string[] = [];
     for (const name of TenantThemePackagePolicy.FORBIDDEN_DIRS) {
       if (!fs.existsSync(path.join(contentDir, name))) continue;
-      found.push(
-        name === 'ui-ssr'
-          ? 'contains "ui-ssr/" — a site\'s theme renders in the browser only, so it carries no server code.'
-          : `contains "${name}/", which a site's theme may not ship.`,
-      );
+      found.push(`contains "${name}/", which a site's theme may not ship.`);
     }
     return found;
   }
@@ -104,7 +97,7 @@ export class TenantThemePackagePolicy {
   }
 
   /**
-   * Walks the package for files that are not browser content.
+   * Walks the package for what a built theme is not made of.
    *
    * SYMLINKS ARE REFUSED ANYWHERE, including ones that resolve inside the package. The archive
    * extractor already blocks traversal on the way in, and this is the second question: a link that is
@@ -132,14 +125,14 @@ export class TenantThemePackagePolicy {
             continue;
           }
           if (!relative && !(TenantThemePackagePolicy.ALLOWED_ROOTS as readonly string[]).includes(entry.name)) {
-            found.push(`contains "${entry.name}/" — a site's theme may contain only theme.json, ui/ and public/.`);
+            found.push(`contains "${entry.name}/" — a site's theme may contain only ${TenantThemePackagePolicy.CONTENTS}.`);
             continue;
           }
           walk(path.join(dir, entry.name), entryRelative);
           continue;
         }
         if (!relative && entry.name !== 'theme.json') {
-          found.push(`contains "${entry.name}" — a site's theme may contain only theme.json, ui/ and public/.`);
+          found.push(`contains "${entry.name}" — a site's theme may contain only ${TenantThemePackagePolicy.CONTENTS}.`);
           continue;
         }
         const extension = path.extname(entry.name).toLowerCase();

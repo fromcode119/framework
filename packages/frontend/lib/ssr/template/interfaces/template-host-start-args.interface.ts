@@ -5,6 +5,5 @@ export interface ITemplateHostStartArgs {
   generation: ThemeSsrGeneration;
   settings: ThemeRenderSettings;
   frontendDir: string;
-  themesDir: string;
   pluginsDir: string;
 }

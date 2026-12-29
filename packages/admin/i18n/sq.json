@@ -4749,7 +4749,7 @@
     "stateActive": "aktiv",
     "groupProtocols": "Protokollet e {{group}}",
     "configureGroupVariables": "Konfiguroni variablat e dizajnit për {{group}}.",
-    "onlyThisSiteSeesIt": "E sheh vetëm ky sajt. Shfaqet në shfletues dhe nuk mund të përmbajë kod serveri.",
+    "onlyThisSiteSeesIt": "E sheh vetëm ky sajt.",
     "aboutName": "Rreth {{name}}",
     "releasedOn": "Publikuar më {{date}}",
     "requiresVersion": "Kërkon {{version}}",

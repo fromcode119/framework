@@ -1,3 +1,4 @@
+import { IGuestFile } from '@core/process/interfaces/guest-file.interface';
 import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
 import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-limits.interface';
 import { ISpawnerGuestLabel } from '@core/process/interfaces/spawner-guest-label.interface';
@@ -19,7 +20,7 @@ export interface INativeGuestSpec {
    * so another guest cannot read them. Never a path in a place every user can reach (`/tmp`): a guest that can guess a
    * path reads any world-readable file there, another site's program with it.
    */
-  files?: { from: string; name: string }[];
+  files?: IGuestFile[];
   cwd: string;
   identity: IGuestIdentity | null;
   writableDirs: string[];

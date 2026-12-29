@@ -89,6 +89,12 @@ pub fn preflight<'a>(spec: &GuestSpec<'a>) -> Result<&'a str, String> {
     Ok(program)
 }
 
+/// When the container is out of memory the kernel stops the largest process it finds; told so, it takes a guest, which
+/// is started again, and not the server every page comes from. Where the system refuses, its own choice stays.
+pub fn prefer_to_stop(pid: u32) {
+    let _ = fs::write(format!("/proc/{pid}/oom_score_adj"), "500");
+}
+
 /// Starts the guest. Must run as root (the only way to change user); refuses otherwise.
 pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> Result<Child, String> {
     let program = preflight(spec)?;
@@ -102,6 +108,10 @@ pub fn spawn(spec: &GuestSpec, source_env: &dyn Fn(&str) -> Option<String>) -> R
     // groups, gid, uid in that order (a process that drops uid first can no longer drop gid).
     unsafe {
         command.pre_exec(move || {
+            // A session of its own: within one, any user may wake (SIGCONT) another user's process that is held still.
+            if libc::setsid() < 0 {
+                return Err(io::Error::last_os_error());
+            }
             if max_tasks > 0 {
                 set_task_limit(max_tasks, max_tasks)?;
             }
@@ -284,12 +294,30 @@ pub fn usage_of_user(uid: u32) -> (f64, u64) {
     let mut rss_kb = 0u64;
     let mut ticks = 0u64;
     for pid in pids_of(uid) {
-        if let Ok(status) = fs::read_to_string(format!("/proc/{pid}/status")) {
-            rss_kb += status.lines().find_map(|l| l.strip_prefix("VmRSS:")).and_then(|v| v.split_whitespace().next()).and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
-        }
+        rss_kb += resident_kb(pid);
         ticks += ticks_of_pid(pid).unwrap_or(0);
     }
     (rss_kb as f64 / 1024.0, ticks)
+}
+
+/// Resident memory in KB: the threads of a process share it, and one that ended shows none.
+fn resident_kb(pid: u32) -> u64 {
+    let shown = |status: &String| field(status, "VmRSS:").split_whitespace().next().and_then(|v| v.parse::<u64>().ok()).unwrap_or(0);
+    match fs::read_to_string(format!("/proc/{pid}/status")).as_ref().map_or(0, shown) {
+        0 => threads_of(pid).iter().map(shown).max().unwrap_or(0),
+        kb => kb,
+    }
+}
+
+/// The status of each thread of a process; none once it is gone. A program may end its first thread and go on in
+/// another: the process then reads as ended and as using no memory, while all of it is still there.
+fn threads_of(pid: u32) -> Vec<String> {
+    let Ok(threads) = fs::read_dir(format!("/proc/{pid}/task")) else { return Vec::new() };
+    threads.flatten().filter_map(|thread| fs::read_to_string(thread.path().join("status")).ok()).collect()
+}
+
+fn field<'a>(status: &'a str, name: &str) -> &'a str {
+    status.lines().find_map(|line| line.strip_prefix(name)).map_or("", str::trim)
 }
 
 pub fn pids_of(uid: u32) -> Vec<u32> {
@@ -308,24 +336,71 @@ pub fn pids_of(uid: u32) -> Vec<u32> {
 
 /// The processes of `uid` that still run: a killed process stays in the table as a zombie until its parent (the
 /// server's reaper) collects it, which is no longer running anything. Tests check what a kill left running with it.
-#[cfg(test)]
 pub fn running_pids_of(uid: u32) -> Vec<u32> {
     pids_of(uid)
         .into_iter()
-        .filter(|pid| {
-            fs::read_to_string(format!("/proc/{pid}/stat")).ok().and_then(|stat| stat.rfind(')').map(|close| stat[close + 2..].starts_with('Z'))) == Some(false)
-        })
+        .filter(|pid| threads_of(*pid).iter().any(|status| !field(status, "State:").starts_with(['Z', 'X'])))
         .collect()
 }
 
-/// Every process running as a guest's own user. Never root or the spawner's user: a guest uid is only a guest.
+/// Kills every process running as a guest's own user.
 pub fn kill_user(uid: u32) {
-    if uid == 0 || uid == unsafe { libc::getuid() } {
-        return;
+    let mut reached = std::collections::HashSet::new();
+    signal_until_nobody(uid, libc::SIGKILL, || pids_of(uid).into_iter().filter(|pid| reached.insert(*pid)).collect());
+}
+
+/// Holds every process of the user still; false when they would not hold. One that still ran may have woken another
+/// that was held already, so what counts is how each is found, not who was sent the signal.
+pub fn hold_user(uid: u32) -> bool {
+    signal_until_nobody(uid, libc::SIGSTOP, || moving_pids_of(uid))
+}
+
+/// The processes of the user that are not held.
+fn moving_pids_of(uid: u32) -> Vec<u32> {
+    pids_of(uid).into_iter().filter(|pid| !is_held(*pid)).collect()
+}
+
+/// With the stop waiting for it, or every one of its threads stopped or ended. A stop that waits is enough: a process
+/// inside the kernel (starting another, say, which may be held itself) takes it before it runs anything of its own.
+fn is_held(pid: u32) -> bool {
+    let threads = threads_of(pid);
+    let stop_waits = |status: &String| u64::from_str_radix(field(status, "ShdPnd:"), 16).unwrap_or(0) >> (libc::SIGSTOP - 1) & 1 == 1;
+    threads.iter().all(|status| field(status, "State:").starts_with(['T', 'Z', 'X'])) || threads.iter().any(stop_waits)
+}
+
+/// Lets a held user go on. Once over the list: nobody held has started anything, and who goes on may start many.
+pub fn resume_user(uid: u32) {
+    if is_guest(uid) {
+        signal(&pids_of(uid), libc::SIGCONT);
     }
-    for pid in pids_of(uid) {
-        unsafe { libc::kill(pid as i32, libc::SIGKILL) };
+}
+
+/// A process that starts another while the list of them is read is not the only one in it, so the list is read again
+/// until it twice holds nobody left to signal.
+fn signal_until_nobody(uid: u32, number: i32, mut left: impl FnMut() -> Vec<u32>) -> bool {
+    /// Enough for any chain of processes a guest's task limit allows.
+    const SCANS: u32 = 200;
+    let mut quiet = 0;
+    for _ in 0..if is_guest(uid) { SCANS } else { 0 } {
+        let found = left();
+        quiet = if found.is_empty() { quiet + 1 } else { 0 };
+        if quiet == 2 {
+            return true;
+        }
+        signal(&found, number);
     }
+    false
+}
+
+fn signal(pids: &[u32], number: i32) {
+    for pid in pids {
+        unsafe { libc::kill(*pid as i32, number) };
+    }
+}
+
+/// Never root or the spawner's user: a guest uid is only a guest.
+fn is_guest(uid: u32) -> bool {
+    uid != 0 && uid != unsafe { libc::getuid() }
 }
 
 /// One watchdog sample: the user's resident memory against its limit. Returns the reason on a breach and

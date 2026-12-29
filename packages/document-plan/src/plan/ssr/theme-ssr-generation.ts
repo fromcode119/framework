@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
+import { ThemeLocation } from './theme-location';
 import { ThemeSsrBundles } from './theme-ssr-bundles';
+import { ThemeSsrRuntime } from './theme-ssr-runtime';
 
 /**
  * Which artifact versions the server-rendered world was built from: the active theme's version plus
@@ -19,6 +21,9 @@ export class ThemeSsrGeneration {
   /** Slug of the active theme, or `''` when the config names none. */
   readonly themeSlug: string;
 
+  /** Where that theme is: the platform's, or this site's own. */
+  readonly theme: ThemeLocation;
+
   /** Human-readable, stable across processes — what gets logged when the SSR world is rebuilt. */
   readonly signature: string;
 
@@ -32,8 +37,9 @@ export class ThemeSsrGeneration {
    */
   readonly pluginSlugs: ReadonlySet<string>;
 
-  private constructor(themeSlug: string, signature: string, pluginSlugs: string[]) {
-    this.themeSlug = themeSlug;
+  private constructor(theme: ThemeLocation, signature: string, pluginSlugs: string[]) {
+    this.theme = theme;
+    this.themeSlug = theme.slug;
     this.signature = signature;
     this.pluginSlugs = new Set(pluginSlugs);
     this.token = createHash('sha1').update(signature).digest('hex').slice(0, 12);
@@ -43,6 +49,9 @@ export class ThemeSsrGeneration {
     const activeTheme = (config?.activeTheme ?? null) as Record<string, unknown> | null;
     const themeSlug = String(activeTheme?.slug || '').trim();
     const themeVersion = String(activeTheme?.version || '').trim();
+
+    const siteId = String((config?.site as { id?: unknown } | null | undefined)?.id ?? '').trim();
+    const theme = ThemeLocation.of(ThemeSsrRuntime.themesDir(), themeSlug, siteId);
 
     const plugins = Array.isArray(config?.plugins) ? (config?.plugins as Record<string, unknown>[]) : [];
     const pluginParts = plugins
@@ -63,9 +72,9 @@ export class ThemeSsrGeneration {
       return `${kind}:${slug}@${version}${stamp ? `#${stamp}` : ''}`;
     };
     return new ThemeSsrGeneration(
-      themeSlug,
+      theme,
       [
-        part('theme', themeSlug, themeVersion, ThemeSsrBundles.themeEntry(themeSlug)),
+        part('theme', theme.name, themeVersion, ThemeSsrBundles.themeEntry(theme)),
         ...pluginParts.map((plugin) => part('plugin', plugin.slug, plugin.version, ThemeSsrBundles.pluginEntry(plugin.slug))),
       ].join('|'),
       pluginParts.map((plugin) => plugin.slug),

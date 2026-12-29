@@ -3,6 +3,8 @@ import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-li
 
 import { IGuestResourceTarget } from '@core/process/interfaces/guest-resource-target.interface';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
+import { GuestProcessThreads } from '@core/process/guest-process-threads';
+import { GuestDiskMeasurement } from '@core/process/guest-disk-measurement';
 
 /**
  * Stops a guest process that takes more than its share of the machine.
@@ -31,7 +33,7 @@ export class GuestResourceWatchdog {
     private readonly read: (target: IGuestResourceTarget) => { cpuTicks: number; rssMb: number } | null = GuestResourceWatchdog.readProc,
     private readonly sampleMs = GuestResourceWatchdog.SAMPLE_MS,
     private readonly now: () => number = Date.now,
-    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
+    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskMeasurement.of,
   ) {}
 
   static isSupported(): boolean {
@@ -57,7 +59,7 @@ export class GuestResourceWatchdog {
       if (!usage) return stop();
       if (limits.memoryMb > 0 && usage.rssMb > limits.memoryMb) {
         stop();
-        return onBreach(`used ${Math.round(usage.rssMb)} MB of memory; the limit for this plugin is ${limits.memoryMb} MB`);
+        return onBreach(`used ${Math.round(usage.rssMb)} MB of memory; the limit for this process is ${limits.memoryMb} MB`);
       }
       ticks += 1;
       const disk = limits.diskMb > 0 && target.uid !== undefined && target.uid !== null && ticks % GuestResourceWatchdog.DISK_EVERY === 0
@@ -73,7 +75,7 @@ export class GuestResourceWatchdog {
       }
       if (disk && disk.bytes > limits.diskMb * 1024 * 1024) {
         stop();
-        return onBreach(`stored ${Math.round(disk.bytes / (1024 * 1024))} MB on disk; the limit for this plugin is ${limits.diskMb} MB`);
+        return onBreach(`stored ${Math.round(disk.bytes / (1024 * 1024))} MB on disk; the limit for this process is ${limits.diskMb} MB`);
       }
       samples.push({ at: this.now(), cpuTicks: usage.cpuTicks });
       // WINDOW_SAMPLES intervals need one sample more than that to measure.
@@ -86,7 +88,7 @@ export class GuestResourceWatchdog {
       const percent = ((last.cpuTicks - first.cpuTicks) / GuestResourceWatchdog.TICKS_PER_SECOND / seconds) * 100;
       if (limits.cpuPercent > 0 && percent > limits.cpuPercent) {
         stop();
-        onBreach(`kept ${Math.round(percent)}% of a CPU core busy for ${Math.round(seconds)} s; the limit for this plugin is ${limits.cpuPercent}%`);
+        onBreach(`kept ${Math.round(percent)}% of a CPU core busy for ${Math.round(seconds)} s; the limit for this process is ${limits.cpuPercent}%`);
       }
     }, this.sampleMs);
     timer.unref();
@@ -153,7 +155,7 @@ export class GuestResourceWatchdog {
       // children already reaped, so a worker that ran and exited is still counted.
       const cpuTicks = Number(fields[11]) + Number(fields[12]) + Number(fields[13]) + Number(fields[14]);
       const status = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
-      const rssKb = Number(/^VmRSS:\s+(\d+)\s+kB/m.exec(status)?.[1] ?? 0);
+      const rssKb = GuestProcessThreads.residentKb(pid, status);
       const uid = Number(/^Uid:\s+(\d+)/m.exec(status)?.[1] ?? -1);
       if (!Number.isFinite(cpuTicks)) return null;
       return { cpuTicks, rssMb: rssKb / 1024, uid };

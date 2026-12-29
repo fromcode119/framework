@@ -131,6 +131,7 @@ impl Client {
 /// of a translated program is made from the render parent it describes (`render_parent`).
 pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust, parent: Option<crate::render_parent::Setup>) {
     let guests = parent.map(|setup| Guests::with_parent(crate::render_parent::RenderParent::new(setup))).unwrap_or_default();
+    crate::guest_dirs::sweep(runtime_dir);
     let mut writer = match stream.try_clone() {
         Ok(writer) => writer,
         Err(_) => return,
@@ -153,7 +154,12 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust
     let text = |key: &str| order[key].as_str().map(str::to_string);
     let number = |key: &str| order[key].as_u64().unwrap_or(0);
     match order["op"].as_str() {
-        Some("kill") => Ok(json!({"killed": guests.kill(&text("id").unwrap_or_default())})),
+        Some("kill") => {
+            let id = text("id").unwrap_or_default();
+            let killed = guests.kill(&id);
+            crate::guest_dirs::remove(runtime_dir, &id);
+            Ok(json!({"killed": killed}))
+        }
         Some("prepare") => {
             let id = text("id").ok_or("order has no id")?;
             let (uid, gid) = (number("uid") as u32, number("gid") as u32);
@@ -188,7 +194,7 @@ fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust
                 dirs.extend(writable.iter().cloned());
                 let watched_id = id.clone();
                 // The watchdog stops the whole user; the breach is the guest's own stderr's business here.
-                let _ = watchdog::watch(uid, dirs, limits, Duration::from_millis(watchdog::SAMPLE_MS), Box::new(move |reason| eprintln!("[spawner] {watched_id}: {reason} — stopped")));
+                guests.watched(&id, watchdog::watch(uid, dirs, limits, Duration::from_millis(watchdog::SAMPLE_MS), Box::new(move |reason| eprintln!("[spawner] {watched_id}: {reason} — stopped"))));
             }
             Ok(json!({"pid": pid, "warnings": prepared.warnings}))
         }
@@ -275,10 +281,12 @@ mod tests {
         std::thread::sleep(Duration::from_millis(200));
         let owner = std::fs::read_to_string(format!("/proc/{pid}/status")).unwrap();
         assert!(owner.lines().any(|l| l.starts_with("Uid:") && l.contains("20601")), "the guest runs as its own user: {owner}");
+        assert_eq!(unsafe { libc::getsid(pid as i32) }, pid as i32, "in a session of its own");
         assert!(runtime.path().join("svc.1").join("guest").join("tmp").is_dir(), "its TMPDIR was made");
         assert!(client.kill("svc.1").unwrap());
         std::thread::sleep(Duration::from_millis(200));
         assert!(!alive(pid));
+        assert!(!runtime.path().join("svc.1").exists(), "what it wrote goes with it");
         // A guest left running, then the channel closes: the service stops it.
         let second = client.spawn(&order("svc.2", 20602, "exec sleep 60")).unwrap();
         drop(client);

@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.969] - 2026-12-29
+
+### Added
+
+- A theme uploaded for one site is drawn on the server like any other: its pages arrive with their content instead of
+  empty. Every theme, the platform's or a site's, is drawn in a closed process of its own with the same limits, and a
+  site's theme is refused where that process could not be closed off.
+
+### Fixed
+
+- A theme that hangs or is replaced costs only its own site: the others go on being drawn and started meanwhile.
+- What a replaced or stopped extension left behind goes with it: its processes, and its files, deleted beside the
+  process that starts the others.
+- The disk and memory limits of an extension count everything it keeps, whatever it moves, renames or runs meanwhile,
+  and no extension can wake or hold up the processes of another.
+
 ## [0.2.968] - 2026-12-29
 
 ### Fixed

@@ -4749,7 +4749,7 @@
     "stateActive": "aktívny",
     "groupProtocols": "{{group}} – protokoly",
     "configureGroupVariables": "Nastavte dizajnové premenné skupiny {{group}}.",
-    "onlyThisSiteSeesIt": "Vidí ho iba tento web. Vykresľuje sa v prehliadači a nesmie obsahovať serverový kód.",
+    "onlyThisSiteSeesIt": "Vidí ho iba tento web.",
     "aboutName": "O téme {{name}}",
     "releasedOn": "Vydané {{date}}",
     "requiresVersion": "Vyžaduje {{version}}",

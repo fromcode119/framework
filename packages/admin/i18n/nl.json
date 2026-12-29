@@ -4749,7 +4749,7 @@
     "stateActive": "actief",
     "groupProtocols": "{{group}}-protocollen",
     "configureGroupVariables": "Ontwerpvariabelen voor {{group}} configureren.",
-    "onlyThisSiteSeesIt": "Alleen deze site ziet dit. Het wordt in de browser weergegeven en mag geen servercode bevatten.",
+    "onlyThisSiteSeesIt": "Alleen deze site ziet dit.",
     "aboutName": "Over {{name}}",
     "releasedOn": "Uitgebracht op {{date}}",
     "requiresVersion": "Vereist {{version}}",

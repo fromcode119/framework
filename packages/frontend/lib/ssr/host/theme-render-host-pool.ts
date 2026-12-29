@@ -48,6 +48,8 @@ export class ThemeRenderHostPool {
 
   /** The newest signature each site has asked for: a queued boot for an older one is skipped, not run. */
   private static wanted = new Map<string, string>();
+  /** The worlds being started, by signature. */
+  private static readonly starting = new Map<string, ThemeRenderHost>();
 
   /** The site key of an install that carries no site id (a single-site deployment). */
   private static readonly STANDALONE_SITE = '\u0000standalone';
@@ -84,6 +86,7 @@ export class ThemeRenderHostPool {
       const newest = ThemeRenderHostPool.wanted.get(siteId);
       if (newest && newest !== key && (ThemeRenderHostPool.births.get(newest) ?? 0) > (ThemeRenderHostPool.births.get(key) ?? 0)) return null;
       ThemeRenderHostPool.wanted.set(siteId, key);
+      if (newest && newest !== key) ThemeRenderHostPool.abandon(newest);
       pending = ThemeRenderHostPool.enqueue(siteId, key, () => ThemeRenderHostPool.start(generation, settings, frontendDir, boot));
       ThemeRenderHostPool.hosts.set(key, pending);
       host = await pending;
@@ -141,14 +144,34 @@ export class ThemeRenderHostPool {
     return run;
   }
 
+  /** The site is drawn by the generation `signature` now, whoever draws it: an older world still being started is not waited for. */
+  static moveOn(siteId: string, signature: string): void {
+    const site = siteId || ThemeRenderHostPool.STANDALONE_SITE;
+    const before = ThemeRenderHostPool.wanted.get(site);
+    if (!before || before === signature || !ThemeRenderHostPool.starting.has(before)) return;
+    ThemeRenderHostPool.wanted.delete(site);
+    ThemeRenderHostPool.abandon(before);
+  }
+
+  /** Stops the start of a world no site asks for any more: one that hangs would hold the newer one behind it. */
+  private static abandon(signature: string): void {
+    const host = ThemeRenderHostPool.starting.get(signature);
+    if (!host || [...ThemeRenderHostPool.wanted.values()].includes(signature)) return;
+    ThemeRenderProbe.abandon(host.generation.token);
+    host.stop();
+  }
+
   private static async start(generation: ThemeSsrGeneration, settings: ThemeRenderSettings, frontendDir: string, boot: IThemeRenderBoot): Promise<ThemeRenderHost | null> {
     const host = new ThemeRenderHost(generation, settings, frontendDir);
+    ThemeRenderHostPool.starting.set(generation.signature, host);
     try {
       const provisions = await ThemeRenderProbe.provisionsFor(generation, settings, frontendDir, boot);
       if (await host.start({ ...boot, provisions })) return host;
     } catch (error) {
       console.warn(`[frontend] render host for ${generation.signature} could not start: ${error instanceof Error ? error.message : String(error)}`);
       host.stop();
+    } finally {
+      ThemeRenderHostPool.starting.delete(generation.signature);
     }
     // Forget the failed build so the next request for this signature retries rather than caching null.
     ThemeRenderHostPool.hosts.delete(generation.signature);
