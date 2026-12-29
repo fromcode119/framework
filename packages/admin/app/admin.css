@@ -3564,6 +3564,8 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
 /* ── A toast ── min 360, max 440, the component surface, 12px in, a flyout shadow (the reference's
    figures). The mark carries the kind: green, red or blue. */
 .fc-toasts { position: fixed; bottom: 24px; inset-inline-end: 24px; z-index: 9999; display: flex; flex-direction: column; align-items: flex-end; gap: 8px; max-width: calc(100vw - 32px); }
+/* An open drawer keeps its Cancel / Save in the same corner: the toasts stand above that row, never on it. */
+body:has(.fc-sheet__foot, .fc-edit-footer--panel) .fc-toasts { bottom: calc(88px + env(safe-area-inset-bottom)); }
 .fc-toast { display: flex; align-items: flex-start; gap: 12px; width: max-content; min-width: min(360px, calc(100vw - 32px)); max-width: min(440px, calc(100vw - 32px)); padding: 12px; border-radius: var(--fc-card-radius); background: var(--fc-surface); box-shadow: 0 0 0 1px var(--fc-border), 0 8px 16px rgb(0 0 0 / .08); }
 .fc-toast__mark { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; color: var(--fc-info); }
 .fc-toast[data-type="success"] .fc-toast__mark { color: var(--fc-success); }
