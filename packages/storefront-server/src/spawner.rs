@@ -323,13 +323,30 @@ pub fn running_pids_of(uid: u32) -> Vec<u32> {
         .collect()
 }
 
-/// Every process running as a guest's own user. Never root or the spawner's user: a guest uid is only a guest.
+/// Every process running as a guest's own user.
 pub fn kill_user(uid: u32) {
+    signal_user(uid, libc::SIGKILL);
+}
+
+/// Sends `signal` (one that stops a process) to every process of the user. One that starts another while the list is
+/// read is not in it, so the list is read until it twice holds nobody new: who has the signal starts nothing any more.
+/// Never root or the spawner's user: a guest uid is only a guest.
+pub fn signal_user(uid: u32, signal: i32) {
+    /// Enough for any chain of processes a guest's task limit allows.
+    const SCANS: u32 = 200;
     if uid == 0 || uid == unsafe { libc::getuid() } {
         return;
     }
-    for pid in pids_of(uid) {
-        unsafe { libc::kill(pid as i32, libc::SIGKILL) };
+    let (mut reached, mut quiet) = (std::collections::HashSet::new(), 0);
+    for _ in 0..SCANS {
+        let found: Vec<u32> = pids_of(uid).into_iter().filter(|pid| reached.insert(*pid)).collect();
+        quiet = if found.is_empty() { quiet + 1 } else { 0 };
+        if quiet == 2 {
+            return;
+        }
+        for pid in found {
+            unsafe { libc::kill(pid as i32, signal) };
+        }
     }
 }
 

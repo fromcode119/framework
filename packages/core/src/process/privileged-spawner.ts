@@ -6,6 +6,7 @@ import { LineSplitter } from '@core/process/line-splitter';
 import { SpawnerGuests } from '@core/process/spawner-guests';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 import { GuestLaunchCommand } from '@core/process/guest-launch-command';
+import { GuestUserSignals } from '@core/process/guest-user-signals';
 import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
 import { GuestStopOrder } from '@core/process/guest-stop-order';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
@@ -276,12 +277,9 @@ export class PrivilegedSpawner {
     return new SpawnerGuests<PrivilegedSpawner>(graceMs, (uid, spare) => PrivilegedSpawner.killUser(uid, spare));
   }
 
-  /** Every process running as a guest's own user, but for the trees of `spare`. Never the app's or root: a guest uid is only ever a guest. */
+  /** Every process running as a guest's own user, but for the trees of `spare`. */
   static killUser(uid: number, spare: number[] = []): void {
-    if (!(uid > 0) || uid === process.getuid?.()) return;
-    for (const pid of GuestResourceWatchdog.pidsOf(uid, spare)) {
-      try { process.kill(pid, 'SIGKILL'); } catch { /* already gone */ }
-    }
+    GuestUserSignals.send(uid, 'SIGKILL', spare);
   }
 
   /** A native guest's program: an absolute path to a file that exists — nothing resolved through PATH. */

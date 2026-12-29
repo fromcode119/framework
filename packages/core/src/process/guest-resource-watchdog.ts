@@ -3,6 +3,7 @@ import { IGuestResourceLimits } from '@core/process/interfaces/guest-resource-li
 
 import { IGuestResourceTarget } from '@core/process/interfaces/guest-resource-target.interface';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
+import { GuestDiskMeasurement } from '@core/process/guest-disk-measurement';
 
 /**
  * Stops a guest process that takes more than its share of the machine.
@@ -31,7 +32,7 @@ export class GuestResourceWatchdog {
     private readonly read: (target: IGuestResourceTarget) => { cpuTicks: number; rssMb: number } | null = GuestResourceWatchdog.readProc,
     private readonly sampleMs = GuestResourceWatchdog.SAMPLE_MS,
     private readonly now: () => number = Date.now,
-    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskUsage.measure,
+    private readonly measureDisk: (uid: number, dirs: string[]) => { bytes: number; files: number; exhausted?: boolean } = GuestDiskMeasurement.of,
   ) {}
 
   static isSupported(): boolean {

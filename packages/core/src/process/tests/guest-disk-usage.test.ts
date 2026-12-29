@@ -17,7 +17,7 @@ describe('GuestDiskUsage', () => {
     fs.mkdirSync(path.join(dir, 'deep', 'er'), { recursive: true });
     fs.writeFileSync(path.join(dir, 'deep', 'er', 'b.bin'), Buffer.alloc(2500));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 3500, files: 4, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 3500, files: 4, exhausted: false, changed: false });
   });
 
   it.runIf(process.platform === 'linux')('counts what lies under a name that is not text', () => {
@@ -25,14 +25,14 @@ describe('GuestDiskUsage', () => {
     const odd = Buffer.concat([Buffer.from(`${dir}/`), Buffer.from([0xff])]);
     fs.mkdirSync(odd);
     fs.writeFileSync(Buffer.concat([odd, Buffer.from('/big')]), Buffer.alloc(4000));
-    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 4000, files: 2, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 4000, files: 2, exhausted: false, changed: false });
   });
 
   it('does not count what another user owns', () => {
     const dir = temp();
     fs.writeFileSync(path.join(dir, 'a.bin'), Buffer.alloc(1000));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid + 1, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid + 1, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false, changed: false });
   });
 
   it('does not follow a symlink out of its folder', () => {
@@ -41,7 +41,7 @@ describe('GuestDiskUsage', () => {
     const dir = temp();
     fs.symlinkSync(outside, path.join(dir, 'link'));
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([]);
-    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 0, files: 0, exhausted: false, changed: false });
   });
 
 });
@@ -82,7 +82,7 @@ describe('GuestDiskUsage walk bounds', () => {
     const shared = temp();
     for (let n = 0; n < 30; n += 1) fs.writeFileSync(path.join(shared, `mine${n}`), 'x');
     vi.spyOn(GuestDiskUsage, 'SHARED_DIRS', 'get').mockReturnValue([shared]);
-    expect(GuestDiskUsage.measure(uid, [], 10)).toEqual({ bytes: 0, files: 0, exhausted: false });
+    expect(GuestDiskUsage.measure(uid, [], 10)).toEqual({ bytes: 0, files: 0, exhausted: false, changed: false });
   });
 
   it('counts the guest temp dir it is given, and past the bound that is a breach', () => {

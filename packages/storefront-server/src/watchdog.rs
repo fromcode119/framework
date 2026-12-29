@@ -49,6 +49,8 @@ pub struct DiskUsage {
     pub inodes: u64,
     /// The user's own directories could not be walked to the end: a breach.
     pub exhausted: bool,
+    /// Something listed was gone when it was looked at.
+    pub changed: bool,
 }
 
 /// Bytes and inode count of everything `uid` owns in `dirs` and the shared places. Symlinks are never followed.
@@ -58,7 +60,7 @@ pub fn measure_disk(uid: u32, dirs: &[PathBuf]) -> (u64, u64) {
 }
 
 pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> DiskUsage {
-    let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false };
+    let mut usage = DiskUsage { bytes: 0, inodes: 0, exhausted: false, changed: false };
     // Only the guest's own directories (its TMPDIR is one): the shared places are never walked, so what other
     // tenants keep there can neither stall the walk nor be blamed on the guest. Every entry here is the guest's own,
     // so more than `max_visits` entries walked is a breach, as is more than MAX_FILES owned.
@@ -67,7 +69,10 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
     while let Some(dir) = pending.pop() {
         let entries = match fs::read_dir(&dir) {
             Ok(entries) => entries,
-            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => continue,
+            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => {
+                usage.changed |= !dirs.contains(&dir);
+                continue;
+            }
             // Deeper than a path can name, or closed: what lies there could not be counted.
             Err(_) => {
                 usage.exhausted = true;
@@ -81,7 +86,10 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
                 return usage;
             }
             // `metadata` of an entry follows no link and needs no path, so a name too long to join is still counted.
-            let Ok(meta) = entry.metadata() else { continue };
+            let Ok(meta) = entry.metadata() else {
+                usage.changed = true;
+                continue;
+            };
             if meta.file_type().is_symlink() {
                 continue;
             }
@@ -97,6 +105,19 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
         }
     }
     usage
+}
+
+/// What a running guest keeps on disk. What it moves while its directories are read is in none of them, so where
+/// something was gone when it was looked at, the guest is held still for the moment it takes to read them again.
+fn measure_running(uid: u32, dirs: &[PathBuf]) -> DiskUsage {
+    let moving = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    if !moving.changed || moving.exhausted {
+        return moving;
+    }
+    spawner::signal_user(uid, libc::SIGSTOP);
+    let still = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    spawner::signal_user(uid, libc::SIGCONT);
+    still
 }
 
 /// A user's CPU over time, surviving the exit of its processes: the live processes' ticks (their own and their reaped
@@ -158,7 +179,7 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
                 return on_breach(format!("used {} MB of memory; the limit for this guest is {} MB", rss_mb.round(), limits.memory_mb));
             }
             if limits.disk_mb > 0.0 && tick % DISK_EVERY == 0 {
-                let usage = measure_disk_bounded(uid, &dirs, MAX_VISITS);
+                let usage = measure_running(uid, &dirs);
                 let max_inodes = if limits.max_inodes > 0 { limits.max_inodes } else { MAX_FILES };
                 if usage.exhausted {
                     spawner::kill_user(uid);
@@ -255,6 +276,37 @@ mod tests {
         let (reason, status) = breach_of(20203, script, Limits { disk_mb: 1.0, ..Default::default() }, vec![dir.path().to_path_buf()]);
         assert!(reason.contains("on disk"), "{reason}");
         assert!(!status.success());
+    }
+
+    #[test]
+    fn disk_kept_in_a_directory_that_never_stops_moving_is_found_and_the_guest_goes_on() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let at = dir.path().display();
+        let script: &'static str = Box::leak(format!("cd {at}; mkdir d0; head -c 3000000 /dev/zero > d0/big; i=0; while :; do j=$((i+1)); mv d$i d$j; i=$j; done").into_boxed_str());
+        let mut child = spawn(&guest(script, 20205), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        for _ in 0..40 {
+            assert!(measure_running(20205, &[dir.path().to_path_buf()]).bytes >= 3_000_000);
+        }
+        let before = spawner::usage_of_user(20205).1;
+        std::thread::sleep(Duration::from_millis(500));
+        assert!(!spawner::running_pids_of(20205).is_empty() && spawner::usage_of_user(20205).1 >= before);
+        spawner::kill_user(20205);
+        child.wait().ok();
+    }
+
+    #[test]
+    fn a_user_whose_processes_keep_replacing_themselves_is_stopped_whole() {
+        if !root() { return; }
+        let script = "i=0; while [ $i -lt 5 ]; do (while :; do (sleep 0.001 &); done) & i=$((i+1)); done; wait";
+        let mut child = spawn(&guest(script, 20206), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(300));
+        spawner::kill_user(20206);
+        child.wait().ok();
+        std::thread::sleep(Duration::from_millis(100));
+        assert!(spawner::running_pids_of(20206).is_empty());
     }
 
     #[test]
