@@ -9,7 +9,7 @@ export class EmailColumns {
   static all(names: EmailNames = EmailNames.EMPTY, sites = false): Array<{ header: string; id: string; className?: string; accessor: (row: any) => ReactNode }> {
     return [
       { header: AdminI18n.t('emails.columns.status'), id: 'status', accessor: (row) => <EmailStatusBadge status={String(row.status)} /> },
-      { header: AdminI18n.t('emails.columns.sentAt'), id: 'sentAt', accessor: (row) => EmailColumns.time(row.createdAt) },
+      { header: AdminI18n.t('emails.columns.sentAt'), id: 'sentAt', accessor: (row) => EmailColumns.time(row.createdAt, sites) },
       { header: AdminI18n.t('emails.columns.to'), id: 'to', accessor: (row) => <span className="fc-dt-strong">{row.to}</span> },
       { header: AdminI18n.t('emails.columns.subject'), id: 'subject', className: 'fc-dt-fill fc-dt-wrap', accessor: (row) => EmailColumns.subject(row, names) },
       ...(sites ? [{ header: AdminI18n.t('shell.site.site'), id: 'site', accessor: (row: any) => row.site || AdminI18n.t('emails.platform') }] : []),
@@ -24,7 +24,10 @@ export class EmailColumns {
     return <span className="fc-dt-lines"><span>{row.subject}</span><span className="fc-dt-quiet">{template}</span></span>;
   }
 
-  static time(value: unknown): string {
-    return value ? new Date(String(value)).toLocaleString(AdminI18n.locale, { dateStyle: 'medium', timeStyle: 'short' }) : '';
+  /** `zoned` names the clock: the platform keeps its own, so one email reads an hour apart here and on its site. */
+  static time(value: unknown, zoned = false): string {
+    if (!value) return '';
+    const parts: Intl.DateTimeFormatOptions = { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' };
+    return new Date(String(value)).toLocaleString(AdminI18n.locale, zoned ? { ...parts, timeZoneName: 'short' } : { dateStyle: 'medium', timeStyle: 'short' });
   }
 }

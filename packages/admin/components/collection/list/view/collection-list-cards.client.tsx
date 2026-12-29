@@ -6,6 +6,7 @@ import { CollectionListLayout } from '@/components/collection/list/collection-li
 import { CollectionListCard } from '@/components/collection/list/view/collection-list-card.client';
 import { DataTablePagination } from '@/components/ui/view/data-table-pagination.client';
 import { DataTableSection } from '@/components/ui/data-table-section';
+import { Loader } from '@/components/ui/view/loader.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
@@ -44,6 +45,7 @@ export class CollectionListCards extends PureReactor {
   }
 
   private renderEmpty(): ReactNode {
+    if (this.loading) return <div className="flex justify-center py-10"><Loader label={AdminI18n.t('common.loading')} /></div>;
     return (
       <EmptyState icon={<FrameworkIcons.Search size={22} />} title={this.emptyMessage || AdminI18n.t('ui.table.empty')} />
     );
@@ -84,7 +86,7 @@ export class CollectionListCards extends PureReactor {
     const empty = sections ? !sections.length : rows.length === 0;
     return (
       <div className={`fc-list-cards__body${this.loading ? ' fc-list-cards__body--loading' : ''}`}>
-        {empty && !this.loading ? this.renderEmpty() : sections ? this.renderSections(sections) : rows.map((row) => this.renderCard(row))}
+        {empty ? this.renderEmpty() : sections ? this.renderSections(sections) : rows.map((row) => this.renderCard(row))}
         <DataTablePagination totalDocs={this.total} limit={this.pageSize} page={this.page} onPageChange={this.onPageChange} />
       </div>
     );

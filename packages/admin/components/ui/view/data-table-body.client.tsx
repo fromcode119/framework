@@ -6,6 +6,7 @@ import { DataTableRow } from '@/components/ui/view/data-table-row.client';
 import { DataTableSection } from '@/components/ui/data-table-section';
 import { Column } from '@/components/ui/column';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { Loader } from '@/components/ui/view/loader.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 
 /** The rows of a {@link DataTable}: under headings or plain, what opens under a row, and the totals line. */
@@ -38,11 +39,14 @@ export class DataTableBody<T extends { id: any }> extends PureReactor {
     return this.columns.length + (this.actions ? 1 : 0) + (this.selectable ? 1 : 0);
   }
 
+  /** No rows: still being read, or none. A blank body while reading looked like a page that had broken. */
   private renderEmpty(): ReactNode {
     return (
       <tr>
         <td colSpan={this.span}>
-          <EmptyState icon={<FrameworkIcons.Search size={22} />} title={this.emptyMessage ?? AdminI18n.t('ui.table.empty')} />
+          {this.loading
+            ? <div className="flex justify-center py-10"><Loader label={AdminI18n.t('common.loading')} /></div>
+            : <EmptyState icon={<FrameworkIcons.Search size={22} />} title={this.emptyMessage ?? AdminI18n.t('ui.table.empty')} />}
         </td>
       </tr>
     );
@@ -119,7 +123,7 @@ export class DataTableBody<T extends { id: any }> extends PureReactor {
 
   private renderRows(): ReactNode {
     const { data, groupBy, sections } = this;
-    if (!this.loading && (sections ? sections.length === 0 : data.length === 0)) return this.renderEmpty();
+    if (sections ? sections.length === 0 : data.length === 0) return this.renderEmpty();
     if (sections) return this.renderSections(sections);
     const counts: Record<string, number> = {};
     if (groupBy) for (const row of data) { const key = groupBy(row) || '—'; counts[key] = (counts[key] || 0) + 1; }
