@@ -8,7 +8,8 @@ import { ListGroup } from '@/components/collection/list/list-group';
 /**
  * The groups a list is divided into, in the order the group field itself declares: a select's options
  * as written, or the related collection's records in that collection's own list order (its
- * `admin.list.order`, so dragging the groups into order reorders the sections too).
+ * `admin.list.order`, so dragging the groups into order reorders the sections too; without one, the
+ * sort that collection's list opens on, its `admin.defaultSort`).
  */
 export class ListGroupSource {
   /** More than any list of groups an operator would arrange by hand; the API's page limit. */
@@ -30,7 +31,8 @@ export class ListGroupSource {
     const related = (collections || []).find((entry: any) => entry?.slug === relatedSlug);
     const relatedLayout = CollectionListLayout.from(related);
     const query = new URLSearchParams({ limit: String(ListGroupSource.LIMIT) });
-    if (relatedLayout.orderField) query.set('sort', relatedLayout.orderField);
+    const sort = relatedLayout.orderField || String(related?.admin?.defaultSort || '');
+    if (sort) query.set('sort', sort);
     const result = await AdminApi.get(`${AdminConstants.ENDPOINTS.COLLECTIONS.ITEM(relatedSlug)}?${query.toString()}`);
     return (result?.docs || []).map((doc: any) => new ListGroup(
       String(doc.id),
