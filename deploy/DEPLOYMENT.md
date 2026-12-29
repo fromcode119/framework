@@ -177,6 +177,8 @@ decryption: per-visitor connection limits and a blocklist of known attackers. Re
 Files in `deploy/edge/relay/`:
 
 - `protection/90-edge.conf` — kernel settings for many connections (`/etc/sysctl.d/`).
+- `protection/90-first-window.conf` — how much of a page leaves at once. A drop-in for the network
+  interface that faces visitors, here `eth0` set up by netplan; `networkctl status eth0` names its file.
 - `protection/edge-limits.nft` + `edge-limits.service` — at most 200 open and 60 new connections per
   second per address on 80/443, in a table of its own that leaves Docker's rules and SSH alone.
 - `crowdsec/` — CrowdSec: the community blocklist plus SSH brute-force detection. Edit
@@ -186,6 +188,9 @@ On the relay, as root:
 
 ```bash
 cp deploy/edge/relay/protection/90-edge.conf /etc/sysctl.d/ && sysctl -p /etc/sysctl.d/90-edge.conf
+mkdir -p /etc/systemd/network/10-netplan-eth0.network.d
+cp deploy/edge/relay/protection/90-first-window.conf /etc/systemd/network/10-netplan-eth0.network.d/
+systemctl restart systemd-networkd && ip route show default   # ends in: initcwnd 32
 mkdir -p /etc/fromcode && cp deploy/edge/relay/protection/edge-limits.nft /etc/fromcode/
 cp deploy/edge/relay/protection/edge-limits.service /etc/systemd/system/ && systemctl enable --now edge-limits
 (cd deploy/edge/relay/crowdsec && docker compose up -d)
