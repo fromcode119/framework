@@ -190,7 +190,7 @@ On the relay, as root:
 cp deploy/edge/relay/protection/90-edge.conf /etc/sysctl.d/ && sysctl -p /etc/sysctl.d/90-edge.conf
 mkdir -p /etc/systemd/network/10-netplan-eth0.network.d
 cp deploy/edge/relay/protection/90-first-window.conf /etc/systemd/network/10-netplan-eth0.network.d/
-systemctl restart systemd-networkd && ip route show default   # ends in: initcwnd 32
+systemctl restart systemd-networkd && ip route show default   # ends in: initcwnd 40
 mkdir -p /etc/fromcode && cp deploy/edge/relay/protection/edge-limits.nft /etc/fromcode/
 cp deploy/edge/relay/protection/edge-limits.service /etc/systemd/system/ && systemctl enable --now edge-limits
 (cd deploy/edge/relay/crowdsec && docker compose up -d)
