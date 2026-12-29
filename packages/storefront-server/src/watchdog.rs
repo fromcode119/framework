@@ -67,12 +67,12 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
     while let Some(dir) = pending.pop() {
         let entries = match fs::read_dir(&dir) {
             Ok(entries) => entries,
-            // Deeper than a path can name: what lies there could not be counted.
-            Err(error) if error.raw_os_error() == Some(libc::ENAMETOOLONG) => {
+            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => continue,
+            // Deeper than a path can name, or closed: what lies there could not be counted.
+            Err(_) => {
                 usage.exhausted = true;
                 return usage;
             }
-            Err(_) => continue,
         };
         for entry in entries.flatten() {
             visits += 1;

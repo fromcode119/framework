@@ -24,26 +24,27 @@ export class GuestDiskUsage {
     let bytes = 0;
     let files = 0;
     let visits = 0;
-    const pending = [...new Set(dirs)];
+    // As bytes: a name that is not text would come back as another name, and what it names would not be counted.
+    const pending = [...new Set(dirs)].map((dir) => Buffer.from(dir));
+    const separator = Buffer.from(path.sep);
     while (pending.length) {
-      const dir = pending.pop() as string;
-      let names: string[];
+      const dir = pending.pop() as Buffer;
+      let names: Buffer[];
       try {
-        names = fs.readdirSync(dir);
+        names = fs.readdirSync(dir, { encoding: 'buffer' });
       } catch (error) {
-        // Deeper than a path can name: what lies there could not be counted.
-        if ((error as NodeJS.ErrnoException).code === 'ENAMETOOLONG') return { bytes, files, exhausted: true };
+        if (!GuestDiskUsage.isGone(error)) return { bytes, files, exhausted: true };
         continue;
       }
       for (const name of names) {
         visits += 1;
         if (visits > maxVisits || files > GuestDiskUsage.MAX_FILES) return { bytes, files, exhausted: true };
-        const entry = path.join(dir, name);
+        const entry = Buffer.concat([dir, separator, name]);
         let stat: fs.Stats;
         try {
           stat = fs.lstatSync(entry);
         } catch (error) {
-          if ((error as NodeJS.ErrnoException).code === 'ENAMETOOLONG') return { bytes, files, exhausted: true };
+          if (!GuestDiskUsage.isGone(error)) return { bytes, files, exhausted: true };
           continue;
         }
         if (stat.isSymbolicLink()) continue;
@@ -55,6 +56,11 @@ export class GuestDiskUsage {
       }
     }
     return { bytes, files, exhausted: false };
+  }
+
+  /** Whether the entry went away while it was looked at. Anything else (deeper than a path can name) hides what lies there. */
+  private static isGone(error: unknown): boolean {
+    return ['ENOENT', 'ENOTDIR'].includes(String((error as NodeJS.ErrnoException).code));
   }
 
   /**

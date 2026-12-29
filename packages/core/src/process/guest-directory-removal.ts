@@ -11,6 +11,9 @@ import path from 'path';
 export class GuestDirectoryRemoval {
   /** No guest id starts with a dot, so nothing else has such a name. */
   private static readonly ASIDE = '.gone-';
+  /** The guest's last process may still be ending, and writing, when the first try begins. */
+  private static readonly TRIES = 5;
+  private static readonly PAUSE_MS = 200;
 
   static remove(runtimeDir: string, id: string): void {
     const aside = path.join(runtimeDir, `${GuestDirectoryRemoval.ASIDE}${randomUUID()}`);
@@ -31,9 +34,13 @@ export class GuestDirectoryRemoval {
     }
   }
 
-  private static delete(dir: string): void {
+  private static delete(dir: string, tries = GuestDirectoryRemoval.TRIES): void {
     const child = spawn('/bin/rm', ['-rf', '--', dir], { env: {}, stdio: 'ignore' });
     child.on('error', (error) => process.stderr.write(`[spawner] ${dir} was not removed: ${error.message}\n`));
-    child.on('exit', (code) => { if (code) process.stderr.write(`[spawner] ${dir} was not removed (rm exit ${code})\n`); });
+    child.on('exit', (code) => {
+      if (!code) return;
+      if (tries > 1) setTimeout(() => GuestDirectoryRemoval.delete(dir, tries - 1), GuestDirectoryRemoval.PAUSE_MS).unref();
+      else process.stderr.write(`[spawner] ${dir} was not removed (rm exit ${code})\n`);
+    });
   }
 }

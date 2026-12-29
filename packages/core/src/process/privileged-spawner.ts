@@ -196,6 +196,7 @@ export class PrivilegedSpawner {
       : null;
     child.on('exit', (code, signal) => {
       unwatch?.();
+      this.guests.stopLeftBy(child, args.identity!.uid);
       // A site plugin's temp files go with its LAST process — not while a replacement of it still runs.
       if (args.resourceLimits && args.identity && GuestResourceWatchdog.pidsOf(args.identity.uid).length === 0) {
         GuestDiskUsage.removeShared(args.identity.uid);

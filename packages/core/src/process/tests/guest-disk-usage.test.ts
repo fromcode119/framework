@@ -20,6 +20,14 @@ describe('GuestDiskUsage', () => {
     expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 3500, files: 4, exhausted: false });
   });
 
+  it.runIf(process.platform === 'linux')('counts what lies under a name that is not text', () => {
+    const dir = temp();
+    const odd = Buffer.concat([Buffer.from(`${dir}/`), Buffer.from([0xff])]);
+    fs.mkdirSync(odd);
+    fs.writeFileSync(Buffer.concat([odd, Buffer.from('/big')]), Buffer.alloc(4000));
+    expect(GuestDiskUsage.measure(uid, [dir])).toEqual({ bytes: 4000, files: 2, exhausted: false });
+  });
+
   it('does not count what another user owns', () => {
     const dir = temp();
     fs.writeFileSync(path.join(dir, 'a.bin'), Buffer.alloc(1000));

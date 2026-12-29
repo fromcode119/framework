@@ -4,6 +4,7 @@ import os from 'os';
 import path from 'path';
 import { SystemConstants } from '@core/constants/system.constants';
 import { PrivilegedSpawner } from '@core/process/privileged-spawner';
+import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
 import { SpawnerGuests } from '@core/process/spawner-guests';
 import { ProcessEntry } from '@core/process/process-entry';
 import { SocketMessagePort } from '@core/process/socket-message-port';
@@ -48,7 +49,8 @@ export class ExtensionHostMain {
     const hostDir = path.join(runtimeDir, hostDirName);
     // Only this host's own directory: a previous life of this container left socket directories of
     // processes that did not survive it. Another host's directory belongs to processes still running.
-    fs.rmSync(hostDir, { recursive: true, force: true });
+    GuestDirectoryRemoval.sweep(runtimeDir);
+    GuestDirectoryRemoval.remove(runtimeDir, hostDirName);
     fs.mkdirSync(hostDir, { mode: 0o711 });
     await ExtensionHostLegacyLink.clearDead(runtimeDir);
 
@@ -93,7 +95,7 @@ export class ExtensionHostMain {
         // Withdrawn first, so no api starts anything here while it goes.
         fs.rmSync(announcement, { force: true });
         if (platform) ExtensionHostLegacyLink.release(runtimeDir, hostDirName);
-        fs.rmSync(hostDir, { recursive: true, force: true });
+        GuestDirectoryRemoval.remove(runtimeDir, hostDirName);
         process.exit(0);
       });
     }

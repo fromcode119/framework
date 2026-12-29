@@ -45,6 +45,16 @@ describe('SpawnerGuests teardown', () => {
     expect(killUser).toHaveBeenCalledWith(20004, [12]);
   });
 
+  it('what an ended guest left running is stopped, but not another guest of the same user', () => {
+    const killUser = vi.fn();
+    const guests = new SpawnerGuests<string>(0, killUser);
+    const ended = { pid: 11, exitCode: 0, kill: vi.fn() } as unknown as ChildProcess;
+    guests.add('a.1', ended, 'api', null, 20005);
+    guests.add('a.2', { pid: 12, exitCode: null, kill: vi.fn() } as unknown as ChildProcess, 'api', null, 20005);
+    guests.stopLeftBy(ended, 20005);
+    expect(killUser).toHaveBeenCalledWith(20005, [12]);
+  });
+
   it('spares the whole tree of a spared guest and nothing else', () => {
     const parents: Record<number, number> = { 12: 5, 30: 12, 31: 30, 40: 1 };
     const parentOf = (pid: number) => parents[pid] ?? 0;
