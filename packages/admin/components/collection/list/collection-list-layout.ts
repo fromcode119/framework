@@ -79,7 +79,10 @@ export class CollectionListLayout {
     const valueLabels: Record<string, string> = {};
     for (const name of [...metaFields, trailingField].filter(Boolean)) {
       const field = fieldNamed(name);
-      if (['number', 'checkbox', 'boolean'].includes(String(field?.type))) valueLabels[name] = String(field.label || name);
+      // A yes/no drawn by its own cell already says what it is ("Expired"), and the switch's name in
+      // front of it would contradict it ("Active Expired").
+      const speaksForItself = field?.type !== 'number' && Boolean(field?.admin?.cell);
+      if (!speaksForItself && ['number', 'checkbox', 'boolean'].includes(String(field?.type))) valueLabels[name] = String(field.label || name);
     }
     return new CollectionListLayout(titleField, mediaField, badgeField, metaFields, trailingField, inlineFields, rowFields, refused, valueLabels, groupField, orderField);
   }

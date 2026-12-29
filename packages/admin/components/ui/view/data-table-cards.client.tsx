@@ -6,6 +6,7 @@ import { DataTableCard } from '@/components/ui/view/data-table-card.client';
 import { Column } from '@/components/ui/column';
 import { DataTableSection } from '@/components/ui/data-table-section';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { Loader } from '@/components/ui/view/loader.client';
 import { EmptyState } from '@/components/ui/view/empty-state.client';
 
 /**
@@ -33,6 +34,7 @@ export class DataTableCards<T extends { id: any }> extends PureReactor {
   @prop declare rowClassName?: (row: T) => string;
 
   private renderEmpty(): ReactNode {
+    if (this.loading) return <div className="flex justify-center py-10"><Loader label={AdminI18n.t('common.loading')} /></div>;
     return (
       <EmptyState icon={<FrameworkIcons.Search size={22} />} title={this.emptyMessage ?? AdminI18n.t('ui.table.empty')} />
     );
@@ -87,7 +89,7 @@ export class DataTableCards<T extends { id: any }> extends PureReactor {
   render(): ReactNode {
     const data = this.data;
     const sections = this.sections;
-    if (!this.loading && (sections ? sections.length === 0 : data.length === 0)) return this.renderEmpty();
+    if (sections ? sections.length === 0 : data.length === 0) return this.renderEmpty();
     if (sections) return <div>{sections.map((section) => this.renderSection(section))}{this.renderTotals()}</div>;
     const groupBy = this.groupBy;
     return (

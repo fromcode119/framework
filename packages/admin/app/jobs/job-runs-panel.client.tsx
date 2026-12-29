@@ -63,7 +63,7 @@ export class JobRunsPanel extends AdminComponent {
   private get columns(): Array<{ header: string; id: string; className?: string; accessor: (row: any) => ReactNode }> {
     const columns: Array<{ header: string; id: string; className?: string; accessor: (row: any) => ReactNode }> = [
       { header: AdminI18n.t('jobs.queue.state'), id: 'state', accessor: (run) => <JobRunStatusBadge status={String(run.status)} /> },
-      { header: AdminI18n.t('activity.time'), id: 'started', accessor: (run) => (run.startedAt ? new Date(run.startedAt).toLocaleString(AdminI18n.locale, { dateStyle: 'medium', timeStyle: 'medium' }) : '') },
+      { header: AdminI18n.t('activity.time'), id: 'started', accessor: (run) => (run.startedAt ? new Date(run.startedAt).toLocaleString(AdminI18n.locale, { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit', second: '2-digit', timeZoneName: 'short' }) : '') },
       { header: AdminI18n.t('jobs.columns.duration'), id: 'duration', accessor: (run) => JobDuration.text(run.durationMs) },
     ];
     // Only a pass over several sites has a figure to give; a site's own task has no such column.

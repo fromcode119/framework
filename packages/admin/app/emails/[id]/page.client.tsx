@@ -81,7 +81,7 @@ export class EmailPage extends AdminComponent {
     const email = this.email;
     const facts: Array<{ key: string; label: string; value: ReactNode }> = [
       { key: 'status', label: AdminI18n.t('emails.columns.status'), value: <EmailStatusBadge status={String(email.status)} /> },
-      { key: 'sentAt', label: AdminI18n.t('emails.columns.sentAt'), value: EmailColumns.time(email.createdAt) },
+      { key: 'sentAt', label: AdminI18n.t('emails.columns.sentAt'), value: EmailColumns.time(email.createdAt, true) },
       { key: 'to', label: AdminI18n.t('emails.columns.to'), value: email.to },
       { key: 'subject', label: AdminI18n.t('emails.columns.subject'), value: email.subject },
       { key: 'sender', label: AdminI18n.t('emails.columns.sender'), value: this.names.sender(email.sender) },
