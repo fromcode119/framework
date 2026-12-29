@@ -4,7 +4,7 @@ import { describe, expect, it, vi } from 'vitest';
 const stopped: string[] = [];
 
 vi.mock('../../document-plan/src/plan/ssr/program/program-translation', () => ({
-  ProgramTranslation: { programFor: vi.fn(async () => '/programs/program.json'), problemsOf: vi.fn(() => []) },
+  ProgramTranslation: { programFor: vi.fn(async () => '/programs/program.json'), problemsOf: vi.fn(() => []), discard: vi.fn() },
 }));
 vi.mock('@/lib/ssr/theme-world-builder', () => ({ ThemeWorldBuilder: { pluginsWithServerBundle: () => [] } }));
 vi.mock('@/lib/ssr/program/program-render-host', () => ({

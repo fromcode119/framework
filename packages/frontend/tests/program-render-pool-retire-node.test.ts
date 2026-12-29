@@ -8,7 +8,7 @@ vi.mock('../../document-plan/src/plan/ssr/program/program-translation', () => ({
 }));
 vi.mock('@/lib/ssr/theme-world-builder', () => ({ ThemeWorldBuilder: { pluginsWithServerBundle: () => [] } }));
 vi.mock('@/lib/ssr/host/theme-render-host-pool', () => ({
-  ThemeRenderHostPool: { leave: (siteId: string, signature: string) => left.push([siteId, signature]) },
+  ThemeRenderHostPool: { moveOn: vi.fn(), leave: (siteId: string, signature: string) => left.push([siteId, signature]) },
 }));
 vi.mock('@/lib/ssr/program/program-render-host', () => ({
   ProgramRenderHost: class {

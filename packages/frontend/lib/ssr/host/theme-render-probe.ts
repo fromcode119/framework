@@ -14,6 +14,8 @@ export class ThemeRenderProbe {
   private static readonly KEPT = 32;
 
   private static readonly answers = new Map<string, Promise<IPluginProvisions | null>>();
+  /** The probes still waited for. */
+  private static readonly running = new Map<string, ThemeRenderHost>();
 
   /** Null when this deployment has no render host bundle to probe with, or the probe failed. */
   static provisionsFor(generation: ThemeSsrGeneration, settings: ThemeRenderSettings, frontendDir: string, boot: IThemeRenderBoot): Promise<IPluginProvisions | null> {
@@ -21,7 +23,9 @@ export class ThemeRenderProbe {
     if (kept) return kept;
     if (!ThemeRenderHost.available(frontendDir)) return Promise.resolve(null);
     const started = Date.now();
-    const run = new ThemeRenderHost(generation, settings, frontendDir).probe({ ...boot, provisions: null })
+    const host = new ThemeRenderHost(generation, settings, frontendDir);
+    ThemeRenderProbe.running.set(generation.token, host);
+    const run = host.probe({ ...boot, provisions: null })
       .then((provisions) => {
         if (provisions) {
           const deferred = Object.values(provisions.plugins).filter((plugin) => !plugin.boot).length;
@@ -34,9 +38,15 @@ export class ThemeRenderProbe {
       });
     ThemeRenderProbe.answers.set(generation.token, run);
     void run.then((provisions) => {
+      if (ThemeRenderProbe.running.get(generation.token) === host) ThemeRenderProbe.running.delete(generation.token);
       if (!provisions && ThemeRenderProbe.answers.get(generation.token) === run) ThemeRenderProbe.answers.delete(generation.token);
     });
     while (ThemeRenderProbe.answers.size > ThemeRenderProbe.KEPT) ThemeRenderProbe.answers.delete(ThemeRenderProbe.answers.keys().next().value as string);
     return run;
+  }
+
+  /** No site is drawn by the generation any more: its probe, when one still runs, is not waited for. */
+  static abandon(token: string): void {
+    ThemeRenderProbe.running.get(token)?.stop();
   }
 }

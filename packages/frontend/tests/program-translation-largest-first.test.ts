@@ -1,4 +1,5 @@
 import { ProgramTranslation, ThemeLocation } from '@fromcode119/document-plan';
+import { ProgramTranslationQueue } from '../../document-plan/src/plan/ssr/program/program-translation-queue';
 import { describe, expect, it } from 'vitest';
 import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
 import os from 'node:os';
@@ -26,5 +27,17 @@ describe('ProgramTranslation order', () => {
     // Plugins per program, in the order they were translated: the first call began at once; of the two that
     // waited, the larger went first.
     expect(readFileSync(order, 'utf8').trim().split('\n').map((line) => Number(line.split(':')[1]))).toEqual([1, 3, 2]);
+  });
+
+  it('translates the others while one is still being measured, and that one after it', async () => {
+    const queue = ProgramTranslationQueue as unknown as { MEASURING_TURN_MS: number };
+    const usual = queue.MEASURING_TURN_MS;
+    queue.MEASURING_TURN_MS = 20;
+    let answer: (measured: string) => void = () => {};
+    const hanging = ProgramTranslationQueue.run(1, () => new Promise<string>((resolve) => { answer = resolve; }), async (measured) => measured);
+    expect(await ProgramTranslationQueue.run(1, async () => 'other', async (measured) => measured)).toBe('other');
+    answer('hanging');
+    expect(await hanging).toBe('hanging');
+    queue.MEASURING_TURN_MS = usual;
   });
 });

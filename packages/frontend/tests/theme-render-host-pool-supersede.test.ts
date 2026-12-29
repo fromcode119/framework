@@ -140,4 +140,16 @@ describe('ThemeRenderHostPool superseded worlds', () => {
     expect(await render('shop', 'v2')).toBeNull();
     expect(started.map((host) => host.signature)).toEqual(['v1', 'v3']);
   });
+
+  it('stops a world still being started once its site asks for a newer one, unless another site wants it', () => {
+    const stopped: string[] = [];
+    for (const signature of ['v1', 'v2']) pool.starting.set(signature, { generation: { token: signature }, stop: () => stopped.push(signature) });
+    pool.wanted = new Map([['a', 'v1'], ['b', 'v1'], ['c', 'v2']]);
+    ThemeRenderHostPool.moveOn('a', 'v3');
+    expect(stopped).toEqual([]);
+    ThemeRenderHostPool.moveOn('b', 'v3');
+    ThemeRenderHostPool.moveOn('c', 'v2');
+    expect(stopped).toEqual(['v1']);
+    pool.starting.clear();
+  });
 });

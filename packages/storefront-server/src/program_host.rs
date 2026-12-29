@@ -38,6 +38,7 @@
 //! drawn by a newer one (`Generations`), its host is stopped too, after `SUPERSEDED_IDLE` with no call; a page that
 //! asks for it again starts it again.
 
+use crate::lanes::Lanes;
 use crate::generations::Generations;
 use crate::last_drawn::LastDrawn;
 use crate::render_body::{Part, RenderBody};
@@ -143,7 +144,6 @@ impl NodeHosts {
 
 pub struct Programs {
     client: Arc<Client>,
-    runtime_dir: PathBuf,
     app_dir: PathBuf,
     /// Where the storefront left each generation's program: `<root>/<token>/program.json`.
     root: PathBuf,
@@ -157,7 +157,7 @@ pub struct Programs {
     /// Translates a generation's program when none is there; None when this process cannot (it is then the storefront's).
     translation: Option<Arc<Translation>>,
     /// Held while a host is started, before `hosts`: the pages other hosts draw do not wait for that.
-    starting: tokio::sync::Mutex<()>,
+    starting: Lanes,
     /// The generations being made ready by `prepare`.
     preparing: Mutex<HashSet<String>>,
     /// Starts Node render hosts; None when this process cannot.
@@ -253,8 +253,8 @@ fn retirement(kind: Kind, unused: Duration, visited: Option<Duration>, supersede
 }
 
 impl Programs {
-    pub fn new(client: Arc<Client>, runtime_dir: PathBuf, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
-        Programs { client, runtime_dir, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), starting: tokio::sync::Mutex::new(()), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), last_drawn: LastDrawn::default(), rested: Mutex::default(), translation: translation.map(Arc::new), preparing: Mutex::default(), node }
+    pub fn new(client: Arc<Client>, app_dir: PathBuf, root: PathBuf, translation: Option<Translation>, node: Option<NodeHosts>) -> Programs {
+        Programs { client, app_dir, root, hosts: tokio::sync::Mutex::new(HashMap::new()), starting: Lanes::default(), uids: Mutex::new(HashSet::new()), generations: Mutex::default(), last_drawn: LastDrawn::default(), rested: Mutex::default(), translation: translation.map(Arc::new), preparing: Mutex::default(), node }
     }
 
     /// The host that draws a document with no theme's markup in it: the program of the document alone, else a Node
@@ -279,7 +279,6 @@ impl Programs {
     /// Stops every program guest no page has used for `PROGRAM_IDLE`, every Node render host unused for `idle`, and
     /// every host of a superseded generation unused for `SUPERSEDED_IDLE`; how many were stopped.
     pub async fn retire_idle(&self, idle: Duration) -> usize {
-        let _none_starting = self.starting.lock().await;
         let mut hosts = self.hosts.lock().await;
         let stale: Vec<((Kind, String), String)> = {
             let generations = self.generations.lock().unwrap();
@@ -310,9 +309,8 @@ impl Programs {
                 println!("[storefront-server] {what} for {} retired: {why}", key.1);
             }
         }
-        // `starting` is held: none is being started from a program deleted here.
         let old = self.generations.lock().unwrap().take_superseded_for(SUPERSEDED_KEPT);
-        for token in old.iter().filter(|token| !hosts.keys().any(|(_, held)| held == *token)) {
+        for token in old.iter().filter(|token| !self.starting.starting(token) && !hosts.keys().any(|(_, held)| held == *token)) {
             match fs::remove_dir_all(self.root.join(token)) {
                 Ok(()) => println!("[storefront-server] translated program of {token} deleted: no site has used it for {} min", SUPERSEDED_KEPT.as_secs() / 60),
                 Err(error) if error.kind() == std::io::ErrorKind::NotFound => {}
@@ -370,7 +368,7 @@ impl Programs {
         if let Some(host) = self.started(&key).await {
             return Ok(host);
         }
-        let _one = self.starting.lock().await;
+        let _one = self.starting.turn(&render.theme_owner, &render.generation_token).await;
         // Another page may have started it meanwhile.
         if let Some(host) = self.started(&key).await {
             return Ok(host);
@@ -435,8 +433,6 @@ impl Programs {
 
     fn stop(&self, id: &str, host: &Host) {
         let _ = self.client.kill(id);
-        // Its copy of the program goes with it: the next guest is given a new one, and a superseded generation none.
-        clear(&self.runtime_dir.join(id).join("host"));
         self.uids.lock().unwrap().remove(&host.uid);
     }
 
@@ -583,6 +579,7 @@ impl Programs {
             })
         })();
         if started.is_err() {
+            let _ = self.client.kill(id);
             self.uids.lock().unwrap().remove(&uid);
         }
         started

@@ -6,6 +6,7 @@ import { LineSplitter } from '@core/process/line-splitter';
 import { SpawnerGuests } from '@core/process/spawner-guests';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 import { GuestLaunchCommand } from '@core/process/guest-launch-command';
+import { GuestStopOrder } from '@core/process/guest-stop-order';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
 import { IGuestIdentity } from '@core/process/interfaces/guest-identity.interface';
@@ -33,8 +34,6 @@ import { SpawnerTrust } from '@core/process/spawner-trust';
 export class PrivilegedSpawner {
   /** True once every shared temp dir was verified closed to guests; no guest starts before. */
   private static sharedRestricted = false;
-  /** Added to a guest's score, out of 1000, when the kernel chooses what to stop. */
-  private static readonly GUEST_OOM_SCORE = 500;
   private readonly channel: PluginChannel;
   private readonly watchdog = new GuestResourceWatchdog();
 
@@ -176,7 +175,7 @@ export class PrivilegedSpawner {
       stdio: ['ignore', 'pipe', 'pipe'],
     });
     if (!child.pid) throw new Error(`spawner: could not start guest "${id}"`);
-    PrivilegedSpawner.preferToStop(child.pid);
+    GuestStopOrder.beforeTheApp(child.pid);
     this.guests.add(id, child, this, args.label ?? null, args.identity.uid);
     // To every api that holds it now — the one that started it, and any that took it over since.
     const tell = (type: string, payload: Record<string, unknown>) => { for (const holder of this.guests.holders(id)) holder.channel.notify(type, payload); };
@@ -250,14 +249,6 @@ export class PrivilegedSpawner {
       process.stderr.write(`[spawner] ${reason}\n`);
       throw new Error(reason);
     }
-  }
-
-  /**
-   * When the container is out of memory the kernel stops the largest process it finds; told so, it takes a guest,
-   * which is started again, and not the app everybody's pages come from. Where the system refuses, its own choice stays.
-   */
-  private static preferToStop(pid: number): void {
-    try { fs.writeFileSync(`/proc/${pid}/oom_score_adj`, String(PrivilegedSpawner.GUEST_OOM_SCORE)); } catch { /* not Linux, or already gone */ }
   }
 
   /** Only an api that holds a process may stop it. */

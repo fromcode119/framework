@@ -6,6 +6,7 @@ import { ThemeSsrGeneration } from '../theme-ssr-generation';
 import { ProgramTranslationBudget } from './program-translation-budget';
 import { ProgramProblems } from './program-problems';
 import { ProgramNativeReport } from './program-native-report';
+import { ProgramTranslationQueue } from './program-translation-queue';
 import { ProgramTranslator } from './program-translator';
 import { TemplateRenderHost } from '../template/template-render-host';
 import { IPluginProvisions } from '../../../interfaces/plugin-provisions.interface';
@@ -37,13 +38,6 @@ export class ProgramTranslation {
   private static readonly outOfMemoryAt = new Map<string, number>();
   /** The signatures whose lack of free memory was already reported. */
   private static readonly lackReported = new Set<string>();
-  /**
-   * Translations waiting for the one running, with the size of each program. They run one at a time, the largest
-   * first: the largest program needs the most memory, and the most is free before the others are resident.
-   */
-  private static readonly waiting: Array<{ size: number; start: () => void }> = [];
-  private static busy = false;
-
   static available(frontendDir: string): boolean {
     return existsSync(path.join(frontendDir, TemplateRenderHost.PROGRAM)) && existsSync(path.join(frontendDir, ProgramTranslation.PRELUDE));
   }
@@ -55,6 +49,12 @@ export class ProgramTranslation {
     pluginsWithBundles: string[],
     provisions: () => Promise<IPluginProvisions | null> = () => Promise.resolve(null),
   ): Promise<string | null> {
+    // Asked before a kept program is used as well: it holds the theme's code, whenever it was translated.
+    const refusal = generation.theme.refusal();
+    if (refusal) {
+      ProgramNativeReport.translationFailed(generation.token, refusal);
+      return Promise.resolve(null);
+    }
     const root = ProgramTranslation.ownedRoot();
     if (!root) return Promise.resolve(null);
     const dir = path.join(root, generation.token);
@@ -62,11 +62,13 @@ export class ProgramTranslation {
     // A program kept from before its problems were written beside it is translated again, so it has a list.
     if (existsSync(program) && ProgramProblems.read(dir)) return Promise.resolve(program);
     const size = pluginsWithBundles.filter((slug) => generation.pluginSlugs.has(slug)).length;
-    return ProgramTranslation.enqueue(size, async () => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, await provisions()));
+    const translate = (provided: IPluginProvisions | null) => ProgramTranslation.translate(generation, frontendDir, pluginsWithBundles, dir, provided);
+    return ProgramTranslationQueue.run(size, provisions, translate);
   }
 
   /** The generation's translated program when an earlier translation left one (and its problem list), else null. Never starts one. */
   static keptProgram(generation: ThemeSsrGeneration): string | null {
+    if (generation.theme.refusal()) return null;
     const root = ProgramTranslation.ownedRoot();
     if (!root) return null;
     const dir = path.join(root, generation.token);
@@ -74,35 +76,15 @@ export class ProgramTranslation {
     return existsSync(program) && ProgramProblems.read(dir) ? program : null;
   }
 
+  /** Deletes the program of a generation no site is drawn by any more: every change of a theme or a plugin leaves one. */
+  static discard(token: string): void {
+    const root = ProgramTranslation.ownedRoot();
+    if (root && /^[0-9a-f]+$/.test(token)) rmSync(path.join(root, token), { recursive: true, force: true });
+  }
+
   /** Whether the generation's last translation stopped for want of memory, and has not been tried again since. */
   static ranOutOfMemory(generation: ThemeSsrGeneration): boolean {
     return ProgramTranslation.outOfMemoryAt.has(generation.signature);
-  }
-
-  private static enqueue<T>(size: number, task: () => Promise<T>): Promise<T> {
-    return new Promise<T>((resolve, reject) => {
-      ProgramTranslation.waiting.push({
-        size,
-        start: () => {
-          void task().then(resolve, reject).finally(() => {
-            ProgramTranslation.busy = false;
-            ProgramTranslation.startNext();
-          });
-        },
-      });
-      ProgramTranslation.startNext();
-    });
-  }
-
-  private static startNext(): void {
-    if (ProgramTranslation.busy || !ProgramTranslation.waiting.length) return;
-    let largest = 0;
-    ProgramTranslation.waiting.forEach((entry, index) => {
-      if (entry.size > ProgramTranslation.waiting[largest].size) largest = index;
-    });
-    const [next] = ProgramTranslation.waiting.splice(largest, 1);
-    ProgramTranslation.busy = true;
-    next.start();
   }
 
   /**
@@ -119,12 +101,6 @@ export class ProgramTranslation {
    * needs it; without it the program loads every plugin with its world.
    */
   private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string, provisions: IPluginProvisions | null): Promise<string | null> {
-    // First: a theme that may not run here is not translated either.
-    const refusal = generation.theme.refusal();
-    if (refusal) {
-      ProgramNativeReport.translationFailed(generation.token, refusal);
-      return null;
-    }
     // Written beside the final place and moved there whole, so a half-written program is never loaded.
     const work = `${dir}.${process.pid}.work`;
     rmSync(work, { recursive: true, force: true });

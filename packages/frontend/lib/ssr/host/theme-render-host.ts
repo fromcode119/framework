@@ -19,6 +19,8 @@ import { IThemeSsrMarkupParts } from '@/lib/ssr/interfaces/theme-ssr-markup-part
  */
 export class ThemeRenderHost {
   private static readonly BOOT_TIMEOUT_MS = 120_000;
+  /** The longest a probe may take: the generation's translation waits for it. */
+  private static readonly PROBE_TIMEOUT_MS = 15_000;
   /**
    * Keeps a resident process small. A small theme's process measured 41 MB private by default and 22 MB
    * with the first two: the young generation is capped at 1 MB (default 16) and V8 runs no background
@@ -44,6 +46,8 @@ export class ThemeRenderHost {
   static available(frontendDir: string): boolean {
     return existsSync(path.join(frontendDir, ThemeRenderHost.GUEST_MAIN));
   }
+
+  private stopped = false;
 
   get isAlive(): boolean {
     return this.alive && !!this.channel && !this.channel.isClosed;
@@ -76,7 +80,7 @@ export class ThemeRenderHost {
     const identity = `probe:${this.generation.signature}`;
     try {
       await this.launch(`probe-${this.generation.token}`, ThemeRenderIdentities.uidFor(identity), `render-probe:${this.generation.themeSlug}`);
-      return await this.channel!.request<IPluginProvisions | null>('probe', this.own(boot), ThemeRenderHost.BOOT_TIMEOUT_MS);
+      return await this.channel!.request<IPluginProvisions | null>('probe', this.own(boot), ThemeRenderHost.PROBE_TIMEOUT_MS);
     } finally {
       this.stop();
       ThemeRenderIdentities.release(identity);
@@ -89,6 +93,7 @@ export class ThemeRenderHost {
   }
 
   private async launch(id: string, uid: number, label: string): Promise<void> {
+    if (this.stopped) throw new Error('stopped before it started');
     const guest = await GuestProcessLaunchers.current().launch({
       id,
       entryPath: path.join(this.frontendDir, ThemeRenderHost.GUEST_MAIN),
@@ -100,6 +105,10 @@ export class ThemeRenderHost {
       files: this.generation.theme.nodeFiles(ThemeSsrBundles.THEME_PARTS, path.resolve(this.frontendDir, '..', '..')),
       resourceLimits: ThemeRenderLimits.forNode(this.settings),
     });
+    if (this.stopped) {
+      guest.kill('SIGKILL');
+      throw new Error('stopped while it started');
+    }
     this.guest = guest;
     this.channel = new PluginChannel(guest.port);
     guest.onOutput((stream, line) => (stream === GuestOutputStream.STDERR ? console.warn(`[${label}] ${line}`) : console.info(`[${label}] ${line}`)));
@@ -159,7 +168,9 @@ export class ThemeRenderHost {
     if (this.inFlight === 0) this.stop();
   }
 
+  /** For good: a host stopped while it starts never becomes one. */
   stop(): void {
+    this.stopped = true;
     this.alive = false;
     this.guest?.kill('SIGKILL');
     this.guest = null;

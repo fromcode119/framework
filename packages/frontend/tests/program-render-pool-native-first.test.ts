@@ -17,6 +17,7 @@ vi.mock('../../document-plan/src/plan/ssr/program/program-translation', () => ({
 vi.mock('@/lib/ssr/theme-world-builder', () => ({ ThemeWorldBuilder: { pluginsWithServerBundle: () => [] } }));
 vi.mock('@/lib/ssr/host/theme-render-host-pool', () => ({
   ThemeRenderHostPool: {
+    moveOn: vi.fn(),
     leave: vi.fn(),
     retireSite: vi.fn(async (siteId: string) => {
       events.push('retire node host');

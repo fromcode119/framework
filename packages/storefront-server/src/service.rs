@@ -149,11 +149,32 @@ pub fn serve(stream: UnixStream, runtime_dir: &Path, app_uid: u32, app_gid: u32,
     guests.kill_all();
 }
 
+/// What a stopped guest left on disk goes with it: the app cannot empty the directory the guest wrote into. Tried again
+/// for a moment while its last process ends; a guest started later under the same id is given new directories.
+fn remove_dir_of(runtime_dir: &Path, id: &str) {
+    if id.is_empty() || !id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_' | b'.')) || id.starts_with('.') {
+        return;
+    }
+    let dir = runtime_dir.join(id);
+    for _ in 0..50 {
+        match std::fs::remove_dir_all(&dir) {
+            Err(error) if error.kind() != std::io::ErrorKind::NotFound => std::thread::sleep(Duration::from_millis(10)),
+            _ => return,
+        }
+    }
+    eprintln!("[spawner] {id}: its directory {} was not removed", dir.display());
+}
+
 fn handle(guests: &Guests, runtime_dir: &Path, app_uid: u32, app_gid: u32, trust: &Trust, order: &Value) -> Result<Value, String> {
     let text = |key: &str| order[key].as_str().map(str::to_string);
     let number = |key: &str| order[key].as_u64().unwrap_or(0);
     match order["op"].as_str() {
-        Some("kill") => Ok(json!({"killed": guests.kill(&text("id").unwrap_or_default())})),
+        Some("kill") => {
+            let id = text("id").unwrap_or_default();
+            let killed = guests.kill(&id);
+            remove_dir_of(runtime_dir, &id);
+            Ok(json!({"killed": killed}))
+        }
         Some("prepare") => {
             let id = text("id").ok_or("order has no id")?;
             let (uid, gid) = (number("uid") as u32, number("gid") as u32);
@@ -279,6 +300,7 @@ mod tests {
         assert!(client.kill("svc.1").unwrap());
         std::thread::sleep(Duration::from_millis(200));
         assert!(!alive(pid));
+        assert!(!runtime.path().join("svc.1").exists(), "what it wrote goes with it");
         // A guest left running, then the channel closes: the service stops it.
         let second = client.spawn(&order("svc.2", 20602, "exec sleep 60")).unwrap();
         drop(client);
