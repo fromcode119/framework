@@ -6,6 +6,7 @@ import { LineSplitter } from '@core/process/line-splitter';
 import { SpawnerGuests } from '@core/process/spawner-guests';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 import { GuestLaunchCommand } from '@core/process/guest-launch-command';
+import { GuestDirectoryRemoval } from '@core/process/guest-directory-removal';
 import { GuestStopOrder } from '@core/process/guest-stop-order';
 import { GuestDiskUsage } from '@core/process/guest-disk-usage';
 import { PluginChannel } from '@core/plugin/host/plugin-channel';
@@ -205,7 +206,7 @@ export class PrivilegedSpawner {
       this.guests.removeIf(id, child);
       // Every process of a plugin has its own id (`plugin-<slug>.<n>`), so its sockets' directory is its
       // alone: gone with it, or a plugin replaced a hundred times would leave a hundred behind.
-      if (!this.guests.child(id)) fs.rmSync(path.join(this.runtimeDir, id), { recursive: true, force: true });
+      if (!this.guests.child(id)) GuestDirectoryRemoval.remove(this.runtimeDir, id);
       for (const holder of holders) holder.channel.notify(String(SpawnerMessage.EXIT.value), { id, pid: child.pid, code, signal, reason: stoppedFor });
     });
     child.on('error', (error) => tell(String(SpawnerMessage.OUTPUT.value), { id, stream: String(GuestOutputStream.STDERR.value), line: `spawn error: ${error.message}` }));

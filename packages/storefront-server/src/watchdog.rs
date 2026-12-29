@@ -65,14 +65,23 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
     let mut pending: Vec<PathBuf> = dirs.to_vec();
     let mut visits = 0u64;
     while let Some(dir) = pending.pop() {
-        let Ok(entries) = fs::read_dir(&dir) else { continue };
+        let entries = match fs::read_dir(&dir) {
+            Ok(entries) => entries,
+            // Deeper than a path can name: what lies there could not be counted.
+            Err(error) if error.raw_os_error() == Some(libc::ENAMETOOLONG) => {
+                usage.exhausted = true;
+                return usage;
+            }
+            Err(_) => continue,
+        };
         for entry in entries.flatten() {
             visits += 1;
             if visits > max_visits || usage.inodes > MAX_FILES {
                 usage.exhausted = true;
                 return usage;
             }
-            let Ok(meta) = fs::symlink_metadata(entry.path()) else { continue };
+            // `metadata` of an entry follows no link and needs no path, so a name too long to join is still counted.
+            let Ok(meta) = entry.metadata() else { continue };
             if meta.file_type().is_symlink() {
                 continue;
             }
@@ -153,7 +162,7 @@ pub fn watch(uid: u32, dirs: Vec<PathBuf>, limits: Limits, sample: Duration, on_
                 let max_inodes = if limits.max_inodes > 0 { limits.max_inodes } else { MAX_FILES };
                 if usage.exhausted {
                     spawner::kill_user(uid);
-                    return on_breach(format!("left more than {MAX_VISITS} entries to look through on disk"));
+                    return on_breach("left more on disk than can be looked through".to_string());
                 }
                 if usage.inodes > max_inodes {
                     spawner::kill_user(uid);

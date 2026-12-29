@@ -30,7 +30,9 @@ export class GuestDiskUsage {
       let names: string[];
       try {
         names = fs.readdirSync(dir);
-      } catch {
+      } catch (error) {
+        // Deeper than a path can name: what lies there could not be counted.
+        if ((error as NodeJS.ErrnoException).code === 'ENAMETOOLONG') return { bytes, files, exhausted: true };
         continue;
       }
       for (const name of names) {
@@ -40,7 +42,8 @@ export class GuestDiskUsage {
         let stat: fs.Stats;
         try {
           stat = fs.lstatSync(entry);
-        } catch {
+        } catch (error) {
+          if ((error as NodeJS.ErrnoException).code === 'ENAMETOOLONG') return { bytes, files, exhausted: true };
           continue;
         }
         if (stat.isSymbolicLink()) continue;

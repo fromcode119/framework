@@ -40,6 +40,7 @@ mod generations;
 #[cfg_attr(not(target_os = "linux"), allow(dead_code))]
 mod render_body;
 #[cfg(target_os = "linux")]
+mod guest_dirs;
 mod guest_output;
 mod theme_location;
 #[cfg(target_os = "linux")]
