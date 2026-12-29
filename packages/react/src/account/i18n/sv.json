@@ -36,6 +36,7 @@
       "intro": "Hantera din profil och dina kontoinställningar på ett ställe.",
       "loading": "Hämtar ditt konto…",
       "manage": "Hantera ditt konto",
+      "add": "Lägg till i din profil",
       "stats": {
         "orders": "Beställningar",
         "totalSpent": "{{amount}} totalt",

@@ -36,6 +36,7 @@
       "intro": "Gérez votre profil et les paramètres de votre compte au même endroit.",
       "loading": "Chargement de votre compte…",
       "manage": "Gérer votre compte",
+      "add": "Ajouter à votre profil",
       "stats": {
         "orders": "Commandes",
         "totalSpent": "{{amount}} dépensés au total",

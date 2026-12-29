@@ -6,4 +6,9 @@
 export interface IAccountSectionSummary {
   count?: number;
   text?: string;
+  /**
+   * The person has nothing in this section. Said only by a contributor that really read the list: it keeps a
+   * section declared `whenFilled` out of the menu, so a list that did not answer must leave this unset.
+   */
+  empty?: boolean;
 }

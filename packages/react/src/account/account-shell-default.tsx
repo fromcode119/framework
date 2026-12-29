@@ -11,14 +11,14 @@ import { AccountTranslations } from '@react/account/account-translations';
 // resolving from source. The stylesheet now ships via the package's `copy:styles` step and is imported
 // by the CONSUMER (see `packages/frontend/app/layout.tsx`), which keeps this module Node-importable so
 // a theme's SSR bundle can load it.
-import { AccountSectionIcons } from '@react/account/account-section-icons';
+import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
 import { AccountSectionRegistry } from '@react/account/account-section-registry';
 import { AccountClass } from '@react/account/account-class';
 import { AccountShellSkeleton } from '@react/account/account-shell-skeleton';
 import { AccountSignOut } from '@react/account/sign-out';
 import { AccountWho } from '@react/account/account-who';
 import { AccountSummaryLoader } from '@react/account/account-summary-loader';
-import { AccountNavCount } from '@react/account/account-nav-count';
+import { AccountNavList } from '@react/account/account-nav-list';
 import { AccountPageRecords } from '@react/account/account-page-records';
 import { AccountSummaryStore } from '@react/account/account-summary-store';
 
@@ -114,14 +114,9 @@ export class AccountShellDefault extends Reactor {
    * (`history.pushState` + `setState`) instead of a full document load. A full reload re-fetches the
    * navbar/footer/auth/i18n/settings on every click — slow and enough to trip the API rate limit. The
    * `<a href>` is preserved so SSR / no-JS / middle-click / modified-click still navigate normally.
-   */
-  handleNavClick(event: ReactMouseEvent<HTMLAnchorElement>, sectionKey: string, href: string): void {
-    this.navigateToSection(event, sectionKey, href);
-  }
-
-  /**
-   * The same interception, handed to mounted panels so THEIR links into other sections behave like the
-   * nav. Bound so it can be passed by reference.
+   *
+   * Handed to the menu and to mounted panels, so THEIR links into other sections behave like the nav.
+   * Bound so it can be passed by reference.
    */
   @bound navigateToSection(event: ReactMouseEvent<HTMLAnchorElement>, sectionKey: string, href: string): void {
     if (event.defaultPrevented) return;
@@ -157,52 +152,12 @@ export class AccountShellDefault extends Reactor {
     );
   }
 
-  /** Sections whose label or description contains the search words; every section when it is empty. */
-  private matches(section: { labelKey: string; descriptionKey: string }, translate: (k: string, p?: any, d?: string) => string): boolean {
-    const needle = this.query.trim().toLocaleLowerCase();
-    if (!needle) return true;
-    const label = translate(section.labelKey, undefined, section.labelKey);
-    const description = translate(section.descriptionKey, undefined, '');
-    return `${label} ${description}`.toLocaleLowerCase().includes(needle);
-  }
-
-  private renderNavGroups(sections: any[], activeKey: string, translate: (k: string, p?: any, d?: string) => string): ReactNode {
-    const groups = AccountSectionRegistry.groups(sections)
-      .map((group) => ({ ...group, sections: group.sections.filter((s) => this.matches(s, translate)) }))
-      .filter((group) => group.sections.length > 0);
-    if (groups.length === 0) {
-      return <p className={AccountClass.of('nav-empty')}>{translate('account.shell.searchEmpty', undefined, 'Nothing matches.')}</p>;
-    }
-    return groups.map((group) => (
-      <div key={group.key || 'ungrouped'} className={AccountClass.of('navgroup')}>
-        {group.key ? <span className={AccountClass.of('navgroup-label')}>{translate(group.labelKey, undefined, group.labelKey)}</span> : null}
-        {group.sections.map((section) => {
-          const isActive = section.key === activeKey;
-          const href = AccountRouteUtils.sectionPath(section.key);
-          return (
-            <a
-              key={section.key}
-              href={href}
-              onClick={(event) => this.handleNavClick(event, section.key, href)}
-              aria-current={isActive ? 'page' : undefined}
-              className={AccountClass.of('navlink', isActive && 'active')}
-            >
-              <span className={AccountClass.of('navicon')} aria-hidden="true">{AccountSectionIcons.for(section.key, section.icon)}</span>
-              <span className={AccountClass.of('navlabel')}>{translate(section.labelKey, undefined, section.labelKey)}</span>
-              <AccountNavCount section={section.key} />
-            </a>
-          );
-        })}
-      </div>
-    ));
-  }
-
   /** The way back to the first page, for a theme that shows one section at a time on a phone; hidden by default. */
   private renderBack(sections: any[], translate: (k: string, p?: any, d?: string) => string): ReactNode {
     if (!sections.some((section) => section.key === AccountShellDefault.OVERVIEW)) return null;
     const href = AccountRouteUtils.sectionPath(AccountShellDefault.OVERVIEW);
     return (
-      <a className={AccountClass.of('back')} href={href} onClick={(event) => this.handleNavClick(event, AccountShellDefault.OVERVIEW, href)}>
+      <a className={AccountClass.of('back')} href={href} onClick={(event) => this.navigateToSection(event, AccountShellDefault.OVERVIEW, href)}>
         {translate('account.shell.title', undefined, 'My account')}
       </a>
     );
@@ -234,7 +189,7 @@ export class AccountShellDefault extends Reactor {
       <div className={AccountClass.of(undefined, active.key === AccountShellDefault.OVERVIEW ? 'home' : 'section')} {...{ [RuntimeBootHintConstants.ATTRIBUTE]: '' }}>
         <div className={AccountClass.of('body')}>
           <nav className={AccountClass.of('nav')} aria-label={translate('account.shell.nav', undefined, 'Account sections')}>
-            <AccountSummaryLoader contributors={slots['account.overview.stats'] || []} />
+            <AccountSummaryLoader contributors={slots['account.overview.stats'] || []} fileSources={slots[AccountFileSourceRegistry.SLOT] || []} />
             <AccountWho />
             <label className={AccountClass.of('search')}>
               <span className={AccountClass.of('sronly')}>{translate('account.shell.search', undefined, 'Search your account')}</span>
@@ -246,7 +201,7 @@ export class AccountShellDefault extends Reactor {
                 onChange={(event) => this.setState({ query: event.target.value })}
               />
             </label>
-            <div className={AccountClass.of('navlist')}>{this.renderNavGroups(sections, active.key, translate)}</div>
+            <AccountNavList sections={sections} active={active.key} query={this.query} translate={translate} navigate={this.navigateToSection} />
             <AccountSignOut />
           </nav>
 

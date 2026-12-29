@@ -36,6 +36,7 @@
       "intro": "Verwalten Sie Ihr Profil und Ihre Kontoeinstellungen an einem Ort.",
       "loading": "Ihr Konto wird geladen …",
       "manage": "Konto verwalten",
+      "add": "Zum Profil hinzufügen",
       "stats": {
         "orders": "Bestellungen",
         "totalSpent": "{{amount}} insgesamt ausgegeben",

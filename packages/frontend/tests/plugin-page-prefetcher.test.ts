@@ -116,4 +116,14 @@ describe('PluginPagePrefetcher', () => {
     const entry = { query: { limit: '24' }, requestQuery: { category: 'categorySlug', tag: 'tag' } };
     expect(PluginPagePrefetcher.queryOf(entry, new URLSearchParams('tag=red')).toString()).toBe('limit=24&tag=red');
   });
+
+  it('reads a record behind the account menu on every section, and the rest only where they are named', () => {
+    const shop = [{ slug: 'shop', ui: { pagePrefetch: [
+      { account: ['*'], key: 'count', path: 'count' },
+      { account: ['orders'], key: 'orders', path: 'orders' },
+    ] } }];
+    const keys = (section: string) => PluginPagePrefetcher.accountRequests(shop, section).map((request) => request.key);
+    expect(keys('orders')).toEqual(['count', 'orders']);
+    expect(keys('profile')).toEqual(['count']);
+  });
 });

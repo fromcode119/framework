@@ -99,6 +99,18 @@
 .fc-acct-quicklink-summary { font-size: 13px; color: var(--fc-acct-muted); }
 .fc-acct-quicklink-go { flex: 0 0 auto; width: 16px; height: 16px; color: var(--fc-acct-muted); }
 
+/* What the person can add to the profile: sections that are not in the menu while they are empty. */
+.fc-acct-invites-title { margin: 0 0 10px; font-size: 19px; font-weight: 700; color: var(--fc-acct-fg); }
+.fc-acct-invites { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 28px; }
+.fc-acct-invite { display: flex; align-items: center; gap: 14px; min-height: 60px; color: var(--fc-acct-fg); text-decoration: none; }
+.fc-acct-invite:hover .fc-acct-invite-label { color: var(--fc-acct-accent); }
+.fc-acct-invite-icon { flex: 0 0 auto; display: grid; place-items: center; width: 22px; height: 22px; color: var(--fc-acct-accent); }
+.fc-acct-invite-icon svg { width: 22px; height: 22px; stroke-width: 1.8; }
+.fc-acct-invite-text { min-width: 0; display: flex; flex-direction: column; gap: 2px; }
+.fc-acct-invite-label { font-size: 15px; font-weight: 600; }
+.fc-acct-invite-line { font-size: 14px; color: var(--fc-acct-muted); }
+@media (max-width: 860px) { .fc-acct-invites { grid-template-columns: 1fr; } }
+
 /* ── Shared panel primitives ────────────────────────────────────────────────
    Every framework account panel (profile, security, sessions, two-factor, the auth gate) is built from
    these. They exist so no panel needs a style object in TypeScript, and so a theme restyles the whole

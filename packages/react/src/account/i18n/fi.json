@@ -36,6 +36,7 @@
       "intro": "Hallitse profiiliasi ja tilin asetuksia yhdessä paikassa.",
       "loading": "Tiliäsi ladataan…",
       "manage": "Hallitse tiliäsi",
+      "add": "Lisää profiiliisi",
       "stats": {
         "orders": "Tilaukset",
         "totalSpent": "{{amount}} yhteensä",

@@ -17,6 +17,7 @@ export class AccountFilesPanel extends PluginComponent {
     priority: 24,
     group: 'services',
     descriptionKey: 'account.description.files',
+    whenFilled: true,
   };
 
   render(): ReactNode {

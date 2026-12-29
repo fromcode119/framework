@@ -36,6 +36,7 @@
       "intro": "Manage your profile and account settings from one place.",
       "loading": "Loading your account…",
       "manage": "Manage your account",
+      "add": "Add to your profile",
       "stats": {
         "orders": "Orders",
         "totalSpent": "{{amount}} total spent",

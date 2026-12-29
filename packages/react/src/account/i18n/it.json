@@ -36,6 +36,7 @@
       "intro": "Gestisci il tuo profilo e le impostazioni dell'account da un unico posto.",
       "loading": "Caricamento del tuo account…",
       "manage": "Gestisci il tuo account",
+      "add": "Aggiungi al tuo profilo",
       "stats": {
         "orders": "Ordini",
         "totalSpent": "{{amount}} spesi in totale",

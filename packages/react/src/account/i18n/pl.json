@@ -36,6 +36,7 @@
       "intro": "Profil i ustawienia konta w jednym miejscu.",
       "loading": "Wczytuję konto…",
       "manage": "Zarządzaj kontem",
+      "add": "Dodaj do profilu",
       "stats": {
         "orders": "Zamówienia",
         "totalSpent": "wydane razem: {{amount}}",
