@@ -68,7 +68,8 @@ export class EditPageBody extends PureReactor {
     const openSection = (href: string) => edit.router?.replace(href, { scroll: false });
     const recordHref = `/${this.pluginSlug}/${slug}/${id}`;
     const history = !isNew && edit.openedSections.includes(CollectionEditRecordMore.HISTORY);
-    const slotProps = { formData, setFormData, isNew, handleSubmit, saving };
+    /** `reloadRecord` is for an action that saved something itself: the page shows it, and holds no unsaved change. */
+    const slotProps = { formData, setFormData, isNew, handleSubmit, saving, reloadRecord: isNew ? null : edit.reloadRecord };
     const sectionSlotBase = `admin.collection.${slug}.edit.section`;
     // Side sections are matched by title: that is the name a collection's `recordLinks.parts` gives them.
     const mainSectionKeys = [...standardMainFieldSections, ...fullWidthMainFieldSections].map((section: any) => String(section.key))
@@ -246,7 +247,7 @@ export class EditPageBody extends PureReactor {
                 and every control in it was crushed. The consoles this one follows draw an app's blocks in the
                 record's own column for the same reason. The side column keeps the record's short facts,
                 so the customer and the state are still on the first screen. */}
-            <div className="fc-edit-top"><div className="fc-edit-top__grid"><Slot name={`admin.collection.${slug}.edit.top`} props={{ formData, setFormData, isNew, handleSubmit, saving }} /></div></div>
+            <div className="fc-edit-top"><div className="fc-edit-top__grid"><Slot name={`admin.collection.${slug}.edit.top`} props={slotProps} /></div></div>
           </div>
 
           {sideBySide && (
@@ -265,7 +266,7 @@ export class EditPageBody extends PureReactor {
         )}
         </div>
 
-        <Slot name={`admin.collection.${slug}.edit.bottom`} props={{ formData, setFormData, isNew, handleSubmit, saving }} />
+        <Slot name={`admin.collection.${slug}.edit.bottom`} props={slotProps} />
 
       </RecordReloadContext.context.Provider>
       </form>

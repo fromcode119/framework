@@ -151,8 +151,8 @@ export class EditPageSidebar extends PureReactor {
             then what plugins add beside it, then the address, history and versions. */}
         {this.renderSections()}
 
-        <Slot name={`admin.collection.${slug}.edit.sidebar`} props={{ formData, setFormData, isNew, handleSubmit, saving }} />
-        <Slot name="admin.collection.edit.sidebar" props={{ formData, setFormData, isNew, handleSubmit, saving }} />
+        <Slot name={`admin.collection.${slug}.edit.sidebar`} props={this.slotProps} />
+        <Slot name="admin.collection.edit.sidebar" props={this.slotProps} />
 
         {showPermalink && (
           <RecordCard title={AdminI18n.t('collection.edit.permalinkCard')}>

@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.967] - 2026-12-29
+
+### Fixed
+
+- A component in a record page's slot receives `reloadRecord`, as a field component does: after an action of its own
+  saved something, the record shows it without counting as an unsaved change.
+
 ## [0.2.966] - 2026-12-29
 
 ### Changed
