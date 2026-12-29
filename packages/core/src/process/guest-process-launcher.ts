@@ -55,8 +55,10 @@ export abstract class GuestProcessLauncher {
       fs.rmSync(target, { force: true, recursive: true });
       if (file.text !== undefined) {
         GuestProcessLauncher.writeNew(target, GuestProcessLauncher.fill(file.text, socketDir, hostDir));
+      } else if (file.linkTo) {
+        fs.symlinkSync(file.linkTo, target);
       } else if (!file.from) {
-        throw new Error(`guest "${spec.id}": file "${file.name}" has neither a source nor a text`);
+        throw new Error(`guest "${spec.id}": file "${file.name}" has no source, text or link`);
       } else if (fs.lstatSync(file.from).isDirectory()) {
         GuestProcessLauncher.copyTree(file.from, target, file.only);
       } else {

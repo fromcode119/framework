@@ -119,6 +119,12 @@ export class ProgramTranslation {
    * needs it; without it the program loads every plugin with its world.
    */
   private static async translate(generation: ThemeSsrGeneration, frontendDir: string, pluginsWithBundles: string[], dir: string, provisions: IPluginProvisions | null): Promise<string | null> {
+    // First: a theme that may not run here is not translated either.
+    const refusal = generation.theme.refusal();
+    if (refusal) {
+      ProgramNativeReport.translationFailed(generation.token, refusal);
+      return null;
+    }
     // Written beside the final place and moved there whole, so a half-written program is never loaded.
     const work = `${dir}.${process.pid}.work`;
     rmSync(work, { recursive: true, force: true });

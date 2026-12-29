@@ -26,8 +26,14 @@ pub fn is_owner(id: &str) -> bool {
     !id.is_empty() && id.bytes().all(|b| b.is_ascii_alphanumeric() || matches!(b, b'-' | b'_'))
 }
 
-/// Puts what a guest reads of a site's own theme at `<into>/<slug>`: fresh files, links left out.
+/// Puts what a guest reads of a site's own theme at `<into>/<slug>`: fresh files, links left out. Refused while the
+/// sites' themes are open to other processes: this theme's server code would read another site's.
 pub fn copy(themes: &Path, render: &Render, into: &Path) -> Result<(), String> {
+    let sites = themes.join(TENANTS);
+    let mode = fs::metadata(&sites).map_err(|e| format!("{}: {e}", sites.display()))?.permissions().mode();
+    if mode & 0o077 != 0 {
+        return Err(format!("the site's own theme \"{}\" is not drawn on the server: {} is readable by other processes", render.theme_slug, sites.display()));
+    }
     let (from, to) = (dir(themes, render), into.join(&render.theme_slug));
     make_dir(&to)?;
     for part in PARTS {
@@ -36,6 +42,13 @@ pub fn copy(themes: &Path, render: &Render, into: &Path) -> Result<(), String> {
         }
     }
     Ok(())
+}
+
+/// Node finds the libraries the platform provides (React, the SDK) in a `node_modules` above the theme. A copy has none
+/// above it, so the platform's is linked there.
+pub fn share_libraries(app: &Path, into: &Path) -> Result<(), String> {
+    let root = app.ancestors().nth(2).ok_or("the app is not inside the platform")?;
+    std::os::unix::fs::symlink(root.join("node_modules"), into.join("node_modules")).map_err(|e| format!("{}: {e}", into.display()))
 }
 
 fn make_dir(dir: &Path) -> Result<(), String> {
@@ -78,9 +91,15 @@ mod tests {
         fs::write(theme.join("ui/bundle.js"), "2").unwrap();
         std::os::unix::fs::symlink("/etc/passwd", theme.join("ui-ssr/link")).unwrap();
         let into = tempfile::tempdir().unwrap();
+        let mode = |mode| fs::set_permissions(root.path().join(TENANTS), fs::Permissions::from_mode(mode)).unwrap();
+        mode(0o755);
+        assert!(copy(root.path(), &render, into.path()).unwrap_err().contains("readable by other processes"));
+        mode(0o700);
         copy(root.path(), &render, into.path()).unwrap();
         assert_eq!(fs::read_to_string(into.path().join("mine/ui-ssr/entry.mjs")).unwrap(), "1");
         assert!(!into.path().join("mine/ui").exists() && fs::symlink_metadata(into.path().join("mine/ui-ssr/link")).is_err());
+        share_libraries(Path::new("/app/packages/frontend"), into.path()).unwrap();
+        assert_eq!(fs::read_link(into.path().join("node_modules")).unwrap(), Path::new("/app/node_modules"));
         assert!(is_owner("a-B_1") && !is_owner("") && !is_owner("..") && !is_owner("a/b"));
     }
 }

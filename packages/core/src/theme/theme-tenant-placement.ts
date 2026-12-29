@@ -71,7 +71,8 @@ export class ThemeTenantPlacement {
     const targetDir = path.join(tenantRoot, slug);
     this.assertWithinQuota(tenantRoot, targetDir, contentDir, quota);
 
-    SiteThemesPrivacy.close(path.dirname(tenantRoot));
+    const open = SiteThemesPrivacy.close(path.dirname(tenantRoot));
+    if (open) throw new Error(`The theme was not installed: the folder of the sites' themes cannot be closed to other processes (${open}).`);
     ExtensionDirectorySwap.replaceSync(targetDir, (stagingDir) => this.moveDir(contentDir, stagingDir));
 
     await this.discoverThemes();

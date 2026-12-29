@@ -540,6 +540,7 @@ impl Programs {
                     let themes = if render.theme_owner.is_empty() { node.themes.clone() } else {
                         clear(&host_dir);
                         crate::theme_location::copy(&node.themes, render, &host_dir)?;
+                        crate::theme_location::share_libraries(&self.app_dir, &host_dir)?;
                         host_dir.clone()
                     };
                     let mut args: Vec<String> = NODE_LEAN_ARGS.iter().map(|a| a.to_string()).collect();

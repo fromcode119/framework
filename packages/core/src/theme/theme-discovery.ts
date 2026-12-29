@@ -65,7 +65,7 @@ export abstract class ThemeDiscovery extends ThemeManagerState {
     const tenantsRoot = ProjectPaths.tenantArtifactsRoot(this.themesRoot);
     if (!fs.existsSync(tenantsRoot)) return;
     const open = SiteThemesPrivacy.close(tenantsRoot);
-    if (open) this.logger.warn(`Sites' own themes can be read by other processes of this server: ${open}.`);
+    if (open) this.logger.warn(`Sites' own themes can be read by other processes of this server, so they are not drawn on it: ${open}.`);
 
     let tenantIds: string[] = [];
     try {

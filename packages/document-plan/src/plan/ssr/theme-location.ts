@@ -1,7 +1,7 @@
-import { existsSync } from 'node:fs';
-import { join } from 'node:path';
+import { existsSync, statSync } from 'node:fs';
+import { dirname, join } from 'node:path';
 import { SystemConstants } from '@fromcode119/core/client';
-import { IGuestFile } from '@fromcode119/core/process';
+import { GuestProcessLaunchers, IGuestFile } from '@fromcode119/core/process';
 
 /**
  * Where a site's active theme is on disk: among the platform's (`<themes>/<slug>`), or the site's own
@@ -34,9 +34,36 @@ export class ThemeLocation {
   /**
    * What a process that reads this theme is given of it. One of the platform's is read where it is. A site's own is
    * closed to every process but the app, so its process gets a copy of the parts it reads, as `{hostDir}/<slug>`.
+   *
+   * Throws where a site's own theme may not run ({@link refusal}). Every process that runs one asks for its files here.
    */
   guestFiles(parts: string[]): IGuestFile[] {
+    const refusal = this.refusal();
+    if (refusal) throw new Error(refusal);
     return this.owner ? [{ name: this.slug, from: this.dir, only: parts }] : [];
+  }
+
+  /**
+   * Why this theme's server code may not run here, or null. A site's own runs only where its process is a user of its
+   * own and the sites' themes are closed to such users; anywhere else it would reach what belongs to the app or to
+   * another site, so its pages are drawn in the browser.
+   */
+  refusal(): string | null {
+    if (!this.owner) return null;
+    if (!GuestProcessLaunchers.current().isolatesIdentity) {
+      return `the site's own theme "${this.slug}" is not drawn on the server: this server cannot start a process as a user of its own`;
+    }
+    const sites = dirname(dirname(this.dir));
+    return statSync(sites).mode & 0o077 ? `the site's own theme "${this.slug}" is not drawn on the server: ${sites} is readable by other processes` : null;
+  }
+
+  /**
+   * The same for a Node process, which finds the libraries the platform provides (React, the SDK) in a `node_modules`
+   * above the theme: a copy has none above it, so it is given the platform's.
+   */
+  nodeFiles(parts: string[], frameworkRoot: string): IGuestFile[] {
+    const files = this.guestFiles(parts);
+    return files.length ? [...files, { name: 'node_modules', linkTo: join(frameworkRoot, 'node_modules') }] : files;
   }
 
   /** The themes directory such a process is told, given where its files were put. */

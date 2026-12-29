@@ -145,6 +145,7 @@ export class ThemeServerRenderer {
       ThemeServerRenderer.inProcessWarned = true;
       return null;
     }
+    if (generation.theme.owner) return null;
     if (!ThemeServerRenderer.inProcessWarned) {
       ThemeServerRenderer.inProcessWarned = true;
       console.warn(`[frontend] theme render hosts are not available (${ThemeRenderHost.GUEST_MAIN} not built): worlds render INSIDE the storefront process, so a theme fault can take the storefront down.`);

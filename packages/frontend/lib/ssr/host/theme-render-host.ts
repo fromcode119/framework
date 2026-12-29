@@ -97,7 +97,7 @@ export class ThemeRenderHost {
       execArgv: [...ThemeRenderHost.LEAN_ARGS, `--max-old-space-size=${this.settings.memoryMb}`],
       identity: { uid, gid: uid },
       writableDirs: [],
-      files: this.generation.theme.guestFiles(ThemeSsrBundles.THEME_PARTS),
+      files: this.generation.theme.nodeFiles(ThemeSsrBundles.THEME_PARTS, path.resolve(this.frontendDir, '..', '..')),
       resourceLimits: ThemeRenderLimits.forNode(this.settings),
     });
     this.guest = guest;
