@@ -317,37 +317,75 @@ pub fn pids_of(uid: u32) -> Vec<u32> {
 pub fn running_pids_of(uid: u32) -> Vec<u32> {
     pids_of(uid)
         .into_iter()
-        .filter(|pid| {
-            fs::read_to_string(format!("/proc/{pid}/stat")).ok().and_then(|stat| stat.rfind(')').map(|close| stat[close + 2..].starts_with('Z'))) == Some(false)
-        })
+        .filter(|pid| !matches!(state_of(*pid), None | Some('Z')))
         .collect()
 }
 
-/// Every process running as a guest's own user.
+/// Kills every process running as a guest's own user.
 pub fn kill_user(uid: u32) {
-    signal_user(uid, libc::SIGKILL);
+    let mut reached = std::collections::HashSet::new();
+    signal_until_nobody(uid, libc::SIGKILL, || pids_of(uid).into_iter().filter(|pid| reached.insert(*pid)).collect());
 }
 
-/// Sends `signal` (one that stops a process) to every process of the user. One that starts another while the list is
-/// read is not in it, so the list is read until it twice holds nobody new: who has the signal starts nothing any more.
-/// Never root or the spawner's user: a guest uid is only a guest.
-pub fn signal_user(uid: u32, signal: i32) {
+/// Holds every process of the user still; false when they would not hold. One that still ran may have woken another
+/// that was held already, so what counts is how each is found, not who was sent the signal.
+pub fn hold_user(uid: u32) -> bool {
+    signal_until_nobody(uid, libc::SIGSTOP, || moving_pids_of(uid))
+}
+
+/// The processes of the user that are not held.
+pub fn moving_pids_of(uid: u32) -> Vec<u32> {
+    pids_of(uid).into_iter().filter(|pid| !is_held(*pid)).collect()
+}
+
+/// Stopped, ended, or with the stop waiting for it: a process inside the kernel (starting another, say, which may be
+/// held itself) takes it before it runs anything of its own again.
+fn is_held(pid: u32) -> bool {
+    let Ok(status) = fs::read_to_string(format!("/proc/{pid}/status")) else { return true };
+    let field = |name: &str| status.lines().find_map(|line| line.strip_prefix(name)).map_or("", str::trim);
+    let waiting = u64::from_str_radix(field("ShdPnd:"), 16).unwrap_or(0);
+    field("State:").starts_with(['T', 'Z', 'X']) || waiting >> (libc::SIGSTOP - 1) & 1 == 1
+}
+
+/// Lets a held user go on. Once over the list: nobody held has started anything, and who goes on may start many.
+pub fn resume_user(uid: u32) {
+    if is_guest(uid) {
+        signal(&pids_of(uid), libc::SIGCONT);
+    }
+}
+
+/// A process that starts another while the list of them is read is not the only one in it, so the list is read again
+/// until it twice holds nobody left to signal.
+fn signal_until_nobody(uid: u32, number: i32, mut left: impl FnMut() -> Vec<u32>) -> bool {
     /// Enough for any chain of processes a guest's task limit allows.
     const SCANS: u32 = 200;
-    if uid == 0 || uid == unsafe { libc::getuid() } {
-        return;
-    }
-    let (mut reached, mut quiet) = (std::collections::HashSet::new(), 0);
-    for _ in 0..SCANS {
-        let found: Vec<u32> = pids_of(uid).into_iter().filter(|pid| reached.insert(*pid)).collect();
+    let mut quiet = 0;
+    for _ in 0..if is_guest(uid) { SCANS } else { 0 } {
+        let found = left();
         quiet = if found.is_empty() { quiet + 1 } else { 0 };
         if quiet == 2 {
-            return;
+            return true;
         }
-        for pid in found {
-            unsafe { libc::kill(pid as i32, signal) };
-        }
+        signal(&found, number);
     }
+    false
+}
+
+fn signal(pids: &[u32], number: i32) {
+    for pid in pids {
+        unsafe { libc::kill(*pid as i32, number) };
+    }
+}
+
+/// Never root or the spawner's user: a guest uid is only a guest.
+fn is_guest(uid: u32) -> bool {
+    uid != 0 && uid != unsafe { libc::getuid() }
+}
+
+/// The state letter of a process; none once it is gone.
+fn state_of(pid: u32) -> Option<char> {
+    let stat = fs::read_to_string(format!("/proc/{pid}/stat")).ok()?;
+    stat[stat.rfind(')')? + 1..].trim_start().chars().next()
 }
 
 /// One watchdog sample: the user's resident memory against its limit. Returns the reason on a breach and

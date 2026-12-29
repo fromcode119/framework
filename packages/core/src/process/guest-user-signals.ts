@@ -1,25 +1,75 @@
+import fs from 'fs';
+import os from 'os';
 import { GuestResourceWatchdog } from '@core/process/guest-resource-watchdog';
 
-/** Signals to everything that runs as a guest's own user. */
+/**
+ * Signals to everything that runs as a guest's own user. A process that starts another while the list of them is read
+ * is not the only one in it, so the list is read again until it twice holds nobody left to signal.
+ * Never the app's user or root: a guest uid is only ever a guest.
+ */
 export class GuestUserSignals {
   /** Enough for any chain of processes a guest's task limit allows. */
   private static readonly SCANS = 200;
 
-  /**
-   * Sends `signal` (one that stops a process) to every process of `uid` but for the trees of `spare`. One that starts
-   * another while the list is read is not in it, so the list is read until it twice holds nobody new: who has the
-   * signal starts nothing any more. Never the app's user or root: a guest uid is only ever a guest.
-   */
-  static send(uid: number, signal: NodeJS.Signals, spare: number[] = [], pidsOf: (uid: number, spare: number[]) => number[] = GuestResourceWatchdog.pidsOf): void {
-    if (!(uid > 0) || uid === process.getuid?.()) return;
+  /** Kills every process of `uid` but for the trees of `spare`. */
+  static kill(uid: number, spare: number[] = [], pidsOf: (uid: number, spare: number[]) => number[] = GuestResourceWatchdog.pidsOf): void {
     const reached = new Set<number>();
-    for (let scan = 0, quiet = 0; scan < GuestUserSignals.SCANS && quiet < 2; scan += 1) {
+    GuestUserSignals.untilNobody(uid, 'SIGKILL', () => {
       const found = pidsOf(uid, spare).filter((pid) => !reached.has(pid));
+      for (const pid of found) reached.add(pid);
+      return found;
+    });
+  }
+
+  /**
+   * Holds every process of `uid` still; false when they would not hold. One that still ran may have woken another that
+   * was held already, so what counts is how each is found, not who was sent the signal.
+   */
+  static hold(uid: number, moving: (uid: number) => number[] = GuestUserSignals.moving): boolean {
+    return GuestUserSignals.untilNobody(uid, 'SIGSTOP', () => moving(uid));
+  }
+
+  /** The processes of `uid` that are not held. */
+  static moving(uid: number): number[] {
+    return GuestResourceWatchdog.pidsOf(uid).filter((pid) => !GuestUserSignals.isHeld(pid));
+  }
+
+  /** Lets a held guest go on. Once over the list: nobody held has started anything, and who goes on may start many. */
+  static resume(uid: number, pidsOf: (uid: number) => number[] = GuestResourceWatchdog.pidsOf): void {
+    if (GuestUserSignals.isGuest(uid)) GuestUserSignals.send(pidsOf(uid), 'SIGCONT');
+  }
+
+  private static untilNobody(uid: number, signal: NodeJS.Signals, left: () => number[]): boolean {
+    if (!GuestUserSignals.isGuest(uid)) return false;
+    for (let scan = 0, quiet = 0; scan < GuestUserSignals.SCANS; scan += 1) {
+      const found = left();
       quiet = found.length ? 0 : quiet + 1;
-      for (const pid of found) {
-        reached.add(pid);
-        try { process.kill(pid, signal); } catch { /* already gone */ }
-      }
+      if (quiet === 2) return true;
+      GuestUserSignals.send(found, signal);
     }
+    return false;
+  }
+
+  private static send(pids: number[], signal: NodeJS.Signals): void {
+    for (const pid of pids) {
+      try { process.kill(pid, signal); } catch { /* already gone */ }
+    }
+  }
+
+  private static isGuest(uid: number): boolean {
+    return uid > 0 && uid !== process.getuid?.();
+  }
+
+  /**
+   * Stopped, ended, or with the stop waiting for it: a process inside the kernel (starting another, say, which may be
+   * held itself) takes it before it runs anything of its own again.
+   */
+  private static isHeld(pid: number): boolean {
+    try {
+      const status = fs.readFileSync(`/proc/${pid}/status`, 'utf8');
+      if (/^State:\s+[TZX]/m.test(status)) return true;
+      const waiting = BigInt(`0x${/^ShdPnd:\s+([0-9a-f]+)/m.exec(status)?.[1] ?? '0'}`);
+      return ((waiting >> BigInt(os.constants.signals.SIGSTOP - 1)) & 1n) === 1n;
+    } catch { return true; }
   }
 }

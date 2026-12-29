@@ -8,7 +8,7 @@ use std::os::unix::fs::MetadataExt;
 use std::path::{Path, PathBuf};
 use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
-use std::time::{Duration, Instant};
+use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 
 /// How often a guest is sampled.
 pub const SAMPLE_MS: u64 = 5_000;
@@ -21,6 +21,8 @@ const DISK_EVERY: u64 = 2;
 /// A guest's own files past this count are a limit of their own: inodes run out before bytes do.
 pub const MAX_FILES: u64 = 100_000;
 pub const MAX_VISITS: u64 = 1_000_000;
+/// The kernel's clock for file times moves in steps and lags by one: a change this recent may be from after the start.
+const CLOCK_STEP: Duration = Duration::from_millis(100);
 pub const SHARED_DIRS: [&str; 4] = ["/tmp", "/var/tmp", "/run/lock", "/dev/shm"];
 
 #[derive(Clone, Copy, Default)]
@@ -49,7 +51,7 @@ pub struct DiskUsage {
     pub inodes: u64,
     /// The user's own directories could not be walked to the end: a breach.
     pub exhausted: bool,
-    /// Something listed was gone when it was looked at.
+    /// A directory changed while they were read, so what was moved between two of them may be missing.
     pub changed: bool,
 }
 
@@ -66,13 +68,12 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
     // so more than `max_visits` entries walked is a breach, as is more than MAX_FILES owned.
     let mut pending: Vec<PathBuf> = dirs.to_vec();
     let mut visits = 0u64;
+    let mut read: Vec<PathBuf> = Vec::new();
+    let since = SystemTime::now().duration_since(UNIX_EPOCH).unwrap_or_default().saturating_sub(CLOCK_STEP).as_nanos() as i128;
     while let Some(dir) = pending.pop() {
         let entries = match fs::read_dir(&dir) {
             Ok(entries) => entries,
-            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => {
-                usage.changed |= !dirs.contains(&dir);
-                continue;
-            }
+            Err(error) if matches!(error.raw_os_error(), Some(libc::ENOENT | libc::ENOTDIR)) => continue,
             // Deeper than a path can name, or closed: what lies there could not be counted.
             Err(_) => {
                 usage.exhausted = true;
@@ -86,10 +87,7 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
                 return usage;
             }
             // `metadata` of an entry follows no link and needs no path, so a name too long to join is still counted.
-            let Ok(meta) = entry.metadata() else {
-                usage.changed = true;
-                continue;
-            };
+            let Ok(meta) = entry.metadata() else { continue };
             if meta.file_type().is_symlink() {
                 continue;
             }
@@ -103,20 +101,30 @@ pub fn measure_disk_bounded(uid: u32, dirs: &[PathBuf], max_visits: u64) -> Disk
                 pending.push(entry.path());
             }
         }
+        read.push(dir);
     }
+    usage.changed = read.iter().any(|dir| changed_since(dir, since));
     usage
 }
 
-/// What a running guest keeps on disk. What it moves while its directories are read is in none of them, so where
-/// something was gone when it was looked at, the guest is held still for the moment it takes to read them again.
+/// By the time the kernel keeps of a directory's last change, which its owner cannot set.
+fn changed_since(dir: &Path, since: i128) -> bool {
+    fs::symlink_metadata(dir).map_or(true, |meta| meta.ctime() as i128 * 1_000_000_000 + meta.ctime_nsec() as i128 >= since)
+}
+
+/// What a running guest keeps on disk. What it moves while its directories are read may be in none of them, so where
+/// a directory changed meanwhile the guest is held still for the moment it takes to read them again. A guest that cannot
+/// be held cannot be measured, which is a breach.
 fn measure_running(uid: u32, dirs: &[PathBuf]) -> DiskUsage {
     let moving = measure_disk_bounded(uid, dirs, MAX_VISITS);
     if !moving.changed || moving.exhausted {
         return moving;
     }
-    spawner::signal_user(uid, libc::SIGSTOP);
-    let still = measure_disk_bounded(uid, dirs, MAX_VISITS);
-    spawner::signal_user(uid, libc::SIGCONT);
+    let held = spawner::hold_user(uid);
+    let mut still = measure_disk_bounded(uid, dirs, MAX_VISITS);
+    // Held at first and moving now: something woke it while it was measured.
+    still.exhausted |= !held || !spawner::moving_pids_of(uid).is_empty();
+    spawner::resume_user(uid);
     still
 }
 
@@ -288,13 +296,33 @@ mod tests {
         let mut child = spawn(&guest(script, 20205), &|_| None).unwrap();
         std::thread::sleep(Duration::from_millis(400));
         for _ in 0..40 {
-            assert!(measure_running(20205, &[dir.path().to_path_buf()]).bytes >= 3_000_000);
+            let usage = measure_running(20205, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 && !usage.exhausted, "{} bytes, exhausted {}", usage.bytes, usage.exhausted);
         }
         let before = spawner::usage_of_user(20205).1;
         std::thread::sleep(Duration::from_millis(500));
         assert!(!spawner::running_pids_of(20205).is_empty() && spawner::usage_of_user(20205).1 >= before);
         spawner::kill_user(20205);
         child.wait().ok();
+    }
+
+    #[test]
+    fn a_guest_whose_processes_wake_each_other_hides_nothing_and_is_stopped() {
+        if !root() { return; }
+        let dir = scratch();
+        std::fs::set_permissions(dir.path(), std::os::unix::fs::PermissionsExt::from_mode(0o777)).unwrap();
+        let at = dir.path().display();
+        let script: &'static str = Box::leak(format!("cd {at}; mkdir a b a/d; head -c 3000000 /dev/zero > a/d/big; for n in 1 2 3; do (while :; do kill -CONT -1; done) & done; while :; do mv a/d b/d; mv b/d a/d; done").into_boxed_str());
+        let mut child = spawn(&guest(script, 20207), &|_| None).unwrap();
+        std::thread::sleep(Duration::from_millis(400));
+        for _ in 0..20 {
+            let usage = measure_running(20207, &[dir.path().to_path_buf()]);
+            assert!(usage.bytes >= 3_000_000 || usage.exhausted, "{} bytes passed", usage.bytes);
+        }
+        spawner::kill_user(20207);
+        child.wait().ok();
+        std::thread::sleep(Duration::from_millis(100));
+        assert!(spawner::running_pids_of(20207).is_empty());
     }
 
     #[test]

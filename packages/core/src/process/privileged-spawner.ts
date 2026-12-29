@@ -279,7 +279,7 @@ export class PrivilegedSpawner {
 
   /** Every process running as a guest's own user, but for the trees of `spare`. */
   static killUser(uid: number, spare: number[] = []): void {
-    GuestUserSignals.send(uid, 'SIGKILL', spare);
+    GuestUserSignals.kill(uid, spare);
   }
 
   /** A native guest's program: an absolute path to a file that exists — nothing resolved through PATH. */
