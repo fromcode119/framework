@@ -7,6 +7,7 @@ import { PathObjectHelpers } from '@ai/admin-assistant-runtime/helpers/path-obje
 import { RuntimeMiscHelpers } from '@ai/admin-assistant-runtime/helpers/runtime-misc-helpers';
 import { AssistantRuntimeCapabilities } from '@ai/admin-assistant-runtime/assistant-runtime-capabilities';
 import { ContentRecordNames } from '@ai/admin-assistant-runtime/helpers/content-record-names';
+import { ContentListTool } from '@ai/admin-assistant-runtime/helpers/content-list-tool';
 import { ContentSearchTool } from '@ai/admin-assistant-runtime/helpers/content-search-tool';
 
 /** MCP tool definitions for content and collection operations. */
@@ -42,27 +43,7 @@ export class McpContentTools {
             };
         },
       },
-      {
-        tool: 'content.list', readOnly: true,
-        title: 'List records',
-        permission: 'content:read',
-        inputSchema: McpSchema.object({
-          collectionSlug: McpSchema.string({ description: 'Collection slug, e.g. "pages".' }),
-          limit: McpSchema.number({ description: 'Records to return, 1-100. Defaults to 20.' }),
-          offset: McpSchema.number({ description: 'Records to skip. Defaults to 0.' }),
-        }, ['collectionSlug']),
-        description: 'List the records of a collection. For questions about which or how many records there are.',
-        handler: async (input, context) => {
-          const collectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
-          const collection = options.findCollectionBySlug(collectionSlug);
-          if (!collection) throw new Error(`Unknown collection: ${collectionSlug}`);
-          if (!AssistantRuntimeCapabilities.canListContent(options)) throw new Error('content.list is not available in this runtime.');
-          const limit = Math.min(100, Math.max(1, Number(input?.limit || 20)));
-          const offset = Math.max(0, Number(input?.offset || 0));
-          const result = await AssistantRuntimeCapabilities.listContent(options, collection, { limit, offset, context: context || {} });
-          return { collectionSlug: collection.slug, docs: Array.isArray(result?.docs) ? result.docs : [], totalDocs: Number(result?.totalDocs || 0), limit, offset };
-        },
-      },
+      ContentListTool.build(options),
       ContentSearchTool.build(options),
       {
         tool: 'content.create', readOnly: false,
