@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.970] - 2026-12-30
+
+### Fixed
+
+- A file uploaded with a name in Cyrillic, Greek or any other script keeps that name in the media library and in the
+  downloads made from it, instead of turning into unreadable characters.
+
 ## [0.2.969] - 2026-12-29
 
 ### Added

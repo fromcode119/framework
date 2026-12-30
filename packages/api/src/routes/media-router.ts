@@ -43,6 +43,8 @@ export class MediaRouter extends BaseRouter {
     this.upload = multer({
       storage: multer.memoryStorage(),
       limits: { fileSize: MediaIngestService.UPLOAD_MAX_BYTES },
+      // Browsers send a file's name in UTF-8; read as anything else, a name beyond Latin letters is garbled.
+      defParamCharset: 'utf8',
     });
   }
 
