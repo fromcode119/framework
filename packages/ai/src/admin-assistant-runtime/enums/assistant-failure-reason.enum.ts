@@ -4,9 +4,9 @@ import { Enum } from '@fromcode119/react-class-components';
 export class AssistantFailureReason extends Enum {
   static readonly NOT_CONNECTED = new AssistantFailureReason('notConnected', /not configured/i);
   static readonly CREDIT = new AssistantFailureReason('credit', /insufficient_quota|credit balance|billing|exceeded your current quota/i);
-  static readonly BUSY = new AssistantFailureReason('busy', /\b429\b|rate.?limit|overloaded|\b529\b/i);
+  static readonly BUSY = new AssistantFailureReason('busy', /\b429\b|rate.?limit|overloaded|high demand|\b529\b/i);
   static readonly KEY = new AssistantFailureReason('key', /api.?key|\b401\b|\b403\b|unauthorized|authentication/i);
-  static readonly MODEL = new AssistantFailureReason('model', /model.*(not found|does not exist|not supported)|(not found|unknown).*model/i);
+  static readonly MODEL = new AssistantFailureReason('model', /model.*(not found|does not exist|not supported|no longer available)|(not found|unknown).*model/i);
   static readonly UNREACHABLE = new AssistantFailureReason('unreachable', /fetch failed|econnrefused|enotfound|etimedout|timed? ?out|network/i);
   static readonly OTHER = new AssistantFailureReason('other', /^/);
 

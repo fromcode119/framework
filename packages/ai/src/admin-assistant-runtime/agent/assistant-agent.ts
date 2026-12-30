@@ -32,12 +32,15 @@ import { IAssistantSkillDefinition } from '@ai/admin-assistant-runtime/interface
 export class AssistantAgent {
   private static readonly MAX_ITERATIONS = 10;
   private static readonly MAX_DURATION_MS = 90000;
+  private static readonly MAX_UNREADABLE = 2;
   private static readonly MAX_TOKENS = 3000;
   private static readonly TEMPERATURE = 0.2;
 
   private static readonly NOTHING_PREPARED = 'You have prepared nothing in this answer, so the person sees no new change to save. If one from earlier in the conversation is still waiting, only point to it. The person has already asked for it: do not ask whether they are sure, and name no button. If you know the record and the new value, call the write tool now. If something is missing, say what, and do not speak of a change waiting for approval.';
 
   private static readonly NOTHING_READ = 'You have looked nothing up, so this answer is a guess. Use a read tool now, for example content.list for which records there are, and answer from what it returns.';
+
+  private static readonly NOT_READABLE = 'That was not valid JSON, so nothing in it was done. Give the same answer again as one JSON object: double quotes around every name and text, nothing before or after it, and shorter if it was cut off.';
 
   /** Every call made in this answer: the same one again would only bring the same result. */
   private readonly calls = new Set<string>();
@@ -70,6 +73,7 @@ export class AssistantAgent {
     let message = '';
     let reminded = false;
     let wanted = '';
+    let unreadable = 0;
     for (let iteration = 1; iteration <= AssistantAgent.MAX_ITERATIONS; iteration += 1) {
       const last = iteration === AssistantAgent.MAX_ITERATIONS || Date.now() - startedAt > limit;
       if (last) {
@@ -83,6 +87,12 @@ export class AssistantAgent {
       this.traces.push({ iteration, message: turn.message, phase: AgentRole.PLANNER, toolCalls: turn.toolCalls.map(({ tool, input: toolInput }) => ({ tool, input: toolInput })) });
       message = turn.message || message;
       wanted = turn.asked === 'change' ? turn.asked : wanted || turn.asked;
+      if (turn.unreadable) {
+        unreadable += 1;
+        if (last || unreadable > AssistantAgent.MAX_UNREADABLE) break;
+        messages.push({ role: AssistantRole.ASSISTANT, content: response.content }, { role: AssistantRole.USER, content: AssistantAgent.NOT_READABLE });
+        continue;
+      }
       if (last) break;
       if (turn.toolCalls.length === 0) {
         const missing = reminded ? null : this.whatIsMissing(wanted, offered);
@@ -110,6 +120,7 @@ export class AssistantAgent {
       );
     }
 
+    if (unreadable && !message && !this.actions.length) throw new Error('The model did not answer in the agreed form.');
     return {
       message,
       actions: this.actions,

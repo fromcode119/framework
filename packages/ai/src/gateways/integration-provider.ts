@@ -45,7 +45,7 @@ export class ProviderCapabilitiesUtils {
         provider: 'gemini',
         config: {
           apiKey,
-          model: process.env.GEMINI_MODEL || process.env.AI_MODEL || 'gemini-1.5-pro',
+          model: process.env.GEMINI_MODEL || process.env.AI_MODEL || GeminiGateway.DEFAULT_MODEL,
           baseUrl: process.env.GEMINI_BASE_URL || process.env.AI_BASE_URL || 'https://generativelanguage.googleapis.com/v1beta',
           temperature: process.env.GEMINI_TEMPERATURE || process.env.AI_TEMPERATURE || '0.2',
           maxTokens: process.env.GEMINI_MAX_TOKENS || process.env.AI_MAX_TOKENS || '1200',
@@ -154,7 +154,7 @@ export class ProviderCapabilitiesUtils {
         description: 'Use Google Gemini API for assistant planning and actions.',
         fields: [
           { name: 'apiKey', label: 'API Key', type: IntegrationConfigFieldType.PASSWORD, required: true, placeholder: 'AIza...' },
-          { name: 'model', label: 'Model', type: IntegrationConfigFieldType.TEXT, placeholder: 'gemini-1.5-pro' },
+          { name: 'model', label: 'Model', type: IntegrationConfigFieldType.TEXT, placeholder: GeminiGateway.DEFAULT_MODEL },
           { name: 'baseUrl', label: 'Base URL', type: IntegrationConfigFieldType.TEXT, placeholder: 'https://generativelanguage.googleapis.com/v1beta' },
           { name: 'temperature', label: 'Temperature', type: IntegrationConfigFieldType.NUMBER, placeholder: '0.2' },
           { name: 'maxTokens', label: 'Max Tokens', type: IntegrationConfigFieldType.NUMBER, placeholder: '1200' },

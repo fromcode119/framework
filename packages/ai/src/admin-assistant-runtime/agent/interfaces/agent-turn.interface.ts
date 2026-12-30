@@ -6,4 +6,6 @@ export interface IAgentTurn {
   toolCalls: IAgentToolCall[];
   /** The model's own reading of the message: "change", "look" (something the site holds) or "talk". */
   asked: string;
+  /** It began the agreed JSON and did not manage it: nothing in it is meant for the person. */
+  unreadable?: boolean;
 }
