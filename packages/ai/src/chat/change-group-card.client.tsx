@@ -3,6 +3,7 @@ import { FrameworkIcons } from '@fromcode119/react';
 import { PureReactor, bound, prop } from '@fromcode119/react-class-components';
 import { AssistantChangeDecision } from '@ai/admin-assistant-runtime/enums/assistant-change-decision.enum';
 import { AssistantChangeState } from '@ai/admin-assistant-runtime/enums/assistant-change-state.enum';
+import { AssistantChangePart } from '@ai/api/helpers/assistant-change-part';
 import { ChangeGroup } from '@ai/chat/change-group';
 import { ChatWords } from '@ai/chat/chat-words';
 import { IChatHost } from '@ai/chat/interfaces/chat-host.interface';
@@ -57,8 +58,8 @@ export class ChangeGroupCard extends PureReactor {
     const name = setting ? undefined : preview?.recordName || (preview?.title === label ? undefined : preview?.title);
     return {
       id: place.id, number: place.number, label, place: name,
-      ...(said ? {} : { before: this.isNew(place) ? undefined : this.say(place, row.before), after: this.say(place, row.after) }),
-      ticked: choose && still && !leftOut ? !this.unticked.has(place.id) : undefined,
+      ...(said ? {} : { before: this.isNew(place) ? undefined : this.say(place, row.before), after: row.operation && row.after === undefined ? undefined : this.say(place, row.after) }),
+      ticked: choose && still && !leftOut && ((preview?.rows.length ?? 0) < 2 || AssistantChangePart.isSeparable(change)) ? !this.unticked.has(place.id) : undefined,
       quiet: leftOut || change.state === AssistantChangeState.REFUSED || change.state === AssistantChangeState.RESTORED,
     };
   }
@@ -69,6 +70,7 @@ export class ChangeGroupCard extends PureReactor {
 
   /** Of a long value only the pieces that differ; the tags as well when nothing else does. */
   private say({ row, pairs }: IChatPlace, value: unknown): string {
+    if (row.operation) return ChatWords.details(value);
     if (typeof row.before === 'object' && row.before !== null && pairs.length) return pairs.map((pair) => (value === row.before ? pair.before : pair.after)).join('\n');
     return ChatWords.differOnlyInTags(row.before, row.after) ? String(value) : ChatWords.value(value);
   }

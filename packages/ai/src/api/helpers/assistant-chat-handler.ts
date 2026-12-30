@@ -46,14 +46,17 @@ export class AssistantChatHandler {
 
       const changes = AssistantConversation.proposed(result.actions);
       if (sessionId) {
-        const next = [...history, { role: AssistantRole.USER, content: message }, { role: AssistantRole.ASSISTANT, content: result.message, changes, screen: result.screen }];
-        await deps.sessions.save(sessionId, {
-          id: sessionId,
-          title: CoercionUtils.toString(session?.title) || deps.sessions.summarizeTitle(next),
-          updatedAt: Date.now(),
-          provider, model: result.model, agentMode, skillId, tools,
-          history: next,
-          lastCheckpoint: result.checkpoint || null,
+        await deps.sessions.exclusively(sessionId, async () => {
+          const kept = deps.sessions.normalizeHistory((await deps.sessions.load(sessionId))?.history);
+          const next = [...(kept.length ? kept : history), { role: AssistantRole.USER, content: message }, { role: AssistantRole.ASSISTANT, content: result.message, changes, screen: result.screen }];
+          await deps.sessions.save(sessionId, {
+            id: sessionId,
+            title: CoercionUtils.toString(session?.title) || deps.sessions.summarizeTitle(next),
+            updatedAt: Date.now(),
+            provider, model: result.model, agentMode, skillId, tools,
+            history: next,
+            lastCheckpoint: result.checkpoint || null,
+          });
         });
       }
 

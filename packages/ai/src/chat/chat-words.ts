@@ -15,6 +15,19 @@ export class ChatWords {
     return /<\/?[a-z][^>]*>/i.test(text) ? ChatWords.withoutTags(text) : text;
   }
 
+  /** What something is done with, one line for each: its name and its value. */
+  static details(value: unknown): string {
+    const entries = Object.entries(value && typeof value === 'object' ? value : {});
+    return entries.map(([name, entry]) => `${name}: ${ChatWords.inLine(entry)}`).join('\n');
+  }
+
+  private static inLine(value: unknown): string {
+    if (Array.isArray(value)) return value.map(ChatWords.inLine).join('; ');
+    if (value && typeof value === 'object') return Object.entries(value).map(([name, entry]) => `${name} ${ChatWords.inLine(entry)}`).join(', ');
+    // As it will be sent, tags and all: a link left out here would be approved unseen.
+    return typeof value === 'string' && value ? value : ChatWords.value(value);
+  }
+
   /** Whether two values that differ would read the same without their tags, so the tags have to be shown. */
   static differOnlyInTags(before: unknown, after: unknown): boolean {
     return before !== after && ChatWords.value(before) === ChatWords.value(after);

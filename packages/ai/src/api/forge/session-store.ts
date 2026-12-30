@@ -5,6 +5,9 @@ import { AssistantChangeState } from '@ai/admin-assistant-runtime/enums/assistan
 import { IAssistantHistoryEntry } from '@ai/api/forge/interfaces/assistant-history-entry.interface';
 
 export class AssistantSessionStore {
+  /** The last piece of work queued for each conversation in this process, so that waiting takes no connection. */
+  private static readonly busy = new Map<string, Promise<void>>();
+
   private static readonly MAX_MESSAGES = 200;
   private static readonly MAX_SESSIONS = 1000;
 
@@ -92,6 +95,24 @@ export class AssistantSessionStore {
       lastCheckpoint: raw.lastCheckpoint || null,
       lastActionsCount: Array.isArray(raw.lastActions) ? raw.lastActions.length : 0,
     };
+  }
+
+  /**
+   * Runs what reads a conversation and writes it back with nothing else writing it in between: an answer that
+   * took a minute would otherwise bring back, as still waiting, a change the person saved meanwhile. The lock is
+   * the database's: the api may run in several processes.
+   */
+  async exclusively<T>(sessionId: unknown, work: () => Promise<T>): Promise<T> {
+    const key = this.sessionMetaKey(this.normalizeSessionId(sessionId));
+    const before = AssistantSessionStore.busy.get(key) ?? Promise.resolve();
+    const mine = before.then(() => this.db.withSessionLock(key, work));
+    const settled = mine.then(() => undefined, () => undefined);
+    AssistantSessionStore.busy.set(key, settled);
+    try {
+      return await mine;
+    } finally {
+      if (AssistantSessionStore.busy.get(key) === settled) AssistantSessionStore.busy.delete(key);
+    }
   }
 
   async load(sessionId: string): Promise<any | null> {

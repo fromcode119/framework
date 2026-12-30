@@ -8,11 +8,11 @@ export class AgentChangePreview {
   /** @param fields the fields of the record's collection, for the ones the model gave no everyday word for. */
   static from(call: IAgentToolCall, output: any, fields: Array<{ name: string; label?: unknown }> = [], screen?: IAssistantScreen): IAssistantChangePreview {
     return {
-      title: call.title || output?.visualPreview?.afterTitle || output?.visualPreview?.title || call.tool,
-      recordName: output?.visualPreview?.beforeTitle || output?.visualPreview?.title || undefined,
+      title: output?.operation?.name || call.title || output?.visualPreview?.afterTitle || output?.visualPreview?.title || call.tool,
+      recordName: output?.operation?.recordName || output?.visualPreview?.beforeTitle || output?.visualPreview?.title || undefined,
       rows: AgentChangePreview.rowsOf(call, output, fields),
       // A record that does not exist until it is saved has nothing to open yet.
-      target: AgentChangePreview.targetOf(output) ?? (Array.isArray(output?.changedFields) ? screen : undefined),
+      target: output?.operation?.target ?? AgentChangePreview.targetOf(output) ?? (Array.isArray(output?.changedFields) || output?.operation ? screen : undefined),
     };
   }
 
@@ -32,7 +32,16 @@ export class AgentChangePreview {
     return target?.path ? { collectionSlug: target.collectionSlug, id: target.id, path: target.path } : undefined;
   }
 
+  /**
+   * Something an extension will do is one thing, taken or left whole. What it is called comes from the
+   * extension: the model's words may describe it wrongly, and nothing here can be compared with what is there now.
+   */
+  private static operationRow(call: IAgentToolCall, { name, details }: { name: string; details?: Record<string, unknown> }): IAssistantChangeRow {
+    return { field: call.tool, label: name, before: null, after: details && Object.keys(details).length ? details : undefined, operation: true };
+  }
+
   private static rowsOf(call: IAgentToolCall, output: any, fields: Array<{ name: string; label?: unknown }>): IAssistantChangeRow[] {
+    if (output?.operation) return [AgentChangePreview.operationRow(call, output.operation)];
     const label = (field: string) => AgentChangePreview.labelOf(field, call.fieldNames[field], fields);
     if (Array.isArray(output?.changedFields)) {
       return output.changedFields.map((entry: any) => ({

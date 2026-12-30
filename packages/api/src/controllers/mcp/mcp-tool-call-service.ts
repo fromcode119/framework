@@ -1,4 +1,4 @@
-import { McpToolRegistry } from '@fromcode119/mcp';
+import { McpSchema, McpToolRegistry } from '@fromcode119/mcp';
 import { CoercionUtils } from '@fromcode119/core';
 import { McpTokenScopeMatcher } from '@api/server/mcp-token-scope-matcher';
 import { IMcpAuditRecorder } from '@api/controllers/mcp/interfaces/mcp-audit-recorder.interface';
@@ -50,7 +50,7 @@ export class McpToolCallService {
     }
 
     const input = rawInput && typeof rawInput === 'object' ? rawInput as Record<string, any> : {};
-    const missing = this.missingRequired(tool.inputSchema, input);
+    const missing = McpSchema.missing(tool.inputSchema, input);
     if (missing.length) {
       return { ok: false, code: 400, error: `Missing required argument(s): ${missing.join(', ')}.` };
     }
@@ -72,10 +72,5 @@ export class McpToolCallService {
       this.audit.record({ tool: name, userId, argumentKeys, ok: false, error: message });
       return { ok: false, error: message };
     }
-  }
-
-  private missingRequired(schema: Record<string, unknown>, input: Record<string, any>): string[] {
-    const required = Array.isArray(schema.required) ? schema.required : [];
-    return required.map((k: any) => String(k)).filter((k) => input[k] === undefined);
   }
 }

@@ -17,6 +17,11 @@ import { IControllerDeps } from '@ai/api/helpers/interfaces/controller-deps.inte
  */
 export class AssistantChangeHandler {
   static async handle(req: Request, res: Response, deps: IControllerDeps): Promise<Response> {
+    // One at a time in a conversation: pressed twice, a refund or an email would otherwise go out twice.
+    return deps.sessions.exclusively(req.params?.id, () => AssistantChangeHandler.decide(req, res, deps));
+  }
+
+  private static async decide(req: Request, res: Response, deps: IControllerDeps): Promise<Response> {
     const decision = AssistantChangeDecision.fromValue(CoercionUtils.toString(req.body?.decision));
     if (!decision) return res.status(400).json({ error: 'decision must be save, refuse or restore' });
 
