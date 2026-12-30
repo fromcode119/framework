@@ -9,7 +9,7 @@ export class ConsoleScreen {
     ['plugins.list', '/plugins/installed'], ['themes.list', '/themes/installed'],
   ]);
 
-  static of(tool: string, input: Record<string, any>, output: any, findCollection: (slug: string) => IAssistantCollectionContext | null | undefined): IAssistantScreen | undefined {
+  static of(tool: string, input: Record<string, any>, output: any, findCollection: (slug: string, owner?: string) => IAssistantCollectionContext | null | undefined): IAssistantScreen | undefined {
     const fixed = ConsoleScreen.FIXED.get(tool);
     if (fixed) return { path: fixed };
     if (tool === 'settings.get' || tool === 'settings.set') {
@@ -30,9 +30,9 @@ export class ConsoleScreen {
   }
 
   /** `<extension>.<kind>.<what>` speaks of the extension's records of that kind, when it keeps any; one of them when the answer is one. */
-  private static ofExtension(tool: string, output: any, findCollection: (slug: string) => IAssistantCollectionContext | null | undefined): IAssistantScreen | undefined {
+  private static ofExtension(tool: string, output: any, findCollection: (slug: string, owner?: string) => IAssistantCollectionContext | null | undefined): IAssistantScreen | undefined {
     const [owner, kind, what] = tool.split('.');
-    const collection = what ? findCollection(kind) : undefined;
+    const collection = what ? findCollection(kind, owner) : undefined;
     if (!collection || collection.pluginSlug !== owner) return undefined;
     const path = RecordConsolePath.list(collection);
     const id = what === 'get' ? output?.id : undefined;

@@ -18,7 +18,7 @@ export interface IAdminAssistantRuntimeOptions {
   getCollections: () => IAssistantCollectionContext[];
   getPlugins?: () => IAssistantPluginContext[];
   getThemes?: () => IAssistantThemeContext[];
-  findCollectionBySlug: (source: string) => IAssistantCollectionContext | null | undefined;
+  findCollectionBySlug: (source: string, owner?: string) => IAssistantCollectionContext | null | undefined;
   listContent?: (
     collection: IAssistantCollectionContext,
     options: { limit?: number; offset?: number; context?: Record<string, any> }

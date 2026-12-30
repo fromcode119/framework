@@ -58,7 +58,8 @@ export class ChangeGroup {
     const change = [asked, ...this.changes].find((entry) => entry?.action.preview?.target);
     const states = this.changes.map((entry) => entry.state.value).join();
     const target = change?.action.preview?.target;
-    const live = this.places.filter((place) => !place.leftOut && [AssistantChangeState.WAITING, AssistantChangeState.SAVED].includes(place.change.state));
+    // Something done to a record has no value to be found on a page of the site.
+    const live = this.places.filter((place) => !place.leftOut && !place.row.operation && [AssistantChangeState.WAITING, AssistantChangeState.SAVED].includes(place.change.state));
     if (!target && !live.length) return null;
     return {
       key: `${key} ${target?.path ?? ''} ${states}`,
