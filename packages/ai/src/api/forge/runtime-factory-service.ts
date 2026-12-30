@@ -9,6 +9,7 @@ import { AdminAssistantRuntimeEngine } from '@ai/admin-assistant-runtime-engine'
 import { IDatabaseManager } from '@fromcode119/database';
 import { ISystemSettingsAccess } from '@ai/api/interfaces/system-settings-access.interface';
 import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-service';
+import { ExtensionToolsService } from '@ai/api/forge/extension-tools-service';
 import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
 import { AssistantRuntimeContentResolver } from '@ai/api/forge/runtime-content-resolver';
 import { AssistantRuntimeContentOperations } from '@ai/api/forge/runtime-content-operations';
@@ -27,6 +28,7 @@ export class AssistantRuntimeFactoryService {
     private promptKeys: { basic: string; advanced: string },
     private auth: AuthManager,
     private settings: ISystemSettingsAccess,
+    private extensionTools: ExtensionToolsService,
   ) {}
 
   createAssistantRuntime(req: Request, aiClient?: any) {
@@ -92,12 +94,14 @@ export class AssistantRuntimeFactoryService {
       resolveAdditionalTools: async ({ dryRun }) => {
         const frameworkTools = this.managementTools.buildTools();
         const discoveredPluginTools = this.pluginAssistantDiscovery.buildTools();
+        // Before the ones added by hook: of two with one name, this is the one that declares its input and permission.
+        const extensionMcpTools = this.extensionTools.buildTools(user);
         try {
           const payload = await this.manager.hooks.call('assistant:tools:extend', { dryRun, tools: [] as any[] });
           const extensionTools = Array.isArray((payload as any)?.tools) ? (payload as any).tools : [];
-          return this.mergeTools(frameworkTools, discoveredPluginTools, extensionTools);
+          return this.mergeTools(frameworkTools, discoveredPluginTools, extensionMcpTools, extensionTools);
         } catch {
-          return this.mergeTools(frameworkTools, discoveredPluginTools);
+          return this.mergeTools(frameworkTools, discoveredPluginTools, extensionMcpTools);
         }
       },
       resolveAdditionalPromptLines: async ({ collections, tools }) => {

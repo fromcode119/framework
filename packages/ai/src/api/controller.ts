@@ -12,6 +12,8 @@ import { AssistantManagementToolsService } from '@ai/api/forge/management-tools-
 import { AssistantSessionStore } from '@ai/api/forge/session-store';
 import { AssistantCatalogService } from '@ai/api/forge/catalog-service';
 import { PluginAssistantDiscoveryService } from '@ai/api/forge/plugin-assistant-discovery-service';
+import { McpToolRegistry } from '@fromcode119/mcp';
+import { ExtensionToolsService } from '@ai/api/forge/extension-tools-service';
 import { AssistantRuntimeFactoryService } from '@ai/api/forge/runtime-factory-service';
 import { AssistantRequestPayloadService } from '@ai/api/forge/request-payload-service';
 import { EnhancedContextManager } from '@ai/api/forge/enhanced-context-manager';
@@ -43,13 +45,13 @@ export class AssistantController {
   private toolSelector: IntelligentToolSelector;
   private activeSessions: Map<string, { context: EnhancedContextManager; reasoning: ReasoningChainTracker }> = new Map();
 
-  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController, private auth: AuthManager, settings: ISystemSettingsAccess, private pages: ISitePageAccess) {
+  constructor(private manager: PluginManager, private themeManager: ThemeManager, private restController: IRestController, private auth: AuthManager, settings: ISystemSettingsAccess, private pages: ISitePageAccess, mcp?: McpToolRegistry) {
     this.db = (manager as any).db;
     this.managementTools = new AssistantManagementToolsService(manager, themeManager);
     this.sessions = new AssistantSessionStore(this.db, AssistantController.ASSISTANT_SESSION_KEY_PREFIX, AssistantController.ASSISTANT_SESSION_GROUP);
     this.catalog = new AssistantCatalogService(manager, themeManager, restController, (value) => this.managementTools.normalizeSearchText(value));
     this.pluginAssistantDiscovery = new PluginAssistantDiscoveryService(manager, this.catalog);
-    this.runtimeFactory = new AssistantRuntimeFactoryService(manager, themeManager, restController, this.db, this.managementTools, this.catalog, this.pluginAssistantDiscovery, { basic: AssistantController.ASSISTANT_PROMPT_BASIC_KEY, advanced: AssistantController.ASSISTANT_PROMPT_ADVANCED_KEY }, auth, settings);
+    this.runtimeFactory = new AssistantRuntimeFactoryService(manager, themeManager, restController, this.db, this.managementTools, this.catalog, this.pluginAssistantDiscovery, { basic: AssistantController.ASSISTANT_PROMPT_BASIC_KEY, advanced: AssistantController.ASSISTANT_PROMPT_ADVANCED_KEY }, auth, settings, new ExtensionToolsService(manager, mcp));
     this.payloadService = new AssistantRequestPayloadService((input) => this.sessions.normalizeHistory(input));
     this.toolSelector = new IntelligentToolSelector(this.managementTools.buildTools() as any);
   }

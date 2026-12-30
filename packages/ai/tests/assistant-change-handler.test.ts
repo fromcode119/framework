@@ -12,12 +12,14 @@ class Desk {
   hours = '9–17';
   /** A second value the change carries, equal to the site's when it was proposed. */
   phone?: string;
+  readonly locked: string[] = [];
   readonly store = new AssistantSessionStore({
     findOne: async (_t: string, { key }: any) => this.rows.get(key) ?? null,
     find: async () => [...this.rows.values()],
     insert: async (_t: string, row: any) => { this.rows.set(row.key, row); },
     update: async (_t: string, { key }: any, data: any) => { this.rows.set(key, { ...this.rows.get(key), ...data }); },
     delete: async (_t: string, { key }: any) => this.rows.delete(key),
+    withSessionLock: async (name: string, work: () => Promise<unknown>) => { this.locked.push(name); return work(); },
   } as any, 's.', 'chat');
 
   async propose(): Promise<string> {
@@ -55,6 +57,8 @@ describe('the answer to a proposed change', () => {
     expect((await desk.decide(id, 'save')).change.state).toBe('saved');
     expect(desk.hours).toBe('10–18');
     expect((await desk.decide(id, 'save')).status).toBe(409);
+    // Held in the database, for an api of several processes.
+    expect(desk.locked).toEqual(['s.one', 's.one']);
     expect((await desk.decide(id, 'restore')).change.state).toBe('restored');
     expect(desk.hours).toBe('9–17');
   });
@@ -119,5 +123,26 @@ describe('the answer to a proposed change', () => {
     expect((await administrator.list()).map((entry) => entry.id)).toEqual(['old']);
     await administrator.save('old', { id: 'old', history: [] });
     expect(JSON.parse(desk.rows.get('s.old').value).ownerId).toBe('1');
+  });
+
+  it('carries a change out once, however quickly it is pressed again', async () => {
+    const desk = new Desk();
+    const id = await desk.propose();
+    const answers = await Promise.all([desk.decide(id, 'save'), desk.decide(id, 'save')]);
+    expect(answers.map((answer) => answer.status).sort()).toEqual([200, 409]);
+  });
+
+  it('is not brought back as waiting by an answer that was being written meanwhile', async () => {
+    const desk = new Desk();
+    const id = await desk.propose();
+    const store = desk.store.ownedBy(1);
+    let write!: () => void;
+    const answer = store.exclusively('one', async () => { await new Promise<void>((resolve) => { write = resolve; }); });
+    const saved = desk.decide(id, 'save');
+    await Promise.resolve();
+    expect(desk.hours).toBe('9–17');
+    write();
+    await answer;
+    expect((await saved).change.state).toBe('saved');
   });
 });

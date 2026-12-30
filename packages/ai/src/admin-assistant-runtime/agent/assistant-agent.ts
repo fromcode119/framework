@@ -6,6 +6,7 @@ import { AssistantRole } from '@ai/enums/assistant-role.enum';
 import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
 import { IAssistantMessage } from '@ai/interfaces/assistant-message.interface';
 import { IMcpBridge, IMcpToolDefinition } from '@fromcode119/mcp';
+import { AgentOperation } from '@ai/admin-assistant-runtime/agent/agent-operation';
 import { AgentChangePreview } from '@ai/admin-assistant-runtime/agent/agent-change-preview';
 import { ConsoleLanguage } from '@ai/admin-assistant-runtime/agent/console-language';
 import { AgentToolResult } from '@ai/admin-assistant-runtime/agent/agent-tool-result';
@@ -44,6 +45,9 @@ export class AssistantAgent {
 
   /** Every call made in this answer: the same one again would only bring the same result. */
   private readonly calls = new Set<string>();
+
+  /** The card shows the inputs of an operation by name; the model is asked for those names once. */
+  private askedForWords = false;
 
   private readonly actions: IAssistantRuntimeAction[] = [];
   private readonly traces: IAssistantChatTrace[] = [];
@@ -107,7 +111,7 @@ export class AssistantAgent {
       const results: string[] = [];
       const known = this.calls.size;
       const prepared = this.actions.length;
-      for (const call of turn.toolCalls) results.push(`${call.tool}: ${await this.run(call, offered)}`);
+      for (const call of turn.toolCalls) results.push(`${call.tool}: ${await this.run(call, offered, input.locale)}`);
       // What it said while it was still looking is not about the change it has now prepared.
       if (this.actions.length > prepared) message = turn.message;
       const repeated = this.calls.size === known;
@@ -159,7 +163,7 @@ export class AssistantAgent {
     return this.tools.filter((entry) => (!allowed.size || allowed.has(entry.tool)) && (!readOnly || entry.readOnly === true));
   }
 
-  private async run(call: IAgentToolCall, offered: IMcpToolDefinition[]): Promise<string> {
+  private async run(call: IAgentToolCall, offered: IMcpToolDefinition[], locale?: string): Promise<string> {
     const tool = offered.find((entry) => entry.tool === call.tool);
     if (!tool) return 'ERROR: there is no such tool here.';
     if (tool.readOnly !== true && AgentToolResult.isCut(call.input)) {
@@ -170,7 +174,7 @@ export class AssistantAgent {
     if (this.calls.has(asked)) return 'ERROR: you already made exactly this call and its result is above. Use that result, or do something different.';
     this.calls.add(asked);
 
-    const result = await this.bridge.call({ tool: call.tool, input: call.input, context: { dryRun: true } });
+    const result = await this.bridge.call({ tool: call.tool, input: call.input, context: { dryRun: true, locale } });
     if (!result.ok) return `ERROR: ${result.error}`;
     const screen = ConsoleScreen.of(call.tool, call.input, result.output, (slug) => this.options.findCollectionBySlug(slug));
     if (tool.readOnly === true) {
@@ -179,8 +183,35 @@ export class AssistantAgent {
     }
     if (result.output?.skipped === true) return 'Nothing to change: the site already has these values.';
 
+    const { operation } = result.output ?? {};
+    if (operation) {
+      const refusal = await this.putInWords(call, operation, offered);
+      if (refusal) {
+        this.calls.delete(asked);
+        return refusal;
+      }
+    }
+
     this.stage(call, result.output, screen);
     return 'PREPARED, NOT SAVED. The site is still as it was until the person presses save. Say what you prepared; never that it is changed. Do not prepare it again.';
+  }
+
+  /** Fills in what the card says of an operation, or answers why it cannot be prepared like this. */
+  private async putInWords(call: IAgentToolCall, operation: any, offered: IMcpToolDefinition[]): Promise<string | null> {
+    const told = new AgentOperation(call, offered, this.bridge);
+    if (told.unnamed.length && !this.askedForWords) {
+      this.askedForWords = true;
+      return `NOT PREPARED YET. Make the same call again with "fieldNames" that hold the everyday word, in the language of the request, for: ${told.unnamed.join(', ')}.`;
+    }
+    try {
+      const record = await told.record();
+      operation.recordName = record?.name;
+      operation.target = record && ConsoleScreen.of(record.tool, {}, record.output, (slug) => this.options.findCollectionBySlug(slug));
+      operation.details = await told.details(Boolean(record?.name));
+      return null;
+    } catch (error: any) {
+      return `ERROR: ${error?.message || error}`;
+    }
   }
 
   private stage(call: IAgentToolCall, output: any, screen?: IAssistantScreen): void {

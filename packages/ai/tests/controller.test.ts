@@ -15,6 +15,7 @@ function createResponseMock(): MockRes {
 
 function createControllerHarness() {
   const db = {
+    withSessionLock: vi.fn(async (_name: string, work: () => Promise<unknown>) => work()),
     findOne: vi.fn().mockResolvedValue(null),
     find: vi.fn().mockResolvedValue([]),
     insert: vi.fn().mockResolvedValue(undefined),

@@ -40,4 +40,18 @@ export class McpSchema {
     schema.additionalProperties = false;
     return schema;
   }
+
+  /** Why a tool cannot be called with this input: something it needs is missing, or it has no such input. */
+  static whyRefused(schema: Record<string, unknown>, input: Record<string, unknown>): string | null {
+    const missing = McpSchema.missing(schema, input);
+    if (missing.length) return `Missing required argument(s): ${missing.join(', ')}.`;
+    const known = Object.keys((schema.properties ?? {}) as Record<string, unknown>);
+    const unknown = schema.additionalProperties === false ? Object.keys(input).filter((name) => !known.includes(name)) : [];
+    return unknown.length ? `There is no argument ${unknown.join(', ')}. The arguments are: ${known.join(', ') || 'none'}.` : null;
+  }
+
+  static missing(schema: Record<string, unknown>, input: Record<string, unknown>): string[] {
+    const required = Array.isArray(schema.required) ? schema.required : [];
+    return required.map((name) => String(name)).filter((name) => input[name] === undefined);
+  }
 }

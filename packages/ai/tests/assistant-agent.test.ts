@@ -231,7 +231,8 @@ describe('the assistant at work', () => {
     } as any);
     const call = (input: Record<string, any>) => tool.handler({ collectionSlug: 'pages', ...input }, {}) as Promise<any>;
 
-    expect(await call({ emptyField: 'about' })).toMatchObject({ checked: 250, totalFound: 2, docs: [{ id: 100, title: 'Стр. 100' }, { id: 200, title: 'Стр. 200' }] });
+    expect(await call({ emptyField: 'about' })).toMatchObject({ checked: 250, found: 2, docs: [{ id: 100, title: 'Стр. 100' }, { id: 200, title: 'Стр. 200' }] });
+    expect(await call({ equals: { title: 'Стр. 7' } })).toMatchObject({ found: 1, docs: [{ id: 7 }] });
     expect((await call({})).note).toContain('records 1 to 20 of 250');
     expect((await call({ fields: ['title'], offset: 200 }))).toMatchObject({ docs: { length: 50 } });
     await expect(call({ emptyField: 'seo' })).rejects.toThrow('Their fields are: title, about.');

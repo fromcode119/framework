@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.973] - 2026-12-30
+
+### Added
+
+- The assistant in the console works with the tools the active extensions offer over MCP, within the rights of the
+  signed-in person. Something it prepares through one is shown as a card with the record's name, and is carried out
+  only when the person presses save.
+- It counts the records that hold a given value over the whole collection.
+
+### Fixed
+
+- A change saved while another answer was being written no longer comes back as waiting, and a double press carries it
+  out once.
+- A key reaches the assistant's tools only over MCP, where its own list of tools applies.
+
 ## [0.2.972] - 2026-12-30
 
 ### Fixed

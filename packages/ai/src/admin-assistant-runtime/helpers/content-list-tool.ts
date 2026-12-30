@@ -24,11 +24,12 @@ export class ContentListTool {
       inputSchema: McpSchema.object({
         collectionSlug: McpSchema.string({ description: 'Collection slug, e.g. "pages".' }),
         emptyField: McpSchema.string({ description: 'Return only the records that have nothing in this field, out of all of them.' }),
+        equals: { ...McpSchema.object({}, []), additionalProperties: true, description: 'Return only the records whose fields hold exactly these values, out of all of them, e.g. {"status":"published"}.' },
         fields: McpSchema.array(McpSchema.string(), { description: 'Return only these fields of each record. Whole records are long: name the fields when you need many records.' }),
         limit: McpSchema.number({ description: 'Records to return, 1-100. Defaults to 20, or 100 with "fields".' }),
         offset: McpSchema.number({ description: 'Records to skip. Defaults to 0.' }),
       }, ['collectionSlug']),
-      description: 'List the records of a collection. For questions about which or how many records there are. "emptyField" gives every record that lacks a value, checked over the whole collection; "fields" gives many records with only what you need. Field names come from collections.resolve.',
+      description: 'List the records of a collection. For questions about which or how many records there are. "emptyField" gives every record that lacks a value and "equals" every record that holds one, checked over the whole collection, with how many were found; "fields" gives many records with only what you need. Field names come from collections.resolve.',
       handler: async (input, context) => {
         const collectionSlug = String(input?.collectionSlug || input?.slug || '').trim();
         const collection = options.findCollectionBySlug(collectionSlug);
@@ -37,8 +38,13 @@ export class ContentListTool {
 
         const fields = (Array.isArray(input?.fields) ? input.fields : []).map((field: any) => String(field || '').trim()).filter(Boolean);
         const emptyField = String(input?.emptyField || '').trim();
-        ContentListTool.refuseUnknown(collection, emptyField ? [...fields, emptyField] : fields);
-        if (emptyField) return ContentListTool.lacking(options, collection, emptyField, fields, context || {});
+        const equals: Record<string, unknown> = input?.equals && typeof input.equals === 'object' ? input.equals : {};
+        const conditions = [...Object.keys(equals), ...(emptyField ? [emptyField] : [])];
+        ContentListTool.refuseUnknown(collection, [...fields, ...conditions]);
+        if (conditions.length) {
+          const fits = (doc: any) => (!emptyField || ContentListTool.isEmpty(doc?.[emptyField])) && Object.entries(equals).every(([field, value]) => String(doc?.[field] ?? '') === String(value ?? ''));
+          return ContentListTool.matching(options, collection, fits, [...Object.keys(equals), ...fields], context || {});
+        }
 
         const limit = Math.min(ContentListTool.PAGE, Math.max(1, Number(input?.limit || (fields.length ? ContentListTool.PAGE : 20))));
         const offset = Math.max(0, Number(input?.offset || 0));
@@ -55,7 +61,7 @@ export class ContentListTool {
     };
   }
 
-  private static async lacking(options: IAdminAssistantRuntimeOptions, collection: IAssistantCollectionContext, emptyField: string, fields: string[], context: Record<string, any>): Promise<Record<string, unknown>> {
+  private static async matching(options: IAdminAssistantRuntimeOptions, collection: IAssistantCollectionContext, fits: (doc: any) => boolean, fields: string[], context: Record<string, any>): Promise<Record<string, unknown>> {
     const found: Record<string, unknown>[] = [];
     let checked = 0;
     let totalDocs = 0;
@@ -65,12 +71,13 @@ export class ContentListTool {
       if (!docs.length) break;
       totalDocs = Number(result?.totalDocs || 0);
       checked += docs.length;
-      for (const doc of docs) if (ContentListTool.isEmpty(doc?.[emptyField])) found.push(ContentListTool.brief(collection, doc, fields));
+      for (const doc of docs) if (fits(doc)) found.push(ContentListTool.brief(collection, doc, fields));
     } while (checked < totalDocs && checked < ContentListTool.MOST);
     return {
-      collectionSlug: collection.slug, emptyField, totalDocs, checked, totalFound: found.length,
+      collectionSlug: collection.slug, found: found.length, checked,
+      ...(found.length > ContentListTool.PAGE ? { shown: `Only the first ${ContentListTool.PAGE} of the ${found.length} found are listed.` } : {}),
       ...(checked < totalDocs ? { note: `Only ${checked} of ${totalDocs} records were checked. Say so.` } : {}),
-      docs: found,
+      docs: found.slice(0, ContentListTool.PAGE),
     };
   }
 
