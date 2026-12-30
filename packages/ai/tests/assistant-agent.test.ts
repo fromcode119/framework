@@ -220,4 +220,20 @@ describe('the assistant at work', () => {
     site.chat.mockResolvedValue({ content: broken, model: 'test' });
     await expect(site.engine().chat({ message: 'Здравей' })).rejects.toThrow('agreed form');
   });
+
+  it('finds every record that lacks a value, however many there are, and says when a list is not whole', async () => {
+    const { ContentListTool } = await import('@ai/admin-assistant-runtime/helpers/content-list-tool');
+    const all = Array.from({ length: 250 }, (_, index) => ({ id: index + 1, title: `Стр. ${index + 1}`, about: index % 100 === 99 ? { bg: ' ' } : { bg: 'текст' }, content: [] }));
+    const pages = { slug: 'pages', raw: { fields: [{ name: 'title' }, { name: 'about' }] } };
+    const tool = ContentListTool.build({
+      findCollectionBySlug: () => pages,
+      listContent: async (_collection: unknown, { limit, offset }: any) => ({ docs: all.slice(offset, offset + limit), totalDocs: all.length }),
+    } as any);
+    const call = (input: Record<string, any>) => tool.handler({ collectionSlug: 'pages', ...input }, {}) as Promise<any>;
+
+    expect(await call({ emptyField: 'about' })).toMatchObject({ checked: 250, totalFound: 2, docs: [{ id: 100, title: 'Стр. 100' }, { id: 200, title: 'Стр. 200' }] });
+    expect((await call({})).note).toContain('records 1 to 20 of 250');
+    expect((await call({ fields: ['title'], offset: 200 }))).toMatchObject({ docs: { length: 50 } });
+    await expect(call({ emptyField: 'seo' })).rejects.toThrow('Their fields are: title, about.');
+  });
 });
