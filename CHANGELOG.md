@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.974] - 2026-12-30
+
+### Fixed
+
+- Beside the assistant's card stands the record it is about, also on a server where another extension keeps records of
+  the same kind. The assistant knows only the collections of the extensions the site runs.
+- An action is no longer compared "now" and "will be" on a page of the site it does not change.
+
 ## [0.2.973] - 2026-12-30
 
 ### Added

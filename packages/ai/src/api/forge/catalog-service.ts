@@ -1,4 +1,4 @@
-import { PluginManager, ThemeManager } from '@fromcode119/core';
+import { PluginManager, PluginTenantAccess, ThemeManager } from '@fromcode119/core';
 import { IAssistantCollectionContext } from '@ai/admin-assistant-runtime/interfaces/assistant-collection-context.interface';
 import { Request } from 'express';
 import { IRestController } from '@ai/api/interfaces/rest-controller.interface';
@@ -30,7 +30,14 @@ export class AssistantCatalogService {
     const slug = String(collection?.slug || '').trim().toLowerCase();
     if (!slug) return false;
     if (slug.startsWith('_system_')) return false;
-    return true;
+    return this.isKeptHere(collection.pluginSlug);
+  }
+
+  /** The api serves many sites, and this one may not run the extension whose collection it is. */
+  private isKeptHere(owner: string | undefined): boolean {
+    if (!owner || owner === 'system') return true;
+    const plugin = this.manager.getPlugins().find((entry) => entry.manifest.slug === owner);
+    return Boolean(plugin && PluginTenantAccess.isVisibleForCurrentTenant(plugin));
   }
 
   getCollectionsContext(): IAssistantCollectionContext[] {
@@ -46,17 +53,18 @@ export class AssistantCatalogService {
       }));
   }
 
-  findCollectionBySlug(source: string): IAssistantCollectionContext | null {
+  /** Several extensions may each keep records of one kind; `owner` says whose are meant. */
+  findCollectionBySlug(source: string, owner?: string): IAssistantCollectionContext | null {
     const normalized = String(source || '').trim().toLowerCase();
-    const collection = this.manager.getCollections().find((entry: any) => {
+    const collection = this.manager.getCollections().filter((entry) => this.isCollectionAllowed(entry)).find((entry: any) => {
       const slug = String(entry.slug || '').toLowerCase();
       const shortSlug = String(entry.shortSlug || '').toLowerCase();
       const unprefixedSlug = String(entry.unprefixedSlug || '').toLowerCase();
+      if (owner && entry.pluginSlug !== owner) return false;
       return slug === normalized || shortSlug === normalized || unprefixedSlug === normalized;
     });
 
     if (!collection) return null;
-    if (!this.isCollectionAllowed(collection)) return null;
     return {
       slug: collection.slug,
       shortSlug: collection.shortSlug || collection.slug,

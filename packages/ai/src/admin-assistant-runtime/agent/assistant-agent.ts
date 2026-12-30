@@ -176,7 +176,7 @@ export class AssistantAgent {
 
     const result = await this.bridge.call({ tool: call.tool, input: call.input, context: { dryRun: true, locale } });
     if (!result.ok) return `ERROR: ${result.error}`;
-    const screen = ConsoleScreen.of(call.tool, call.input, result.output, (slug) => this.options.findCollectionBySlug(slug));
+    const screen = ConsoleScreen.of(call.tool, call.input, result.output, (slug, owner) => this.options.findCollectionBySlug(slug, owner));
     if (tool.readOnly === true) {
       this.screen = screen ?? this.screen;
       return AgentToolResult.toText(result.output);
@@ -206,7 +206,7 @@ export class AssistantAgent {
     try {
       const record = await told.record();
       operation.recordName = record?.name;
-      operation.target = record && ConsoleScreen.of(record.tool, {}, record.output, (slug) => this.options.findCollectionBySlug(slug));
+      operation.target = record && ConsoleScreen.of(record.tool, {}, record.output, (slug, owner) => this.options.findCollectionBySlug(slug, owner));
       operation.details = await told.details(Boolean(record?.name));
       return null;
     } catch (error: any) {

@@ -72,7 +72,7 @@ export class AssistantRuntimeFactoryService {
         state: String(theme?.state || 'inactive').trim(),
         path: String(theme?.path || '').trim() || path.join(themesRoot, String(theme?.slug || '').trim()),
       })),
-      findCollectionBySlug: (source: string) => this.catalog.findCollectionBySlug(source),
+      findCollectionBySlug: (source: string, owner?: string) => this.catalog.findCollectionBySlug(source, owner),
       listContent: async (collection, options) => content.list(collection, options),
       resolveContent: async (collection, selector) => content.resolve(collection, selector),
       createContent: async (collection, payload) => content.create(collection, payload),
