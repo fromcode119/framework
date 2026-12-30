@@ -209,4 +209,15 @@ describe('the assistant at work', () => {
     site.chat.mockResolvedValueOnce({ content: 'Здравей!', model: 'test' });
     expect((await site.engine().chat({ message: 'Здравей' })).message).toBe('Здравей!');
   });
+
+  it('asks again for an answer written in broken JSON, and never shows it', async () => {
+    const site = new Site([]);
+    const broken = "{'asked': 'look', 'toolCalls': [{'tool': 'content.list', 'input': {}}], 'message': ''}";
+    site.chat.mockResolvedValueOnce({ content: broken, model: 'test' })
+      .mockResolvedValueOnce({ content: JSON.stringify({ asked: 'talk', message: 'Здравей!', toolCalls: [] }), model: 'test' });
+    expect((await site.engine().chat({ message: 'Здравей' })).message).toBe('Здравей!');
+
+    site.chat.mockResolvedValue({ content: broken, model: 'test' });
+    await expect(site.engine().chat({ message: 'Здравей' })).rejects.toThrow('agreed form');
+  });
 });

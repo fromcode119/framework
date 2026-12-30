@@ -3,10 +3,26 @@ import { IAssistantClient } from '@ai/interfaces/assistant-client.interface';
 import { IGeminiConfig } from '@ai/gateways/interfaces/gemini-config.interface';
 
 export class GeminiGateway {
+  /** Google closes old models to new keys, so this one has to be a model a key made today may use. */
+  static readonly DEFAULT_MODEL = 'gemini-3.5-flash-lite';
+
+  private static readonly BUSY = 503;
+  private static readonly WAITS_MS = [1000, 3000];
+
+  /** Google answers 503 for moments at a time when a model is in demand; the same request goes through soon after. */
+  private static async send(address: string, request: RequestInit): Promise<Response> {
+    for (const wait of GeminiGateway.WAITS_MS) {
+      const response = await fetch(address, request);
+      if (response.status !== GeminiGateway.BUSY) return response;
+      await new Promise((resolve) => setTimeout(resolve, wait));
+    }
+    return fetch(address, request);
+  }
+
   static normalizeGeminiConfig(input: Record<string, any>): IGeminiConfig {
       return {
         apiKey: String(input?.apiKey || '').trim(),
-        model: String(input?.model || 'gemini-1.5-pro').trim() || 'gemini-1.5-pro',
+        model: String(input?.model || '').trim() || GeminiGateway.DEFAULT_MODEL,
         baseUrl:
           UrlUtils.trimTrailingSlash(String(input?.baseUrl || 'https://generativelanguage.googleapis.com/v1beta').trim() ||
           'https://generativelanguage.googleapis.com/v1beta'),
@@ -49,12 +65,13 @@ export class GeminiGateway {
                 parts: [{ text: String(message?.content || '') }],
               }));
 
-            const response = await fetch(
-              `${config.baseUrl}/models/${encodeURIComponent(config.model)}:generateContent?key=${encodeURIComponent(config.apiKey)}`,
+            const response = await GeminiGateway.send(
+              `${config.baseUrl}/models/${encodeURIComponent(config.model)}:generateContent`,
               {
                 method: 'POST',
                 headers: {
                   'Content-Type': 'application/json',
+                  'x-goog-api-key': config.apiKey,
                 },
                 body: JSON.stringify({
                   ...(systemPrompt
@@ -68,6 +85,7 @@ export class GeminiGateway {
                   generationConfig: {
                     temperature,
                     maxOutputTokens: maxTokens,
+                    ...(params?.json ? { responseMimeType: 'application/json' } : {}),
                   },
                 }),
                 signal: controller.signal,
@@ -80,15 +98,13 @@ export class GeminiGateway {
               throw new Error(message);
             }
 
-            const content = Array.isArray(payload?.candidates)
-              ? payload.candidates
-                  .flatMap((candidate: any) => {
-                    const parts = Array.isArray(candidate?.content?.parts) ? candidate.content.parts : [];
-                    return parts.map((part: any) => String(part?.text || '').trim()).filter(Boolean);
-                  })
-                  .filter(Boolean)
-                  .join('\n')
-              : '';
+            // One answer may come in several parts, cut anywhere: they are joined as they are. A thought is not the answer.
+            const parts = payload?.candidates?.[0]?.content?.parts;
+            const content = (Array.isArray(parts) ? parts : [])
+              .filter((part: any) => part?.thought !== true)
+              .map((part: any) => String(part?.text || ''))
+              .join('')
+              .trim();
 
             return {
               content,

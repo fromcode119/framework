@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.971] - 2026-12-30
+
+### Fixed
+
+- The assistant works with Google Gemini: it asks for the answer in the form it reads, tries again when Google is
+  busy, and starts on a model that new keys may use. The key is no longer part of the request's address.
+- With any model, an answer that arrives broken is asked for again instead of being shown to the person.
+
 ## [0.2.970] - 2026-12-30
 
 ### Fixed
