@@ -161,7 +161,9 @@ export class ImportGuard {
   }
 
   /** Absolute path a specifier points at, `'external'` for packages, or null when it does not exist. */
-  static resolveSpecifier(spec: string, importer: string, framework: string): string | null {
+  static resolveSpecifier(written: string, importer: string, framework: string): string | null {
+    // `./page.html?raw`: what follows the name tells Vite how to read the file, it is not part of the path.
+    const spec = written.replace(/\?[\w=&-]+$/, '');
     const dir = path.dirname(importer);
     let base: string;
     if (spec.startsWith('.')) base = path.normalize(path.join(dir, spec));
