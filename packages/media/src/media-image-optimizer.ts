@@ -29,6 +29,7 @@ export class MediaImageOptimizer {
     withoutEnlargement: true,
     jpegQuality: 82,
     pngCompressionLevel: 9,
+    pngFewColours: true,
     webpQuality: 82,
   };
 
@@ -42,6 +43,7 @@ export class MediaImageOptimizer {
     maxHeight: 10000,
     jpegQuality: 95,
     webpQuality: 95,
+    pngFewColours: false,
   };
 
   static supports(filename: string): boolean {
@@ -81,8 +83,7 @@ export class MediaImageOptimizer {
       pipeline.png({
         compressionLevel: settings.pngCompressionLevel,
         adaptiveFiltering: true,
-        // A picture of few colours stays one; written in full colour it would grow several times.
-        palette: Boolean(originalMetadata.paletteBitDepth),
+        palette: settings.pngFewColours || originalMetadata.isPalette === true,
         effort: 8,
       });
     } else if (ext === '.webp') {

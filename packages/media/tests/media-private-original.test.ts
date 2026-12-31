@@ -50,6 +50,13 @@ describe('a picture kept private', () => {
     }
   });
 
+  it('keeps every colour of a png, and a png of few colours stays one', async () => {
+    const full = await sharp({ create: { width: 200, height: 200, channels: 3, background: '#a080c0', noise: { type: 'gaussian', mean: 128, sigma: 30 } } }).png().toBuffer();
+    const few = await sharp(full).png({ palette: true, colours: 16 }).toBuffer();
+    const reduced = async (file: Buffer) => (await sharp((await MediaImageOptimizer.optimizeBuffer(file, 'a.png', MediaImageOptimizer.ORIGINAL_OPTIONS)).buffer).metadata()).isPalette;
+    expect([await reduced(full), await reduced(few)]).toEqual([false, true]);
+  });
+
   it('is shrunk only when it is public', async () => {
     const file = await picture();
     const seen: Record<string, number | undefined> = {};
