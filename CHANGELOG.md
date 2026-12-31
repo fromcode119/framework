@@ -13,6 +13,11 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - A private file in the media library can be downloaded from its menu by a signed-in admin, and it is saved under its
   own name. It still has no public address.
 
+### Security
+
+- A stored file opened from the console is shown in a sandbox, and a page or a drawing is downloaded instead of opened.
+- Cleaning an uploaded SVG also removes scripts written with a namespace prefix.
+
 ## [0.2.975] - 2026-12-31
 
 ### Added

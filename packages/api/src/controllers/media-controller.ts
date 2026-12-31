@@ -4,6 +4,7 @@ import { MediaManager } from '@fromcode119/media';
 import { IDatabaseManager, Schema } from '@fromcode119/database';
 import { ApiUrlUtils } from '@api/utils/url';
 import { MediaFolderController } from '@api/controllers/media-folder-controller';
+import { MediaResponsePolicy } from '@api/controllers/media-response-policy';
 import { MediaVisibilityTransferService } from '@api/services/media-visibility-transfer-service';
 import { MediaLibraryController } from '@api/controllers/media-library-controller';
 
@@ -185,10 +186,7 @@ export class MediaController extends BaseController {
     const visibility = MediaVisibility.resolve(row.visibility);
     try {
       const stream = await this.mediaManager.stream(String(row.path || ''), visibility.value);
-      res.setHeader('Content-Type', String(row.mime_type || row.mimeType || 'application/octet-stream'));
-      // The address ends in `/raw`, so without this a saved file would lose its own name.
-      const name = encodeURIComponent(String(row.original_name || row.originalName || row.filename || 'file')).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
-      res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${name}`);
+      MediaResponsePolicy.apply(res, row.mime_type || row.mimeType, String(row.original_name || row.originalName || row.filename || ''));
       // Private bytes must never sit in a shared proxy, and the browser copy dies with the session.
       res.setHeader('Cache-Control', 'no-store, private');
       stream.on('error', (error: any) => {
