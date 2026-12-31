@@ -516,6 +516,13 @@
       "selectDate": "Tarih seçin...",
       "jumpToMonth": "Aya git"
     },
+    "period": {
+      "starts": "Başlar",
+      "atOnce": "Hemen",
+      "onDate": "Bir tarihte",
+      "ends": "Biter",
+      "noEnd": "Bitiş yok"
+    },
     "tags": {
       "deletedWithId": "Silinmiş öğe ({{id}})",
       "deleted": "Silinmiş öğe",

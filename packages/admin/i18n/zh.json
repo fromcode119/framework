@@ -516,6 +516,13 @@
       "selectDate": "选择日期...",
       "jumpToMonth": "跳转到月份"
     },
+    "period": {
+      "starts": "开始",
+      "atOnce": "立即",
+      "onDate": "指定日期",
+      "ends": "结束",
+      "noEnd": "无结束日期"
+    },
     "tags": {
       "deletedWithId": "已删除的项目（{{id}}）",
       "deleted": "已删除的项目",

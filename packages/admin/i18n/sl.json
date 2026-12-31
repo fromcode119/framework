@@ -516,6 +516,13 @@
       "selectDate": "Izberite datum ...",
       "jumpToMonth": "Skoči na mesec"
     },
+    "period": {
+      "starts": "Začne se",
+      "atOnce": "Takoj",
+      "onDate": "Na datum",
+      "ends": "Konča se",
+      "noEnd": "Brez konca"
+    },
     "tags": {
       "deletedWithId": "Izbrisan element ({{id}})",
       "deleted": "Izbrisan element",

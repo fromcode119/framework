@@ -516,6 +516,13 @@
       "selectDate": "Изаберите датум...",
       "jumpToMonth": "Иди на месец"
     },
+    "period": {
+      "starts": "Почиње",
+      "atOnce": "Одмах",
+      "onDate": "На датум",
+      "ends": "Завршава се",
+      "noEnd": "Без краја"
+    },
     "tags": {
       "deletedWithId": "Обрисана ставка ({{id}})",
       "deleted": "Обрисана ставка",

@@ -516,6 +516,13 @@
       "selectDate": "Vyberte datum...",
       "jumpToMonth": "Přejít na měsíc"
     },
+    "period": {
+      "starts": "Začíná",
+      "atOnce": "Hned",
+      "onDate": "K datu",
+      "ends": "Končí",
+      "noEnd": "Bez konce"
+    },
     "tags": {
       "deletedWithId": "Smazaná položka ({{id}})",
       "deleted": "Smazaná položka",

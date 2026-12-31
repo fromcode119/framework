@@ -516,6 +516,13 @@
       "selectDate": "Datum selecteren...",
       "jumpToMonth": "Ga naar maand"
     },
+    "period": {
+      "starts": "Begint",
+      "atOnce": "Meteen",
+      "onDate": "Op een datum",
+      "ends": "Eindigt",
+      "noEnd": "Geen einde"
+    },
     "tags": {
       "deletedWithId": "Verwijderd item ({{id}})",
       "deleted": "Verwijderd item",

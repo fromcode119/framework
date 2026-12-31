@@ -516,6 +516,13 @@
       "selectDate": "तारीख चुनें...",
       "jumpToMonth": "महीने पर जाएँ"
     },
+    "period": {
+      "starts": "शुरू",
+      "atOnce": "तुरंत",
+      "onDate": "किसी तारीख को",
+      "ends": "समाप्त",
+      "noEnd": "कोई अंत नहीं"
+    },
     "tags": {
       "deletedWithId": "हटाया गया आइटम ({{id}})",
       "deleted": "हटाया गया आइटम",

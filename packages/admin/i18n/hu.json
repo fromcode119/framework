@@ -516,6 +516,13 @@
       "selectDate": "Dátum kiválasztása...",
       "jumpToMonth": "Ugrás a hónaphoz"
     },
+    "period": {
+      "starts": "Kezdete",
+      "atOnce": "Azonnal",
+      "onDate": "Adott napon",
+      "ends": "Vége",
+      "noEnd": "Nincs vége"
+    },
     "tags": {
       "deletedWithId": "Törölt elem ({{id}})",
       "deleted": "Törölt elem",

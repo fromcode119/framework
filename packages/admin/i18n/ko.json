@@ -516,6 +516,13 @@
       "selectDate": "날짜 선택...",
       "jumpToMonth": "월로 이동"
     },
+    "period": {
+      "starts": "시작",
+      "atOnce": "즉시",
+      "onDate": "날짜 지정",
+      "ends": "종료",
+      "noEnd": "종료 없음"
+    },
     "tags": {
       "deletedWithId": "삭제된 항목 ({{id}})",
       "deleted": "삭제된 항목",

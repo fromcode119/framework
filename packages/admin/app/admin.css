@@ -1049,6 +1049,10 @@ html.dark {
 .fc-cal--on .fc-cal__day, .fc-cal--on > .fc-cal__day { background: var(--fc-btn-primary); color: rgb(255 255 255 / .92); }
 .fc-cal--today .fc-cal__day { box-shadow: inset 0 0 0 1px var(--fc-border); }
 .fc-cal__grid { width: 100%; border-collapse: separate; border-spacing: 2px; }
+/* A period: its two ends, and the days between them on one band. */
+.fc-cal--within { background: color-mix(in srgb, var(--fc-text) 10%, transparent); }
+.fc-cal--first { border-start-start-radius: var(--fc-control-radius); border-end-start-radius: var(--fc-control-radius); }
+.fc-cal--last { border-start-end-radius: var(--fc-control-radius); border-end-end-radius: var(--fc-control-radius); }
 /* A month or a year in the jump view, and the quick rows under the calendar: the console's button. */
 .fc-cal__chip { display: flex; align-items: center; justify-content: center; height: var(--fc-control-h);
   padding: 4px 8px; border-radius: var(--fc-control-radius); background: var(--fc-surface);
@@ -3588,6 +3592,47 @@ body:has(.fc-sheet__foot, .fc-edit-footer--panel) .fc-toasts { bottom: calc(88px
 .fc-kbd { display: inline-flex; align-items: center; justify-content: center; height: 20px; min-width: 20px; padding: 0 4px; border: 1px solid var(--fc-border); border-radius: var(--fc-control-radius); background: var(--fc-surface-muted); font-size: 12px; line-height: 18px; font-weight: 500; font-family: inherit; color: var(--fc-text-muted); }
 /* PartsLine: a whole told as its parts on one quiet line; parts wrap as whole units, spaced apart (a divider
    would start a wrapped row). */
+/* ---------- A value over time: the one in force, large, and the strip of what was, is and comes ---------- */
+.fc-timeline { display: grid; gap: 18px; container-type: inline-size; font-variant-numeric: tabular-nums; }
+.fc-timeline__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+.fc-timeline__head { min-width: 0; }
+.fc-timeline__current { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--fc-text); }
+.fc-timeline__current > s { font-size: 14px; font-weight: 400; letter-spacing: 0; color: var(--fc-text-muted); }
+.fc-timeline__current > .fc-badge { letter-spacing: 0; }
+.fc-timeline__note { margin: 2px 0 0; font-size: 12px; line-height: 20px; color: var(--fc-text-muted); }
+.fc-timeline__line { display: flex; gap: 4px; margin: 0; padding: 0; list-style: none; }
+.fc-timeline__item { flex: 1 1 0; min-width: 0; }
+.fc-timeline__step { display: grid; align-content: start; gap: 2px; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
+button.fc-timeline__step { cursor: pointer; border-radius: 3px; }
+button.fc-timeline__step:hover .fc-timeline__value { text-decoration: underline; text-underline-offset: 3px; }
+.fc-timeline__bar { height: 6px; margin-bottom: 8px; border-radius: 3px; background: var(--fc-border); }
+.fc-timeline__value { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--fc-text); }
+.fc-timeline__when { font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+.fc-timeline__tag { font-size: 12px; line-height: 18px; color: var(--fc-success-strong); }
+.fc-timeline__step[data-state="past"] .fc-timeline__value { font-weight: 400; color: var(--fc-text-muted); }
+.fc-timeline__step[data-state="now"] .fc-timeline__bar { background: var(--fc-btn-primary); }
+.fc-timeline__step[data-accent] .fc-timeline__bar { background: color-mix(in srgb, var(--fc-success) 35%, var(--fc-surface)); }
+.fc-timeline__step[data-accent][data-state="now"] .fc-timeline__bar { background: var(--fc-success); }
+.fc-timeline__step[data-accent][data-state="past"] .fc-timeline__bar { background: var(--fc-border); }
+@container (max-width: 480px) {
+  .fc-timeline__top { flex-wrap: wrap; }
+  .fc-timeline__line { flex-direction: column; }
+  .fc-timeline__item { flex: none; }
+  .fc-timeline__step { grid-template-columns: 6px 84px minmax(0, 1fr); column-gap: 12px; }
+  .fc-timeline__bar { grid-row: 1 / 3; height: auto; min-height: 40px; margin: 0; }
+  .fc-timeline__when { line-height: 20px; }
+  .fc-timeline__tag { grid-column: 3; }
+}
+
+/* ---------- From when to when: two choices and one calendar ---------- */
+.fc-period { display: grid; gap: 22px; }
+.fc-period__edge { display: grid; gap: 6px; }
+.fc-period .fc-tabs--segmented { display: flex; width: 100%; background: color-mix(in srgb, var(--fc-text) 8%, transparent); }
+.fc-period .fc-tabs--segmented > .fc-tab { flex: 1; height: 32px; }
+.fc-period__calendar { padding: 10px 12px 12px; border-radius: 8px; background: var(--fc-surface); box-shadow: var(--fc-control-shadow); }
+.fc-period__calendar .fc-cal__grid { table-layout: fixed; border-spacing: 0 2px; }
+.fc-period__calendar .fc-cal__cell, .fc-period__calendar .fc-cal__weekday { width: auto; }
+
 .fc-parts { display: flex; flex-wrap: wrap; align-items: baseline; column-gap: 12px; row-gap: 2px; min-width: 0; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
 .fc-parts__caption { margin-inline-end: -6px; color: var(--fc-text-muted); }
 .fc-parts__item { display: inline-flex; align-items: baseline; gap: 4px; white-space: nowrap; }

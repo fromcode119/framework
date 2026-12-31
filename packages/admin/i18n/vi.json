@@ -516,6 +516,13 @@
       "selectDate": "Chọn ngày...",
       "jumpToMonth": "Chuyển đến tháng"
     },
+    "period": {
+      "starts": "Bắt đầu",
+      "atOnce": "Ngay lập tức",
+      "onDate": "Vào ngày",
+      "ends": "Kết thúc",
+      "noEnd": "Không kết thúc"
+    },
     "tags": {
       "deletedWithId": "Mục đã xóa ({{id}})",
       "deleted": "Mục đã xóa",

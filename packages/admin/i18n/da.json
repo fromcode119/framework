@@ -516,6 +516,13 @@
       "selectDate": "Vælg dato...",
       "jumpToMonth": "Gå til måned"
     },
+    "period": {
+      "starts": "Starter",
+      "atOnce": "Med det samme",
+      "onDate": "På en dato",
+      "ends": "Slutter",
+      "noEnd": "Uden slutdato"
+    },
     "tags": {
       "deletedWithId": "Slettet element ({{id}})",
       "deleted": "Slettet element",

@@ -516,6 +516,13 @@
       "selectDate": "Select date...",
       "jumpToMonth": "Jump to month"
     },
+    "period": {
+      "starts": "Starts",
+      "atOnce": "At once",
+      "onDate": "On a date",
+      "ends": "Ends",
+      "noEnd": "No end"
+    },
     "tags": {
       "deletedWithId": "Deleted item ({{id}})",
       "deleted": "Deleted item",

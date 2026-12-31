@@ -516,6 +516,13 @@
       "selectDate": "Pilih tarikh...",
       "jumpToMonth": "Lompat ke bulan"
     },
+    "period": {
+      "starts": "Bermula",
+      "atOnce": "Serta-merta",
+      "onDate": "Pada tarikh",
+      "ends": "Tamat",
+      "noEnd": "Tiada tamat"
+    },
     "tags": {
       "deletedWithId": "Item dipadam ({{id}})",
       "deleted": "Item dipadam",

@@ -516,6 +516,13 @@
       "selectDate": "Välj datum...",
       "jumpToMonth": "Gå till månad"
     },
+    "period": {
+      "starts": "Börjar",
+      "atOnce": "Direkt",
+      "onDate": "På ett datum",
+      "ends": "Slutar",
+      "noEnd": "Utan slut"
+    },
     "tags": {
       "deletedWithId": "Borttaget objekt ({{id}})",
       "deleted": "Borttaget objekt",

@@ -516,6 +516,13 @@
       "selectDate": "Pilih tanggal...",
       "jumpToMonth": "Lompat ke bulan"
     },
+    "period": {
+      "starts": "Mulai",
+      "atOnce": "Segera",
+      "onDate": "Pada tanggal",
+      "ends": "Berakhir",
+      "noEnd": "Tanpa akhir"
+    },
     "tags": {
       "deletedWithId": "Item dihapus ({{id}})",
       "deleted": "Item dihapus",

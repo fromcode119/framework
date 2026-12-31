@@ -516,6 +516,13 @@
       "selectDate": "Agħżel id-data...",
       "jumpToMonth": "Aqbeż għax-xahar"
     },
+    "period": {
+      "starts": "Jibda",
+      "atOnce": "Mill-ewwel",
+      "onDate": "F'data",
+      "ends": "Jispiċċa",
+      "noEnd": "Bla tmiem"
+    },
     "tags": {
       "deletedWithId": "Oġġett imħassar ({{id}})",
       "deleted": "Oġġett imħassar",

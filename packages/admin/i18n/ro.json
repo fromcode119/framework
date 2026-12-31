@@ -516,6 +516,13 @@
       "selectDate": "Selectați data...",
       "jumpToMonth": "Salt la lună"
     },
+    "period": {
+      "starts": "Începe",
+      "atOnce": "Imediat",
+      "onDate": "La o dată",
+      "ends": "Se încheie",
+      "noEnd": "Fără sfârșit"
+    },
     "tags": {
       "deletedWithId": "Element șters ({{id}})",
       "deleted": "Element șters",
