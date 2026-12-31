@@ -17,7 +17,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
   nothing were filled in.
 - A picture uploaded as private keeps its full size. It was shrunk to 1600 pixels like a picture for a page, so an
   original meant for print could not be kept in the library. Made public later, it is shrunk as before.
-- An uploaded picture always loses the data its camera wrote (place, device). One that was already small kept it.
+- An uploaded picture always loses the data written beside the image (place, device, notes). One that was already small
+  kept it.
 
 ## [0.2.978] - 2026-12-31
 

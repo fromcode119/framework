@@ -81,6 +81,8 @@ export class MediaImageOptimizer {
       pipeline.png({
         compressionLevel: settings.pngCompressionLevel,
         adaptiveFiltering: true,
+        // A picture of few colours stays one; written in full colour it would grow several times.
+        palette: Boolean(originalMetadata.paletteBitDepth),
         effort: 8,
       });
     } else if (ext === '.webp') {
@@ -91,18 +93,14 @@ export class MediaImageOptimizer {
     }
 
     const optimized = await pipeline.toBuffer({ resolveWithObject: true });
-    // The file as sent is kept only when it is the smaller one AND carries nothing about the camera, the
-    // place or the person: those are dropped by writing it anew, whatever that does to its size.
-    const carriesData = Boolean(originalMetadata.exif || originalMetadata.xmp || originalMetadata.iptc);
-    const nextBuffer = carriesData || optimized.data.length < file.length ? optimized.data : file;
-    const usingOptimizedBuffer = nextBuffer !== file;
-
+    // Always the picture written anew, never the bytes as sent, even when those are the smaller ones: they
+    // can carry the place, the device or a note in any of a format's own corners.
     return {
-      buffer: nextBuffer,
-      width: usingOptimizedBuffer ? optimized.info.width : originalMetadata.width,
-      height: usingOptimizedBuffer ? optimized.info.height : originalMetadata.height,
+      buffer: optimized.data,
+      width: optimized.info.width,
+      height: optimized.info.height,
       mimeType,
-      optimized: usingOptimizedBuffer,
+      optimized: true,
     };
   }
 

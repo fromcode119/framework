@@ -1,6 +1,7 @@
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
+import { crc32 } from 'zlib';
 import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
 import { MediaImageOptimizer } from '@media/media-image-optimizer';
@@ -26,6 +27,27 @@ describe('a picture kept private', () => {
     const kept = await MediaImageOptimizer.optimizeBuffer(small, 'photo.jpg', options);
     expect((await sharp(kept.buffer).metadata()).exif).toBeUndefined();
     expect([kept.width, kept.height]).toEqual([600, 400]);
+  });
+
+  it('loses a note written inside a jpeg or a png', async () => {
+    const note = Buffer.from('taken at home');
+    const base = sharp({ create: { width: 60, height: 40, channels: 3, background: '#a080c0' } });
+    const jpeg = await base.clone().jpeg({ quality: 40 }).toBuffer();
+    const size = Buffer.alloc(2);
+    size.writeUInt16BE(note.length + 2);
+    const jpegNoted = Buffer.concat([jpeg.subarray(0, 2), Buffer.from([0xff, 0xfe]), size, note, jpeg.subarray(2)]);
+    const png = await base.clone().png({ palette: true }).toBuffer();
+    const body = Buffer.concat([Buffer.from('tEXtComment\0'), note]);
+    const [length, crc] = [Buffer.alloc(4), Buffer.alloc(4)];
+    length.writeUInt32BE(body.length - 4);
+    crc.writeUInt32BE(crc32(body));
+    const pngNoted = Buffer.concat([png.subarray(0, 33), length, body, crc, png.subarray(33)]);
+    for (const [name, file] of [['a.jpg', jpegNoted], ['a.png', pngNoted]] as const) {
+      expect(file.includes(note)).toBe(true);
+      const kept = await MediaImageOptimizer.optimizeBuffer(file, name, MediaImageOptimizer.ORIGINAL_OPTIONS);
+      expect(kept.buffer.includes(note)).toBe(false);
+      expect([kept.width, kept.height]).toEqual([60, 40]);
+    }
   });
 
   it('is shrunk only when it is public', async () => {
