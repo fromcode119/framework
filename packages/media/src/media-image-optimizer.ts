@@ -91,7 +91,10 @@ export class MediaImageOptimizer {
     }
 
     const optimized = await pipeline.toBuffer({ resolveWithObject: true });
-    const nextBuffer = optimized.data.length < file.length ? optimized.data : file;
+    // The file as sent is kept only when it is the smaller one AND carries nothing about the camera, the
+    // place or the person: those are dropped by writing it anew, whatever that does to its size.
+    const carriesData = Boolean(originalMetadata.exif || originalMetadata.xmp || originalMetadata.iptc);
+    const nextBuffer = carriesData || optimized.data.length < file.length ? optimized.data : file;
     const usingOptimizedBuffer = nextBuffer !== file;
 
     return {

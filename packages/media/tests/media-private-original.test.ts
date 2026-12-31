@@ -19,6 +19,15 @@ describe('a picture kept private', () => {
     expect((await sharp(kept.buffer).metadata()).exif).toBeUndefined();
   });
 
+  it.each([['private', MediaImageOptimizer.ORIGINAL_OPTIONS], ['public', {}]])('loses the camera data when a %s one would be smaller as sent', async (_space, options) => {
+    const small = await sharp({ create: { width: 600, height: 400, channels: 3, background: '#a080c0', noise: { type: 'gaussian', mean: 128, sigma: 30 } } })
+      .withExif({ IFD0: { Make: 'Camera' }, IFD3: { GPSLatitudeRef: 'N', GPSLatitude: '42/1 41/1 0/1' } }).jpeg({ quality: 40 }).toBuffer();
+    expect((await sharp(small).metadata()).exif).toBeDefined();
+    const kept = await MediaImageOptimizer.optimizeBuffer(small, 'photo.jpg', options);
+    expect((await sharp(kept.buffer).metadata()).exif).toBeUndefined();
+    expect([kept.width, kept.height]).toEqual([600, 400]);
+  });
+
   it('is shrunk only when it is public', async () => {
     const file = await picture();
     const seen: Record<string, number | undefined> = {};
