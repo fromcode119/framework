@@ -13,6 +13,8 @@ version has no section (`npm run check:changelog`). To say more about a change, 
 - A file downloaded in the console comes from the site its page was opened for. After another tab switched the
   console to a different site, the media library answered "Media not found" for the files it was showing. The
   same holds for a file an extension's page downloads.
+- A record shows the rows of a list field by their first text when they have no title or name. It showed a dash, as if
+  nothing were filled in.
 
 ## [0.2.978] - 2026-12-31
 

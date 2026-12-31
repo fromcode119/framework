@@ -23,4 +23,10 @@ describe('a related record is never printed as an object', () => {
     expect(CollectionListUtils.formatCellValue({ part: { a: 1 } })).toBe('-');
     expect(CollectionListUtils.formatCellValue([{ part: { a: 1 } }])).toBe('-');
   });
+
+  it('reads the rows of a list by their first text when none has a title', () => {
+    expect(CollectionListUtils.formatCellValue([{ text: 'First row', large: true }, { large: false, text: ' second ' }])).toBe('First row, second');
+    expect(CollectionListUtils.formatCellValue([{ name: 'Named', text: 'other' }, { large: true }])).toBe('Named');
+    expect(CollectionListUtils.formatCellValue([{ large: true }])).toBe('-');
+  });
 });
