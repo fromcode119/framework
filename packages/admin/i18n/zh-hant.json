@@ -516,6 +516,13 @@
       "selectDate": "選擇日期...",
       "jumpToMonth": "跳至月份"
     },
+    "period": {
+      "starts": "開始",
+      "atOnce": "立即",
+      "onDate": "指定日期",
+      "ends": "結束",
+      "noEnd": "無結束日期"
+    },
     "tags": {
       "deletedWithId": "已刪除的項目 ({{id}})",
       "deleted": "已刪除的項目",

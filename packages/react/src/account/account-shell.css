@@ -349,18 +349,18 @@
 .fc-phone__option[aria-selected="true"] { font-weight: 600; }
 .fc-phone__name { flex: 1; min-width: 0; }
 .fc-phone__code { color: var(--fc-ctl-muted); font-weight: 400; }
-.fc-cal__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
-.fc-cal__title { padding-left: 10px; font-size: 16px; font-weight: 600; }
-.fc-cal__head .fc-cal__back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 600; }
-.fc-cal__back svg { width: 16px; height: 16px; }
-.fc-cal__turn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
-.fc-cal__turn svg { width: 20px; height: 20px; }
+.fc-cal .fc-cal__head { display: flex; align-items: center; justify-content: space-between; min-height: 44px; }
+.fc-cal .fc-cal__title { padding-left: 10px; font-size: 16px; font-weight: 600; }
+.fc-cal .fc-cal__head .fc-cal__back { display: flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 10px; font-size: 16px; font-weight: 600; }
+.fc-cal .fc-cal__back svg { width: 16px; height: 16px; }
+.fc-cal .fc-cal__turn { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; }
+.fc-cal .fc-cal__turn svg { width: 20px; height: 20px; }
 .fc-cal button:disabled { cursor: default; opacity: .35; }
-.fc-cal__grid { position: relative; display: grid; gap: 4px; }
-.fc-cal__grid--years { grid-template-columns: repeat(4, 1fr); max-height: 230px; overflow-y: auto; overscroll-behavior: contain; }
-.fc-cal__grid--months { grid-template-columns: repeat(3, 1fr); }
-.fc-cal__grid--days { grid-template-columns: repeat(7, 1fr); gap: 2px; }
-.fc-cal__weekday { padding: 4px 0; color: var(--fc-ctl-muted); font-size: 13px; text-align: center; }
+.fc-cal .fc-cal__grid { position: relative; display: grid; gap: 4px; }
+.fc-cal .fc-cal__grid--years { grid-template-columns: repeat(4, 1fr); max-height: 230px; overflow-y: auto; overscroll-behavior: contain; }
+.fc-cal .fc-cal__grid--months { grid-template-columns: repeat(3, 1fr); }
+.fc-cal .fc-cal__grid--days { grid-template-columns: repeat(7, 1fr); gap: 2px; }
+.fc-cal .fc-cal__weekday { padding: 4px 0; color: var(--fc-ctl-muted); font-size: 13px; text-align: center; }
 .fc-cal .fc-cal__cell { min-width: 0; height: 42px; padding: 0; border-radius: 10px; font-size: 15px; font-weight: 400; }
 .fc-cal .fc-cal__cell.is-chosen { background: var(--fc-ctl-accent); color: var(--fc-ctl-on-accent); font-weight: 600; }
 @media (hover: hover) { .fc-cal button:hover:not(:disabled, .is-chosen) { border-radius: 10px; background: var(--fc-ctl-soft); } }

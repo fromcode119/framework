@@ -516,6 +516,13 @@
       "selectDate": "Pasirinkite datą...",
       "jumpToMonth": "Pereiti į mėnesį"
     },
+    "period": {
+      "starts": "Prasideda",
+      "atOnce": "Iš karto",
+      "onDate": "Nurodytą dieną",
+      "ends": "Baigiasi",
+      "noEnd": "Be pabaigos"
+    },
     "tags": {
       "deletedWithId": "Ištrintas elementas ({{id}})",
       "deleted": "Ištrintas elementas",

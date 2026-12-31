@@ -516,6 +516,13 @@
       "selectDate": "Zgjidhni datën...",
       "jumpToMonth": "Shko te muaji"
     },
+    "period": {
+      "starts": "Fillon",
+      "atOnce": "Menjëherë",
+      "onDate": "Në një datë",
+      "ends": "Mbaron",
+      "noEnd": "Pa mbarim"
+    },
     "tags": {
       "deletedWithId": "Element i fshirë ({{id}})",
       "deleted": "Element i fshirë",

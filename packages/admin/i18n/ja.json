@@ -516,6 +516,13 @@
       "selectDate": "日付を選択...",
       "jumpToMonth": "月へ移動"
     },
+    "period": {
+      "starts": "開始",
+      "atOnce": "今すぐ",
+      "onDate": "日付を指定",
+      "ends": "終了",
+      "noEnd": "終了なし"
+    },
     "tags": {
       "deletedWithId": "削除済みの項目（{{id}}）",
       "deleted": "削除済みの項目",

@@ -516,6 +516,13 @@
       "selectDate": "Roghnaigh dáta...",
       "jumpToMonth": "Léim go mí"
     },
+    "period": {
+      "starts": "Tosaíonn",
+      "atOnce": "Láithreach",
+      "onDate": "Ar dháta",
+      "ends": "Críochnaíonn",
+      "noEnd": "Gan deireadh"
+    },
     "tags": {
       "deletedWithId": "Mír scriosta ({{id}})",
       "deleted": "Mír scriosta",

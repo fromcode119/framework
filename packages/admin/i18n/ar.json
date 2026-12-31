@@ -516,6 +516,13 @@
       "selectDate": "اختر التاريخ...",
       "jumpToMonth": "الانتقال إلى شهر"
     },
+    "period": {
+      "starts": "يبدأ",
+      "atOnce": "فورًا",
+      "onDate": "في تاريخ",
+      "ends": "ينتهي",
+      "noEnd": "بلا نهاية"
+    },
     "tags": {
       "deletedWithId": "عنصر محذوف ({{id}})",
       "deleted": "عنصر محذوف",

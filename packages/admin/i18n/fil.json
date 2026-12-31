@@ -516,6 +516,13 @@
       "selectDate": "Pumili ng petsa...",
       "jumpToMonth": "Pumunta sa buwan"
     },
+    "period": {
+      "starts": "Magsisimula",
+      "atOnce": "Agad",
+      "onDate": "Sa isang petsa",
+      "ends": "Magtatapos",
+      "noEnd": "Walang katapusan"
+    },
     "tags": {
       "deletedWithId": "Binurang item ({{id}})",
       "deleted": "Binurang item",

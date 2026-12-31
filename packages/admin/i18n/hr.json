@@ -516,6 +516,13 @@
       "selectDate": "Odaberite datum...",
       "jumpToMonth": "Idi na mjesec"
     },
+    "period": {
+      "starts": "Počinje",
+      "atOnce": "Odmah",
+      "onDate": "Na datum",
+      "ends": "Završava",
+      "noEnd": "Bez kraja"
+    },
     "tags": {
       "deletedWithId": "Izbrisana stavka ({{id}})",
       "deleted": "Izbrisana stavka",

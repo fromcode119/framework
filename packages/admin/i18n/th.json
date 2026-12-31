@@ -516,6 +516,13 @@
       "selectDate": "เลือกวันที่...",
       "jumpToMonth": "ไปที่เดือน"
     },
+    "period": {
+      "starts": "เริ่ม",
+      "atOnce": "ทันที",
+      "onDate": "ในวันที่",
+      "ends": "สิ้นสุด",
+      "noEnd": "ไม่มีสิ้นสุด"
+    },
     "tags": {
       "deletedWithId": "รายการที่ถูกลบ ({{id}})",
       "deleted": "รายการที่ถูกลบ",

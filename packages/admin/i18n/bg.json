@@ -553,6 +553,13 @@
       "selectDate": "Изберете дата…",
       "jumpToMonth": "Към месец"
     },
+    "period": {
+      "starts": "Започва",
+      "atOnce": "Веднага",
+      "onDate": "На дата",
+      "ends": "Свършва",
+      "noEnd": "Без край"
+    },
     "tags": {
       "deletedWithId": "Изтрит запис ({{id}})",
       "deleted": "Изтрит запис",

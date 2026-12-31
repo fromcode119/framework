@@ -32,6 +32,8 @@ export class EditSheet extends PureReactor {
   @prop declare saving?: boolean;
   /** A save that failed, in words; shown above the buttons. */
   @prop declare error?: string;
+  /** What saving will do, in words, always in view above the buttons however long the sheet is. */
+  @prop declare note?: ReactNode;
   @prop declare saveLabel?: string;
   @prop declare cancelLabel?: string;
   /**
@@ -132,6 +134,7 @@ export class EditSheet extends PureReactor {
             </button>
           </div>
           <div className={`${sheet}__body`}>{this.children}</div>
+          {this.note ? <div className={`${sheet}__note`} aria-live="polite">{this.note}</div> : null}
           {this.held || this.error ? <div className={`${sheet}__error`} role="alert">{this.held || this.error}</div> : null}
           <div className={`${sheet}__foot`}>
             {this.foot ?? (

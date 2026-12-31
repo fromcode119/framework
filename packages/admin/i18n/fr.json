@@ -516,6 +516,13 @@
       "selectDate": "Sélectionner la date...",
       "jumpToMonth": "Aller au mois"
     },
+    "period": {
+      "starts": "Commence",
+      "atOnce": "Tout de suite",
+      "onDate": "À une date",
+      "ends": "Se termine",
+      "noEnd": "Sans fin"
+    },
     "tags": {
       "deletedWithId": "Élément supprimé ({{id}})",
       "deleted": "Élément supprimé",

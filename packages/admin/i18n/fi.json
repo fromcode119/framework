@@ -516,6 +516,13 @@
       "selectDate": "Valitse päivämäärä...",
       "jumpToMonth": "Siirry kuukauteen"
     },
+    "period": {
+      "starts": "Alkaa",
+      "atOnce": "Heti",
+      "onDate": "Päivämääränä",
+      "ends": "Päättyy",
+      "noEnd": "Ei päättymispäivää"
+    },
     "tags": {
       "deletedWithId": "Poistettu kohde ({{id}})",
       "deleted": "Poistettu kohde",

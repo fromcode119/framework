@@ -516,6 +516,13 @@
       "selectDate": "בחירת תאריך...",
       "jumpToMonth": "מעבר לחודש"
     },
+    "period": {
+      "starts": "מתחיל",
+      "atOnce": "מיד",
+      "onDate": "בתאריך",
+      "ends": "מסתיים",
+      "noEnd": "ללא סיום"
+    },
     "tags": {
       "deletedWithId": "פריט שנמחק ({{id}})",
       "deleted": "פריט שנמחק",

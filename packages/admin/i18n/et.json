@@ -516,6 +516,13 @@
       "selectDate": "Vali kuupäev...",
       "jumpToMonth": "Mine kuu juurde"
     },
+    "period": {
+      "starts": "Algab",
+      "atOnce": "Kohe",
+      "onDate": "Kuupäeval",
+      "ends": "Lõpeb",
+      "noEnd": "Lõputa"
+    },
     "tags": {
       "deletedWithId": "Kustutatud kirje ({{id}})",
       "deleted": "Kustutatud kirje",

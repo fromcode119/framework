@@ -516,6 +516,13 @@
       "selectDate": "Izvēlieties datumu...",
       "jumpToMonth": "Pāriet uz mēnesi"
     },
+    "period": {
+      "starts": "Sākas",
+      "atOnce": "Uzreiz",
+      "onDate": "Datumā",
+      "ends": "Beidzas",
+      "noEnd": "Bez beigām"
+    },
     "tags": {
       "deletedWithId": "Dzēsts vienums ({{id}})",
       "deleted": "Dzēsts vienums",

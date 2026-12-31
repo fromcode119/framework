@@ -4,14 +4,13 @@ import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { DayPicker } from 'react-day-picker';
-import { FrameworkIcons } from '@fromcode119/react';
 import { RootFramework } from '@fromcode119/react';
 import { DateTimePickerConstants } from '@/components/ui/date-time-picker/constants/date-time-picker.constants';
 import { DateTimePickerDayClassNames } from '@/components/ui/date-time-picker/day-classnames';
+import { DateTimePickerMonthBar } from '@/components/ui/date-time-picker/view/month-bar.client';
 import { DateTimePickerJumpView } from '@/components/ui/date-time-picker/view/jump-view.client';
 import { DateTimePickerFooter } from '@/components/ui/date-time-picker/view/footer.client';
 import { IDateTimePickerCoords } from '@/components/ui/date-time-picker/interfaces/date-time-picker-coords.interface';
-import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 export class DateTimePickerPopover extends PureReactor {
   @prop declare theme: ThemeMode;
@@ -64,33 +63,7 @@ export class DateTimePickerPopover extends PureReactor {
             // The sheet every menu in this console opens in, not a blurred pane of its own.
             className="fc-menu-sheet p-2"
           >
-            <div className="fc-cal__bar">
-              <button
-                type="button"
-                onClick={() => onShiftMonth(-1)}
-                className="fc-cal__nav"
-                aria-label={AdminI18n.t('ui.date.previousMonth')}
-              >
-                <FrameworkIcons.Left size={14} />
-              </button>
-              <button
-                type="button"
-                onClick={onToggleJumpView}
-                className="fc-cal__title"
-                aria-label={AdminI18n.t('ui.date.chooseMonth')}
-              >
-                <span>{DateTimePickerConstants.monthLabels()[visibleMonth.getMonth()]} {visibleMonth.getFullYear()}</span>
-                <FrameworkIcons.ChevronDown size={13} className={`transition-transform duration-150 ${isJumpViewOpen ? 'rotate-180' : ''}`} />
-              </button>
-              <button
-                type="button"
-                onClick={() => onShiftMonth(1)}
-                className="fc-cal__nav"
-                aria-label={AdminI18n.t('ui.date.nextMonth')}
-              >
-                <FrameworkIcons.Right size={14} />
-              </button>
-            </div>
+            <DateTimePickerMonthBar visibleMonth={visibleMonth} isJumpViewOpen={isJumpViewOpen} onShiftMonth={onShiftMonth} onToggleJumpView={onToggleJumpView} />
             {isJumpViewOpen ? (
               <DateTimePickerJumpView
                 theme={theme}

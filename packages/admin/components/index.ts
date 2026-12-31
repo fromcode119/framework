@@ -89,6 +89,10 @@ export * from '@/components/ui/date-time-picker/view/index.client';
 export { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enums/date-time-picker-granularity.enum';
 // `HH:mm` arithmetic, exposed so a plugin comparing or ordering two picked times uses the SAME
 // parsing the picker emits instead of hand-rolling a split(':').
+export * from '@/components/ui/period-field/view/index.client';
+export { PeriodSelection } from '@/components/ui/period-field/period-selection';
+export * from '@/components/ui/view/value-timeline.client';
+export { ValueTimelineState } from '@/components/ui/enums/value-timeline-state.enum';
 export { TimeOfDayUtils } from '@/components/ui/date-time-picker/time-of-day-utils';
 /** A slug from a title typed in any script, spelled the way a record's own slug field spells it. */
 export { AdminSlug } from '@/lib/i18n/admin-slug';
