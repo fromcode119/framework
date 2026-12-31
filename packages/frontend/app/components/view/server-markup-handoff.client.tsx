@@ -1,5 +1,6 @@
 import { ReactNode } from 'react';
 import { Reactor, prop, state } from '@fromcode119/react-class-components';
+import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 import { EarlyPlace } from '@/lib/document/early-place';
 import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';
 
@@ -16,6 +17,9 @@ import { ThemeSsrShell } from '@/app/components/view/theme-ssr-shell.client';
  * comparable content, the overlay is dropped and the live tree is revealed. A mutation-quiet window
  * covers trees that fill in over several ticks, and a hard deadline guarantees the handover always
  * completes even if a component never settles.
+ *
+ * The overlay is what a visitor presses until then, and nothing listens to it: what they did is held
+ * (`EarlyInteractionBuffer`) and played back on the live tree once the overlay has left the document.
  */
 export class ServerMarkupHandoff extends Reactor {
   @prop declare html: string;
@@ -32,6 +36,8 @@ export class ServerMarkupHandoff extends Reactor {
 
   private deadlineTimer = 0;
 
+  private released = false;
+
   /** The live tree counts as ready at this share of the server text — it need not match exactly. */
   private static readonly CONTENT_RATIO = 0.6;
 
@@ -47,8 +53,20 @@ export class ServerMarkupHandoff extends Reactor {
     this.evaluate();
   }
 
+  componentDidUpdate(): void {
+    if (this.handedOver) this.releaseHeld();
+  }
+
   componentWillUnmount(): void {
     this.stop();
+    this.releaseHeld();
+  }
+
+  /** Once: a later update of the page must not release what another handover is still holding. */
+  private releaseHeld(): void {
+    if (this.released) return;
+    this.released = true;
+    EarlyInteractionBuffer.release();
   }
 
   private watch(): void {
@@ -95,7 +113,7 @@ export class ServerMarkupHandoff extends Reactor {
    */
   render(): ReactNode {
     const settled = this.handedOver;
-    const page = { [EarlyPlace.PAGE_ATTRIBUTE]: '' };
+    const page = { [EarlyPlace.PAGE_ATTRIBUTE]: EarlyPlace.LIVE_COPY };
     return (
       <div style={settled ? { display: 'contents' } : { position: 'relative' }}>
         {/* In the flow so it lays out and its effects run — just not visible yet. */}

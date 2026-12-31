@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.977] - 2026-12-31
+
+### Fixed
+
+- A button pressed while an account or sign-in page is still loading takes effect once the page is ready. The press was
+  lost when the browser drew the page anew instead of taking over the one the server sent.
+- Words typed into such a page while it loads stay on screen until it is ready.
+
 ## [0.2.976] - 2026-12-31
 
 ### Fixed

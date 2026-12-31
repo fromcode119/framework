@@ -1,4 +1,5 @@
 import { PureReactor, prop } from '@fromcode119/react-class-components';
+import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 import { EarlyPlace } from '@/lib/document/early-place';
 
 /**
@@ -20,8 +21,13 @@ import { EarlyPlace } from '@/lib/document/early-place';
 export class ThemeSsrShell extends PureReactor {
   @prop declare html: string;
 
+  /** The markup was drawn anew, so its fields came back empty. */
+  componentDidMount(): void {
+    EarlyInteractionBuffer.keepTyped();
+  }
+
   render() {
-    return <div suppressHydrationWarning {...{ [EarlyPlace.PAGE_ATTRIBUTE]: '' }} {...ThemeSsrShell.inlineMarkup(this.html)} />;
+    return <div suppressHydrationWarning {...{ [EarlyPlace.PAGE_ATTRIBUTE]: EarlyPlace.SERVER_COPY }} {...ThemeSsrShell.inlineMarkup(this.html)} />;
   }
 
   /** Server-rendered, trusted markup — see the note on this class. */

@@ -2,6 +2,7 @@ import { Root } from 'react-dom/client';
 import { EditorSessionParams } from '@fromcode119/core/client';
 import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 import { ReactDomRoots, Transition, bound } from '@fromcode119/react-class-components';
+import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { DocumentContactRestore } from '@/lib/contact/document-contact-restore';
 import { StorefrontHydrationReason } from '@/runtime/storefront-hydration-reason';
@@ -30,6 +31,12 @@ export class StorefrontHydrator {
   static readonly ROOT_ID = StorefrontDocumentContract.ROOT_ID;
 
   private static readonly LOG_PREFIX = '[frontend] hydration';
+
+  /**
+   * How long the fallback path holds what the visitor does when no handover ever ends (the layout never
+   * registered, so the server's markup stays). Longer than `ServerMarkupHandoff`'s own deadline.
+   */
+  private static readonly HOLD_LIMIT_MS = 10000;
 
   private root: Root | null = null;
 
@@ -90,6 +97,8 @@ export class StorefrontHydrator {
     Transition.run(() => {
       this.root = ReactDomRoots.hydrateRoot(host, this.args.hydrateTree, { onRecoverableError: this.onRecoverableError });
     });
+    // React's listeners are attached now: play back what the visitor did while the runtime loaded.
+    EarlyInteractionBuffer.release();
   }
 
   /**
@@ -115,19 +124,27 @@ export class StorefrontHydrator {
     this.root?.unmount();
     this.root = null;
     host.innerHTML = this.serverHtml;
+    EarlyInteractionBuffer.hold();
     this.renderFallback(host);
   }
 
   private fallback(reason: StorefrontHydrationReason): void {
     this.fellBack = true;
     console.warn(`${StorefrontHydrator.LOG_PREFIX} fallback: ${reason.value}`);
-    if (!this.args.host) return;
-    this.renderFallback(this.args.host);
+    if (this.args.host) this.renderFallback(this.args.host);
+    else EarlyInteractionBuffer.release();
   }
 
+  /**
+   * What the visitor does goes on being held: `render` draws later than this returns, and the server's copy
+   * then stays on screen until the live page is ready. `ServerMarkupHandoff` releases it when that copy goes.
+   * With no markup there is no copy and no handover.
+   */
   private renderFallback(host: HTMLElement): void {
     this.root = ReactDomRoots.createRoot(host);
     this.root.render(this.args.fallbackTree(this.serverHtml));
+    if (this.serverHtml.trim()) window.setTimeout(() => EarlyInteractionBuffer.release(), StorefrontHydrator.HOLD_LIMIT_MS);
+    else EarlyInteractionBuffer.release();
   }
 
   /** True once the page has been handed to the fallback path (a decision, or a recovered error). */

@@ -21,6 +21,14 @@ export class EarlyFieldPlayback {
     }, attempt === 0 ? 0 : 50);
   }
 
+  /** Into markup nothing listens to: the value alone, with no event. A chosen file cannot be put back. */
+  static restore(element: Element | null, field: IEarlyTypedField): void {
+    const input = element as HTMLInputElement | null;
+    if (!input || input.type === 'file') return;
+    if (input.type === 'checkbox' || input.type === 'radio') input.checked = field.checked;
+    else input.value = field.value;
+  }
+
   private static fill(element: HTMLInputElement, field: IEarlyTypedField): void {
     // Typing may have gone on after the runtime took over: the field itself knows best while it holds something.
     const value = element.value || field.value;

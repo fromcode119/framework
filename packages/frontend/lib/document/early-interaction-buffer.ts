@@ -1,4 +1,5 @@
 import { EarlyPlace } from '@/lib/document/early-place';
+import { StorefrontDocumentContract } from '@/lib/document/storefront-document-contract';
 import { EarlyFieldPlayback } from '@/lib/document/early-field-playback';
 import { IEarlyTypedField } from '@/lib/document/interfaces/early-typed-field.interface';
 
@@ -15,9 +16,11 @@ import { IEarlyTypedField } from '@/lib/document/interfaces/early-typed-field.in
  * first paint. It holds back clicks on controls that need JavaScript (buttons, and elements with a
  * button role) and form submissions, and marks each held control. Links and labels are left to the
  * browser. A field is too, but what was put in it is remembered: a component that holds its fields'
- * values starts from empty ones and would wipe the words out. {@link release} is called by the
- * runtime right after it mounts, and plays the held interactions back on the same elements — or, if
- * the page was re-rendered on the fallback path, on the element now at the same place.
+ * values starts from empty ones and would wipe the words out. {@link release} is called once the page
+ * listens, and plays the held interactions back. A page hydrated in place listens as soon as the runtime
+ * mounts. One re-rendered on the fallback path listens when `ServerMarkupHandoff` has taken the server's
+ * copy away: until then that copy is the one on screen, so what is done to it goes on being held, and is
+ * played back on the live element at the same place. Everything outside that copy is live already.
  *
  * {@link bootstrap} is serialised with `Function.prototype.toString()`, like `ColorSchemeBootScript`:
  * it must stay self-contained — only its parameters and the DOM.
@@ -34,13 +37,16 @@ export class EarlyInteractionBuffer {
   /** Dispatched on `document` by {@link release}; the inline script stops holding when it arrives. */
   static readonly RELEASE_EVENT = 'fc:early-interactions-release';
 
+  /** Dispatched on `document` by {@link keepTyped}; the inline script hands over what was typed and goes on holding. */
+  static readonly TYPED_EVENT = 'fc:early-interactions-typed';
+
   /** Set on a control whose click is being held; removed when it is played back. */
   static readonly PENDING_ATTRIBUTE = 'data-fc-pending';
 
   /** How long playback waits for a fallback re-render to put the control back, in 50 ms steps. */
   private static readonly RETRY_LIMIT = 100;
 
-  static bootstrap(stateElementId: string, pendingAttribute: string, releaseEvent: string): void {
+  static bootstrap(stateElementId: string, pendingAttribute: string, releaseEvent: string, typedEvent: string, rootId: string, pageAttribute: string, serverCopySelector: string): void {
     const controlSelector = 'button,[role="button"],input[type="submit"],input[type="button"],input[type="image"]';
     const held: Array<{ path: string; submit: boolean }> = [];
     const pathOf = (element: Element): string => {
@@ -48,6 +54,8 @@ export class EarlyInteractionBuffer {
       let node: Element | null = element;
       while (node && node !== document.documentElement) {
         if (node.id) { parts.unshift(`[id="${node.id.replace(/["\\]/g, '\\$&')}"]`); break; }
+        // A copy of the page stands where the root stood: the same place has the same path in each of them.
+        if (node.hasAttribute(pageAttribute)) { parts.unshift(`[id="${rootId}"]`); break; }
         const parent: Element | null = node.parentElement;
         const index = parent ? Array.prototype.indexOf.call(parent.children, node) + 1 : 1;
         parts.unshift(`${node.tagName.toLowerCase()}:nth-child(${index})`);
@@ -55,10 +63,15 @@ export class EarlyInteractionBuffer {
       }
       return parts.join('>');
     };
+    // While the server's copy is on screen over the live page, only that copy has nobody listening to it.
+    const isLive = (element: Element): boolean => {
+      const served = document.querySelector(serverCopySelector);
+      return served !== null && !served.contains(element);
+    };
     const typed = new Map<string, { path: string; value: string; checked: boolean }>();
     const onInput = (event: Event): void => {
       const field = event.target as HTMLInputElement | null;
-      if (!field || !/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName)) return;
+      if (!field || !/^(INPUT|TEXTAREA|SELECT)$/.test(field.tagName) || isLive(field)) return;
       const path = pathOf(field);
       typed.set(path, { path, value: field.type === 'file' ? '' : field.value, checked: field.checked === true });
     };
@@ -82,18 +95,23 @@ export class EarlyInteractionBuffer {
     const onClick = (event: Event): void => {
       const target = event.target as Element | null;
       const control = target && target.closest ? target.closest(controlSelector) : null;
-      if (!control || (control as HTMLButtonElement).disabled || control.closest('a[href]')) return;
+      if (!control || (control as HTMLButtonElement).disabled || control.closest('a[href]') || isLive(control)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       hold(control, false);
     };
     const onSubmit = (event: Event): void => {
+      if (event.target instanceof Element && isLive(event.target)) return;
       event.preventDefault();
       event.stopImmediatePropagation();
       if (event.target instanceof HTMLFormElement) hold(event.target, true);
     };
-    const onRelease = (event: Event): void => {
+    const onTyped = (event: Event): void => {
       ((event as CustomEvent).detail as unknown[] | null)?.push(...Array.from(typed.values()));
+    };
+    const onRelease = (event: Event): void => {
+      onTyped(event);
+      document.removeEventListener(typedEvent, onTyped);
       document.removeEventListener('input', onInput, true);
       document.removeEventListener('change', onInput, true);
       document.removeEventListener('click', onClick, true);
@@ -104,18 +122,42 @@ export class EarlyInteractionBuffer {
     document.addEventListener('change', onInput, true);
     document.addEventListener('click', onClick, true);
     document.addEventListener('submit', onSubmit, true);
+    document.addEventListener(typedEvent, onTyped);
     document.addEventListener(releaseEvent, onRelease);
+  }
+
+  /** What {@link bootstrap} is given, in the document and in the runtime alike. */
+  private static bootstrapArgs(): Parameters<typeof EarlyInteractionBuffer.bootstrap> {
+    return [
+      EarlyInteractionBuffer.STATE_ELEMENT_ID, EarlyInteractionBuffer.PENDING_ATTRIBUTE, EarlyInteractionBuffer.RELEASE_EVENT,
+      EarlyInteractionBuffer.TYPED_EVENT, StorefrontDocumentContract.ROOT_ID, EarlyPlace.PAGE_ATTRIBUTE, EarlyPlace.SERVER_COPY_SELECTOR,
+    ];
   }
 
   /** The IIFE for the inline `<script>`. */
   static inlineScript(): string {
-    const args = [EarlyInteractionBuffer.STATE_ELEMENT_ID, EarlyInteractionBuffer.PENDING_ATTRIBUTE, EarlyInteractionBuffer.RELEASE_EVENT];
-    return `(function ${EarlyInteractionBuffer.bootstrap.toString()})(${args.map((arg) => JSON.stringify(arg)).join(',')});`;
+    return `(function ${EarlyInteractionBuffer.bootstrap.toString()})(${EarlyInteractionBuffer.bootstrapArgs().map((arg) => JSON.stringify(arg)).join(',')});`;
+  }
+
+  /** Start holding again: a page that was released, and is now drawn anew from the server's markup. */
+  static hold(): void {
+    EarlyInteractionBuffer.bootstrap(...EarlyInteractionBuffer.bootstrapArgs());
   }
 
   /**
-   * Stop holding and play back what was held. Called once, right after the runtime mounts: React's
-   * listeners are attached by then, and a click on a boundary still hydrating is one React replays.
+   * Put what was typed so far into the server's copy, which was drawn again from the markup with its fields
+   * empty: the visitor goes on typing where they were. The live page gets the words on {@link release}.
+   */
+  static keepTyped(win: Window = window): void {
+    const typed: IEarlyTypedField[] = [];
+    win.document.dispatchEvent(new CustomEvent(EarlyInteractionBuffer.TYPED_EVENT, { detail: typed }));
+    for (const field of typed) EarlyFieldPlayback.restore(EarlyPlace.served(win.document, field.path), field);
+  }
+
+  /**
+   * Stop holding and play back what was held. Called when the page listens: right after `hydrateRoot`
+   * (a click on a boundary still hydrating is one React replays), or when the handover is over. Calling
+   * it again with nothing held does nothing.
    */
   static release(win: Window = window): void {
     const doc = win.document;
