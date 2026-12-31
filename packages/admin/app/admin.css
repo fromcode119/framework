@@ -3619,7 +3619,7 @@ button.fc-timeline__step .fc-timeline__value { text-decoration: underline dotted
 button.fc-timeline__step:hover .fc-timeline__value { text-decoration-style: solid; text-decoration-color: currentColor; }
 .fc-timeline__bar { height: 6px; margin-bottom: 8px; border-radius: 3px; background: var(--fc-border); }
 .fc-timeline__value { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--fc-text); }
-.fc-timeline__when { font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
+.fc-timeline__when { padding-inline-end: 8px; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
 .fc-timeline__tag { font-size: 12px; line-height: 18px; color: var(--fc-success-strong); }
 .fc-timeline__step[data-state="past"] .fc-timeline__value { font-weight: 400; color: var(--fc-text-muted); }
 .fc-timeline__step[data-state="now"] .fc-timeline__bar { background: var(--fc-btn-primary); }

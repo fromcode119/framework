@@ -79,7 +79,10 @@ export class PeriodField extends AdminComponent {
     const end = PeriodSelection.dateOf(this.value.end);
     if (start && end && start <= end) return format.formatRange(start, end);
     const one = start ?? end;
-    return one ? format.format(one) : AdminI18n.t('ui.date.selectDate');
+    const ask = AdminI18n.t('ui.date.selectDate');
+    if (!one) return ask;
+    // One day of two picked: the other is still asked for, or the reader takes the period as done.
+    return this.value.start === '' || this.value.end === '' ? `${format.format(one)} – ${ask}` : format.format(one);
   }
 
   private get modifiers(): Record<string, Matcher | undefined> {

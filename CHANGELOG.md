@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.975] - 2026-12-31
+
+### Added
+
+- Two new parts for the console's screens: a value that changes on dates, drawn with what holds now, what comes next
+  and a strip of the days; and a choice of days with one calendar for the first and the last one.
+- A side panel can say in a sentence what saving will do. The sentence stays in view above the buttons.
+
+### Fixed
+
+- The date picker in the console keeps its columns: the days of the week no longer run together.
+
 ## [0.2.974] - 2026-12-30
 
 ### Fixed
