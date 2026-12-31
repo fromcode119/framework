@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.976] - 2026-12-31
+
+### Fixed
+
+- A private file in the media library can be downloaded from its menu by a signed-in admin, and it is saved under its
+  own name. It still has no public address.
+
 ## [0.2.975] - 2026-12-31
 
 ### Added

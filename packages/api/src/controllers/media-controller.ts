@@ -186,6 +186,9 @@ export class MediaController extends BaseController {
     try {
       const stream = await this.mediaManager.stream(String(row.path || ''), visibility.value);
       res.setHeader('Content-Type', String(row.mime_type || row.mimeType || 'application/octet-stream'));
+      // The address ends in `/raw`, so without this a saved file would lose its own name.
+      const name = encodeURIComponent(String(row.original_name || row.originalName || row.filename || 'file')).replace(/['()*]/g, (char) => `%${char.charCodeAt(0).toString(16).toUpperCase()}`);
+      res.setHeader('Content-Disposition', `inline; filename*=UTF-8''${name}`);
       // Private bytes must never sit in a shared proxy, and the browser copy dies with the session.
       res.setHeader('Cache-Control', 'no-store, private');
       stream.on('error', (error: any) => {
