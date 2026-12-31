@@ -32,6 +32,18 @@ export class MediaImageOptimizer {
     webpQuality: 82,
   };
 
+  /**
+   * For a file kept in a private space: it is the original somebody works from (a cover for print), not
+   * a picture a page loads, so it keeps its pixels. It is still written anew, which drops the camera's
+   * own data (place, device) as for every other picture.
+   */
+  static readonly ORIGINAL_OPTIONS: IMediaImageOptimizationOptions = {
+    maxWidth: 10000,
+    maxHeight: 10000,
+    jpegQuality: 95,
+    webpQuality: 95,
+  };
+
   static supports(filename: string): boolean {
     return Boolean(this.resolveSupportedExtension(filename));
   }
