@@ -2,7 +2,7 @@
 import { createElement } from 'react';
 import { EditorSessionParams } from '@fromcode119/core/client';
 import { ReactDomRoots } from '@fromcode119/react-class-components';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PreBootRegistrationSeed } from '@fromcode119/react/context/pre-boot-registration-seed';
 import { StorefrontContentContract } from '@/lib/storefront-content-contract';
 import { FrontendRuntimeConfig } from '@/runtime/frontend-runtime-config';
@@ -61,7 +61,20 @@ class HydratorFixture {
   }
 }
 
+/** The fallback path arms a long timer; a test must not leave it to fire after the document is gone. */
+const timers: number[] = [];
+
+beforeEach(() => {
+  const setTimer = window.setTimeout;
+  vi.spyOn(window, 'setTimeout').mockImplementation(((...args: Parameters<typeof setTimer>) => {
+    const timer = setTimer(...args);
+    timers.push(timer);
+    return timer;
+  }) as typeof window.setTimeout);
+});
+
 afterEach(() => {
+  timers.splice(0).forEach((timer) => window.clearTimeout(timer));
   vi.restoreAllMocks();
   document.body.innerHTML = '';
 });

@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { EarlyInteractionBuffer } from '@/lib/document/early-interaction-buffer';
 
 /**
@@ -12,15 +12,18 @@ const boot = (): void => {
   new Function(EarlyInteractionBuffer.inlineScript())();
 };
 
+beforeEach(() => { vi.useFakeTimers(); });
+
 afterEach(() => {
   EarlyInteractionBuffer.release();
+  // The place of a typed field is watched for a while: that must end before the document goes.
+  vi.runAllTimers();
   document.body.innerHTML = '';
   vi.useRealTimers();
 });
 
 describe('EarlyInteractionBuffer', () => {
   it('holds a button tap made before the runtime boots and plays it back once, after release', () => {
-    vi.useFakeTimers();
     document.body.innerHTML = '<main id="fc-root"><div><button type="button">Order now</button></div></main>';
     const button = document.querySelector('button') as HTMLButtonElement;
     boot();
@@ -52,7 +55,6 @@ describe('EarlyInteractionBuffer', () => {
   });
 
   it('holds a form submission and submits it after release', () => {
-    vi.useFakeTimers();
     document.body.innerHTML = '<form><input name="q"><button type="submit">Send</button></form>';
     const form = document.querySelector('form') as HTMLFormElement;
     boot();
@@ -67,7 +69,6 @@ describe('EarlyInteractionBuffer', () => {
   });
 
   it('finds the control at the same place when the page was re-rendered before playback', () => {
-    vi.useFakeTimers();
     document.body.innerHTML = '<main id="fc-root"><section><button type="button">Order now</button></section></main>';
     boot();
     (document.querySelector('button') as HTMLButtonElement).click();
