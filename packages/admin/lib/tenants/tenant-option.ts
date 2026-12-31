@@ -22,7 +22,11 @@ export class TenantOption {
   /** Workspace only: the appearance its own admins see; `''` = default console. */
   readonly appearance: string;
 
-  private constructor(id: string, slug: string, address: string, platformAccess: boolean, kind: string, appearance: string) {
+  /** The id of the main site this one is listed in; '' for a main one. */
+  readonly under: string;
+
+  private constructor(id: string, slug: string, address: string, platformAccess: boolean, kind: string, appearance: string, under: string) {
+    this.under = under;
     this.kind = kind;
     this.appearance = appearance;
     this.id = id;
@@ -45,6 +49,11 @@ export class TenantOption {
     return this.slug || this.address || this.id;
   }
 
+  /** What it is called where sites are listed by address; a workspace without one goes by its name. */
+  get place(): string {
+    return this.isWorkspace ? this.label : this.address || this.label;
+  }
+
   static fromList(rows: unknown): TenantOption[] {
     if (!Array.isArray(rows)) return [];
     return rows
@@ -55,6 +64,7 @@ export class TenantOption {
         row?.platformAccess === true,
         String(row?.kind ?? 'site').trim() || 'site',
         String(row?.appearance ?? '').trim(),
+        String(row?.under ?? '').trim(),
       ))
       .filter((option) => option.id.length > 0);
   }

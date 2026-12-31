@@ -2,7 +2,7 @@ import { AuthControllerConsoleEntry } from '@api/controllers/auth/auth-controlle
 import { SiteBehindPlatformPage } from '@api/services/request/site-behind-platform-page';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 import { Request, Response } from 'express';
-import { ApplicationUrlUtils, NetworkAddressUtils, PlatformSettingsService, SiteBaseUrl, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
+import { ApplicationUrlUtils, NetworkAddressUtils, PlatformSettingsService, SiteBaseUrl, SiteFamilies, SystemConstants, TenantMembershipService, TenantMode } from '@fromcode119/core';
 import { ApiUrlUtils } from '@api/utils/url';
 import { SiteOwnedWrites } from '@api/services/system/site-owned-writes';
 
@@ -187,7 +187,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
       recent: visited.filter((id) => tenants.some((tenant) => tenant.id === id)),
       storefrontUrl, apiHostUrl: current ? await SiteBaseUrl.apiHostUrl(current) : '',
       ...(await this.boundLook(site ? tenants.find((tenant) => tenant.id === site) : undefined)),
-      tenants,
+      tenants: await new SiteFamilies(this.db).mark(tenants), // `under`: the main site each is listed in
       siteOwnedWrites: SiteOwnedWrites.possible(req),
     });
   }

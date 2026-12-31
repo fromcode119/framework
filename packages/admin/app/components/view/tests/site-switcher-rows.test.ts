@@ -10,7 +10,7 @@ describe('SiteSwitcherRows', () => {
   ]) as [TenantOption, TenantOption, TenantOption];
 
   it('is one row for a site and marks the open one', () => {
-    expect(SiteSwitcherRows.of(shop, shop, '').map((row) => [row.label, row.detail, row.selected])).toEqual([['shop', 'shop.example.test', true]]);
+    expect(SiteSwitcherRows.of(shop, shop, '').map((row) => [row.label, row.selected])).toEqual([['shop.example.test', true]]);
     expect(SiteSwitcherRows.of(book, shop, '')[0]!.selected).toBe(false);
   });
 
@@ -23,9 +23,9 @@ describe('SiteSwitcherRows', () => {
     expect(SiteSwitcherRows.of(hub, hub, '').map((row) => [row.mode, row.selected])).toEqual([['appearance', false], ['configure', true]]);
   });
 
-  it('finds a site by its name or its address, in the order of the names', () => {
+  it('finds a site by its name or its address, in the order of the addresses', () => {
     const find = (query: string) => SiteSwitcherRows.matching([shop, book, hub], query).map((site) => site.slug);
-    expect(find('')).toEqual(['book', 'hub', 'shop']);
+    expect(find('')).toEqual(['hub', 'book', 'shop']);
     expect(find(' SHOP ')).toEqual(['shop']);
     expect(find('pages.')).toEqual(['book']);
     expect(find('nothing')).toEqual([]);
