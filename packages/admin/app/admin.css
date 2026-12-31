@@ -3593,7 +3593,7 @@ body:has(.fc-sheet__foot, .fc-edit-footer--panel) .fc-toasts { bottom: calc(88px
 /* PartsLine: a whole told as its parts on one quiet line; parts wrap as whole units, spaced apart (a divider
    would start a wrapped row). */
 /* ---------- A value over time: the one in force, large, and the strip of what was, is and comes ---------- */
-.fc-timeline { display: grid; gap: 18px; container-type: inline-size; font-variant-numeric: tabular-nums; }
+.fc-timeline { display: grid; gap: 18px; padding-block: 14px; container-type: inline-size; font-variant-numeric: tabular-nums; }
 .fc-timeline__top { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
 .fc-timeline__head { min-width: 0; }
 .fc-timeline__current { display: flex; flex-wrap: wrap; align-items: center; column-gap: 10px; font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: -.02em; color: var(--fc-text); }
@@ -3604,7 +3604,8 @@ body:has(.fc-sheet__foot, .fc-edit-footer--panel) .fc-toasts { bottom: calc(88px
 .fc-timeline__item { flex: 1 1 0; min-width: 0; }
 .fc-timeline__step { display: grid; align-content: start; gap: 2px; width: 100%; padding: 0; border: 0; background: none; text-align: start; }
 button.fc-timeline__step { cursor: pointer; border-radius: 3px; }
-button.fc-timeline__step:hover .fc-timeline__value { text-decoration: underline; text-underline-offset: 3px; }
+button.fc-timeline__step .fc-timeline__value { text-decoration: underline dotted; text-decoration-color: var(--fc-text-muted); text-underline-offset: 4px; }
+button.fc-timeline__step:hover .fc-timeline__value { text-decoration-style: solid; text-decoration-color: currentColor; }
 .fc-timeline__bar { height: 6px; margin-bottom: 8px; border-radius: 3px; background: var(--fc-border); }
 .fc-timeline__value { font-size: 14px; line-height: 20px; font-weight: 500; color: var(--fc-text); }
 .fc-timeline__when { font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
