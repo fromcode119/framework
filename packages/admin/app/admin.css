@@ -1723,6 +1723,17 @@ button.fc-nav-item:not(:hover, .fc-nav-item--active) { background: none; }
   background: var(--fc-danger-soft, #fff1f2);
   border-top: 1px solid var(--fc-danger-soft-border, #fecdd3);
 }
+.fc-sheet__note {
+  flex: none;
+  padding: 10px var(--fc-sheet-pad);
+  font-size: 12px;
+  line-height: 18px;
+  color: var(--fc-text);
+  background: var(--fc-sheet-surface);
+  border-top: 1px solid var(--fc-sheet-border);
+}
+.fc-sheet__note > p { margin: 0; }
+.fc-sheet__note + .fc-sheet__foot { border-top: 0; }
 .fc-sheet__foot {
   flex: none;
   display: flex;
