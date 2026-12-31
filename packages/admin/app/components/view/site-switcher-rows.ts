@@ -20,19 +20,19 @@ export class SiteSwitcherRows {
   static of(site: TenantOption, current: TenantOption | null, mode: string): SiteSwitcherRow[] {
     const here = site.id === current?.id;
     const asItsOwn = mode === SiteSwitcherRows.APPEARANCE;
-    if (!site.isWorkspace) return [new SiteSwitcherRow(site, site.label, site.address, '', here)];
+    if (!site.isWorkspace) return [new SiteSwitcherRow(site, site.place, '', '', here)];
     return [
       new SiteSwitcherRow(site, `${site.label} · ${site.appearanceLabel}`, AdminI18n.t('shell.site.appearanceHint'), SiteSwitcherRows.APPEARANCE, here && asItsOwn),
       new SiteSwitcherRow(site, `${site.label} · ${AdminI18n.t('shell.site.configure')}`, AdminI18n.t('shell.site.configureHint'), SiteSwitcherRows.CONFIGURE, here && !asItsOwn),
     ];
   }
 
-  /** Sites by name; those whose name or address holds what is typed. */
+  /** Sites by address; those whose name or address holds what is typed. */
   static matching(sites: TenantOption[], query: string): TenantOption[] {
     const needle = query.trim().toLocaleLowerCase();
     return sites
       .filter((site) => !needle || site.label.toLocaleLowerCase().includes(needle) || site.address.toLocaleLowerCase().includes(needle))
-      .sort((a, b) => a.label.localeCompare(b.label));
+      .sort((a, b) => a.place.localeCompare(b.place));
   }
 
   /**

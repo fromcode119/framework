@@ -42,7 +42,8 @@ export class ShownSites {
     return TenantMode.isEnabled() ? TenantResolverService.shared(this.db).listActive() : [];
   }
 
-  private static shows(owner: TenantRecord, site: TenantRecord): boolean {
+  /** Whether `site` is shown under a path of an address `owner` owns. */
+  static shows(owner: TenantRecord, site: TenantRecord): boolean {
     return Boolean(site.publicAddress && site.circleId) && owner.id !== site.id && owner.circleId === site.circleId
       && owner.storefrontHosts().includes(site.publicAddress!.host);
   }
