@@ -116,6 +116,7 @@ export class MediaManager {
       '.ods': 'application/vnd.oasis.opendocument.spreadsheet',
       '.mp4': 'video/mp4'
     };
+    const space = options?.space || MediaManager.PUBLIC_SPACE;
     let payload = file;
     const mimeType = mimeMap[ext] || 'application/octet-stream';
     let width: number | undefined;
@@ -135,13 +136,12 @@ export class MediaManager {
     }
 
     if (['.jpg', '.jpeg', '.png', '.webp'].includes(ext)) {
-        const optimized = await MediaImageOptimizer.optimizeBuffer(file, filename);
+        const optimized = await MediaImageOptimizer.optimizeBuffer(file, filename, space === MediaManager.PUBLIC_SPACE ? {} : MediaImageOptimizer.ORIGINAL_OPTIONS);
         payload = optimized.buffer;
         width = optimized.width;
         height = optimized.height;
     }
 
-    const space = options?.space || MediaManager.PUBLIC_SPACE;
     const targetDriver = this.driverFor(space);
     const filePath = await targetDriver.save(payload, filename);
 

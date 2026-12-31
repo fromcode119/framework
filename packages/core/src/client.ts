@@ -114,6 +114,7 @@ export { ConsoleMountConstants } from '@core/constants/console-mount.constants';
 export { SitePathConstants } from '@core/constants/site-path.constants';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
 export { SitePathUtils } from '@core/utils/site-path-utils';
+export { AdminSiteBinding } from '@core/utils/admin-site-binding';
 export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { PublicAssetUrlUtils } from '@core/utils/public-asset-url-utils';
 export { SiteIconChoice } from '@core/theme/site-icon/site-icon-choice';

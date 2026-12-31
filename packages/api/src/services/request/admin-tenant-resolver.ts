@@ -1,4 +1,4 @@
-import { AdminScopeHeaderConstants, CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService, CustomerConsole } from '@fromcode119/core';
+import { AdminScopeHeaderConstants, AdminSiteHeaderConstants, CookieConstants, TenantMembershipService, TenantRecord, TenantResolutionRefusal, TenantResolverService, CustomerConsole } from '@fromcode119/core';
 import { AuthManager } from '@fromcode119/auth';
 import { WorkspaceHostService } from '@api/services/request/workspace-host-service';
 
@@ -65,9 +65,9 @@ export class AdminTenantResolver {
       return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
     }
 
-    // A plugin's own page acts on the site it is open on, for a member of that site; anyone else keeps
-    // what their session says.
-    const pageSite = customerConsole ? null : await this.workspaceHosts.pluginPageSite(req);
+    // A plugin's own page acts on the site it is open on, and a console page downloads from the site it was
+    // opened for, for a member of that site; anyone else keeps what their session says.
+    const pageSite = customerConsole ? null : await this.workspaceHosts.pluginPageSite(req) ?? await this.downloadSite(req);
     const tenantId = String(claim?.tenantId || '').trim();
     if (pageSite && await this.memberships.hasAccess(userId, pageSite.id)) {
       // The session may name another site; the auth gate accepts it for this account only (AuthRequestGate).
@@ -93,6 +93,20 @@ export class AdminTenantResolver {
     const tenant = await this.tenants.resolveById(tenantId);
     if (!tenant) return { tenant: null, reason: TenantResolutionRefusal.UNKNOWN_TENANT };
     return { tenant };
+  }
+
+  /**
+   * The site a console page was opened for, when the page is downloading a file, or null.
+   *
+   * The session's site is shared by every tab. A library opened on one site and left open while another tab
+   * switched site answered "Media not found" for each of its own files. Only a download names its site on a
+   * read, and only a member of that site gets it (`resolve`), so the name opens nothing new.
+   */
+  private async downloadSite(req: any): Promise<TenantRecord | null> {
+    if (String(req?.method || '').toUpperCase() !== 'GET') return null;
+    const siteId = String(req?.headers?.[AdminSiteHeaderConstants.NAME.toLowerCase()] ?? '').trim();
+    if (!siteId || siteId === AdminSiteHeaderConstants.PLATFORM) return null;
+    return (await this.tenants.resolveById(siteId)) ?? null;
   }
 
   /** Whether the request was made by one of the platform's pages ({@link AdminScopeHeaderConstants}). */

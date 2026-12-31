@@ -1,7 +1,7 @@
-import { AdminSiteHeaderConstants } from '@fromcode119/core/client';
+import { AdminSiteHeaderConstants } from '@core/constants/admin-site-header.constants';
 
 /**
- * The site THIS TAB's page was opened for, named on every write it makes (`X-Framework-Site`).
+ * The site THIS TAB's page was opened for, named on every write and download it makes (`X-Framework-Site`).
  *
  * The session's site is shared by all tabs, so another tab switching site used to redirect this tab's
  * next save into the new site with this page's values. The first answer this page load receives about
@@ -22,5 +22,11 @@ export class AdminSiteBinding {
     const safe = ['GET', 'HEAD', 'OPTIONS'].includes(String(method || 'GET').toUpperCase());
     if (safe || AdminSiteBinding.opened === null) return {};
     return { [AdminSiteHeaderConstants.NAME]: AdminSiteBinding.opened };
+  }
+
+  /** The header for a file the page downloads: it comes from the site the page shows, whatever another tab opened since. */
+  static downloadHeaders(): Record<string, string> {
+    const site = AdminSiteBinding.opened;
+    return site === null || site === AdminSiteHeaderConstants.PLATFORM ? {} : { [AdminSiteHeaderConstants.NAME]: site };
   }
 }

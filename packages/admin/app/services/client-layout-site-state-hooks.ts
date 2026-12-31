@@ -2,7 +2,7 @@ import React from 'react';
 
 import { AdminApi } from '@/lib/api';
 import { AdminPathUtils } from '@/lib/admin-path';
-import { AdminSiteBinding } from '@/lib/admin-site-binding';
+import { AdminSiteBinding } from '@fromcode119/core/client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { ConsoleEntryRule } from '@/lib/tenants/console-entry-rule';
 import { ConsoleSiteEntry } from '@/lib/tenants/console-site-entry';

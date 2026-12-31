@@ -149,7 +149,7 @@ export class CollectionListUtils {
         if (typeof item === 'string' || typeof item === 'number') return String(item);
         if (item && typeof item === 'object') {
           if (loc.isLocaleMap(item)) return loc.resolveAnyString(item);
-          return CollectionListUtils.resolveRelationDisplayLabel(item);
+          return CollectionListUtils.resolveRelationDisplayLabel(item) || CollectionListUtils.firstWords(item);
         }
         return String(item);
       }).filter(Boolean);
@@ -160,6 +160,11 @@ export class CollectionListUtils {
       return CollectionListUtils.resolveRelationDisplayLabel(raw) || '-';
     }
     return String(raw);
+  }
+
+  /** What a row of a list says, when it has no title or name of its own: its first filled-in text. */
+  private static firstWords(row: Record<string, unknown>): string {
+    return Object.values(row).map((value) => (typeof value === 'string' ? value.trim() : '')).find(Boolean) ?? '';
   }
 
   /**

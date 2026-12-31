@@ -29,7 +29,21 @@ export class MediaImageOptimizer {
     withoutEnlargement: true,
     jpegQuality: 82,
     pngCompressionLevel: 9,
+    pngFewColours: true,
     webpQuality: 82,
+  };
+
+  /**
+   * For a file kept in a private space: it is the original somebody works from (a cover for print), not
+   * a picture a page loads, so it keeps its pixels. It is still written anew, which drops the camera's
+   * own data (place, device) as for every other picture.
+   */
+  static readonly ORIGINAL_OPTIONS: IMediaImageOptimizationOptions = {
+    maxWidth: 10000,
+    maxHeight: 10000,
+    jpegQuality: 95,
+    webpQuality: 95,
+    pngFewColours: false,
   };
 
   static supports(filename: string): boolean {
@@ -69,6 +83,7 @@ export class MediaImageOptimizer {
       pipeline.png({
         compressionLevel: settings.pngCompressionLevel,
         adaptiveFiltering: true,
+        palette: settings.pngFewColours || originalMetadata.isPalette === true,
         effort: 8,
       });
     } else if (ext === '.webp') {
@@ -79,15 +94,14 @@ export class MediaImageOptimizer {
     }
 
     const optimized = await pipeline.toBuffer({ resolveWithObject: true });
-    const nextBuffer = optimized.data.length < file.length ? optimized.data : file;
-    const usingOptimizedBuffer = nextBuffer !== file;
-
+    // Always the picture written anew, never the bytes as sent, even when those are the smaller ones: they
+    // can carry the place, the device or a note in any of a format's own corners.
     return {
-      buffer: nextBuffer,
-      width: usingOptimizedBuffer ? optimized.info.width : originalMetadata.width,
-      height: usingOptimizedBuffer ? optimized.info.height : originalMetadata.height,
+      buffer: optimized.data,
+      width: optimized.info.width,
+      height: optimized.info.height,
       mimeType,
-      optimized: usingOptimizedBuffer,
+      optimized: true,
     };
   }
 
