@@ -50,6 +50,7 @@ export abstract class MediaItemCardState extends PureReactor {
   }
   @prop declare toggleSelected: (id: number) => void;
   @prop declare handleOptimize: (item: IMediaItem) => Promise<void>;
+  @prop declare handleDownload: (item: IMediaItem) => Promise<void>;
 
   /**
    * A private file has NO public URL — that is the entire point of it, so there is no link to give away.
@@ -114,14 +115,8 @@ export abstract class MediaItemCardState extends PureReactor {
     this.setIsDeleteDialogOpen(true);
   }
 
-  /** Takes the file, under its own name: a private one through the route only a signed-in admin can open. */
   @bound
   onDownload(): void {
-    const link = document.createElement('a');
-    link.href = this.previewUrl;
-    link.download = this.item.originalName || '';
-    link.target = '_blank';
-    link.rel = 'noopener noreferrer';
-    link.click();
+    void this.handleDownload(this.item);
   }
 }

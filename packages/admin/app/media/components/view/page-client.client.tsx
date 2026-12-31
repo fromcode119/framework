@@ -168,6 +168,7 @@ export class MediaPageClient extends AdminComponent implements IMediaPageHost {
       handleDrop: (e) => this.actions.handleDrop(e),
       handleDelete: () => this.actions.deleteItem(),
       handleOptimize: (item) => this.actions.optimize(item),
+      handleDownload: (item) => this.actions.download(item),
       handleUpdateDetails: (alt, caption, visibility) => this.actions.updateDetails(alt, caption, visibility),
     };
   }

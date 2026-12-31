@@ -115,6 +115,7 @@ export { RequestSurfaceOriginUtils } from '@core/utils/request-surface-origin-ut
 export { RuntimeLocationUtils } from '@core/utils/runtime-location-utils';
 export { ConsoleMountUtils } from '@core/utils/console-mount-utils';
 export { SitePathUtils } from '@core/utils/site-path-utils';
+export { AdminSiteBinding } from '@core/utils/admin-site-binding';
 export { ConsoleScopeHeaders } from '@core/utils/console-scope-headers';
 export { RuntimeConstants } from '@core/constants/runtime.constants';
 export { RuntimeRegistryAccess } from '@core/runtime-registry-access';

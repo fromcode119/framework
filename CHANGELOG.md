@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.979] - 2026-12-31
+
+### Fixed
+
+- A file downloaded in the console comes from the site its page was opened for. After another tab switched the
+  console to a different site, the media library answered "Media not found" for the files it was showing. The
+  same holds for a file an extension's page downloads.
+
 ## [0.2.978] - 2026-12-31
 
 ### Changed

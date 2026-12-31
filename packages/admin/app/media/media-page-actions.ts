@@ -4,6 +4,10 @@ import { IMediaItem } from '@/app/media/interfaces/media-item.interface';
 import { IMediaPageClientState } from '@/app/media/interfaces/media-page-client-state.interface';
 import { IMediaPageHost } from '@/app/media/interfaces/media-page-host.interface';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { AdminConstants } from '@/lib/constants/admin.constants';
+import { AdminServices } from '@/lib/admin-services';
+import { FileDownload } from '@/lib/file-download';
+
 /**
  * Orchestration for the media library: binds {@link MediaPageController} I/O to the page-client's
  * state. Hook-free — it only ever touches React through the host.
@@ -244,5 +248,27 @@ export class MediaPageActions {
     } finally {
       if (this.host.mounted) this.host.patch({ optimizingId: null });
     }
+  }
+
+  /**
+   * Saves the file under its own name. A private one is asked for by the page itself: a plain link cannot say
+   * which site the page shows, and another tab may have moved the session to a different one since.
+   */
+  async download(item: IMediaItem): Promise<void> {
+    this.host.patch({ error: null });
+    if (String(item.visibility || 'public') === 'private') {
+      try {
+        await FileDownload.save(AdminConstants.ENDPOINTS.MEDIA.ID_RAW(item.id));
+      } catch (err: any) {
+        if (this.host.mounted) this.host.patch({ error: err?.message || AdminI18n.t('settings.components.downloadFailed') });
+      }
+      return;
+    }
+    const link = document.createElement('a');
+    link.href = AdminServices.getInstance().media.resolvePreviewUrl(item);
+    link.download = item.originalName || '';
+    link.target = '_blank';
+    link.rel = 'noopener noreferrer';
+    link.click();
   }
 }

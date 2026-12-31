@@ -75,6 +75,7 @@ export class MediaPageView extends PureReactor {
   @prop declare handleDrop: (e: DragEvent) => Promise<void>;
   @prop declare handleDelete: () => Promise<void>;
   @prop declare handleOptimize: (item: IMediaItem) => Promise<void>;
+  @prop declare handleDownload: (item: IMediaItem) => Promise<void>;
   @prop declare handleUpdateDetails: (alt: string, caption: string) => Promise<void>;
 
   /**
@@ -176,6 +177,7 @@ export class MediaPageView extends PureReactor {
             selectedIds={this.selectedIds}
             toggleSelected={this.toggleSelected}
             handleOptimize={this.handleOptimize}
+            handleDownload={this.handleDownload}
           />
           )}
         </div>

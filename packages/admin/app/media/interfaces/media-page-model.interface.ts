@@ -64,5 +64,6 @@ export interface IMediaPageModel {
   handleDrop: (e: DragEvent) => Promise<void>;
   handleDelete: () => Promise<void>;
   handleOptimize: (item: IMediaItem) => Promise<void>;
+  handleDownload: (item: IMediaItem) => Promise<void>;
   handleUpdateDetails: (alt: string, caption: string, visibility: string) => Promise<void>;
 }

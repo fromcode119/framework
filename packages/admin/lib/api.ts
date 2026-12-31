@@ -1,7 +1,6 @@
-import { AdminScopeHeaderConstants, BrowserStateClient, CookieConstants, ServerRestartWait } from '@fromcode119/core/client';
+import { AdminScopeHeaderConstants, AdminSiteBinding, BrowserStateClient, CookieConstants, ServerRestartWait } from '@fromcode119/core/client';
 import { AdminApiHttpService } from '@/lib/api-http-service';
 import { AdminApiSessionGuardService } from '@/lib/api-session-guard-service';
-import { AdminSiteBinding } from '@/lib/admin-site-binding';
 
 export class AdminApi {
   private static readonly browserState = new BrowserStateClient();
@@ -137,7 +136,7 @@ export class AdminApi {
     const response = await fetch(url, {
       ...options,
       method: 'GET',
-      headers: AdminApiHttpService.buildHeaders(options, { isJson: false }),
+      headers: { ...AdminApiHttpService.buildHeaders(options, { isJson: false }), ...AdminSiteBinding.downloadHeaders() },
       credentials: 'include',
     });
 

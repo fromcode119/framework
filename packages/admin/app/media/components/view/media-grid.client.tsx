@@ -37,6 +37,7 @@ export class MediaGrid extends PureReactor {
   @prop declare selectedIds: number[];
   @prop declare toggleSelected: (id: number) => void;
   @prop declare handleOptimize: (item: IMediaItem) => Promise<void>;
+  @prop declare handleDownload: (item: IMediaItem) => Promise<void>;
 
   @bound
   private openFilePicker(): void {
@@ -91,6 +92,7 @@ export class MediaGrid extends PureReactor {
             selected={this.selectedIds.includes(Number(item.id))}
             toggleSelected={this.toggleSelected}
             handleOptimize={this.handleOptimize}
+            handleDownload={this.handleDownload}
           />
         ))}
       </>
