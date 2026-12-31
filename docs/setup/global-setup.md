@@ -17,7 +17,6 @@ This guide documents the local setup for the full Fromcode Framework stack using
   - `api.framework.local`
   - `admin.framework.local`
   - `frontend.framework.local`
-  - `marketplace.framework.local` (optional)
 
 ## 2. Repository Layout
 
@@ -46,7 +45,7 @@ Important variables to review (domains are not among them — they are set in Se
 - `CORS_ALLOWED_DOMAINS=framework.local,api.framework.local,admin.framework.local`
 - `PLUGINS_DIR=/app/plugins`
 - `THEMES_DIR=/app/themes`
-- `MARKETPLACE_URL=http://marketplace.framework.local`
+- `MARKETPLACE_URL=` (blank browses the publisher's public marketplace; `off` turns it off)
 
 Each extension root has exactly ONE name — the container path above (`PLUGINS_DIR`, `THEMES_DIR`,
 `APPEARANCE_DIR`). Every service that reads them mounts those same paths, so the api cannot be
