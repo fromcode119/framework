@@ -76,7 +76,7 @@ services:
       - DB_DIALECT=${DB_DIALECT:-sqlite}
       - DATABASE_MIGRATION_URL=${DATABASE_MIGRATION_URL:-}
       - CORS_ALLOWED_DOMAINS=${CORS_ALLOWED_DOMAINS:-framework.local,api.framework.local,admin.framework.local,frontend.framework.local,localhost}
-      - MARKETPLACE_URL=${MARKETPLACE_URL:-http://marketplace.framework.local}
+      - MARKETPLACE_URL=${MARKETPLACE_URL:-}
       - COOKIE_DOMAIN=${COOKIE_DOMAIN:-.framework.local}
       - STORAGE_PUBLIC_URL=${STORAGE_PUBLIC_URL:-}
       # T6: where the api pushes "the tenant table changed" so the gateway re-reads its routing map.
@@ -98,8 +98,6 @@ services:
       # cookies, CSRF and auth exist, so anything inside it is anonymous by construction.
       - STORAGE_PRIVATE_DIR=${STORAGE_PRIVATE_DIR:-/app/storage/private}
     extra_hosts:
-      # The local marketplace runs on the host, not in this network.
-      - "marketplace.framework.local:host-gateway"
       - "host.docker.internal:host-gateway"
     volumes:
       - ./data:/app/data
