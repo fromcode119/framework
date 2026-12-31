@@ -28,8 +28,7 @@ export class MediaItemCard extends MediaItemCardState {
     const items: IDropdownItem[] = [
       { label: this.isReadOnly ? AdminI18n.t('media.details') : AdminI18n.t('media.editDetailsAltTextCaption'), icon: this.isReadOnly ? <FrameworkIcons.Info size={15} /> : <FrameworkIcons.Edit size={15} />, onClick: this.onEdit },
     ];
-    // Withheld for a private file: the public address does not exist, so this would answer 404.
-    if (!this.isPrivate) items.push({ label: AdminI18n.t('media.download'), icon: <FrameworkIcons.Download size={15} />, onClick: this.onDownload });
+    items.push({ label: AdminI18n.t('media.download'), icon: <FrameworkIcons.Download size={15} />, onClick: this.onDownload });
     if (this.isReadOnly) return items;
     if (['image/jpeg', 'image/jpg', 'image/png'].includes(item.mimeType)) {
       items.push({

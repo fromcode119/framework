@@ -52,20 +52,14 @@ export abstract class MediaItemCardState extends PureReactor {
   @prop declare handleOptimize: (item: IMediaItem) => Promise<void>;
 
   /**
-   * A private file has NO public URL — that is the entire point of it. Its DOWNLOAD and open-in-tab
-   * actions therefore stay withheld here; there is no public link to give.
+   * A private file has NO public URL — that is the entire point of it, so there is no link to give away.
    *
-   * Its PREVIEW is a different question, and the first version got it wrong: the card drew a lock in
-   * place of the artwork, so the operator could not recognise the file they had uploaded themselves.
-   * `resolvePreviewUrl` sends private files through the admin-guarded raw route instead — private means
-   * not public, never hidden from the person who owns the library.
+   * Looking at it and saving it are a different question: `resolvePreviewUrl` sends private files through
+   * the admin-guarded raw route, which answers only a signed-in admin. Private means not public, never
+   * out of reach of the person who owns the library.
    */
   protected get isPrivate(): boolean {
     return String(this.item.visibility || 'public') === 'private';
-  }
-
-  protected get mediaUrl(): string {
-    return AdminServices.getInstance().media.resolveMediaUrl(this.item.url);
   }
 
   protected get previewUrl(): string {
@@ -120,12 +114,12 @@ export abstract class MediaItemCardState extends PureReactor {
     this.setIsDeleteDialogOpen(true);
   }
 
-  /** Takes the file: the browser is handed its address as a download, in a tab of its own. */
+  /** Takes the file, under its own name: a private one through the route only a signed-in admin can open. */
   @bound
   onDownload(): void {
     const link = document.createElement('a');
-    link.href = this.mediaUrl;
-    link.download = '';
+    link.href = this.previewUrl;
+    link.download = this.item.originalName || '';
     link.target = '_blank';
     link.rel = 'noopener noreferrer';
     link.click();
