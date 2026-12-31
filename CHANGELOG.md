@@ -15,6 +15,7 @@ version has no section (`npm run check:changelog`). To say more about a change, 
   same holds for a file an extension's page downloads.
 - A record shows the rows of a list field by their first text when they have no title or name. It showed a dash, as if
   nothing were filled in.
+- A field that holds a private file shows the picture and its name. It showed only the file's number.
 - A picture uploaded as private keeps its full size. It was shrunk to 1600 pixels like a picture for a page, so an
   original meant for print could not be kept in the library. Made public later, it is shrunk as before.
 - An uploaded picture always loses the data written beside the image (place, device, notes). One that was already small

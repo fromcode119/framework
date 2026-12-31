@@ -1,5 +1,6 @@
 import { MediaPickerSourceService } from '@/components/media/media-picker-source-service';
 import { AdminApi } from '@/lib/api';
+import { AdminServices } from '@/lib/admin-services';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { MediaRelationFieldUtils } from '@/components/collection/media-relation-field-utils';
 import { IMediaRelationPreview } from '@/components/collection/interfaces/media-relation-preview.interface';
@@ -29,7 +30,8 @@ export class MediaRelationPreviewResolver {
       const response = await AdminApi.get(`${AdminConstants.ENDPOINTS.MEDIA.BASE}?id=${encodeURIComponent(id)}&limit=1`);
       const docs = Array.isArray(response) ? response : Array.isArray(response?.docs) ? response.docs : [];
       const doc = docs[0];
-      const url = doc?.url ? MediaRelationFieldUtils.resolvePreviewUrl(String(doc.url)) : '';
+      // A private file has no `url`; it is looked at through the console's own guarded address, as in the library.
+      const url = doc ? AdminServices.getInstance().media.resolvePreviewUrl(doc) : '';
       return url ? { id, url, filename: String(doc.originalName || doc.filename || `media-${id}`), mimeType: String(doc.mimeType || '') } : null;
     } catch {
       return null;
