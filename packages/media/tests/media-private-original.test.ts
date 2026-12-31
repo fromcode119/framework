@@ -3,8 +3,8 @@ import os from 'os';
 import path from 'path';
 import sharp from 'sharp';
 import { afterAll, describe, expect, it } from 'vitest';
-import { MediaImageOptimizer } from '../src/media-image-optimizer';
-import { MediaManager } from '../src/media-manager';
+import { MediaImageOptimizer } from '@media/media-image-optimizer';
+import { MediaManager } from '@media/media-manager';
 
 describe('a picture kept private', () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'media-private-'));
