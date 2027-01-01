@@ -6,6 +6,16 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.981] - 2027-01-01
+
+### Changed
+
+- The setup wizard asks about the usage report, and the switch starts turned on: once a day a new installation sends a
+  random id, versions, database, operating system, number of sites and plugin names. It never sends an address, a user
+  or content, and nothing is sent before the wizard is finished. Settings → General shows the exact report and turns it off.
+- An installation set up before this release keeps its switch as it is. If the report is off, the platform dashboard asks
+  once whether to turn it on.
+
 ## [0.2.980] - 2027-01-01
 
 ### Changed

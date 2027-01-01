@@ -51,6 +51,8 @@ export abstract class SetupPageSteps extends SetupPageActions {
           timezone={this.timezone}
           onPlatformNameChange={this.handlePlatformNameChange}
           onTimezoneChange={this.handleTimezoneChange}
+          usageReport={this.usageReport}
+          onUsageReportChange={this.handleUsageReportChange}
         />
       );
     }

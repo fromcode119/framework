@@ -15,7 +15,7 @@ import { SetupAccountValidation } from '@/app/setup/setup-account-validation';
  * The base of the wizard's chain — the work it does, then the steps it draws, then the lifecycle.
  *
  * Nothing here is defaulted on the operator's behalf beyond what the browser itself reports (its
- * locale); every other value is blank until typed, so the wizard never creates a platform configured
+ * locale) and the usage report switch, which is drawn turned on; every other value is blank until typed, so the wizard never creates a platform configured
  * with something nobody chose.
  */
 export abstract class SetupPageState extends AdminComponent {
@@ -41,6 +41,8 @@ export abstract class SetupPageState extends AdminComponent {
    */
   @state adminUrl = '';
   @state timezone = '';
+  /** On as the wizard opens, and said so on the step: the one answer here that starts as a yes. */
+  @state usageReport = true;
   @state error = '';
   @state fieldErrors: ISetupAccountErrors = {};
   /**
@@ -85,6 +87,7 @@ export abstract class SetupPageState extends AdminComponent {
   @bound handlePlatformNameChange(value: string): void { this.platformName = value; }
   @bound handleAdminUrlChange(value: string): void { this.adminUrl = value; }
   @bound handleTimezoneChange(value: string): void { this.timezone = value; }
+  @bound handleUsageReportChange(value: boolean): void { this.usageReport = value; }
   @bound
   handleDatabaseDriverChange(value: string): void {
     this.databaseDriver = value;

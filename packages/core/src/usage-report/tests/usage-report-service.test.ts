@@ -39,10 +39,19 @@ describe('UsageReportService', () => {
   });
   afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
-  it('sends nothing on the scheduled run while the switch is off — the default', async () => {
+  it('sends nothing on the scheduled run while the switch is off', async () => {
     expect(await service().run()).toBeNull();
     expect(fetch).not.toHaveBeenCalled();
     expect(db.rows.size).toBe(0);
+  });
+
+  it('asks the operator only while the report is off and unanswered', async () => {
+    expect(await service().unanswered()).toBe(true);
+    enabled = true;
+    expect(await service().unanswered()).toBe(false);
+    enabled = false;
+    await db.insert('', { key: SystemConstants.META_KEY.USAGE_REPORT_ANSWERED, value: 'true' });
+    expect(await service().unanswered()).toBe(false);
   });
 
   it('builds a report that names no site, person or key', async () => {

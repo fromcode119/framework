@@ -19,7 +19,8 @@ import { PlatformSettingLocks } from '@/lib/settings/platform-setting-locks';
 import { UsageReportView } from '@/app/settings/general/interfaces/usage-report-view.interface';
 
 /**
- * Settings → General → Usage report. Off unless the operator turns it on. Beside the switch: the exact
+ * Settings → General → Usage report. On for a new installation unless the setup
+ * wizard was told otherwise. Beside the switch: the exact
  * report the api would send (the same object it sends, read from the api, not rebuilt here), where it
  * goes, and how the last send went. Platform-only, like the report itself.
  */
@@ -47,7 +48,7 @@ export class GeneralUsageReportCard extends AdminComponent {
 
   @bound
   protected changeEnabled(value: boolean): void {
-    this.setSettings((prev) => ({ ...prev, usage_report_enabled: value }));
+    this.setSettings((prev) => ({ ...prev, usage_report_enabled: value, usage_report_answered: 'true' }));
   }
 
   @bound
@@ -86,7 +87,7 @@ export class GeneralUsageReportCard extends AdminComponent {
     const { settings, theme, platformLocks } = this;
     if (!platformLocks.shown('usage_report_enabled')) return null;
     return (
-      <Card title={AdminI18n.t('settings.general.usageReport')} description={AdminI18n.t('settings.general.usageReportCardDescription')}>
+      <Card title={AdminI18n.t('settings.general.usageReport')}>
         <SettingRow
           theme={theme}
           title={AdminI18n.t('settings.general.usageReportSend')}

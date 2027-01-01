@@ -1,4 +1,4 @@
-import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SettingSource, SiteBaseUrl, SystemConstants, TenantMode, PluginTenantAccess, AdminScope, TenantRecord } from '@fromcode119/core';
+import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SettingSource, SiteBaseUrl, SystemConstants, TenantMode, PluginTenantAccess, AdminScope, TenantRecord, UsageReportService } from '@fromcode119/core';
 import { Request, Response } from 'express';
 import { SecretService } from '@fromcode119/core';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
@@ -144,7 +144,8 @@ export class SystemSiteOverviewController {
       // `scope` is stamped on BOTH branches, not just the site one. The dashboard heads its activity
       // card with it, and a missing value there is not "platform" — it is "we don't know", which is
       // the one thing the card must not present as either.
-      res.json({ ...await service.read(), scope: AdminScope.PLATFORM });
+      const usageReportUnanswered = await new UsageReportService(this.runtime.manager).unanswered();
+      res.json({ ...await service.read(), usageReportUnanswered, scope: AdminScope.PLATFORM });
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

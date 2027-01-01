@@ -24,6 +24,7 @@ export abstract class SetupPageActions extends SetupPageState {
         locale: this.locale,
         platformName: this.platformName,
         timezone: this.timezone,
+        usageReport: this.usageReport,
         adminUrl: this.adminUrl.trim(),
       });
       // The console speaks the language chosen here from its first screen, as Settings → Localization
