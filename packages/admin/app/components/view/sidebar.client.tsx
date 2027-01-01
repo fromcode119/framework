@@ -20,6 +20,9 @@ import { CommandPalette } from '@/components/ui/view/command-palette.client';
 import { PaletteSearch } from '@/app/services/palette-search';
 import { IPaletteRow } from '@/app/services/interfaces/palette-row.interface';
 import { SidebarSearch } from '@/app/sidebar-search.client';
+import { FeaturePageLink } from '@/components/features/feature-page-link';
+import { FeaturesApiClient } from '@/components/features/features-api-client';
+import { IConsoleFeature } from '@/components/features/interfaces/console-feature.interface';
 import { NavShortcuts } from '@/lib/nav-shortcuts';
 
 export class Sidebar extends AdminComponent {
@@ -40,12 +43,24 @@ export class Sidebar extends AdminComponent {
   @state private paletteOpen = false;
   @state private paletteQuery = '';
   @state private paletteRecords: IPaletteRow[] = [];
+  @state private paletteFeatures: IConsoleFeature[] = [];
   private recordsTimer = 0;
   @state private updateWaits = false;
 
-  @bound private openPalette(): void { this.setPaletteQuery(''); this.paletteOpen = true; }
+  @bound private openPalette(): void { this.showPalette(''); }
   /** What was typed in the menu's search, carried into the big one, which finds records too. */
-  @bound private searchEverywhere(): void { this.setPaletteQuery(this.query.trim()); this.paletteOpen = true; }
+  @bound private searchEverywhere(): void { this.showPalette(this.query.trim()); }
+  private showPalette(query: string): void {
+    this.setPaletteQuery(query);
+    this.paletteOpen = true;
+    void this.readFeatures();
+  }
+
+  /** Read at each opening, and only where the menu has the page they are chosen on. */
+  private async readFeatures(): Promise<void> {
+    const page = (this.menus.site?.settingsPages || []).some((one: any) => NavUtils.normalizePath(one?.path) === FeaturePageLink.PAGE);
+    this.paletteFeatures = page ? await FeaturesApiClient.ofSite() : [];
+  }
   @bound private closePalette(): void { this.paletteOpen = false; }
   @bound private setPaletteQuery(query: string): void {
     this.paletteQuery = query;
@@ -55,7 +70,9 @@ export class Sidebar extends AdminComponent {
 
   /** Opens a page of either part. One in the other part than the open page's is a whole new document. */
   private go(path: string, mount: string): void {
-    if (mount === ConsoleMountUtils.current()) this.router.push(path);
+    // Another address of the very page that is open would not open it again.
+    const isOpenPage = path.includes('?') && NavUtils.normalizePath(path) === NavUtils.normalizePath(this.pathname);
+    if (mount === ConsoleMountUtils.current() && !isOpenPage) this.router.push(path);
     else window.location.assign(AdminPathUtils.toBrowserPath(path, mount));
   }
 
@@ -67,10 +84,10 @@ export class Sidebar extends AdminComponent {
     return AdminScopeHeaderConstants.platformMount(ConsoleMountUtils.current());
   }
 
-  /** What the big search offers: the pages that match, then the records that do. */
+  /** What the big search offers: the pages that match, then the site's features, then the records. */
   private get paletteRows(): Array<{ id: string; label: string; hint?: string; onSelect: () => void }> {
     const pages = PaletteSearch.pages({ menus: this.menus, siteRows: this.siteRows, collections: this.pluginRuntime.collections, siteMount: this.siteMount, platformMount: this.platformMount }, this.paletteQuery);
-    return [...pages, ...this.paletteRecords].map((row) => ({
+    return [...pages, ...PaletteSearch.features(this.paletteFeatures, this.paletteQuery, this.siteMount), ...this.paletteRecords].map((row) => ({
       id: row.id, label: row.label, hint: row.hint,
       onSelect: () => { this.closePalette(); this.go(row.path, row.mount); },
     }));

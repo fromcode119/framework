@@ -1,5 +1,6 @@
 import { TenantOption } from '@/lib/tenants/tenant-option';
 import { SiteSwitcherRow } from '@/app/components/view/site-switcher-row';
+import { SearchWords } from '@/lib/search-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /**
@@ -29,9 +30,9 @@ export class SiteSwitcherRows {
 
   /** Sites by address; those whose name or address holds what is typed. */
   static matching(sites: TenantOption[], query: string): TenantOption[] {
-    const needle = query.trim().toLocaleLowerCase();
+    const typed = new SearchWords(query);
     return sites
-      .filter((site) => !needle || site.label.toLocaleLowerCase().includes(needle) || site.address.toLocaleLowerCase().includes(needle))
+      .filter((site) => typed.in(site.label, site.address))
       .sort((a, b) => a.place.localeCompare(b.place));
   }
 

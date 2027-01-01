@@ -31,6 +31,15 @@ describe('AdminSearchService', () => {
     expect(found.results).toHaveLength(30);
   });
 
+  it('finds a person by name and surname in either order, and nobody who has only one of them', async () => {
+    const people = [{ id: 1, first_name: 'Мария', last_name: 'Петрова' }, { id: 2, first_name: 'Мария', last_name: 'Иванова' }];
+    const db = { find: async (table: string) => (table === 'users' ? people : []) };
+    const service = new AdminSearchService({ registeredCollections: new Map() } as any, db as any);
+    for (const typed of ['мария иванова', 'Иванова Мария']) {
+      expect((await service.search(typed, { ids: null } as any)).results.map((result) => result.id)).toEqual([2]);
+    }
+  });
+
   it('names people only to who may see them, and accounts only of the site asked from', async () => {
     const asked: [string, any][] = [];
     const db = { find: async (table: string, options: any) => { asked.push([table, options]); return [{ id: 7, email: 'maria@example.test' }]; } };

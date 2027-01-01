@@ -23,22 +23,23 @@ export class FieldLocaleSwitcher extends PureReactor {
 
   render(): ReactNode {
     const { activeLocale, activeLocaleCode, localeRegistry, isOpen, onToggle, onSelect, menuRef } = this;
+    const code = (activeLocaleCode || activeLocale || 'en').toUpperCase();
     return (
       // Raise the switcher's own stacking context while the menu is open. The wrapper that positions it
-      // over the input is `absolute … z-20`, and the menu is `z-30` INSIDE that context — so against a
+      // over the input is at 20, and the menu is `z-30` INSIDE that context — so against a
       // later sibling field (a two-column settings grid, say) the whole switcher still competes at 20 and
       // the open menu paints underneath the next field. Lifting it only while open keeps the closed
       // state out of the way of everything else.
       <div className={`relative ${isOpen ? 'z-50' : ''}`} ref={menuRef}>
         <Button type="button" variant={ButtonVariant.SECONDARY} className="fc-btn--mini" onClick={onToggle}>
           <FrameworkIcons.Globe size={11} />
-          <span>{(activeLocaleCode || activeLocale || 'en').toUpperCase()}</span>
+          <span className={code.length > 3 ? 'fc-locale-code--long' : undefined}>{code}</span>
           <FrameworkIcons.ChevronDown size={11} className={`${isOpen ? 'rotate-180' : ''} transition-transform`} />
         </Button>
 
         {isOpen && (
           // `role="menu"` also lifts the input's switcher wrapper above the next field while open
-          // (`has-[[role=menu]]:z-50` there): the wrapper is its own stacking context at z-20, so
+          // (`.fc-field-localized__switch`): the wrapper is its own stacking context at z-20, so
           // raising only this menu left the next field's chip painted over it.
           <div
             role="menu"

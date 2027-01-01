@@ -6,6 +6,7 @@ import { CompactPageHeader } from '@/components/ui/view/compact-page-header.clie
 import { LoadErrorPanel } from '@/components/ui/view/load-error-panel.client';
 import { Loader } from '@/components/ui/view/loader.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
+import { FeaturePageLink } from '@/components/features/feature-page-link';
 import { FeaturesApiClient } from '@/components/features/features-api-client';
 import { FeatureAudienceSheet } from '@/components/features/view/feature-audience-sheet.client';
 import { FeaturesListCard } from '@/app/settings/who-sees-what/features-list-card';
@@ -30,7 +31,11 @@ export class WhoSeesWhatPage extends AdminComponent {
   @bound async load(): Promise<void> {
     this.loadError = '';
     try {
-      this.overview = await FeaturesApiClient.overview();
+      const overview = await FeaturesApiClient.overview();
+      this.overview = overview;
+      const asked = FeaturePageLink.take();
+      const feature = overview.features.find((one) => one.id === asked);
+      if (feature) this.open(feature);
     } catch (error: any) {
       this.loadError = error?.message || AdminI18n.t('common.unknownError');
     }

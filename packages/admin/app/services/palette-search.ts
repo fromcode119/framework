@@ -3,7 +3,10 @@ import { AdminServices } from '@/lib/admin-services';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { AdminNavText } from '@/lib/i18n/admin-nav-text';
+import { SearchWords } from '@/lib/search-words';
 import { NavUtils } from '@/lib/nav-utils';
+import { FeaturePageLink } from '@/components/features/feature-page-link';
+import { IConsoleFeature } from '@/components/features/interfaces/console-feature.interface';
 import { IPaletteRow } from '@/app/services/interfaces/palette-row.interface';
 import { IPaletteSources } from '@/app/services/interfaces/palette-sources.interface';
 
@@ -18,7 +21,7 @@ export class PaletteSearch {
   private static readonly MIN_RECORD_QUERY = 2;
 
   static pages(sources: IPaletteSources, query: string): IPaletteRow[] {
-    const needle = PaletteSearch.fold(query);
+    const typed = new SearchWords(query);
     const seen = new Set<string>();
     const named: IPaletteRow[] = [];
     const described: IPaletteRow[] = [];
@@ -27,8 +30,8 @@ export class PaletteSearch {
       const id = `${mount}|${path}`;
       const label = AdminNavText.label(item);
       if (!path || !label || seen.has(id)) return;
-      const byName = PaletteSearch.fold(label).includes(needle);
-      if (!byName && !PaletteSearch.fold(`${hint ?? ''} ${item?.pluginLabel ?? ''} ${about}`).includes(needle)) return;
+      const byName = typed.in(label);
+      if (!byName && !typed.in(label, hint, item?.pluginLabel, about)) return;
       seen.add(id);
       (byName ? named : described).push({ id, label, hint: hint || PaletteSearch.owner(item, label), path, mount });
     };
@@ -42,6 +45,14 @@ export class PaletteSearch {
     for (const page of PaletteSearch.withChildren(site?.settingsPages)) add(page, siteMount, site?.settings ? AdminNavText.label(site.settings) : undefined);
     for (const page of PaletteSearch.withChildren(platform)) add(page, platformMount, AdminI18n.t('shell.site.platform'));
     return [...named, ...described];
+  }
+
+  /** The site's features whose name or extension holds the words; each opens its own choice of who sees it. */
+  static features(features: IConsoleFeature[], query: string, mount: string): IPaletteRow[] {
+    const typed = new SearchWords(query);
+    return query.trim() ? features.filter((feature) => typed.in(feature.name, feature.owner.name)).map((feature) => ({
+      id: `feature|${feature.id}`, label: feature.name, hint: AdminI18n.t('nav.panel.who-sees-what'), path: FeaturePageLink.to(feature.id), mount,
+    })) : [];
   }
 
   /** Empty when nothing matches or the search could not be asked: the pages are still offered. */
@@ -89,9 +100,5 @@ export class PaletteSearch {
   /** A name kept per language is a map; this is the one for the console's reader. */
   private static text(value: unknown): string {
     return AdminServices.getInstance().localization.resolveAnyString(value as any) || '';
-  }
-
-  private static fold(value: string): string {
-    return String(value ?? '').trim().toLocaleLowerCase();
   }
 }
