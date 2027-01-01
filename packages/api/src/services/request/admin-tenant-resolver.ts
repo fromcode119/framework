@@ -92,6 +92,10 @@ export class AdminTenantResolver {
 
     const tenant = await this.tenants.resolveById(tenantId);
     if (!tenant) return { tenant: null, reason: TenantResolutionRefusal.UNKNOWN_TENANT };
+    // Suspended or archived since this session entered it: like a deleted one, it is no site to stand in. Binding it
+    // refused every page, the list of sites included, which is the only place it can be made active again. The
+    // customers' console still opens an archived one: its owner takes a plan again there.
+    if (!tenant.isActive && !(customerConsole && tenant.isArchived)) return { tenant: null, reason: TenantResolutionRefusal.NO_TENANT_SELECTED };
     return { tenant };
   }
 

@@ -45,10 +45,10 @@ export class SiteVisibilityGate {
 
   /** Whether this request may read this site's content. */
   async allows(tenant: TenantRecord, req: Request): Promise<boolean> {
-    if (tenant.visibility.isReadable) return true;
+    if (tenant.isReadable) return true;
     if (SiteVisibilityGate.servesWhilePrivate(String(req.path || ''))) return true;
     // A plugin's own address for people outside the site, declared so on its route (PluginOpenRoutes).
-    if (PluginOpenRoutes.isOpen(String(req.method || ''), String(req.originalUrl || req.path || ''))) return true;
+    if (!tenant.isArchived && PluginOpenRoutes.isOpen(String(req.method || ''), String(req.originalUrl || req.path || ''))) return true;
     return this.canPreview(tenant, req);
   }
 
@@ -72,6 +72,9 @@ export class SiteVisibilityGate {
 
     const memberships = new TenantMembershipService(this.db as never);
     if (await memberships.isPlatformAdminAccount(userId)) return true;
+
+    // An archived site is put away for its own people too; the platform owner may still look.
+    if (tenant.isArchived) return false;
 
     // The buyer of a site still being built is its administrator, and does not look at it yet.
     if (await WorkspaceSale.hides(this.db, tenant.id, userId)) return false;

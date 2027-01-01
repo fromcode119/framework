@@ -126,7 +126,7 @@ export class AuthControllerPolicy extends AuthControllerTenantSelection {
     // Login itself is TENANT-LESS: the account is global, so credentials are checked before any
     // tenant is known. Only afterwards does membership decide where they may go. The console opens
     // on the site its address names, else the one worked in last (ConsoleSiteChoice). Single-tenant deployments skip all of this and behave exactly as before.
-    const availableTenants = await this.resolveAvailableTenants(String(user.id));
+    const availableTenants = await this.resolveAvailableTenants(String(user.id), req);
     // On a WORKSPACE host the host names the tenant (T6): the session enters it, and an account
     // that is not a member of it is refused here rather than signed in with nowhere to go.
     const workspace = WorkspaceHostService.of(req);

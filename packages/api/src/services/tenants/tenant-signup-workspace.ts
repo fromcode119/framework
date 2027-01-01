@@ -17,10 +17,11 @@ export class TenantSignupWorkspace {
   static readonly DOMAIN_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_DOMAIN;
   static readonly HELD_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_HELD;
   static readonly CLOSES_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_CLOSES;
+  static readonly ARCHIVE_DAYS_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_ARCHIVE_DAYS;
   static readonly HOURS_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_READY_HOURS;
   static readonly DAYS_OFF_KEY = SystemConstants.META_KEY.SIGNUP_WORKSPACE_DAYS_OFF;
 
-  constructor(readonly preset: string, readonly domain: string, readonly held: boolean = false, readonly readyHours: number = 0, readonly closes: boolean = false, readonly daysOff: readonly string[] = [], private readonly timeZone: string = '') {}
+  constructor(readonly preset: string, readonly domain: string, readonly held: boolean = false, readonly readyHours: number = 0, readonly closes: boolean = false, readonly daysOff: readonly string[] = [], private readonly timeZone: string = '', readonly archiveDays: number = 0) {}
 
   static none(): TenantSignupWorkspace {
     return new TenantSignupWorkspace('', '');
@@ -55,7 +56,8 @@ export class TenantSignupWorkspace {
     if (chosen.kind.isSite && !domainRaw) throw new Error(`The "${preset}" preset sells each customer a site, so it needs a domain for their addresses.`);
     // Only a sold SITE has something to look at before it is ready.
     const held = chosen.kind.isSite && CoercionUtils.toBoolean(input.held);
-    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '', held, held ? TenantSignupWorkspace.hours(input.readyHours) : 0, Boolean(preset) && CoercionUtils.toBoolean(input.closes, false), held ? ReadyPromise.dates(input.daysOff) : []);
+    const closes = CoercionUtils.toBoolean(input.closes, false);
+    return new TenantSignupWorkspace(preset, domainRaw ? TenantIdentity.host(domainRaw, 'sign-up workspace domain') : '', held, held ? TenantSignupWorkspace.hours(input.readyHours) : 0, closes, held ? ReadyPromise.dates(input.daysOff) : [], '', closes ? TenantSignupWorkspace.days(input.archiveDays) : 0);
   }
 
   /**
@@ -73,7 +75,7 @@ export class TenantSignupWorkspace {
 
   static async read(db: IDatabaseManager, tenantId: string): Promise<TenantSignupWorkspace> {
     const keys = [TenantSignupWorkspace.PRESET_KEY, TenantSignupWorkspace.DOMAIN_KEY, TenantSignupWorkspace.HELD_KEY, TenantSignupWorkspace.HOURS_KEY,
-      TenantSignupWorkspace.CLOSES_KEY, TenantSignupWorkspace.DAYS_OFF_KEY, SystemConstants.META_KEY.TIMEZONE];
+      TenantSignupWorkspace.CLOSES_KEY, TenantSignupWorkspace.DAYS_OFF_KEY, TenantSignupWorkspace.ARCHIVE_DAYS_KEY, SystemConstants.META_KEY.TIMEZONE];
     const rows: any[] = await db.withTenant(tenantId, () => db.find(SystemConstants.TABLE.META, { where: { key: { in: keys } } }).catch(() => []));
     const value = (key: string): string => CoercionUtils.toString((rows ?? []).find((row) => row?.key === key)?.value).trim();
     return new TenantSignupWorkspace(
@@ -84,12 +86,13 @@ export class TenantSignupWorkspace {
       value(TenantSignupWorkspace.CLOSES_KEY) === 'true',
       ReadyPromise.dates(value(TenantSignupWorkspace.DAYS_OFF_KEY)),
       value(SystemConstants.META_KEY.TIMEZONE),
+      TenantSignupWorkspace.days(value(TenantSignupWorkspace.ARCHIVE_DAYS_KEY)),
     );
   }
 
   async write(db: IDatabaseManager, tenantId: string): Promise<void> {
     await db.withTenant(tenantId, async () => {
-      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain], [TenantSignupWorkspace.HELD_KEY, String(this.held)], [TenantSignupWorkspace.HOURS_KEY, this.readyHours ? String(this.readyHours) : ''], [TenantSignupWorkspace.CLOSES_KEY, String(this.closes)], [TenantSignupWorkspace.DAYS_OFF_KEY, this.daysOff.join(',')]]) {
+      for (const [key, value] of [[TenantSignupWorkspace.PRESET_KEY, this.preset], [TenantSignupWorkspace.DOMAIN_KEY, this.domain], [TenantSignupWorkspace.HELD_KEY, String(this.held)], [TenantSignupWorkspace.HOURS_KEY, this.readyHours ? String(this.readyHours) : ''], [TenantSignupWorkspace.CLOSES_KEY, String(this.closes)], [TenantSignupWorkspace.DAYS_OFF_KEY, this.daysOff.join(',')], [TenantSignupWorkspace.ARCHIVE_DAYS_KEY, this.archiveDays ? String(this.archiveDays) : '']]) {
         const existing = await db.findOne(SystemConstants.TABLE.META, { key });
         if (existing) await db.update(SystemConstants.TABLE.META, { key }, { value, updated_at: new Date() });
         else await db.insert(SystemConstants.TABLE.META, { key, value, updated_at: new Date() });
@@ -106,7 +109,11 @@ export class TenantSignupWorkspace {
     return Math.min(Math.max(Math.round(CoercionUtils.toNumber(value, 0)), 0), 8760);
   }
 
-  toJSON(): { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: readonly string[] } {
-    return { preset: this.preset, domain: this.domain, held: this.held, readyHours: this.readyHours, closes: this.closes, daysOff: this.daysOff };
+  private static days(value: unknown): number {
+    return Math.min(Math.max(Math.round(CoercionUtils.toNumber(value, 0)), 0), 3650);
+  }
+
+  toJSON(): { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: readonly string[]; archiveDays: number } {
+    return { preset: this.preset, domain: this.domain, held: this.held, readyHours: this.readyHours, closes: this.closes, daysOff: this.daysOff, archiveDays: this.archiveDays };
   }
 }

@@ -7,7 +7,7 @@ import { SiteBehindPlatformPage } from '@api/services/request/site-behind-platfo
 describe("a request from one of the platform's pages", () => {
   const resolve = async (options: { access?: boolean; owner?: boolean; workspace?: string; header?: string } = {}) => {
     const auth: any = { verifyToken: async () => ({ id: '1', iat: 1, tenantId: 'shop' }) };
-    const tenants: any = { resolveById: async (id: string) => ({ id }) };
+    const tenants: any = { resolveById: async (id: string) => ({ id, isActive: true }) };
     const memberships: any = { hasAccess: async () => options.access !== false, isPlatformAdminAccount: async () => options.owner !== false };
     const hosts: any = { resolve: async () => (options.workspace ? { id: options.workspace } : null), customerConsoleSite: async () => null, pluginPageSite: async () => null };
     const req: any = { headers: { cookie: 'fc_token=t', [AdminScopeHeaderConstants.NAME.toLowerCase()]: options.header ?? AdminScopeHeaderConstants.PLATFORM }, cookies: {} };

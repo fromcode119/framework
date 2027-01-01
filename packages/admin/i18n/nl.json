@@ -4675,7 +4675,8 @@
     },
     "stateValue": {
       "active": "actief",
-      "suspended": "opgeschort"
+      "suspended": "opgeschort",
+      "archived": "gearchiveerd"
     },
     "theApiRestartsItself": "Daarna herstart de API zichzelf enkele seconden om sites in te schakelen.",
     "turningOn": {
@@ -4720,6 +4721,11 @@
     "holdingReadyAt": "Ready by",
     "signupCloses": "Close the site when its plan ends",
     "signupClosesHint": "The buyer's site closes to visitors when their plan here ends and opens again when they take one. Nothing is deleted.",
+    "archivedNothingIsDeleted": "Archived: switched off, nothing is deleted",
+    "signupArchiveDays": "Archive it after (days closed)",
+    "signupArchiveDaysHint": "The site is then switched off and kept whole. Taking a plan again brings it back. Leave it empty and a closed site is never archived.",
+    "closedSince": "Closed on {{date}}.",
+    "archivedSince": "Archived on {{date}}.",
     "closedByPlan": "Closed because its buyer's plan ended. It opens again when they take a plan, or when you open it here.",
     "holdingStage": "Where the work is now",
     "holdingMessage": "What you are working on now",

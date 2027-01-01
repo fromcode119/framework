@@ -189,7 +189,7 @@ export class SiteForm extends PureReactor {
           {this.isNew ? (
             <Input label={AdminI18n.t('sites.firstAdministratorEmailOfAn')} value={values.adminEmail} onChange={this.onAdminEmail} placeholder="owner@acme.example.com" />
           ) : (
-            <Select label={AdminI18n.t('sites.state')} theme={this.theme} value={values.state} onChange={this.onState} options={[{ value: 'active', label: AdminI18n.t('sites.active') }, { value: 'suspended', label: AdminI18n.t('sites.suspendedTheSiteAnswers503') }]} />
+            <Select label={AdminI18n.t('sites.state')} theme={this.theme} value={values.state} onChange={this.onState} options={[{ value: 'active', label: AdminI18n.t('sites.active') }, { value: 'suspended', label: AdminI18n.t('sites.suspendedTheSiteAnswers503') }, { value: 'archived', label: AdminI18n.t('sites.archivedNothingIsDeleted') }]} />
           )}
           {/* A DIFFERENT question from State, and the one an operator asks far more often. Suspending
               a site takes its admin away too; this only decides who may READ it.

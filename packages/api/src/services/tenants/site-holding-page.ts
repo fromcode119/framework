@@ -36,7 +36,7 @@ export class SiteHoldingPage {
       engine.registerHelper('asset', (value: unknown) => SiteHoldingPage.asset(theme.slug, CoercionUtils.toString(value)));
       return engine.compile(template)({
         site: { host: site.address, name: await SiteHoldingPage.meta(db, SystemConstants.META_KEY.SITE_NAME) },
-        theme: variables, version: theme.version, message: page.message, closed: page.closed, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.promisedDay(db, themes, page.readyAt), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
+        theme: variables, version: theme.version, message: page.message, closed: page.closed || site.isArchived, archived: site.isArchived, accountUrl: await WorkspaceConsoleAddresses.urlFor(db, site.id), ready: await SiteHoldingPage.promisedDay(db, themes, page.readyAt), stages: page.stages, current: page.stages.find((entry) => entry.current) ?? null,
       });
     } catch (error: unknown) {
       SiteHoldingPage.logger.error(`Theme "${theme.slug}" could not draw the holding page of site "${site.id}"`, error);

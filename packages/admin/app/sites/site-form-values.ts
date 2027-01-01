@@ -48,6 +48,10 @@ export class SiteFormValues {
     readonly signupDaysOff: string[] = [],
     /** Site only: where it is shown under a path of another site (`example.com/de`), `''` for its own hosts. */
     readonly publicAddress: string = '',
+    /** Site only: how many days after that closing it is archived; 0 for never. */
+    readonly signupArchiveDays: number = 0,
+    readonly closedAt: string = '',
+    readonly archivedAt: string = '',
   ) {}
 
   static empty(): SiteFormValues {
@@ -60,7 +64,7 @@ export class SiteFormValues {
   }
 
   static fromSite(site: SiteRecord): SiteFormValues {
-    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan, site.signupWorkspace.daysOff, site.publicAddress);
+    return new SiteFormValues(site.slug, site.id, false, site.primaryHost, site.hostAliases.join(', '), site.hostRoles, site.state, '', site.theme ?? '', site.plugins, site.kind, site.visibility, site.environment, site.appearance, '', site.consolePath, site.signupWorkspace.preset, site.signupWorkspace.domain, site.hostPlugins, site.signupWorkspace.held, site.holdingMessage, site.holdingStage, site.holdingStages, site.holdingReadyAt, site.signupWorkspace.readyHours, site.signupWorkspace.closes, site.closedByPlan, site.signupWorkspace.daysOff, site.publicAddress, site.signupWorkspace.archiveDays, site.closedAt, site.archivedAt);
   }
 
   get isWorkspace(): boolean {
@@ -98,6 +102,9 @@ export class SiteFormValues {
       patch.closedByPlan ?? this.closedByPlan,
       patch.signupDaysOff ?? this.signupDaysOff,
       patch.publicAddress ?? this.publicAddress,
+      patch.signupArchiveDays ?? this.signupArchiveDays,
+      patch.closedAt ?? this.closedAt,
+      patch.archivedAt ?? this.archivedAt,
     );
   }
 
@@ -170,7 +177,7 @@ export class SiteFormValues {
         consolePath: this.consolePath.trim(),
         publicAddress: this.publicAddress.trim(),
         // Both cleared turns it off; the server refuses one without the other.
-        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld, readyHours: this.signupReadyHours, closes: this.signupCloses, daysOff: this.signupDaysOff },
+        signupWorkspace: { preset: this.signupPreset, domain: this.signupDomain.trim(), held: this.signupHeld, readyHours: this.signupReadyHours, closes: this.signupCloses, daysOff: this.signupDaysOff, archiveDays: this.signupArchiveDays },
         holdingMessage: this.holdingMessage,
         holdingReadyAt: this.holdingReadyAt,
         // Only where the theme has steps: the picker is not shown otherwise, so there is nothing to save.

@@ -91,6 +91,10 @@ export class CustomerSignInSettingDescriptors {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: 'false', description: "Close a site sold at sign-up when its buyer's plan ends.", group: "security" },
     },
+    [SystemConstants.META_KEY.SIGNUP_WORKSPACE_ARCHIVE_DAYS]: {
+      scope: SettingScope.SITE, writable: false, exposed: false,
+      seed: { value: '', description: "Days after that closing a sold site is archived; nothing is deleted (blank = never).", group: "security" },
+    },
     [SystemConstants.META_KEY.HOLDING_READY_AT]: {
       scope: SettingScope.SITE, writable: false, exposed: false,
       seed: { value: '', description: "When a site that is not open yet is promised to be ready.", group: "security" },

@@ -12,6 +12,12 @@ export class TenantState extends Enum {
 
   static readonly INACTIVE = new TenantState('inactive');
 
+  /**
+   * A tenant put away: nothing of it is deleted, and like any other that is not active it has no console, no
+   * background work and no visitors. Its address still answers with its closed page, never with its pages.
+   */
+  static readonly ARCHIVED = new TenantState('archived');
+
   private constructor(value: string) {
     super(value);
   }
