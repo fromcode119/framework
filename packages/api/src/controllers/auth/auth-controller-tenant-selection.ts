@@ -21,12 +21,12 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
    * The tenants this account may enter. Empty on a single-tenant deployment, where tenancy is off
    * entirely and there is nothing to choose between.
    */
-  protected async resolveAvailableTenants(userId: string): Promise<Array<{ id: string; slug: string; primaryHost: string; address: string; platformAccess: boolean; kind: string; appearance: string }>> {
+  protected async resolveAvailableTenants(userId: string, req: Request): Promise<Array<{ id: string; slug: string; primaryHost: string; address: string; platformAccess: boolean; kind: string; appearance: string }>> {
     if (!TenantMode.isEnabled()) return [];
     const memberships = new TenantMembershipService(this.db);
     // The sites this account may ADMINISTER, not every site it belongs to: a customer membership
     // offers nothing to do in an admin console, and listing it there is a dead end.
-    const access = await memberships.listAdministeredByUser(userId);
+    const access = await memberships.listAdministeredByUser(userId, Boolean(WorkspaceHostService.customerConsoleOf(req)));
     // `platformAccess` travels with every entry so the admin can mark the tenants this account
     // reaches only through the platform role — i.e. someone else's customer data.
     return access.map((entry) => ({
@@ -157,7 +157,7 @@ export class AuthControllerTenantSelection extends AuthControllerConsoleEntry {
     // `siteOwnedWrites`: whether this scope can hold media and people at all (SiteOwnedWrites). The
     // admin says a site is needed on those screens instead of offering controls that cannot work.
     if (!TenantMode.isEnabled()) return res.json({ multiTenant: false, tenants: [], current: null, locked: false, mode: null, siteOwnedWrites: SiteOwnedWrites.possible(req) });
-    const all = await this.resolveAvailableTenants(String(user.id));
+    const all = await this.resolveAvailableTenants(String(user.id), req);
     const workspace = WorkspaceHostService.of(req);
     const sold = workspace ? null : await WorkspaceHostService.soldOnCustomerConsole(req, this.db, String(user.id));
     const tenants = workspace ? all.filter((tenant) => tenant.id === workspace.id) : sold ? all.filter((tenant) => sold.includes(tenant.id)) : all;

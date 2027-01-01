@@ -5,6 +5,7 @@ import { DateTimePicker } from '@/components/ui/date-time-picker/view/index.clie
 import { Select } from '@/components/ui/view/select.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { SiteFormValues } from '@/app/sites/site-form-values';
+import { TimezoneUtils } from '@/lib/timezone';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 
 /** What the visitors of a site that is not open yet are told, in place of the framework's own line. */
@@ -25,10 +26,20 @@ export class SiteHoldingMessageField extends PureReactor {
     this.onChange({ holdingStage: stage });
   }
 
+  /** Why it is closed, since when, and since when it is archived. */
+  private get closing(): string {
+    const { closedAt, archivedAt } = this.values;
+    return [
+      AdminI18n.t('sites.closedByPlan'),
+      closedAt ? AdminI18n.t('sites.closedSince', { date: TimezoneUtils.formatSystemDateOnly(closedAt) }) : '',
+      archivedAt ? AdminI18n.t('sites.archivedSince', { date: TimezoneUtils.formatSystemDateOnly(archivedAt) }) : '',
+    ].filter(Boolean).join(' ');
+  }
+
   render(): ReactNode {
     return (
       <div className="fc-site-form__block">
-        {this.values.closedByPlan ? <p className="fc-site-form__hint">{AdminI18n.t('sites.closedByPlan')}</p> : null}
+        {this.values.closedByPlan ? <p className="fc-site-form__hint">{this.closing}</p> : null}
         {this.values.holdingStages.length > 0 ? (
           <Select theme={this.theme} label={AdminI18n.t('sites.holdingStage')} value={this.values.holdingStage} onChange={this.onStage} options={this.values.holdingStages} />
         ) : null}

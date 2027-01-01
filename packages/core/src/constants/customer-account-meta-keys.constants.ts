@@ -41,6 +41,8 @@ export class CustomerAccountMetaKeys {
     SIGNUP_WORKSPACE_DAYS_OFF: 'signup_workspace_days_off',
     /** Close a site sold at sign-up when its buyer's plan here ends, and open it again when they take one. */
     SIGNUP_WORKSPACE_CLOSES: 'signup_workspace_closes',
+    /** How many days after that closing the site is archived. Blank or 0 = it stays closed and is never archived. */
+    SIGNUP_WORKSPACE_ARCHIVE_DAYS: 'signup_workspace_archive_days',
     /** What a closed site's visitors are told, such as what is being worked on. Blank = the framework's own line. */
     HOLDING_MESSAGE: 'holding_message',
     /** The step of the work a closed site is at, one of those its theme names (`holdingPage.stages`). Blank = the theme's first. */

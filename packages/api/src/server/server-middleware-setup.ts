@@ -211,10 +211,11 @@ export class ServerMiddlewareSetup {
           res.status(404).json({ error: 'unknown_host', host });
           return;
         }
-        if (!tenant.isActive) return this.parts().binder().suspended(res, host);
+        if (!tenant.isActive && !tenant.isArchived) return this.parts().binder().suspended(res, host);
         const account = await this.parts().admin().customerConsoleAccount(req, tenant); // a customers' console session acting on the person's account
         const served = (await this.parts().soldWorkspaceShortAddress().workspaceFor(req, tenant)) ?? account.site;
-        if (!served.isActive) return this.parts().binder().suspended(res, host); // the console may belong to one site and the account to another
+        // An archived site keeps its address: the visibility gate answers with its closed page, and nothing else.
+        if (!served.isActive && !served.isArchived) return this.parts().binder().suspended(res, host); // the console may belong to one site and the account to another
         req.consoleAccountSessionTenant = account.workspace;
         // Visibility is NOT decided here — it needs to know WHO is asking, and nothing does until the
         // auth middleware has run, which is necessarily after this. See SiteVisibilityMiddleware.
@@ -272,7 +273,7 @@ export class ServerMiddlewareSetup {
           res.status(403).json({ error: reason?.value });
           return;
         }
-        if (!tenant.isActive) {
+        if (!tenant.isActive && !(tenant.isArchived && req.customerConsoleSite)) {
           ApiOutcomeCounter.refused(res);
           res.status(503).json({ error: 'tenant_suspended' });
           return;

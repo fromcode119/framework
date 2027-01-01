@@ -6,6 +6,19 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.990] - 2027-01-01
+
+### Added
+
+- A site sold on a plan can be archived once it has been closed for a number of days, set beside "Close the site when its
+  plan ends". Everything on it is kept: it leaves the running sites, its address answers with the closed page, and a
+  plan taken again brings it back as it was. The site's form says when it was closed and when it was archived.
+- The owner of an archived site can still sign in to the customers' console and take a plan there.
+
+### Fixed
+
+- A console whose chosen site was suspended or archived asks for a site again, instead of refusing every page.
+
 ## [0.2.989] - 2027-01-01
 
 ### Added

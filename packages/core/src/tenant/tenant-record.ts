@@ -128,6 +128,11 @@ export class TenantRecord {
     return this.state === TenantState.ACTIVE.value;
   }
 
+  /** Put away with everything on it kept. Its address answers with the closed page (`TenantState.ARCHIVED`). */
+  get isArchived(): boolean {
+    return this.state === TenantState.ARCHIVED.value;
+  }
+
   /** Whether an anonymous visitor may read this site. A suspended site is never readable. */
   get isReadable(): boolean {
     return this.isActive && this.visibility.isReadable;

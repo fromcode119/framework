@@ -19,7 +19,7 @@ import { RequestSurfaceUtils } from '@core/utils/request-surface-utils';
  * The id is a path segment (uploads, backups), so it is confined to `[A-Za-z0-9_-]`.
  */
 export class TenantIdentity {
-  static readonly STATES = ['active', 'suspended'] as const;
+  static readonly STATES = ['active', 'suspended', 'archived'] as const;
   private static readonly ID = /^[A-Za-z0-9][A-Za-z0-9_-]{0,62}$/;
   private static readonly SLUG = /^[a-z0-9][a-z0-9-]{0,62}$/;
   private static readonly HOST = /^(?=.{1,253}$)([a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)(\.[a-z0-9]([a-z0-9-]{0,61}[a-z0-9])?)*$/;

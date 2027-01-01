@@ -15,14 +15,14 @@ describe('a stale session cookie must not shadow the new one', () => {
   const STALE = 'stale.token.value';
   const FRESH = 'fresh.token.value';
 
-  const resolver = (claims: Record<string, any>) => {
+  const resolver = (claims: Record<string, any>, isActive = true) => {
     const auth: any = {
       verifyToken: vi.fn(async (token: string) => {
         if (!claims[token]) throw new Error('invalid token');
         return claims[token];
       }),
     };
-    const tenants: any = { resolveById: async (id: string) => ({ id, slug: id, isActive: true }) };
+    const tenants: any = { resolveById: async (id: string) => ({ id, slug: id, isActive }) };
     const memberships: any = { hasAccess: async () => true };
     const workspaceHosts: any = { resolve: async () => null, customerConsoleSite: async () => null, pluginPageSite: async () => null };
     return new AdminTenantResolver(auth, tenants, memberships, workspaceHosts);
@@ -56,6 +56,27 @@ describe('a stale session cookie must not shadow the new one', () => {
       .resolve(request(`fc_token=garbage; fc_token=${FRESH}`));
 
     expect(result.tenant?.id).toBe('somesite');
+  });
+
+  it('leaves a session whose site was suspended or archived with no site, not with a console that refuses every page', async () => {
+    const result = await resolver({ [FRESH]: { id: '1', iat: 2000, tenantId: 'somesite' } }, false).resolve(request(`fc_token=${FRESH}`));
+
+    expect(result.tenant).toBeNull();
+    expect(result.reason?.allowsUnauthenticatedSurface).toBe(true);
+  });
+
+  it("opens an archived site on the customers' console for the person it was sold to, and a suspended one nowhere", async () => {
+    const shop: any = { id: 'shop', circleId: '' };
+    const open = async (isArchived: boolean) => {
+      const auth: any = { verifyToken: async () => ({ id: '1', iat: 1, tenantId: 'somesite' }) };
+      const tenants: any = { resolveById: async (id: string) => ({ id, slug: id, isActive: false, isArchived }) };
+      const hosts: any = { resolve: async () => null, customerConsoleSite: async () => shop, pluginPageSite: async () => null };
+      const resolving = new AdminTenantResolver(auth, tenants, { hasAccess: async () => true } as any, hosts, async () => ['somesite'], async () => 'shop');
+      return (await resolving.resolve(request(`fc_token=${FRESH}`))).tenant?.id;
+    };
+
+    expect(await open(true)).toBe('somesite');
+    expect(await open(false)).toBeUndefined();
   });
 
   it('still refuses when nothing valid is presented', async () => {

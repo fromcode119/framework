@@ -23,6 +23,10 @@ export class SiteBuildFirstFields extends PureReactor {
     this.onChange(this.values.with({ signupReadyHours: Math.max(Number(hours) || 0, 0) }));
   }
 
+  @bound private onArchiveDays(days: number | string): void {
+    this.onChange(this.values.with({ signupArchiveDays: Math.max(Number(days) || 0, 0) }));
+  }
+
   @bound private onDaysOff(signupDaysOff: string[]): void {
     this.onChange(this.values.with({ signupDaysOff }));
   }
@@ -39,6 +43,13 @@ export class SiteBuildFirstFields extends PureReactor {
         ) : null}
         {this.values.signupHeld && this.values.signupReadyHours ? <SiteDaysOffField days={this.values.signupDaysOff} onChange={this.onDaysOff} /> : null}
         <Switch checked={this.values.signupCloses} onChange={this.onCloses} label={AdminI18n.t('sites.signupCloses')} description={AdminI18n.t('sites.signupClosesHint')} />
+        {this.values.signupCloses ? (
+          <div className="grid gap-1 sm:max-w-xs">
+            <span className="fc-sites__text">{AdminI18n.t('sites.signupArchiveDays')}</span>
+            <NumberStepper value={this.values.signupArchiveDays || ''} onChange={this.onArchiveDays} min={0} step={1} />
+            <p className="fc-site-form__hint">{AdminI18n.t('sites.signupArchiveDaysHint')}</p>
+          </div>
+        ) : null}
       </>
     );
   }

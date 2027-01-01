@@ -65,8 +65,9 @@ export class TenantMembershipService {
    *
    * A platform admin still gets every active site: that reach is the point of the role. "Administer"
    * means "open the console": a membership counts when one of its roles does ({@link ConsoleRoles}).
+   * `withArchived` is for the customers' console, where the owner of an archived site takes a plan again.
    */
-  async listAdministeredByUser(userId: string): Promise<TenantAccess[]> {
+  async listAdministeredByUser(userId: string, withArchived = false): Promise<TenantAccess[]> {
     const id = CoercionUtils.toString(userId);
     if (!id) return [];
     if (await this.isPlatformAdmin(id)) return this.listForUser(id);
@@ -82,7 +83,7 @@ export class TenantMembershipService {
     const tenants = await this.db.find(SystemConstants.TABLE.TENANTS, {});
     return (tenants ?? [])
       .map((row: any) => TenantRecord.from(row))
-      .filter((tenant: TenantRecord) => tenant.isActive && administered.includes(tenant.id))
+      .filter((tenant: TenantRecord) => (tenant.isActive || (withArchived && tenant.isArchived)) && administered.includes(tenant.id))
       .map((tenant: TenantRecord) => TenantAccess.member(tenant));
   }
 

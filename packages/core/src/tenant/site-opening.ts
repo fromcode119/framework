@@ -10,13 +10,13 @@ import { CoercionUtils } from '@core/utils/coercion-utils';
  * its record and its own console all say the same thing, because all three read it here.
  */
 export class SiteOpening {
-  static readonly OPEN: ISiteOpening = { open: true, closed: false, message: '', readyAt: '', stages: [] };
+  static readonly OPEN: ISiteOpening = { open: true, closed: false, closedAt: '', archivedAt: '', message: '', readyAt: '', stages: [] };
 
   /** Read inside the site's own scope. */
   static async read(meta: (key: string) => Promise<unknown>, theme: IThemeManifest | null, variables: Record<string, unknown>): Promise<ISiteOpening> {
     const [message, stage, readyAt] = await Promise.all([SystemConstants.META_KEY.HOLDING_MESSAGE, SystemConstants.META_KEY.HOLDING_STAGE, SystemConstants.META_KEY.HOLDING_READY_AT].map(async (key) => CoercionUtils.toString(await meta(key)).trim()));
     const sale = CoercionUtils.toObject(CoercionUtils.toParsedObject(await meta(SystemConstants.META_KEY.WORKSPACE_SALE)));
-    return { open: false, closed: Boolean(sale.closedFrom), message, readyAt: SiteOpening.moment(readyAt), stages: SiteOpening.stages(theme, variables, stage) };
+    return { open: false, closed: Boolean(sale.closedFrom), closedAt: SiteOpening.moment(sale.closedAt), archivedAt: SiteOpening.moment(sale.archivedAt), message, readyAt: SiteOpening.moment(readyAt), stages: SiteOpening.stages(theme, variables, stage) };
   }
 
   /** The theme's steps that have words. A saved step the theme no longer names gives way to the one it starts at. */

@@ -35,7 +35,7 @@ export class SiteRecord {
     /** Where the site's console also answers on its own storefront hosts (`/admin`); `''` for nowhere. */
     readonly consolePath: string,
     /** Sign-up on this site also creates the person a workspace from `preset`, at `<name>.<domain>` or, with no domain, with no address of its own. No preset: off. */
-    readonly signupWorkspace: { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: string[] } = { preset: '', domain: '', held: false, readyHours: 0, closes: false, daysOff: [] },
+    readonly signupWorkspace: { preset: string; domain: string; held: boolean; readyHours: number; closes: boolean; daysOff: string[]; archiveDays: number } = { preset: '', domain: '', held: false, readyHours: 0, closes: false, daysOff: [], archiveDays: 0 },
     /** Host -> the extension that api host answers at its root, where the operator bound one. */
     readonly hostPlugins: Record<string, string> = {},
     /** Where a workspace with no address of its own is opened: the console of the site that sold it. */
@@ -51,6 +51,9 @@ export class SiteRecord {
     readonly closedByPlan: boolean = false,
     /** Where the site is shown under a path of another site (`example.com/de`); `''` for its own hosts. */
     readonly publicAddress: string = '',
+    /** When its buyer's plan ended and it closed, and when it was archived after that; '' for neither. */
+    readonly closedAt: string = '',
+    readonly archivedAt: string = '',
   ) {}
 
   /** False for a workspace opened only in its seller's console, and a site shown only under another's domain. */
@@ -132,6 +135,7 @@ export class SiteRecord {
         readyHours: CoercionUtils.toNumber(input.signupWorkspace?.readyHours),
         closes: input.signupWorkspace?.closes === true,
         daysOff: Array.isArray(input.signupWorkspace?.daysOff) ? input.signupWorkspace.daysOff.map(String) : [],
+        archiveDays: CoercionUtils.toNumber(input.signupWorkspace?.archiveDays),
       },
       SiteRecord.roles(input.hostPlugins),
       CoercionUtils.toString(input.opensAt),
@@ -141,6 +145,8 @@ export class SiteRecord {
       CoercionUtils.toString(input.holdingReadyAt),
       input.closedByPlan === true,
       CoercionUtils.toString(input.publicAddress),
+      CoercionUtils.toString(input.closedAt),
+      CoercionUtils.toString(input.archivedAt),
     );
   }
 

@@ -76,6 +76,8 @@ export class TenantSummary {
       signupWorkspace: this.signupWorkspace.toJSON(),
       opensAt: this.opensAt,
       closedByPlan: this.holding.closed,
+      closedAt: this.holding.closedAt,
+      archivedAt: this.holding.archivedAt,
       holdingMessage: this.holding.message,
       holdingStage: this.holding.stages.find((stage) => stage.current)?.value ?? '',
       holdingStages: this.holding.stages,
