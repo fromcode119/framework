@@ -65,10 +65,10 @@ export class FeatureComparisonResult extends PureReactor {
   private get columns(): any[] {
     const count = (value: number, digits = 0) => FeatureAudienceText.number(value, digits);
     return [
-      { header: AdminI18n.t('settings.features.variant'), id: 'variant', className: 'fc-dt-fill fc-feature-cell', accessor: (row: { side: 'with' | 'without' }) => FeatureVariantText.of(this.feature, row.side) },
-      { header: AdminI18n.t('settings.features.peopleColumn'), id: 'people', className: 'fc-feature-cell', align: 'right', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].people) },
-      { header: AdminI18n.t('settings.features.reachedColumn'), id: 'reached', className: 'fc-feature-cell', align: 'right', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].reached) },
-      { header: AdminI18n.t('settings.features.ofHundred'), id: 'rate', className: 'fc-feature-cell', align: 'right', accessor: (row: { side: 'with' | 'without' }) => count(this.rate(row.side) * 100, 1) },
+      { header: AdminI18n.t('settings.features.variant'), id: 'variant', className: 'fc-dt-fill', accessor: (row: { side: 'with' | 'without' }) => FeatureVariantText.of(this.feature, row.side) },
+      { header: AdminI18n.t('settings.features.peopleColumn'), id: 'people', className: 'text-end', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].people) },
+      { header: AdminI18n.t('settings.features.reachedColumn'), id: 'reached', className: 'text-end', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].reached) },
+      { header: AdminI18n.t('settings.features.ofHundred'), id: 'rate', className: 'text-end', accessor: (row: { side: 'with' | 'without' }) => count(this.rate(row.side) * 100, 1) },
     ];
   }
 

@@ -33,4 +33,11 @@ describe('a visitor who agrees to be counted', () => {
     expect(await ask(participation, answer(), true, undefined, '203.0.113.8')).toBe(true);
     expect(await ask(participation, answer(), true, 'held')).toBe(true);
   });
+
+  it('counts an IPv6 network as one, however many addresses it takes', async () => {
+    const participation = create();
+    const res = answer();
+    for (let i = 1; i <= 100; i++) await ask(participation, res, true, undefined, `2a01:4f8:1:2::${i.toString(16)}`);
+    expect(res.cookie.mock.calls.length).toBe(60);
+  });
 });
