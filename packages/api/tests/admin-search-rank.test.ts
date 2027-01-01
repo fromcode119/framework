@@ -34,7 +34,8 @@ describe('AdminSearchService', () => {
   it('names people only to who may see them, and accounts only of the site asked from', async () => {
     const asked: [string, any][] = [];
     const db = { find: async (table: string, options: any) => { asked.push([table, options]); return [{ id: 7, email: 'maria@example.test' }]; } };
-    const service = new AdminSearchService({ registeredCollections: new Map() } as any, db as any);
+    const accounts = { pluginSlug: '', collection: { slug: 'users', fields: [{ name: 'email', type: 'email' }] } };
+    const service = new AdminSearchService({ registeredCollections: new Map([['users', accounts]]) } as any, db as any);
     expect((await service.search('maria', null)).results).toEqual([]);
     expect(asked).toEqual([]);
     expect((await service.search('maria', { ids: [7] } as any)).results).toHaveLength(2);

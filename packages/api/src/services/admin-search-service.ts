@@ -1,4 +1,4 @@
-import { PluginManager } from '@fromcode119/core';
+import { PluginManager, SystemConstants } from '@fromcode119/core';
 import { IDatabaseManager, PhysicalTableNameUtils } from '@fromcode119/database';
 import { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
 import { TenantUserScope } from '@api/services/request/tenant-user-scope';
@@ -25,6 +25,8 @@ export class AdminSearchService {
     'name', 'title', 'fullName', 'companyName', 'email', 'code', 'label', 'slug',
   ];
 
+  /** Registered as collections too, but answered only by `searchSystemPeople`, which knows who may see them. */
+  private static readonly PEOPLE_LISTS: ReadonlySet<string> = new Set([SystemConstants.TABLE.USERS, SystemConstants.TABLE.PEOPLE]);
   private static readonly PER_SOURCE_LIMIT = 5;
   /** Read from each collection before the best are kept: the database answers in no order of merit. */
   private static readonly PER_SOURCE_READ = 40;
@@ -90,7 +92,7 @@ export class AdminSearchService {
   private async searchCollections(query: string, out: IAdminSearchResult[]): Promise<void> {
     for (const [, entry] of this.manager.registeredCollections) {
       const collection: any = entry.collection;
-      if (collection?.admin?.hidden) continue;
+      if (collection?.admin?.hidden || AdminSearchService.PEOPLE_LISTS.has(String(collection?.slug))) continue;
       const fieldNames = this.searchableFields(collection);
       if (!fieldNames.length) continue;
       try {
