@@ -9,6 +9,12 @@
       "signOut": "Entrar com outra conta"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Esta ligação de acesso já não é válida. Use a mais recente que lhe enviámos ou peça uma nova na página onde se registou.",
+        "inactive": "Esta conta não está ativa.",
+        "twoFactor": "Esta conta usa a verificação em dois passos. Inicie sessão com o seu e-mail e palavra-passe.",
+        "password": "Esta conta tem uma palavra-passe. Inicie sessão com ela e continua diretamente."
+      },
       "invalidEmail": "Introduza um endereço de email válido.",
       "passwordRequired": "Introduza a sua palavra-passe.",
       "failed": "Email ou palavra-passe incorretos.",

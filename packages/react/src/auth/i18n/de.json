@@ -9,6 +9,12 @@
       "signOut": "Mit anderem Konto anmelden"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Dieser Anmeldelink ist nicht mehr gültig. Verwenden Sie den neuesten Link aus unserer E-Mail oder fordern Sie auf der Seite, auf der Sie sich angemeldet haben, einen neuen an.",
+        "inactive": "Dieses Konto ist nicht aktiv.",
+        "twoFactor": "Dieses Konto verwendet die Bestätigung in zwei Schritten. Bitte melden Sie sich mit E-Mail und Passwort an.",
+        "password": "Dieses Konto hat ein Passwort. Melden Sie sich damit an, dann geht es direkt weiter."
+      },
       "invalidEmail": "Bitte geben Sie eine gültige E-Mail-Adresse ein.",
       "passwordRequired": "Bitte geben Sie Ihr Passwort ein.",
       "failed": "E-Mail oder Passwort falsch.",

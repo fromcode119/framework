@@ -9,6 +9,12 @@
       "signOut": "Zaloguj się na inne konto"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Ten link do logowania nie jest już ważny. Użyj najnowszego, który wysłaliśmy, albo poproś o nowy na stronie, na której się zapisano.",
+        "inactive": "To konto nie jest aktywne.",
+        "twoFactor": "To konto używa weryfikacji dwuetapowej. Zaloguj się adresem e-mail i hasłem.",
+        "password": "To konto ma hasło. Zaloguj się nim, a przejdziesz od razu dalej."
+      },
       "invalidEmail": "Podaj poprawny adres e-mail.",
       "passwordRequired": "Podaj hasło.",
       "failed": "Zły e-mail albo hasło.",

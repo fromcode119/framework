@@ -9,6 +9,12 @@
       "signOut": "Accedi con un altro account"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Questo link di accesso non è più valido. Usa il più recente che ti abbiamo inviato o chiedine uno nuovo dalla pagina in cui ti sei registrato.",
+        "inactive": "Questo account non è attivo.",
+        "twoFactor": "Questo account usa la verifica in due passaggi. Accedi con e-mail e password.",
+        "password": "Questo account ha una password. Accedi con quella e proseguirai direttamente."
+      },
       "invalidEmail": "Inserisci un indirizzo email valido.",
       "passwordRequired": "Inserisci la tua password.",
       "failed": "Email o password non corretta.",

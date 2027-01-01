@@ -9,6 +9,12 @@
       "signOut": "Log ind med en anden konto"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Dette loginlink er ikke længere gyldigt. Brug det nyeste link, vi har sendt dig, eller bed om et nyt på siden, hvor du tilmeldte dig.",
+        "inactive": "Denne konto er ikke aktiv.",
+        "twoFactor": "Denne konto bruger totrinsbekræftelse. Log ind med din e-mail og adgangskode.",
+        "password": "Denne konto har en adgangskode. Log ind med den, så fortsætter du direkte."
+      },
       "invalidEmail": "Skriv en gyldig e-mailadresse.",
       "passwordRequired": "Skriv din adgangskode.",
       "failed": "Forkert e-mail eller adgangskode.",

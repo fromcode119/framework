@@ -1,6 +1,6 @@
 import { InspectorAccess } from '@fromcode119/auth';
 import { Response } from 'express';
-import { RequestContextUtils, TenantMode, TenantMembershipService } from '@fromcode119/core';
+import { LinkOnlyAccount, RequestContextUtils, TenantMode, TenantMembershipService } from '@fromcode119/core';
 import { SystemConstants, PersonFieldService, PersonFieldValueError } from '@fromcode119/core';
 import { AuthControllerSecurity } from '@api/controllers/auth/auth-controller-security';
 import { SystemTwoFactorService } from '@api/controllers/system/system-2fa-service';
@@ -128,6 +128,8 @@ export class AuthControllerSelfService extends AuthControllerSecurity {
         forcePasswordReset,
         emailVerified,
         passwordChangedAt: changedAt || null,
+        // False only for an account opened by an emailed link whose owner has not chosen a password yet.
+        hasPassword: !(await LinkOnlyAccount.is(this.db, user)),
       },
       twoFactor,
       passwordPolicy: {

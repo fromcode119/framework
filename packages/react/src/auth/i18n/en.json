@@ -9,6 +9,12 @@
       "signOut": "Sign in with another account"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "This sign-in link is no longer valid. Use the newest link we emailed you, or ask for a new one from the page you signed up on.",
+        "inactive": "This account is not active.",
+        "twoFactor": "This account uses two-step verification. Please sign in with your email and password.",
+        "password": "This account has a password. Sign in with it and we will take you straight on."
+      },
       "invalidEmail": "Please enter a valid email address.",
       "passwordRequired": "Please enter your password.",
       "failed": "Incorrect email or password.",

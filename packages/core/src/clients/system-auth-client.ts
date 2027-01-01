@@ -78,7 +78,7 @@ export class SystemAuthClient {
   }
 
   changePassword(
-    payload: { currentPassword: string; newPassword: string; revokeOtherSessions?: boolean },
+    payload: { /** Left out only for the first password of an account that has none yet. */ currentPassword?: string; newPassword: string; revokeOtherSessions?: boolean },
     options?: any,
   ): Promise<any> {
     return this.requester.post(SystemApiPaths.ALL.AUTH.CHANGE_PASSWORD, payload, options);
