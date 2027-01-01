@@ -1,4 +1,4 @@
-import { RequestContextUtils, VisitorPass } from '@fromcode119/core';
+import { Logger, RequestContextUtils, VisitorPass } from '@fromcode119/core';
 
 /**
  * Records the signed-in account's id on the request context (`IRequestStore.sessionUserId`), and beside it the
@@ -12,12 +12,20 @@ import { RequestContextUtils, VisitorPass } from '@fromcode119/core';
  * Runs after authentication. Writes onto the request's own store, as `ConsoleLocaleMiddleware` does.
  */
 export class SessionUserContextMiddleware {
+  private static readonly logger = new Logger({ namespace: 'features' });
+
+  constructor(private readonly passes: Pick<VisitorPass, 'read'>) {}
+
   middleware() {
-    return (req: any, _res: unknown, next: () => void): void => {
+    return async (req: any, _res: unknown, next: () => void): Promise<void> => {
       const store = RequestContextUtils.storage.getStore();
       const userId = String(req.user?.id ?? '').trim();
       if (store && userId) store.sessionUserId = userId;
-      const visitorPass = VisitorPass.read(req.cookies);
+      // A pass that cannot be checked is no pass: the visitor sees the usual site.
+      const visitorPass = await this.passes.read(req.cookies).catch((error) => {
+        SessionUserContextMiddleware.logger.warn(`A visitor pass could not be checked: ${error instanceof Error ? error.message : String(error)}`);
+        return '';
+      });
       if (store && visitorPass) store.visitorPass = visitorPass;
       next();
     };

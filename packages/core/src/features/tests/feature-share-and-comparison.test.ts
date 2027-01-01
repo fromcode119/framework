@@ -56,10 +56,14 @@ describe('a feature open to a part of everybody', () => {
     expect(open.filter(Boolean).length).toBeGreaterThan(40);
   });
 
-  it('reads only a pass this platform made', () => {
-    expect(VisitorPass.read({ [VisitorPass.COOKIE]: 'me' })).toBe('');
-    const pass = VisitorPass.create();
-    expect(VisitorPass.read({ [VisitorPass.COOKIE]: pass })).toBe(pass);
+  it('reads only a pass this site made: one that was made up, changed or unsigned is nobody', async () => {
+    const passes = new VisitorPass(site as never);
+    const onSite = <T>(work: () => Promise<T>): Promise<T> => RequestContextUtils.storage.run({ tenantId: '5' } as never, work);
+    const held = await onSite(() => passes.issue());
+    const [pass, signature] = held.split('.');
+    const read = (value: string) => onSite(() => passes.read({ [VisitorPass.COOKIE]: value }));
+    expect(await read(held)).toBe(pass);
+    for (const made of ['me', pass, `${VisitorPass.create()}.${signature}`, `${pass}.${'0'.repeat(64)}`]) expect(await read(made)).toBe('');
   });
 
   it('takes no share that is not a part', () => {

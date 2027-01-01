@@ -1,7 +1,7 @@
 /** ServerMiddlewareSetup — configures Express middlewares. Extracted from APIServer (ARC-007). */
 
 import express from 'express';
-import { ApiOutcomeCounter, ApiPathUtils, CookieConstants, Logger, MiddlewareStage, PluginManager, RequestContextUtils, RequestSurfaceUtils, TenantMode, TenantResolutionRefusal } from '@fromcode119/core';
+import { ApiOutcomeCounter, ApiPathUtils, CookieConstants, Logger, MiddlewareStage, PluginManager, RequestContextUtils, RequestSurfaceUtils, TenantMode, TenantResolutionRefusal, VisitorPass } from '@fromcode119/core';
 import { DatabasePoolWatch } from '@api/server/database-pool-watch';
 import { InFlightRequests } from '@api/server/in-flight-requests';
 import { AuthManager } from '@fromcode119/auth';
@@ -80,7 +80,7 @@ export class ServerMiddlewareSetup {
 
     this.app.use(this.auth.middleware());
     // Who is signed in, and which console language they read — see each middleware.
-    this.app.use(new SessionUserContextMiddleware().middleware());
+    this.app.use(new SessionUserContextMiddleware(new VisitorPass(this.manager as any)).middleware());
     this.app.use(new ConsoleLocaleMiddleware(this.manager).middleware());
 
     // IMMEDIATELY after auth, and before anything that can return content: the first point in the

@@ -3,24 +3,30 @@ import { RequestContextUtils } from '@fromcode119/core';
 import { SessionUserContextMiddleware } from '@api/middlewares/session-user-context-middleware';
 
 describe('SessionUserContextMiddleware', () => {
-  const run = (user: unknown) => RequestContextUtils.storage.run({} as any, () => {
-    let seen: string | undefined;
-    new SessionUserContextMiddleware().middleware()({ user }, {}, () => { seen = RequestContextUtils.getSessionUserId(); });
+  const passes = { read: async (cookies: unknown) => (cookies as { pass?: string } | undefined)?.pass ?? '' };
+  const run = (request: Record<string, unknown>, reader: typeof passes = passes) => RequestContextUtils.storage.run({} as any, async () => {
+    let seen: { user?: string; pass?: string } = {};
+    await new SessionUserContextMiddleware(reader).middleware()(request, {}, () => { seen = { user: RequestContextUtils.getSessionUserId(), pass: RequestContextUtils.getVisitorPass() }; });
     return seen;
   });
 
-  it('records the signed-in account on the request context', () => {
-    expect(run({ id: 7 })).toBe('7');
+  it('records the signed-in account on the request context', async () => {
+    expect((await run({ user: { id: 7 } })).user).toBe('7');
   });
 
-  it('records nothing for an anonymous request', () => {
-    expect(run(undefined)).toBeUndefined();
-    expect(run({ id: '  ' })).toBeUndefined();
+  it('records nothing for an anonymous request', async () => {
+    expect(await run({})).toEqual({});
+    expect((await run({ user: { id: '  ' } })).user).toBeUndefined();
   });
 
-  it('calls on outside a request context', () => {
+  it('records the pass of a visitor who agreed to be counted, and serves the page when it cannot be checked', async () => {
+    expect((await run({ cookies: { pass: 'abc' } })).pass).toBe('abc');
+    expect(await run({ user: { id: 7 }, cookies: { pass: 'abc' } }, { read: async () => { throw new Error('no key'); } })).toEqual({ user: '7', pass: undefined });
+  });
+
+  it('calls on outside a request context', async () => {
     let called = false;
-    new SessionUserContextMiddleware().middleware()({ user: { id: 7 } }, {}, () => { called = true; });
+    await new SessionUserContextMiddleware(passes).middleware()({ user: { id: 7 } }, {}, () => { called = true; });
     expect(called).toBe(true);
   });
 });

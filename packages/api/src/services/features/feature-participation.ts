@@ -7,10 +7,12 @@ export class FeatureParticipation {
   private static readonly logger = new Logger({ namespace: 'features' });
   private readonly access: FeatureAccess;
   private readonly comparisons: FeatureComparisonStore;
+  private readonly passes: VisitorPass;
 
   constructor(manager: PluginManager) {
     this.access = new FeatureAccess(manager as any);
     this.comparisons = new FeatureComparisonStore((manager as any).db);
+    this.passes = new VisitorPass(manager as any);
   }
 
   /** `personal` is true when the answer is for this one person, so nothing between may keep it. */
@@ -39,7 +41,7 @@ export class FeatureParticipation {
     const options = {
       httpOnly: true, sameSite: 'lax' as const, path: '/', secure: process.env.NODE_ENV === 'production' && ApiUrlUtils.isHttps(req), domain: ApiUrlUtils.getCookieDomain(req),
     };
-    if (gives && !held) res.cookie(VisitorPass.COOKIE, VisitorPass.create(), { ...options, maxAge: VisitorPass.MAX_AGE_MS });
+    if (gives && !held) res.cookie(VisitorPass.COOKIE, await this.passes.issue(), { ...options, maxAge: VisitorPass.MAX_AGE_MS });
     if (!gives && held) res.clearCookie(VisitorPass.COOKIE, options);
     return gives;
   }

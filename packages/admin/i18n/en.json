@@ -3758,7 +3758,7 @@
       "goal": "Goal",
       "goalWanted": "What should happen more often",
       "goalChoose": "Choose",
-      "noGoals": "The statistics plugin has not counted anything on this site yet.",
+      "noGoals": "Nobody has been counted here yet. You can compare once visitors have accepted the analytics cookies.",
       "goalNeverReached": "This has not happened in the last 30 days, so it cannot be worked out. Choose something that happens more often.",
       "difference": "How large a difference you look for",
       "differences": {
