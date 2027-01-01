@@ -1,5 +1,5 @@
 import { ProcessSignal, ProcessSignals, RequestServerTiming } from '@fromcode119/core';
-import { CoreServices, PluginManager, PluginTenantAccess, RequestContextUtils, IResolvedPluginDefaultPageContract, ThemeManager, SystemConstants, ICollection, PluginState } from '@fromcode119/core';
+import { CoreServices, PluginManager, ThemeManager, SystemConstants, ICollection, PluginState } from '@fromcode119/core';
 import { RESTController } from '@api/controllers/rest/rest-controller';
 import { ResolutionContractMatchService } from '@api/services/helpers/resolution-contract-match-service';
 import { ResolutionCacheService } from '@api/services/helpers/resolution-cache-service';
@@ -9,6 +9,8 @@ import { IResolutionScanEntry } from '@api/services/helpers/interfaces/resolutio
 import { IPageDesign } from '@api/services/helpers/interfaces/page-design.interface';
 import { PageDesignLookupService } from '@api/services/helpers/page-design-lookup-service';
 import { CollectionAccessPolicyService } from '@api/services/collection-access-policy-service';
+import { SitePageContracts } from '@api/services/features/site-page-contracts';
+import { FeaturePageGate } from '@api/services/features/feature-page-gate';
 import { CollectionReadRedaction } from '@api/services/collection-read-redaction';
 
 export class ResolutionService {
@@ -16,17 +18,22 @@ export class ResolutionService {
   private readonly cache: ResolutionCacheService;
   private readonly scanner: ResolutionCollectionScanService;
   private readonly pageDesigns: PageDesignLookupService;
+  private readonly pageContracts: SitePageContracts;
+  /** Also asked by the plain reads of a collection. */
+  readonly featureGate: FeaturePageGate;
   private readonly accessPolicy = new CollectionAccessPolicyService();
 
   constructor(
     private manager: PluginManager,
-    private themeManager: ThemeManager,
+    themeManager: ThemeManager,
     private restController: RESTController
   ) {
     this.contractMatcher = new ResolutionContractMatchService(restController);
     this.cache = new ResolutionCacheService();
     this.scanner = new ResolutionCollectionScanService((manager as any)?.db, restController, this.cache);
     this.pageDesigns = new PageDesignLookupService(manager, restController);
+    this.pageContracts = new SitePageContracts(themeManager);
+    this.featureGate = new FeaturePageGate(manager, this.pageContracts);
     this.subscribeCacheInvalidation();
   }
 
@@ -50,7 +57,7 @@ export class ResolutionService {
 
   /** The plugin design the storefront page `id` shows while its content is empty, or null. */
   async findPageDesign(collectionSlug: string, id: string, user: unknown): Promise<IPageDesign | null> {
-    return this.pageDesigns.find(collectionSlug, id, user, () => this.resolveDefaultPageContracts());
+    return this.pageDesigns.find(collectionSlug, id, user, () => this.pageContracts.resolve());
   }
 
   async resolveSlug(slug: string, options: {
@@ -60,7 +67,9 @@ export class ResolutionService {
     fallback_locale?: string;
     locale_mode?: string;
   }) {
-    const resolved = await RequestServerTiming.step('resolve-raw', () => this.resolveSlugRaw(slug, options));
+    const found = await RequestServerTiming.step('resolve-raw', () => this.resolveSlugRaw(slug, options));
+    const resolved = await RequestServerTiming.step('resolve-features', () =>
+      this.featureGate.apply(`/${String(slug || '').trim().replace(/^\/+/, '')}`, found, options.user));
     // Run the resolved document through any plugin-registered content-resolution
     // gates (e.g. members-only paywall gating). The framework holds no knowledge
     // of what the gates do; plugins register them via CoreServices during onInit.
@@ -181,7 +190,7 @@ export class ResolutionService {
       return q;
     };
 
-    const resolvedContracts = await RequestServerTiming.step('resolve-contracts', () => this.resolveDefaultPageContracts());
+    const resolvedContracts = await RequestServerTiming.step('resolve-contracts', () => this.pageContracts.resolve());
 
     const activePlugins = new Set(this.manager.getPlugins().filter(p => p.state === PluginState.ACTIVE).map(p => p.manifest.slug));
     const collections = this.manager.registeredCollections;
@@ -244,21 +253,6 @@ export class ResolutionService {
       if (permSetting) return permSetting.value;
     } catch {}
     return '/:slug';
-  }
-
-  /**
-   * Only the contracts of plugins THIS site runs, the same rule the materializer applies. Every
-   * globally active plugin's contract used to apply on every site, so a blank `/shop` on a site
-   * without the shop plugin would take that plugin's design (whose bundle the site never loads) and
-   * the contract fallback could route a path to a plugin the site does not have.
-   */
-  private async resolveDefaultPageContracts() {
-    const overrides = await this.themeManager.getActiveThemeDefaultPageContractOverrides();
-    const contracts = CoreServices.getInstance().defaultPageContractResolution.resolveAll({ overrides });
-    const tenantId = RequestContextUtils.getTenantId();
-    if (!tenantId) return contracts;
-    await PluginTenantAccess.warm(tenantId);
-    return contracts.filter((contract: IResolvedPluginDefaultPageContract) => PluginTenantAccess.isEnabledForCurrentTenant(contract.pluginSlug));
   }
 
   private findResolvedCollection(

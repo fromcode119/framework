@@ -3,6 +3,8 @@ import path from 'path';
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
 import { IDatabaseManager } from '@fromcode119/database';
 import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { Feature } from '@core/features/feature';
+import { FeatureOwnerKind } from '@core/features/enums/feature-owner-kind.enum';
 import { SystemConstants } from '@core/constants/system.constants';
 import { ProjectPaths } from '@core/config/paths';
 import { Logger } from '@core/logging';
@@ -102,6 +104,7 @@ export class PluginSuccessionService {
       await this.renameKeys(SystemConstants.TABLE.SCHEDULER_TASKS, 'name', `${from}:`, `${to}:`);
       await this.renameKeys(SystemConstants.TABLE.PERMISSIONS, 'name', `${from}:`, `${to}:`);
       await this.renamePermissions(SystemConstants.TABLE.ROLES, from, to);
+      await this.renameFeatureRules(from, to);
       return moved;
     });
     if (!tables) return false;
@@ -133,6 +136,11 @@ export class PluginSuccessionService {
     }
   }
 
+  /** Who sees the plugin's features, filed under its slug. */
+  private renameFeatureRules(from: string, to: string): Promise<void> {
+    return this.renameKeys(SystemConstants.TABLE.FEATURE_RULES, 'feature_id', Feature.idOf(FeatureOwnerKind.PLUGIN, from, ''), Feature.idOf(FeatureOwnerKind.PLUGIN, to, ''));
+  }
+
   /** A role's permissions named after the plugin (`<slug>:manage`, `<slug>:<collection>:<action>`, `<slug>:*`). */
   private async renamePermissions(table: string, from: string, to: string): Promise<void> {
     for (const row of await this.db.find(table, {})) {
@@ -155,6 +163,7 @@ export class PluginSuccessionService {
     for (const site of new Set(sites)) {
       await this.db.withTenant(site, async () => {
         await this.renamePermissions(SystemConstants.TABLE.SITE_ROLES, from, to);
+        await this.renameFeatureRules(from, to);
         // A record's edit history is filed under its physical table.
         await this.renameKeys(SystemConstants.TABLE.RECORD_VERSIONS, 'ref_collection', oldPrefix, newPrefix);
       });

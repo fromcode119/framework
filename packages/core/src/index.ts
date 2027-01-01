@@ -14,6 +14,7 @@ export { ApiAccessGate } from '@core/plugin/context/api-access-gate';
 export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 export { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
 export { LinkOnlyAccount } from '@core/security/link-only-account';
+export { PluginAccountRoles } from '@core/plugin/context/plugin-account-roles';
 export { LoadedPluginHydration } from '@core/plugin/services/runtime/loaded-plugin-hydration';
 export { EventDeliveryLedger } from '@core/plugin/events/event-delivery-ledger';
 export { EventListenerRegistry } from '@core/plugin/events/event-listener-registry';
@@ -411,6 +412,10 @@ export { PluginHealthReportService } from '@core/plugin/services/health/plugin-h
 export { PluginInstalledVersionService } from '@core/plugin/services/health/plugin-installed-version-service';
 
 // Security (Server-only)
+export { Feature } from '@core/features/feature';
+export { FeatureAccess } from '@core/features/feature-access';
+export { FeatureAudience } from '@core/features/feature-audience';
+export { FeatureRule } from '@core/features/feature-rule';
 export { AuditManager } from '@core/security/audit-manager';
 export { InternalServiceAuth } from '@core/security/internal-service-auth';
 export { SecurityMonitor } from '@core/security/security-monitor';

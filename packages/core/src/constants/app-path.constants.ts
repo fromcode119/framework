@@ -108,6 +108,7 @@ export class AppPathConstants {
       APPEARANCE: '/settings/appearance',
       ROUTING: '/settings/routing',
       REDIRECTS: '/settings/redirects',
+      FEATURES: '/settings/who-sees-what',
       SECURITY: '/settings/security',
       PERSONAL_DATA: '/settings/personal-data',
       INFRASTRUCTURE: '/settings/infrastructure',

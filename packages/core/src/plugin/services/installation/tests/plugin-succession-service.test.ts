@@ -53,6 +53,7 @@ const seeded = () => {
   db.rows('_system_roles').push({ id: 1, permissions: ['affirmations:manage', 'cms:manage'] });
   db.rows('_system_site_roles').push({ id: 2, permissions: ['affirmations:topics:read'] });
   db.rows('_system_meta').push({ key: 'entity_schema:fcp_affirmations_topics' });
+  db.rows('_system_feature_rules').push({ feature_id: 'plugin:affirmations:evening' }, { feature_id: 'plugin:affirmations-extra:evening' });
   return db;
 };
 
@@ -70,6 +71,7 @@ describe('a renamed plugin taking over', () => {
     expect(db.rows('_system_migrations').map((row) => row.name)).toEqual(['plugin:zen-myself:001_init', '064_core']);
     expect(db.rows('_system_roles')[0].permissions).toEqual(['zen-myself:manage', 'cms:manage']);
     expect(db.rows('_system_site_roles')[0].permissions).toEqual(['zen-myself:topics:read']);
+    expect(db.rows('_system_feature_rules').map((row) => row.feature_id)).toEqual(['plugin:zen-myself:evening', 'plugin:affirmations-extra:evening']);
     expect(db.rows('_system_meta')[0].key).toBe('entity_schema:fcp_zen_myself_topics');
   });
 

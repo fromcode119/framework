@@ -25,6 +25,8 @@ export class SystemConstants {
    * can claim it.
    */
   static readonly PUBLIC_SETTINGS_NAMESPACE = '_system';
+  /** Beside it in the storefront's settings: `{ open }`, the features open to every visitor. */
+  static readonly OPEN_FEATURES_NAMESPACE = '_features';
 
   /**
    * The storefront's default for `META_KEY.SSR_GENERATION_CAP` when the operator has not set one.

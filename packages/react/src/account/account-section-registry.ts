@@ -10,6 +10,7 @@ import { AccountEmailPreferencesPanel } from '@react/account/email-preferences-p
 import { AccountFilesPanel } from '@react/account/files-panel';
 import { AccountPushNotificationsPanel } from '@react/account/push-notifications-panel';
 import { ISlotComponent } from '@react/interfaces/slot-component.interface';
+import { OpenFeatures } from '@react/features/open-features';
 import { PluginUsageTracker } from '@react/plugin-usage-tracker';
 import { SystemConstants } from '@fromcode119/core/client';
 
@@ -57,6 +58,9 @@ export class AccountSectionRegistry {
    * A panel may declare `offeredWhen(globalSettings)`: when it answers false the shop has switched the
    * feature off in its own settings, and the section is left out of the menu instead of opening onto a
    * "not offered" page. The panel's plugin owns the question; the shell only asks it.
+   *
+   * A panel of a feature (`static feature = '<key>'`, declared in its plugin's manifest) is there only for the
+   * people the site opened that feature to.
    */
   static build(panels: ISlotComponent[], globalSettings: Record<string, unknown> = {}): AccountSection[] {
     const byKey = new Map<string, AccountSection>();
@@ -66,6 +70,8 @@ export class AccountSectionRegistry {
       const meta = ((entry?.component as { accountSection?: Record<string, unknown> } | undefined)?.accountSection) || {};
       const offeredWhen = meta.offeredWhen as ((settings: Record<string, unknown>) => boolean) | undefined;
       if (offeredWhen && !offeredWhen(globalSettings)) return;
+      const feature = (entry?.component as { feature?: string } | undefined)?.feature;
+      if (feature && !OpenFeatures.includes(OpenFeatures.idOf(String(entry?.pluginSlug ?? ''), feature), globalSettings)) return;
       const key = String(meta.key || entry?.pluginSlug || `section-${index}`).toLowerCase();
       const labelKey = String(meta.labelKey || meta.label || meta.key || entry?.pluginSlug || key);
       const priority = typeof meta.priority === 'number' ? meta.priority : 100;

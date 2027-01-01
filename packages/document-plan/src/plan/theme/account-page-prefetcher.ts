@@ -28,6 +28,7 @@ export class AccountPagePrefetcher {
   /** The framework's own records, by the sections that show them (every section for one the menu speaks from). A plugin's are declared in its manifest. */
   private static readonly OWN: ReadonlyArray<{ key: string; sections: readonly string[]; path: string }> = [
     { key: 'account:two-factor', sections: [PluginPagePrefetcher.EVERY_SECTION], path: SystemConstants.API_PATH.AUTH.TWO_FACTOR_STATUS },
+    { key: 'account:features', sections: [PluginPagePrefetcher.EVERY_SECTION], path: `${RouteConstants.SEGMENTS.SYSTEM}${RouteConstants.SEGMENTS.FEATURES}` },
     { key: 'account:sessions', sections: ['security'], path: `${RouteConstants.SEGMENTS.AUTH}${RouteConstants.SEGMENTS.SESSIONS_ME}` },
     { key: 'account:shares', sections: [PluginPagePrefetcher.EVERY_SECTION], path: FileRoutePaths.myShares() },
     { key: 'account:email-preferences', sections: ['notifications'], path: `${RouteConstants.SEGMENTS.SYSTEM}${RouteConstants.SEGMENTS.EMAIL_PREFERENCES}` },

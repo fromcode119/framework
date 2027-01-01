@@ -43,6 +43,7 @@ export class SystemControllerRuntime {
     this.inbox = new NotificationInboxService(dbWrapper);
     this.preferences = new UserPreferencesService(dbWrapper);
     this.resolution = new ResolutionService(manager, themeManager, restController);
+    restController.gateFeatures(this.resolution.featureGate);
     this.twoFactor = new SystemTwoFactorService(dbWrapper, () => manager.email, this.users, manager.integrations);
     this.publicFrontendSettings = new PublicFrontendSettingsService();
 

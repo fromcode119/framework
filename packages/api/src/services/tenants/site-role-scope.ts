@@ -69,7 +69,12 @@ export class SiteRoleScope {
 
   /** How many of this site's members hold `slug` here. */
   holdersOf(slug: string): number {
-    return [...this.memberships.values()].filter((roles) => roles.includes(slug)).length;
+    return this.holderIds(slug).length;
+  }
+
+  /** The members who hold `slug` here. */
+  holderIds(slug: string): number[] {
+    return [...this.memberships].filter(([, roles]) => roles.includes(slug)).map(([userId]) => userId);
   }
 
   /**

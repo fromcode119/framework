@@ -50,7 +50,7 @@ export class PluginGuestContextFactory {
     this.locals = locals;
     const context: Record<string, unknown> = {
       db: this.database([{ name: 'db' }]),
-      api: new PluginGuestApiFactory(this.registrar, this.handlers, this.http, this.boot).create(),
+      api: new PluginGuestApiFactory(this.registrar, this.handlers, this.http, this.boot, () => ctx('features') as any).create(),
       hooks: this.hooks(register),
       events: this.events(),
       capabilities: this.capabilities(declarations),
@@ -108,7 +108,7 @@ export class PluginGuestContextFactory {
       i18n: locals.i18n,
       paths: locals.paths,
     };
-    for (const name of ['collections', 'settings', 'meta', 'signing', 'realtime', 'sms', 'platform', 'geo', 'documents', 'users', 'people', 'roles', 'notifications', 'email', 'media', 'redirects', 'recordVersions', 'secrets',
+    for (const name of ['collections', 'settings', 'meta', 'signing', 'realtime', 'sms', 'platform', 'geo', 'documents', 'users', 'people', 'roles', 'notifications', 'email', 'media', 'redirects', 'features', 'recordVersions', 'secrets',
       'entityRecords', 'entityFacts', 'attention', 'entities', 'theme', 'ui', 'integrations', 'storage', 'cache', 'redis', 'extensions']) {
       context[name] = ctx(name);
     }

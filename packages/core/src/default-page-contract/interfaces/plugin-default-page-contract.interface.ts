@@ -31,6 +31,8 @@ export interface IPluginDefaultPageContract {
    * installs wherever the plugin runs, as before.
    */
   enabledBySetting?: string;
+  /** The feature this page belongs to (a key of the manifest's `features`): not found for whoever does not see it. */
+  feature?: string;
   aliases?: string[];
   /**
    * Optional default block content the materializer writes when creating this page (instead

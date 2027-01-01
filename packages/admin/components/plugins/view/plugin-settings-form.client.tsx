@@ -3,6 +3,7 @@ import { Alert } from '@/components/ui/view/alert.client';
 import { NotificationType } from '@/components/enums/notification-type.enum';
 import { FieldRenderer } from '@/components/collection/view/field-renderer.client';
 import { IPluginSettingsFormHandle } from '@/components/plugins/interfaces/plugin-settings-form-handle.interface';
+import { FeatureSettingsCard } from '@/components/features/view/feature-settings-card.client';
 import { PluginSettingsFormActions } from '@/components/plugins/view/plugin-settings-form-actions.client';
 import { PluginSettingsEmpty } from '@/components/plugins/view/plugin-settings-empty.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
@@ -78,6 +79,11 @@ export class PluginSettingsForm extends PluginSettingsFormActions implements IPl
     );
   }
 
+  /** Who sees the plugin's own features: a site's choice, so the platform's part of the settings has none. */
+  private renderFeatures(tab: string, tabs: string[]) {
+    return this.platform ? null : <FeatureSettingsCard key={this.pluginSlug} ownerKind="plugin" ownerSlug={this.pluginSlug} tab={tab} tabs={tabs} />;
+  }
+
   render() {
     const schema = this.schema;
     const status = this.status;
@@ -89,7 +95,7 @@ export class PluginSettingsForm extends PluginSettingsFormActions implements IPl
     }
 
     if (!schema || !schema.fields || schema.fields.length === 0) {
-      return <div className="w-full py-4"><Card noPadding><PluginSettingsEmpty waiting={Boolean(this.waiting)} /></Card></div>;
+      return <div className="w-full py-4">{this.renderFeatures('', [])}<Card noPadding><PluginSettingsEmpty waiting={Boolean(this.waiting)} /></Card></div>;
     }
 
     const visibleFields = this.visibleFields;
@@ -110,6 +116,7 @@ export class PluginSettingsForm extends PluginSettingsFormActions implements IPl
         {status ? <Alert className="mb-3" role="status" tone={status.type === NotificationType.SUCCESS ? 'success' : 'danger'}>{status.message}</Alert> : null}
         {this.saveRefusal ? <Alert className="mb-3" tone="danger">{this.saveRefusal}</Alert> : null}
 
+        {this.renderFeatures(current, (schema.tabs ?? []).map((tab: any) => tab.id))}
         <div className="space-y-3">
           {PluginSettingsSections.cardsOf(visibleFields, schema.sections).map((card, index) => (
             // A tab whose fields name no section is one card, headed by the tab's name when no tab bar does.

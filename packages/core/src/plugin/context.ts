@@ -33,6 +33,7 @@ import { PlatformContextProxy } from '@core/plugin/context/platform';
 import { DocumentsContextProxy } from '@core/plugin/context/documents';
 import { GeoContextProxy } from '@core/plugin/context/geo';
 import { MigrationsContextProxy } from '@core/plugin/context/migrations';
+import { FeaturesContextProxy } from '@core/plugin/context/features';
 import { RedirectsContextProxy } from '@core/plugin/context/redirects';
 import { MediaContextProxy } from '@core/plugin/context/media';
 import { RecordVersionsContextProxy } from '@core/plugin/context/record-versions';
@@ -267,6 +268,7 @@ export class PluginContextFactory {
         migrations: MigrationsContextProxy.createMigrationsProxy(plugin, manager),
         media: MediaContextProxy.createMediaProxy(manager, security, plugin.manifest.slug),
         redirects: RedirectsContextProxy.createRedirectsProxy(plugin, manager, security),
+        features: FeaturesContextProxy.createFeaturesProxy(plugin, manager),
         recordVersions: RecordVersionsContextProxy.createRecordVersionsProxy(manager),
         roles: RolesContextProxy.createRolesProxy(manager, plugin.manifest.slug),
         notifications: NotificationsContextProxy.createNotificationsProxy(manager, plugin.manifest.slug, security),
@@ -275,9 +277,8 @@ export class PluginContextFactory {
         collections: CollectionsContextProxy.createCollectionsProxy(plugin, manager, rootLogger, security),
         settings: SettingsContextProxy.createSettingsProxy(plugin, manager),
         i18n: I18nContextProxy.createI18nProxy(plugin, manager, pathContext, security),
-        // Credentials at rest, on the framework's key — so a plugin never invents its own.
+        // `secrets`: credentials at rest, on the framework's key. `catalog`: installable versions it can offer.
         secrets: SecretsContextProxy.createSecretsProxy(plugin.manifest.slug),
-        // Installable versions this plugin can offer, merged into the catalogue the admin reads.
         catalog: CatalogContextProxy.createCatalogProxy(plugin, security),
         t: (key: string, params?: Record<string, any>, locale?: string) => {
           const i18n = I18nContextProxy.createI18nProxy(plugin, manager, pathContext, security);

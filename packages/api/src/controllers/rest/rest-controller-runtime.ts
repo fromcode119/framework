@@ -3,6 +3,7 @@ import { HookManager, Logger } from '@fromcode119/core';
 import { ICollection, HookEventUtils, SiteContentRevision } from '@fromcode119/core';
 import { CollectionHookPhase } from '@fromcode119/core';
 import { IDatabaseManager, NamingStrategy } from '@fromcode119/database';
+import { FeaturePageGate } from '@api/services/features/feature-page-gate';
 import { ActivityService } from '@api/services/activity-service';
 import { CollectionAccessPolicyService } from '@api/services/collection-access-policy-service';
 import { DataProcessorService } from '@api/services/data-processor-service';
@@ -20,6 +21,8 @@ export class RestControllerRuntime {
   readonly processor: DataProcessorService;
   readonly fieldGuard: CollectionFieldGuard;
   readonly accessPolicy: CollectionAccessPolicyService;
+  /** Holds back what belongs to a feature closed to the reader. Set by the server, which knows the site's pages. */
+  featureGate?: FeaturePageGate;
 
   constructor(
     readonly db: IDatabaseManager,

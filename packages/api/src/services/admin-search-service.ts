@@ -68,15 +68,15 @@ export class AdminSearchService {
     } catch { /* table shape drift must never break search */ }
     try {
       const people = await this.db.find('people', {
-        search: { columns: ['display_name', 'first_name', 'last_name', 'primary_email'], value: query },
+        search: { columns: ['display_name', 'first_name', 'last_name', 'email'], value: query },
         limit: AdminSearchService.PER_SOURCE_LIMIT,
       });
       for (const p of people || []) {
         out.push({
           group: 'People', source: 'people', pluginSlug: '',
           id: p.id,
-          label: String(p.display_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || p.primary_email || ''),
-          sublabel: String(p.primary_email || ''),
+          label: String(p.display_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email || ''),
+          sublabel: String(p.email || ''),
         });
       }
     } catch { /* ignore */ }

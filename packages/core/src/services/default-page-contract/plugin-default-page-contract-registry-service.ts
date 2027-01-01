@@ -96,6 +96,7 @@ export class PluginDefaultPageContractRegistryService extends BaseService {
       adoptionHints: this.normalizeStringArray(contract.adoptionHints),
       aliases: this.normalizeOptionalStringArray(contract.aliases),
       enabledBySetting: this.normalizeOptionalString(contract.enabledBySetting),
+      feature: this.normalizeOptionalString(contract.feature),
       namespace,
       pluginSlug,
       canonicalKey: `${namespace}:${pluginSlug}:${key}`,

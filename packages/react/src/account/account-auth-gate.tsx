@@ -6,6 +6,7 @@ import { AccountRouteUtils, RouteConstants, SdkClient, SitePathUtils } from '@fr
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountAuthClient } from '@react/account/auth-client';
 import { AccountPageRecords } from '@react/account/account-page-records';
+import { OpenFeatures } from '@react/features/open-features';
 import { AccountTranslations } from '@react/account/account-translations';
 import { AccountShellPlaceholder } from '@react/account/account-shell-placeholder';
 import { AccountClass } from '@react/account/account-class';
@@ -59,6 +60,8 @@ export class AccountAuthGate extends PluginComponent {
       const ok = Boolean(res && typeof res === 'object' && 'person' in res);
       // Still deciding while the console is asked for, so the account never flashes before it is left.
       if (ok && await this.openedWorkspace()) return;
+      // Known before the menu is drawn, so no section appears in it a moment later.
+      if (ok) await OpenFeatures.load(this.api);
       if (this.mounted) this.setState({ status: ok ? AuthGateState.AUTHED : AuthGateState.GUEST });
       if (!ok) this.redirectToLogin();
     } catch (error) {

@@ -1,6 +1,6 @@
 import { PluginOwners, PluginTenantAccess, RequestContextUtils, RequestServerTiming, SiteContentRevision, StandaloneSitePolicy, TenantMode, TenantResolverService, AdminScope, CircleSignInDirectory, TenantRegistryService } from '@fromcode119/core';
 import { Request, Response } from 'express';
-import { ApplicationUrlUtils, Logger, PluginState, SignupPageMedia, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
+import { ApplicationUrlUtils, FeatureAccess, Logger, PluginState, SignupPageMedia, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
 import path from 'path';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { AdminNavigationPayload } from '@api/services/system/admin-navigation-payload';
@@ -29,7 +29,11 @@ export class SystemMetadataController {
   /** The site's parts of `/system/frontend`, computed once per site and content revision. */
   private readonly frontendParts = new FrontendMetadataCache();
 
-  constructor(private readonly runtime: SystemControllerRuntime) {}
+  private readonly features: FeatureAccess;
+
+  constructor(private readonly runtime: SystemControllerRuntime) {
+    this.features = new FeatureAccess(runtime.manager as any);
+  }
 
   async getAdminMetadata(req: Request, res: Response) {
     try {
@@ -124,6 +128,9 @@ export class SystemMetadataController {
     ]);
     const parts = await this.frontendParts.get(signature, () => this.computeFrontendParts(steps, (metadata as any)?.menu));
     steps.mark('parts');
+    // Open to everyone, so the same for every visitor; what one person sees beyond it is asked for apart.
+    const openFeatures = await this.features.openTo(null);
+    steps.mark('features');
     const { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu } = parts;
 
     // WHICH SITE this is and whether it is open yet. The storefront cannot ask the tenant table — it
@@ -193,7 +200,7 @@ export class SystemMetadataController {
       plugins,
       publicSettings,
       // The runtime `globalSettings`: each plugin's public settings, plus the site's own public ones.
-      settings: { ...pluginPublicSettings, [SystemConstants.PUBLIC_SETTINGS_NAMESPACE]: publicSettings },
+      settings: { ...pluginPublicSettings, [SystemConstants.PUBLIC_SETTINGS_NAMESPACE]: publicSettings, [SystemConstants.OPEN_FEATURES_NAMESPACE]: { open: openFeatures } },
       ssrGenerationCap,
       ssrRenderMemoryMb,
       ssrRenderTimeoutMs,

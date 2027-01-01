@@ -1,5 +1,6 @@
 import { ThemeConfigFieldType } from '@core/enums/theme-config-field-type.enum';
 import { ThemeSettingType } from '@core/enums/theme-setting-type.enum';
+import { IFeatureDeclaration } from '@core/features/interfaces/feature-declaration.interface';
 import { RuntimeModuleKind } from '@core/plugin/services/enums/runtime-module-kind.enum';
 
 export interface IThemeManifest {
@@ -29,6 +30,8 @@ export interface IThemeManifest {
   overrides?: { name: string; component: string; priority?: number }[]; // Component overrides
   /** Platform features this theme needs (`PlatformFeature` values). A platform without one refuses the theme. */
   requires?: string[];
+  /** What a site may open to some people before everyone (Settings → Who sees what) — see IFeatureDeclaration. */
+  features?: IFeatureDeclaration[];
   dependencies?: Record<string, string>; // Plugins required by this theme
   bundledPlugins?: string[]; // Relative paths to plugin .zip or .tar.gz archives bundled inside the theme package
   seeds?: string; // Path to seed file

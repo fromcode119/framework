@@ -3,6 +3,8 @@ import { Reactor } from '@fromcode119/react-class-components';
 import { SlotsContext } from '@react/context/slots-context';
 import { PluginUsageTracker } from '@react/plugin-usage-tracker';
 import { PluginMountErrorBoundary } from '@react/view/plugin-mount-error-boundary';
+import { FeatureGate } from '@react/features/feature-gate';
+import { OpenFeatures } from '@react/features/open-features';
 import { ISlotComponent } from '@react/interfaces/slot-component.interface';
 import { ISlotProps } from '@react/interfaces/slot-props.interface';
 import { CoercionUtils } from '@fromcode119/core/client';
@@ -79,6 +81,7 @@ export class Slot extends Reactor {
     try {
       const componentName = (item.component as any)?.displayName || (item.component as any)?.name || `c${index}`;
       const Component = item.component as ComponentType<any>;
+      const feature = (item.component as { feature?: string }).feature;
       PluginUsageTracker.record(item.pluginSlug);
       return (
         <PluginMountErrorBoundary
@@ -88,7 +91,9 @@ export class Slot extends Reactor {
           renderFallback={this.props.errorFallback}
           key={`${item.pluginSlug}-${componentName}-${index}`}
         >
-          <Component {...this.props.props} />
+          {feature
+            ? <FeatureGate feature={OpenFeatures.idOf(String(item.pluginSlug), feature)}><Component {...this.props.props} /></FeatureGate>
+            : <Component {...this.props.props} />}
         </PluginMountErrorBoundary>
       );
     } catch (error) {

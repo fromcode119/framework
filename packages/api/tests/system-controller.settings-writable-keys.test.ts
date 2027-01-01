@@ -34,7 +34,7 @@ const createController = (meta: MetaTableStub) => {
     db: meta,
   };
   const themeManager: any = { getFrontendMetadata: vi.fn().mockResolvedValue({}) };
-  return new SystemController(manager, themeManager, {} as any, {} as any);
+  return new SystemController(manager, themeManager, { gateFeatures: () => undefined } as any, {} as any);
 };
 
 const createRes = () => ({ json: vi.fn(), status: vi.fn().mockReturnThis(), set: vi.fn().mockReturnThis() }) as any;

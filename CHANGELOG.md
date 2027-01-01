@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.984] - 2027-01-01
+
+### Added
+
+- Settings → Who sees what: every feature an extension or the framework declares can be open to nobody, to chosen people,
+  to people with a role, to a group an extension offers, or to everyone. The same choice stands beside the feature in the
+  settings of its extension. The rule is kept per site.
+- Extensions declare features in their manifest (`features`) and name one on a route, page, slot, account section or block.
+  A feature that is closed for somebody is left out of the menu and the page, and its data is refused as well.
+- `context.features` lets an extension ask who a feature is open to and hand over a choice it used to keep itself.
+
 ## [0.2.983] - 2027-01-01
 
 ### Added

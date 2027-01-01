@@ -7,6 +7,7 @@ import { AccessLevel } from '@core/plugin/context/enums/access-level.enum';
 import { IApiAccessDescriptor } from '@core/plugin/context/interfaces/api-access-descriptor.interface';
 import { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 import { IRouteHandlerList } from '@core/interfaces/route-handler-list.interface';
+import { RouterFeatureGate } from '@core/features/router-feature-gate';
 import { AsyncRouteGuard } from '@core/base/async-route-guard';
 
 /**
@@ -78,7 +79,8 @@ export abstract class BaseRouter {
 
   /**
    * Strip a leading `{ access }` declaration and prepend the central fail-closed gate (inert unless
-   * ENFORCE_AUTHZ_GATEWAY=true). Undeclared routes default to admin-only inside the gate.
+   * ENFORCE_AUTHZ_GATEWAY=true). Undeclared routes default to admin-only inside the gate. A route that names a
+   * `feature` is gated on it too (RouterFeatureGate).
    *
    * Every remaining handler is then passed through {@link AsyncRouteGuard}, because Express 4 does not
    * observe the promise an `async` handler returns — an unobserved rejection is fatal under Node 22 and
@@ -87,12 +89,15 @@ export abstract class BaseRouter {
   private gated(handlers: IRouteHandlerList): RequestHandler[] {
     let list = handlers;
     let access: AccessLevel | ApiPermissionRequirement | undefined;
+    let feature: string | undefined;
     if (ApiAccessGate.isDescriptor(list[0])) {
       access = (list[0] as IApiAccessDescriptor).access;
+      feature = (list[0] as IApiAccessDescriptor).feature;
       list = list.slice(1);
     }
     const gate = ApiAccessGate.build(access);
     const rest = AsyncRouteGuard.wrapAll(list as RequestHandler[], this.constructor.name);
+    if (feature) rest.unshift(RouterFeatureGate.handler(feature));
     return gate ? [gate, ...rest] : rest;
   }
 

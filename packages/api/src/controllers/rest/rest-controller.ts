@@ -4,6 +4,7 @@ import { Request, Response } from 'express';
 import { AuthManager } from '@fromcode119/auth';
 import { ICollection, HookManager, RequestContextUtils } from '@fromcode119/core';
 import { IDatabaseManager } from '@fromcode119/database';
+import { FeaturePageGate } from '@api/services/features/feature-page-gate';
 import { RestBulkController } from '@api/controllers/rest/rest-bulk-controller';
 import { RestControllerRuntime } from '@api/controllers/rest/rest-controller-runtime';
 import { RestReadController } from '@api/controllers/rest/rest-read-controller';
@@ -45,6 +46,11 @@ export class RESTController {
    */
   get versioning(): RestControllerRuntime['versioningService'] {
     return this.runtime.versioningService;
+  }
+
+  /** Every read made for a visitor leaves out what belongs to a feature closed to them. */
+  gateFeatures(gate: FeaturePageGate): void {
+    this.runtime.featureGate = gate;
   }
 
   /** Archive / Restore, which needs every registered collection to find a leader's followers. */

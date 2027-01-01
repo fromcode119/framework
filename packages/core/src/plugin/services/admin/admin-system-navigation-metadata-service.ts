@@ -186,6 +186,17 @@ export class AdminSystemNavigationMetadataService {
         requiredRoles: ['admin'],
       },
       {
+        id: 'who-sees-what',
+        siteOnly: true,
+        label: 'Who sees what',
+        path: AppPathConstants.ADMIN.SETTINGS.FEATURES,
+        sourcePaths: [AppPathConstants.ADMIN.SETTINGS.ROOT],
+        icon: 'Eye',
+        scope: CapabilityScope.SELF,
+        priority: 147,
+        requiredRoles: ['admin'],
+      },
+      {
         id: 'security',
         label: 'Security',
         path: AppPathConstants.ADMIN.SETTINGS.SECURITY,

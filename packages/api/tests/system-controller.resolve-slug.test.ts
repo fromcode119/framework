@@ -8,7 +8,7 @@ describe('SystemController.resolveSlug', () => {
       db: {},
     };
     const themeManager: any = {};
-    const restController: any = {};
+    const restController: any = { gateFeatures: () => undefined };
     const auth: any = {};
     const controller = new SystemController(manager, themeManager, restController, auth);
     const req: any = {

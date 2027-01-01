@@ -14,7 +14,7 @@ export class RoleWords {
   };
 
   static title(role: any): string {
-    return RoleWords.word(role, role?.name, 'roleNames', RoleWords.created(role)?.name) || String(role?.slug ?? '');
+    return RoleWords.word(role, role?.name, 'roleNames', RoleWords.created(role)?.name) || RoleWords.slugTitle(String(role?.slug ?? ''));
   }
 
   static purpose(role: any): string {

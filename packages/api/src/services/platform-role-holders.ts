@@ -33,4 +33,8 @@ export class PlatformRoleHolders {
   holdersOf(slug: string): number {
     return this.holders.get(slug)?.size ?? 0;
   }
+
+  holderIds(slug: string): number[] {
+    return [...(this.holders.get(slug) ?? [])];
+  }
 }

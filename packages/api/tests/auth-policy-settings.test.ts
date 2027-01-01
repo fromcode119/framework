@@ -83,7 +83,7 @@ const createSettingsController = (meta: MetaTableStub) => {
     db: meta,
   };
   const themeManager: any = { getFrontendMetadata: vi.fn().mockResolvedValue({}) };
-  return new SystemController(manager, themeManager, {} as any, {} as any);
+  return new SystemController(manager, themeManager, { gateFeatures: () => undefined } as any, {} as any);
 };
 
 const createPolicy = (meta: MetaTableStub) => {
