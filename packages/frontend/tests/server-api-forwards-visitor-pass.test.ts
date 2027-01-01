@@ -11,7 +11,16 @@ describe('the api calls behind a page', () => {
   );
 
   it('carry the pass of a visitor who takes part, and nothing for one who does not', async () => {
-    expect((await headersFor({ [CookieConstants.VISITOR_PASS]: 'p.s' })).cookie).toBe(`${CookieConstants.VISITOR_PASS}=p.s`);
+    const pass = `${'p'.repeat(22)}.${'0'.repeat(64)}`;
+    expect((await headersFor({ [CookieConstants.VISITOR_PASS]: pass })).cookie).toBe(`${CookieConstants.VISITOR_PASS}=${pass}`);
     expect((await headersFor({})).cookie).toBeUndefined();
+  });
+
+  it('carry no other cookie hidden in the value of one', async () => {
+    const hidden = `; ${CookieConstants.CLIENT_AUTH_TOKEN}=somebody`;
+    const pass = `${'p'.repeat(22)}.${'0'.repeat(64)}`;
+    expect((await headersFor({ [CookieConstants.VISITOR_PASS]: hidden })).cookie).toBeUndefined();
+    expect((await headersFor({ [CookieConstants.VISITOR_PASS]: pass + hidden })).cookie).toBeUndefined();
+    expect((await headersFor({ [CookieConstants.SITE_PREVIEW]: `x${hidden}` })).cookie).not.toContain(';');
   });
 });

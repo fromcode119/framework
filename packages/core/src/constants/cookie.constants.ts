@@ -40,6 +40,8 @@ export class CookieConstants {
 
   /** What keeps a visitor who agreed on one side of a share or a comparison (`VisitorPass`). httpOnly; names nobody. */
   static readonly VISITOR_PASS = CookieConstants.cookie('visitor_pass');
+  /** How a pass looks, signed. Anything else is not one and goes no further. */
+  static readonly VISITOR_PASS_SHAPE = /^([A-Za-z0-9_-]{22})\.([0-9a-f]{64})$/;
 
   /**
    * One social sign-in in flight: its `state`, PKCE verifier and return path, sealed by a signed grant.

@@ -19,7 +19,6 @@ export class VisitorPass {
   static readonly COOKIE = CookieConstants.VISITOR_PASS;
   static readonly MAX_AGE_MS = 180 * 24 * 60 * 60 * 1000;
   static readonly PURPOSE = 'system.visitor-pass';
-  private static readonly SHAPE = /^([A-Za-z0-9_-]{22})\.([0-9a-f]{64})$/;
   /** Every page of everybody who holds a pass checks it; a changed key is noticed within this long. */
   private static readonly KEY_FOR_MS = 60 * 1000;
   private static readonly keys = new Map<string, { key: Promise<string>; until: number }>();
@@ -39,7 +38,7 @@ export class VisitorPass {
   /** The pass a request carries; '' for none and for anything this platform did not make. */
   async read(cookies: unknown): Promise<string> {
     const value = String((cookies as Record<string, unknown> | null | undefined)?.[VisitorPass.COOKIE] ?? '');
-    const [, pass, signature] = VisitorPass.SHAPE.exec(value) ?? [];
+    const [, pass, signature] = CookieConstants.VISITOR_PASS_SHAPE.exec(value) ?? [];
     return pass && SigningSecretService.verify(await this.key(), pass, signature) ? pass : '';
   }
 

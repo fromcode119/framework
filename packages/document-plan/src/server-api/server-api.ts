@@ -39,18 +39,19 @@ export class ServerApi {
       const forwarded: Record<string, string> = {};
       const forwardedCookies: string[] = [];
       const token = await visitor.cookie(CookieConstants.CLIENT_AUTH_TOKEN);
-      if (token) forwardedCookies.push(`${CookieConstants.CLIENT_AUTH_TOKEN}=${token}`);
+      if (token) forwardedCookies.push(`${CookieConstants.CLIENT_AUTH_TOKEN}=${encodeURIComponent(token)}`);
 
       // THE PREVIEW SESSION, on every server-side call, not just the config one. A site that is not
       // published is refused by the api with a 503 — `/system/resolve`, the page document, every
       // plugin endpoint the render touches — so forwarding it only where the visibility question is
       // asked would get the operator past the holding page and then hand them an empty site.
       const preview = await visitor.cookie(CookieConstants.SITE_PREVIEW);
-      if (preview) forwardedCookies.push(`${CookieConstants.SITE_PREVIEW}=${preview}`);
+      if (preview) forwardedCookies.push(`${CookieConstants.SITE_PREVIEW}=${encodeURIComponent(preview)}`);
 
-      // Which features this visitor sees while one of them is shown to a part of everybody.
+      // Which features this visitor sees while one of them is shown to a part of everybody. The page may be kept
+      // for others, so nothing but a pass gets through: a decoded value holding `; name=…` would be another cookie.
       const pass = await visitor.cookie(CookieConstants.VISITOR_PASS);
-      if (pass) forwardedCookies.push(`${CookieConstants.VISITOR_PASS}=${pass}`);
+      if (CookieConstants.VISITOR_PASS_SHAPE.test(pass)) forwardedCookies.push(`${CookieConstants.VISITOR_PASS}=${pass}`);
 
       if (forwardedCookies.length) forwarded.cookie = forwardedCookies.join('; ');
 
