@@ -19,6 +19,7 @@ export class RateLimiter {
     let record = this.counts.get(key);
 
     if (!record || now > record.resetAt) {
+      this.prune(now);
       record = { count: 1, resetAt: now + this.windowMs };
       this.counts.set(key, record);
       return true;
@@ -30,6 +31,12 @@ export class RateLimiter {
 
     record.count++;
     return true;
+  }
+
+  /** Drops what has run out, so a limiter keyed by address does not keep everybody who ever asked. */
+  private prune(now: number): void {
+    if (this.counts.size < 1000) return;
+    for (const [key, record] of this.counts) if (now > record.resetAt) this.counts.delete(key);
   }
 
   getRemaining(key: string): number {

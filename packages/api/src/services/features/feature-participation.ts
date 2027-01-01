@@ -1,10 +1,13 @@
 import { Request, Response } from 'express';
-import { FeatureAccess, FeatureComparisonStore, FeaturePerson, IOpenFeaturesSettings, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, VisitorPass, VisitorPassState } from '@fromcode119/core';
+import { FeatureAccess, FeatureComparisonStore, FeaturePerson, IOpenFeaturesSettings, Logger, PluginManager, RateLimiter, RequestContextUtils, RequestSurfaceUtils, VisitorPass, VisitorPassState } from '@fromcode119/core';
 import { ApiUrlUtils } from '@api/utils/url';
 
 /** What a page is told about the features open to whoever asks for it, and their part in what is shown to only some. */
 export class FeatureParticipation {
   private static readonly logger = new Logger({ namespace: 'features' });
+  /** New passes one address may be given in an hour: enough for a shared office or phone network, too few to decide a comparison by script. */
+  private static readonly PASSES_AN_HOUR = 60;
+  private readonly given = new RateLimiter(FeatureParticipation.PASSES_AN_HOUR, 60 * 60 * 1000);
   private readonly access: FeatureAccess;
   private readonly comparisons: FeatureComparisonStore;
   private readonly passes: VisitorPass;
@@ -37,7 +40,7 @@ export class FeatureParticipation {
   /** The visitor agreed to be counted, or took it back. A pass is given only while it is of use, and never to a console. */
   async takePart(req: Request, res: Response, agreed: boolean): Promise<boolean> {
     const held = Boolean(RequestContextUtils.getVisitorPass());
-    const gives = agreed && !RequestSurfaceUtils.isAdminRequestContext(req) && (await this.access.hasParts());
+    const gives = agreed && !RequestSurfaceUtils.isAdminRequestContext(req) && (await this.access.hasParts()) && (held || this.given.check(String(req.ip ?? '')));
     const options = {
       httpOnly: true, sameSite: 'lax' as const, path: '/', secure: process.env.NODE_ENV === 'production' && ApiUrlUtils.isHttps(req), domain: ApiUrlUtils.getCookieDomain(req),
     };
