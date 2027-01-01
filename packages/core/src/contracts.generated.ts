@@ -27,6 +27,7 @@ export * from '@core/collections/interfaces/collection-protection.interface';
 export * from '@core/collections/interfaces/collection-public-content-source.interface';
 export * from '@core/collections/interfaces/collection-public-content.interface';
 export * from '@core/collections/interfaces/collection-public-listing.interface';
+export * from '@core/collections/interfaces/collection-public-page.interface';
 export * from '@core/collections/interfaces/collection-query-interface.interface';
 export * from '@core/collections/interfaces/collection-quick-edit-field.interface';
 export * from '@core/collections/interfaces/collection-quick-edit.interface';

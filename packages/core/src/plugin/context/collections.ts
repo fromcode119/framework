@@ -5,6 +5,11 @@ import { ILoadedPlugin } from '@core/interfaces/loaded-plugin.interface';
 import { IField } from '@core/interfaces/field.interface';
 import { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
 import { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
+import { ICollectionPublicPage } from '@core/collections/interfaces/collection-public-page.interface';
+import { PluginsFacade } from '@core/plugin/plugins-facade';
+import { PublicPagesReader } from '@core/plugin/context/public-pages-reader';
+import { PluginsManagerResolver } from '@core/plugin/plugins-manager-resolver';
+import { PluginOwners } from '@core/plugin/tenant/plugin-owners';
 import { Logger } from '@core/logging';
 import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-manager-interface.interface';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
@@ -41,6 +46,29 @@ export class CollectionsContextProxy {
           throw new Error(`Plugin "${plugin.manifest.slug}" may ${verb} only its own collections; "${collectionSlug}" is not one of them.`);
         }
         return fullSlug;
+      };
+
+      const publicContent = (): ICollectionPublicContentSource[] => {
+        const sources: ICollectionPublicContentSource[] = [];
+        for (const entry of manager.registeredCollections.values()) {
+          const declared = entry.collection?.publicContent;
+          if (!declared) continue;
+          const owner = manager.plugins.get(entry.pluginSlug);
+          const slug = entry.collection.unprefixedSlug || entry.collection.slug;
+          sources.push({
+            plugin: entry.pluginSlug,
+            namespace: String(owner?.manifest.namespace || '').trim(),
+            slug,
+            shortSlug: entry.collection.shortSlug || slug,
+            label: manager.i18n.translateOrFallback(
+              `${entry.pluginSlug}.admin.collections.${AdminSchemaLocalizer.collectionKey(entry.collection)}.label`,
+              CollectionLabelUtils.labelFor(entry.collection, slug), {}, RequestContextUtils.getSiteLocale() || manager.i18n.getDefaultLocale()),
+            entity: entry.collection.entity || '',
+            list: declared.list || '',
+            at: declared.at || '',
+          });
+        }
+        return sources;
       };
 
       return {
@@ -99,28 +127,11 @@ export class CollectionsContextProxy {
           const fullSlug = ownCollection(collectionSlug, 'update');
           return CollectionWriteBridge.update(fullSlug, id, data, options?.user ?? null);
         },
-        publicContent: async (): Promise<ICollectionPublicContentSource[]> => {
-          const sources: ICollectionPublicContentSource[] = [];
-          for (const entry of manager.registeredCollections.values()) {
-            const declared = entry.collection?.publicContent;
-            if (!declared) continue;
-            const owner = manager.plugins.get(entry.pluginSlug);
-            const slug = entry.collection.unprefixedSlug || entry.collection.slug;
-            sources.push({
-              plugin: entry.pluginSlug,
-              namespace: String(owner?.manifest.namespace || '').trim(),
-              slug,
-              shortSlug: entry.collection.shortSlug || slug,
-              label: manager.i18n.translateOrFallback(
-                `${entry.pluginSlug}.admin.collections.${AdminSchemaLocalizer.collectionKey(entry.collection)}.label`,
-                CollectionLabelUtils.labelFor(entry.collection, slug), {}, RequestContextUtils.getSiteLocale() || manager.i18n.getDefaultLocale()),
-              entity: entry.collection.entity || '',
-              list: declared.list || '',
-              at: declared.at || '',
-            });
-          }
-          return sources;
+        publicPages: async (): Promise<ICollectionPublicPage[]> => {
+          const plugins = new PluginsFacade(new PluginsManagerResolver(PluginOwners.ownerOf(plugin.manifest.slug) ? new Map() : manager.plugins, true));
+          return new PublicPagesReader(plugins, rootLogger).read(publicContent());
         },
+        publicContent: async (): Promise<ICollectionPublicContentSource[]> => publicContent(),
         extendPublicContent: (extensions: Pick<ICollection, 'fields'>) => {
           for (const entry of manager.registeredCollections.values()) {
             if (entry.collection?.publicContent) CollectionsContextProxy.mergeExtension(entry.collection, extensions, plugin.manifest.slug);

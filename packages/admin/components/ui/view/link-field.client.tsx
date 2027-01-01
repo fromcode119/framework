@@ -137,7 +137,7 @@ export class LinkField extends PureReactor {
         </div>
         {this.open ? (
           <div className={`${name}__panel`}>
-            <input autoFocus type="text" className={UiFieldUtils.getFieldClasses(FieldSize.MD)} value={this.typed} onChange={this.onType} onKeyDown={this.onKeyDown}
+            <input autoFocus type="text" className={UiFieldUtils.getFieldClasses(FieldSize.MD)} value={this.typed} onFocus={(event) => event.target.select()} onChange={this.onType} onKeyDown={this.onKeyDown}
               placeholder={AdminI18n.t('ui.link.search')} aria-label={AdminI18n.t('ui.link.search')} />
             <div className={`${name}__options`} role="listbox" aria-label={this.label}>{this.renderRows(name)}</div>
           </div>
