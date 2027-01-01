@@ -131,6 +131,15 @@ describe('who sees a feature', () => {
     await expect(features.isOpen('somebody-elses', 7)).rejects.toThrow('does not declare');
   });
 
+  it('knows a feature that came with an update of the running plugin', async () => {
+    const plugin = site.plugins.get('garden')!;
+    const features = FeaturesContextProxy.createFeaturesProxy(plugin, site as never);
+    await expect(features.isOpen('moon-map', 7)).rejects.toThrow('does not declare');
+    plugin.manifest = { ...plugin.manifest, features: [{ key: 'moon-map', name: 'Moon map', starts: 'nobody' }] } as never;
+    expect(await features.startWith('moon-map', { kind: 'people', members: ['7'] })).toBe(true);
+    expect(await features.isOpen('moon-map', 7)).toBe(true);
+  });
+
   it('remembers the chosen people while the feature is open to somebody else', async () => {
     await choose('people', ['7', '8']);
     await choose('everyone', []);

@@ -10,9 +10,10 @@ import { IPluginManagerInterface } from '@core/plugin/context/interfaces/plugin-
 /** `context.features`: a plugin reaches only the features its own manifest declares. */
 export class FeaturesContextProxy {
   static createFeaturesProxy(plugin: ILoadedPlugin, manager: IPluginManagerInterface): IPluginContextFeatures {
-    const { slug, name, features } = plugin.manifest;
     const access = new FeatureAccess(manager);
+    // Read per call: an update without a restart keeps this context and gives the plugin a new manifest.
     const own = (key: string): Feature => {
+      const { slug, name, features } = plugin.manifest;
       const id = Feature.idOf(FeatureOwnerKind.PLUGIN, slug, String(key ?? '').trim());
       const feature = Feature.declaredBy(FeatureOwnerKind.PLUGIN, slug, name, features).find((entry) => entry.id === id);
       if (!feature) throw new Error(`Plugin "${slug}" does not declare a feature "${key}" in its manifest.`);
