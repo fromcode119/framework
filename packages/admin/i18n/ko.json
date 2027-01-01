@@ -3719,7 +3719,9 @@
         "inGroup": "이 그룹에 있습니다.",
         "notInGroup": "이 그룹에 없습니다.",
         "groupGone": "사이트에 이 그룹이 더 이상 없습니다.",
-        "signedOut": "로그인하지 않았습니다."
+        "signedOut": "로그인하지 않았습니다.",
+        "inShare": "이 일부에 포함됩니다.",
+        "notInShare": "이 일부에 포함되지 않습니다."
       },
       "choosePerson": "한 명 이상 선택하세요.",
       "chooseRole": "역할을 선택하세요.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "설정의 “누가 무엇을 보는지”에도 있습니다. 여기서 바꾸면 그곳에서도 바뀝니다.",
       "change": "변경",
       "unused": "더 이상 사용하지 않음",
-      "unusedHelp": "이 항목들이 속했던 것이 사이트에 더 이상 없습니다."
+      "unusedHelp": "이 항목들이 속했던 것이 사이트에 더 이상 없습니다.",
+      "share": "일부 사람",
+      "shareHelp": "무작위로 고른 일부이며 단계적으로 늘립니다",
+      "compare": "두 버전 비교",
+      "compareHelp": "절반은 한쪽, 절반은 다른 쪽을 봅니다",
+      "compareNotCounted": "여기에는 아직 결과를 셀 수 있는 것이 없습니다. 통계 플러그인이 필요합니다.",
+      "sharePercent": "사람의 {{percent}}%",
+      "comparison": "비교",
+      "comparisonAt": "비교 · {{percent}}%",
+      "comparisonDone": "비교 · 완료",
+      "comparisonStarted": "“{{feature}}” 비교를 시작했습니다. 결과는 여기에 표시됩니다.",
+      "shareSize": "얼마나 큰 비율",
+      "shareAbout": "{{of}}명 중 약 {{count}}명입니다. 지금 보는 사람은 비율을 늘려도 계속 봅니다.",
+      "visitors": "계정이 없는 사람",
+      "visitorsAsked": "분석 쿠키에 동의한 경우에만 참여합니다. 나머지 사람에게는 사이트가 이전과 같이 보입니다.",
+      "visitorsNotAsked": "사이트가 쿠키에 대해 묻지 않으므로 참여하지 않습니다. 이전과 같이 보입니다.",
+      "without": "없을 때",
+      "with": "있을 때",
+      "compared": "비교 대상",
+      "half": {
+        "without": "절반이 보는 것",
+        "with": "나머지 절반"
+      },
+      "goal": "목표",
+      "goalWanted": "더 자주 일어나야 하는 일",
+      "goalChoose": "선택",
+      "chooseGoal": "더 자주 일어나길 바라는 일을 선택하세요.",
+      "noGoals": "여기서는 아직 집계된 사람이 없습니다. 방문자가 분석 쿠키에 동의한 뒤에 비교할 수 있습니다.",
+      "goalNeverReached": "지난 30일 동안 한 번도 일어나지 않아 계산할 수 없습니다. 더 자주 일어나는 것을 선택하세요.",
+      "difference": "찾으려는 차이의 크기",
+      "differences": {
+        "50": "큼",
+        "50Help": "최소 절반 이상 더 많이",
+        "25": "보통",
+        "25Help": "최소 4분의 1 이상 더 많이",
+        "10": "작음",
+        "10Help": "최소 10분의 1 이상 더 많이"
+      },
+      "howLong": "걸리는 시간",
+      "neededPeople": "약 {{people}}명이 필요합니다. 현재 방문 수 기준 예상 기간: {{time}}.",
+      "neededLess": "더 빨리 답을 얻으려면 더 큰 차이나 더 자주 달성되는 목표를 선택하세요.",
+      "start": "비교 시작",
+      "noResult": "아직 결과 없음",
+      "peopleSoFar": "필요한 {{needed}}명 중 지금까지 {{people}}명입니다.",
+      "timeLeft": "남은 기간: 약 {{time}}.",
+      "untilThen": "그때까지는 차이가 우연일 수 있습니다.",
+      "better": {
+        "named": "“{{name}}” 쪽이 더 좋습니다",
+        "with": "있을 때 더 좋습니다",
+        "without": "없을 때 더 좋습니다"
+      },
+      "moreOften": "“{{goal}}” 항목이 약 {{percent}}% 더 자주 일어납니다.",
+      "onlyThere": "“{{goal}}” 항목은 그쪽에서만 일어납니다.",
+      "notChance": "이 차이는 우연으로 보이지 않습니다.",
+      "noDifference": "눈에 띄는 차이 없음",
+      "noDifferenceHelp": "충분한 사람이 방문했고 두 절반의 결과가 거의 같습니다. 마음에 드는 쪽을 선택하세요.",
+      "variant": "버전",
+      "peopleColumn": "인원",
+      "reachedColumn": "목표 달성",
+      "ofHundred": "100명 중",
+      "giveAll": {
+        "named": "“{{name}}” 모두에게 적용",
+        "with": "모두에게 공개"
+      },
+      "leave": {
+        "named": "“{{name}}” 유지",
+        "without": "넣지 않기"
+      },
+      "stop": "비교 중지",
+      "stopTitle": "비교를 중지할까요?",
+      "stopHelp": "지금까지 센 내용은 사라지며 나중에 이어서 할 수 없습니다. “{{feature}}” 항목을 보게 될 사람: {{value}}.",
+      "goalCounted": "집계 중",
+      "goalGone": "더 이상 집계하는 것이 없음",
+      "started": "시작함"
     }
   },
   "users": {

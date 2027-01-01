@@ -3719,7 +3719,9 @@
         "inGroup": "Zit in deze groep.",
         "notInGroup": "Zit niet in deze groep.",
         "groupGone": "De site heeft deze groep niet meer.",
-        "signedOut": "Is niet ingelogd."
+        "signedOut": "Is niet ingelogd.",
+        "inShare": "Zit in dit deel.",
+        "notInShare": "Zit niet in dit deel."
       },
       "choosePerson": "Kies ten minste één persoon.",
       "chooseRole": "Kies een rol.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Staat ook in Instellingen, “Wie ziet wat”. Wat u hier wijzigt, verandert ook daar.",
       "change": "Wijzigen",
       "unused": "Niet meer in gebruik",
-      "unusedHelp": "De site heeft niet meer waar deze bij hoorden."
+      "unusedHelp": "De site heeft niet meer waar deze bij hoorden.",
+      "share": "Een deel van de mensen",
+      "shareHelp": "Een willekeurig deel dat u stap voor stap vergroot",
+      "compare": "Twee versies vergelijken",
+      "compareHelp": "De helft ziet de ene, de helft de andere",
+      "compareNotCounted": "Niets hier kan het resultaat al tellen. Daarvoor is een statistiekplug-in nodig.",
+      "sharePercent": "{{percent}}% van de mensen",
+      "comparison": "Vergelijking",
+      "comparisonAt": "Vergelijking · {{percent}}%",
+      "comparisonDone": "Vergelijking · klaar",
+      "comparisonStarted": "De vergelijking van “{{feature}}” is gestart. Het resultaat verschijnt hier.",
+      "shareSize": "Hoe groot het deel is",
+      "shareAbout": "Ongeveer {{count}} op de {{of}} mensen. Wie het nu ziet, blijft het zien als u het deel vergroot.",
+      "visitors": "Mensen zonder account",
+      "visitorsAsked": "Ze doen alleen mee als ze de analysecookies hebben geaccepteerd. Alle anderen zien de site zoals voorheen.",
+      "visitorsNotAsked": "Ze doen niet mee, omdat de site hen niet naar cookies vraagt. Ze zien de site zoals voorheen.",
+      "without": "Zonder",
+      "with": "Met",
+      "compared": "Wat wordt vergeleken",
+      "half": {
+        "without": "De helft ziet",
+        "with": "De andere helft"
+      },
+      "goal": "Doel",
+      "goalWanted": "Wat vaker moet gebeuren",
+      "goalChoose": "Kiezen",
+      "chooseGoal": "Kies wat u vaker wilt laten gebeuren.",
+      "noGoals": "Hier is nog niemand geteld. U kunt vergelijken zodra bezoekers de analysecookies hebben geaccepteerd.",
+      "goalNeverReached": "Dit is de afgelopen 30 dagen niet gebeurd, dus kan het niet worden berekend. Kies iets dat vaker gebeurt.",
+      "difference": "Hoe groot het verschil is dat u zoekt",
+      "differences": {
+        "50": "Groot",
+        "50Help": "Minstens de helft meer",
+        "25": "Middel",
+        "25Help": "Minstens een kwart meer",
+        "10": "Klein",
+        "10Help": "Minstens een tiende meer"
+      },
+      "howLong": "Hoe lang het duurt",
+      "neededPeople": "Er zijn ongeveer {{people}} mensen nodig. Bij het huidige aantal bezoeken duurt dat: {{time}}.",
+      "neededLess": "Wilt u sneller antwoord, kies dan een groter verschil of een doel dat vaker wordt gehaald.",
+      "start": "Vergelijking starten",
+      "noResult": "Nog geen resultaat",
+      "peopleSoFar": "Tot nu toe {{people}} van de {{needed}} benodigde mensen.",
+      "timeLeft": "Nog ongeveer te gaan: {{time}}.",
+      "untilThen": "Tot dan kan het verschil toeval zijn.",
+      "better": {
+        "named": "“{{name}}” doet het beter",
+        "with": "Met werkt het beter",
+        "without": "Zonder werkt het beter"
+      },
+      "moreOften": "“{{goal}}” gebeurt ongeveer {{percent}}% vaker.",
+      "onlyThere": "“{{goal}}” gebeurt alleen daar.",
+      "notChance": "Het verschil lijkt geen toeval.",
+      "noDifference": "Geen merkbaar verschil",
+      "noDifferenceHelp": "Er zijn genoeg mensen langsgekomen en beide helften doen bijna hetzelfde. Kies wat u het liefst heeft.",
+      "variant": "Versie",
+      "peopleColumn": "Mensen",
+      "reachedColumn": "Doel gehaald",
+      "ofHundred": "Van de 100",
+      "giveAll": {
+        "named": "“{{name}}” aan iedereen geven",
+        "with": "Openen voor iedereen"
+      },
+      "leave": {
+        "named": "“{{name}}” houden",
+        "without": "Weglaten"
+      },
+      "stop": "Vergelijking stoppen",
+      "stopTitle": "Vergelijking stoppen?",
+      "stopHelp": "Wat tot nu toe is geteld, gaat verloren en kan later niet worden voortgezet. Wie ziet dan “{{feature}}”: {{value}}.",
+      "goalCounted": "Wordt geteld",
+      "goalGone": "Niets telt dit nog",
+      "started": "Gestart"
     }
   },
   "users": {

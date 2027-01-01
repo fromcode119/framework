@@ -3719,7 +3719,9 @@
         "inGroup": "Ir šajā grupā.",
         "notInGroup": "Nav šajā grupā.",
         "groupGone": "Šīs grupas vietnē vairs nav.",
-        "signedOut": "Nav pierakstījies."
+        "signedOut": "Nav pierakstījies.",
+        "inShare": "Ir šajā daļā.",
+        "notInShare": "Nav šajā daļā."
       },
       "choosePerson": "Izvēlieties vismaz vienu cilvēku.",
       "chooseRole": "Izvēlieties lomu.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Tas ir arī sadaļā Iestatījumi, „Kas ko redz”. Izmaiņa šeit ir spēkā arī tur.",
       "change": "Mainīt",
       "unused": "Vairs netiek lietots",
-      "unusedHelp": "Vietnē vairs nav tā, kam tie piederēja."
+      "unusedHelp": "Vietnē vairs nav tā, kam tie piederēja.",
+      "share": "Daļa cilvēku",
+      "shareHelp": "Nejauša daļa, ko pamazām palielināt",
+      "compare": "Salīdzināt divas versijas",
+      "compareHelp": "Puse redz vienu, puse otru",
+      "compareNotCounted": "Šeit vēl nav nekā, kas varētu saskaitīt rezultātu. Vajadzīgs statistikas spraudnis.",
+      "sharePercent": "{{percent}}% cilvēku",
+      "comparison": "Salīdzinājums",
+      "comparisonAt": "Salīdzinājums · {{percent}}%",
+      "comparisonDone": "Salīdzinājums · pabeigts",
+      "comparisonStarted": "„{{feature}}” salīdzināšana ir sākta. Rezultāts parādīsies šeit.",
+      "shareSize": "Cik liela daļa",
+      "shareAbout": "Aptuveni {{count}} no {{of}} cilvēkiem. Kas to redz tagad, redzēs arī tad, kad daļu palielināsiet.",
+      "visitors": "Cilvēki bez konta",
+      "visitorsAsked": "Viņi piedalās tikai tad, ja ir piekrituši analītikas sīkfailiem. Visi pārējie redz vietni kā iepriekš.",
+      "visitorsNotAsked": "Viņi nepiedalās, jo vietne viņiem par sīkfailiem nejautā. Viņi to redz kā iepriekš.",
+      "without": "Bez tā",
+      "with": "Ar to",
+      "compared": "Ko salīdzina",
+      "half": {
+        "without": "Puse no viņiem redz",
+        "with": "Otra puse"
+      },
+      "goal": "Mērķis",
+      "goalWanted": "Kam jānotiek biežāk",
+      "goalChoose": "Izvēlieties",
+      "chooseGoal": "Izvēlieties, kam jānotiek biežāk.",
+      "noGoals": "Šeit vēl neviens nav saskaitīts. Salīdzināt varēsiet, kad apmeklētāji būs piekrituši analītikas sīkfailiem.",
+      "goalNeverReached": "Pēdējās 30 dienās tas nav noticis, tāpēc to nevar aprēķināt. Izvēlieties kaut ko, kas notiek biežāk.",
+      "difference": "Cik lielu atšķirību meklējat",
+      "differences": {
+        "50": "Liela",
+        "50Help": "Vismaz par pusi vairāk",
+        "25": "Vidēja",
+        "25Help": "Vismaz par ceturtdaļu vairāk",
+        "10": "Maza",
+        "10Help": "Vismaz par desmitdaļu vairāk"
+      },
+      "howLong": "Cik ilgi tas prasīs",
+      "neededPeople": "Vajadzīgi apmēram {{people}} cilvēki. Ar pašreizējo apmeklējumu skaitu tas prasīs: {{time}}.",
+      "neededLess": "Lai atbildi iegūtu ātrāk, izvēlieties lielāku atšķirību vai mērķi, ko sasniedz biežāk.",
+      "start": "Sākt salīdzinājumu",
+      "noResult": "Rezultāta vēl nav",
+      "peopleSoFar": "Līdz šim {{people}} no vajadzīgajiem {{needed}} cilvēkiem.",
+      "timeLeft": "Atlicis aptuveni: {{time}}.",
+      "untilThen": "Līdz tam atšķirība var būt nejauša.",
+      "better": {
+        "named": "„{{name}}” veicas labāk",
+        "with": "Ar to veicas labāk",
+        "without": "Bez tā veicas labāk"
+      },
+      "moreOften": "„{{goal}}” notiek apmēram par {{percent}}% biežāk.",
+      "onlyThere": "„{{goal}}” notiek tikai tur.",
+      "notChance": "Atšķirība neizskatās nejauša.",
+      "noDifference": "Manāmas atšķirības nav",
+      "noDifferenceHelp": "Ir bijis pietiekami daudz cilvēku, un abas puses uzvedas gandrīz vienādi. Izvēlieties to, kas jums patīk.",
+      "variant": "Versija",
+      "peopleColumn": "Cilvēki",
+      "reachedColumn": "Sasniedza mērķi",
+      "ofHundred": "No 100",
+      "giveAll": {
+        "named": "Dot „{{name}}” visiem",
+        "with": "Atvērt visiem"
+      },
+      "leave": {
+        "named": "Paturēt „{{name}}”",
+        "without": "Neieviest"
+      },
+      "stop": "Apturēt salīdzinājumu",
+      "stopTitle": "Apturēt salīdzinājumu?",
+      "stopHelp": "Līdz šim saskaitītais pazudīs, un vēlāk turpināt nevarēs. Kas redzēs „{{feature}}”: {{value}}.",
+      "goalCounted": "Tiek skaitīts",
+      "goalGone": "To vairs nekas neskaita",
+      "started": "Sākts"
     }
   },
   "users": {

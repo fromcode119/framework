@@ -3719,7 +3719,9 @@
         "inGroup": "Está en este grupo.",
         "notInGroup": "No está en este grupo.",
         "groupGone": "Este grupo ya no existe en el sitio.",
-        "signedOut": "No ha iniciado sesión."
+        "signedOut": "No ha iniciado sesión.",
+        "inShare": "Está en esta parte.",
+        "notInShare": "No está en esta parte."
       },
       "choosePerson": "Elige al menos una persona.",
       "chooseRole": "Elige un rol.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "También está en Ajustes, «Quién ve qué». Si lo cambias aquí, cambia también allí.",
       "change": "Cambiar",
       "unused": "Ya no se usa",
-      "unusedHelp": "El sitio ya no tiene aquello a lo que pertenecían."
+      "unusedHelp": "El sitio ya no tiene aquello a lo que pertenecían.",
+      "share": "Una parte de las personas",
+      "shareHelp": "Una parte al azar que vas ampliando poco a poco",
+      "compare": "Comparar dos versiones",
+      "compareHelp": "La mitad ve una y la otra mitad la otra",
+      "compareNotCounted": "Aquí todavía no hay nada que pueda contar el resultado. Hace falta un plugin de estadísticas.",
+      "sharePercent": "{{percent}} % de las personas",
+      "comparison": "Comparación",
+      "comparisonAt": "Comparación · {{percent}} %",
+      "comparisonDone": "Comparación · terminada",
+      "comparisonStarted": "La comparación de «{{feature}}» ha empezado. El resultado aparecerá aquí.",
+      "shareSize": "Qué tamaño de parte",
+      "shareAbout": "Unas {{count}} de cada {{of}} personas. Quien lo ve ahora lo seguirá viendo cuando amplíes la parte.",
+      "visitors": "Personas sin cuenta",
+      "visitorsAsked": "Participan solo si han aceptado las cookies de analítica. Los demás ven el sitio como antes.",
+      "visitorsNotAsked": "No participan, porque el sitio no les pregunta por las cookies. Lo ven como antes.",
+      "without": "Sin ello",
+      "with": "Con ello",
+      "compared": "Qué se compara",
+      "half": {
+        "without": "La mitad ve",
+        "with": "La otra mitad"
+      },
+      "goal": "Objetivo",
+      "goalWanted": "Qué quieres que pase más a menudo",
+      "goalChoose": "Elegir",
+      "chooseGoal": "Elige qué quieres que pase más a menudo.",
+      "noGoals": "Aquí todavía no se ha contado a nadie. Podrás comparar cuando los visitantes acepten las cookies de analítica.",
+      "goalNeverReached": "Esto no ha pasado en los últimos 30 días, así que no se puede calcular. Elige algo que pase más a menudo.",
+      "difference": "Qué diferencia buscas",
+      "differences": {
+        "50": "Grande",
+        "50Help": "Al menos la mitad más",
+        "25": "Media",
+        "25Help": "Al menos una cuarta parte más",
+        "10": "Pequeña",
+        "10Help": "Al menos una décima parte más"
+      },
+      "howLong": "Cuánto tarda",
+      "neededPeople": "Hacen falta unas {{people}} personas. Con las visitas actuales, el tiempo es: {{time}}.",
+      "neededLess": "Para una respuesta más rápida elige una diferencia mayor o un objetivo que se alcance más a menudo.",
+      "start": "Empezar la comparación",
+      "noResult": "Aún sin resultado",
+      "peopleSoFar": "Por ahora {{people}} de las {{needed}} personas necesarias.",
+      "timeLeft": "Tiempo restante aproximado: {{time}}.",
+      "untilThen": "Hasta entonces la diferencia puede ser casualidad.",
+      "better": {
+        "named": "«{{name}}» funciona mejor",
+        "with": "Funciona mejor con ello",
+        "without": "Funciona mejor sin ello"
+      },
+      "moreOften": "«{{goal}}» pasa aproximadamente un {{percent}} % más a menudo.",
+      "onlyThere": "«{{goal}}» solo pasa ahí.",
+      "notChance": "La diferencia no parece casualidad.",
+      "noDifference": "Sin diferencia apreciable",
+      "noDifferenceHelp": "Ha pasado suficiente gente y las dos mitades hacen casi lo mismo. Elige la que te guste.",
+      "variant": "Versión",
+      "peopleColumn": "Personas",
+      "reachedColumn": "En el objetivo",
+      "ofHundred": "De cada 100",
+      "giveAll": {
+        "named": "Dar «{{name}}» a todos",
+        "with": "Abrirlo a todos"
+      },
+      "leave": {
+        "named": "Quedarse con «{{name}}»",
+        "without": "No incluirlo"
+      },
+      "stop": "Detener la comparación",
+      "stopTitle": "¿Detener la comparación?",
+      "stopHelp": "Lo contado hasta ahora se pierde y no se puede continuar más tarde. Quién verá «{{feature}}»: {{value}}.",
+      "goalCounted": "Se cuenta",
+      "goalGone": "Ya nada lo cuenta",
+      "started": "Iniciada"
     }
   },
   "users": {

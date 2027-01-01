@@ -3719,7 +3719,9 @@
         "inGroup": "Er i denne gruppen.",
         "notInGroup": "Er ikke i denne gruppen.",
         "groupGone": "Nettstedet har ikke lenger denne gruppen.",
-        "signedOut": "Er ikke logget inn."
+        "signedOut": "Er ikke logget inn.",
+        "inShare": "Er med i denne andelen.",
+        "notInShare": "Er ikke med i denne andelen."
       },
       "choosePerson": "Velg minst én person.",
       "chooseRole": "Velg en rolle.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Finnes også i Innstillinger, «Hvem ser hva». Endrer du det her, endres det også der.",
       "change": "Endre",
       "unused": "Ikke lenger i bruk",
-      "unusedHelp": "Nettstedet har ikke lenger det disse hørte til."
+      "unusedHelp": "Nettstedet har ikke lenger det disse hørte til.",
+      "share": "En andel av personene",
+      "shareHelp": "En tilfeldig andel som du øker trinn for trinn",
+      "compare": "Sammenlign to versjoner",
+      "compareHelp": "Halvparten ser den ene, halvparten den andre",
+      "compareNotCounted": "Ingenting her kan telle resultatet ennå. Det krever en statistikkutvidelse.",
+      "sharePercent": "{{percent}} % av personene",
+      "comparison": "Sammenligning",
+      "comparisonAt": "Sammenligning · {{percent}} %",
+      "comparisonDone": "Sammenligning · ferdig",
+      "comparisonStarted": "Sammenligningen av «{{feature}}» har startet. Resultatet vises her.",
+      "shareSize": "Hvor stor andel",
+      "shareAbout": "Omtrent {{count}} av {{of}} personer. De som ser det nå, fortsetter å se det når du øker andelen.",
+      "visitors": "Personer uten konto",
+      "visitorsAsked": "De er bare med hvis de har godtatt analysekapslene. Alle andre ser nettstedet som før.",
+      "visitorsNotAsked": "De er ikke med, fordi nettstedet ikke spør dem om informasjonskapsler. De ser det som før.",
+      "without": "Uten",
+      "with": "Med",
+      "compared": "Hva som sammenlignes",
+      "half": {
+        "without": "Halvparten ser",
+        "with": "Den andre halvparten"
+      },
+      "goal": "Mål",
+      "goalWanted": "Hva som skal skje oftere",
+      "goalChoose": "Velg",
+      "chooseGoal": "Velg hva du vil skal skje oftere.",
+      "noGoals": "Ingen er telt her ennå. Du kan sammenligne når besøkende har godtatt analysekapslene.",
+      "goalNeverReached": "Dette har ikke skjedd de siste 30 dagene, så det kan ikke beregnes. Velg noe som skjer oftere.",
+      "difference": "Hvor stor forskjell du ser etter",
+      "differences": {
+        "50": "Stor",
+        "50Help": "Minst halvparten mer",
+        "25": "Middels",
+        "25Help": "Minst en fjerdedel mer",
+        "10": "Liten",
+        "10Help": "Minst en tidel mer"
+      },
+      "howLong": "Hvor lang tid det tar",
+      "neededPeople": "Det trengs omtrent {{people}} personer. Med dagens antall besøk tar det: {{time}}.",
+      "neededLess": "Vil du ha svar raskere, velg en større forskjell eller et mål som nås oftere.",
+      "start": "Start sammenligningen",
+      "noResult": "Ikke noe resultat ennå",
+      "peopleSoFar": "{{people}} av de {{needed}} personene som trengs, så langt.",
+      "timeLeft": "Gjenstår omtrent: {{time}}.",
+      "untilThen": "Inntil da kan forskjellen være tilfeldig.",
+      "better": {
+        "named": "«{{name}}» gjør det best",
+        "with": "Det går bedre med",
+        "without": "Det går bedre uten"
+      },
+      "moreOften": "«{{goal}}» skjer omtrent {{percent}} % oftere.",
+      "onlyThere": "«{{goal}}» skjer bare der.",
+      "notChance": "Forskjellen ser ikke tilfeldig ut.",
+      "noDifference": "Ingen merkbar forskjell",
+      "noDifferenceHelp": "Nok personer har vært innom, og de to halvpartene gjør nesten det samme. Velg den du liker.",
+      "variant": "Versjon",
+      "peopleColumn": "Personer",
+      "reachedColumn": "Nådde målet",
+      "ofHundred": "Av 100",
+      "giveAll": {
+        "named": "Gi «{{name}}» til alle",
+        "with": "Åpne for alle"
+      },
+      "leave": {
+        "named": "Behold «{{name}}»",
+        "without": "Utelat det"
+      },
+      "stop": "Stopp sammenligningen",
+      "stopTitle": "Stoppe sammenligningen?",
+      "stopHelp": "Det som er telt så langt, går tapt og kan ikke fortsette senere. Hvem vil se «{{feature}}»: {{value}}.",
+      "goalCounted": "Telles",
+      "goalGone": "Ingenting teller det lenger",
+      "started": "Startet"
     }
   },
   "users": {

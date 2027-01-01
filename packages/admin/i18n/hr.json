@@ -3719,7 +3719,9 @@
         "inGroup": "U ovoj je grupi.",
         "notInGroup": "Nije u ovoj grupi.",
         "groupGone": "Ove grupe više nema na web-mjestu.",
-        "signedOut": "Nije prijavljena osoba."
+        "signedOut": "Nije prijavljena osoba.",
+        "inShare": "U ovom je dijelu.",
+        "notInShare": "Nije u ovom dijelu."
       },
       "choosePerson": "Odaberite barem jednu osobu.",
       "chooseRole": "Odaberite ulogu.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Nalazi se i u Postavke, „Tko što vidi“. Promjena ovdje vrijedi i tamo.",
       "change": "Promijeni",
       "unused": "Više se ne koristi",
-      "unusedHelp": "Na web-mjestu više nema onoga čemu su pripadali."
+      "unusedHelp": "Na web-mjestu više nema onoga čemu su pripadali.",
+      "share": "Dio ljudi",
+      "shareHelp": "Nasumičan dio koji postupno povećavate",
+      "compare": "Usporedba dviju verzija",
+      "compareHelp": "Pola vidi jednu, pola drugu",
+      "compareNotCounted": "Ovdje još ništa ne može brojati rezultat. Za to treba dodatak za statistiku.",
+      "sharePercent": "{{percent}}% ljudi",
+      "comparison": "Usporedba",
+      "comparisonAt": "Usporedba · {{percent}}%",
+      "comparisonDone": "Usporedba · gotova",
+      "comparisonStarted": "Usporedba za „{{feature}}“ je počela. Rezultat će se pojaviti ovdje.",
+      "shareSize": "Koliki dio",
+      "shareAbout": "Otprilike {{count}} od {{of}} ljudi. Tko to sada vidi, vidjet će i dalje kad povećate dio.",
+      "visitors": "Ljudi bez računa",
+      "visitorsAsked": "Sudjeluju samo ako su prihvatili analitičke kolačiće. Svi ostali vide web-mjesto kao prije.",
+      "visitorsNotAsked": "Ne sudjeluju jer ih web-mjesto ne pita za kolačiće. Vide ga kao prije.",
+      "without": "Bez toga",
+      "with": "S tim",
+      "compared": "Što se uspoređuje",
+      "half": {
+        "without": "Pola njih vidi",
+        "with": "Druga polovica"
+      },
+      "goal": "Cilj",
+      "goalWanted": "Što se treba događati češće",
+      "goalChoose": "Odaberite",
+      "chooseGoal": "Odaberite što želite da se događa češće.",
+      "noGoals": "Ovdje još nitko nije prebrojan. Moći ćete uspoređivati kad posjetitelji prihvate analitičke kolačiće.",
+      "goalNeverReached": "To se nije dogodilo u zadnjih 30 dana pa se ne može izračunati. Odaberite nešto što se događa češće.",
+      "difference": "Koliku razliku tražite",
+      "differences": {
+        "50": "Velika",
+        "50Help": "Barem za pola više",
+        "25": "Srednja",
+        "25Help": "Barem za četvrtinu više",
+        "10": "Mala",
+        "10Help": "Barem za desetinu više"
+      },
+      "howLong": "Koliko traje",
+      "neededPeople": "Potrebno je oko {{people}} ljudi. Uz sadašnji broj posjeta to je: {{time}}.",
+      "neededLess": "Za brži odgovor odaberite veću razliku ili cilj koji se postiže češće.",
+      "start": "Pokreni usporedbu",
+      "noResult": "Još nema rezultata",
+      "peopleSoFar": "Dosad {{people}} od potrebnih {{needed}} ljudi.",
+      "timeLeft": "Preostalo je otprilike: {{time}}.",
+      "untilThen": "Do tada razlika može biti slučajna.",
+      "better": {
+        "named": "„{{name}}“ je bolje",
+        "with": "Bolje je s tim",
+        "without": "Bolje je bez toga"
+      },
+      "moreOften": "„{{goal}}“ se događa oko {{percent}}% češće.",
+      "onlyThere": "„{{goal}}“ se događa samo tamo.",
+      "notChance": "Razlika ne izgleda slučajno.",
+      "noDifference": "Nema primjetne razlike",
+      "noDifferenceHelp": "Došlo je dovoljno ljudi, a obje se polovice ponašaju gotovo isto. Odaberite ono što vam se sviđa.",
+      "variant": "Verzija",
+      "peopleColumn": "Ljudi",
+      "reachedColumn": "Do cilja",
+      "ofHundred": "Od 100",
+      "giveAll": {
+        "named": "Daj „{{name}}“ svima",
+        "with": "Otvori za sve"
+      },
+      "leave": {
+        "named": "Zadrži „{{name}}“",
+        "without": "Nemoj dodati"
+      },
+      "stop": "Zaustavi usporedbu",
+      "stopTitle": "Zaustaviti usporedbu?",
+      "stopHelp": "Sve dosad prebrojano gubi se i ne može se poslije nastaviti. Tko će vidjeti „{{feature}}“: {{value}}.",
+      "goalCounted": "Broji se",
+      "goalGone": "Više ništa to ne broji",
+      "started": "Pokrenuto"
     }
   },
   "users": {

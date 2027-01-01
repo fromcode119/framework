@@ -3719,7 +3719,9 @@
         "inGroup": "On tässä ryhmässä.",
         "notInGroup": "Ei ole tässä ryhmässä.",
         "groupGone": "Sivustolla ei ole enää tätä ryhmää.",
-        "signedOut": "Ei ole kirjautunut sisään."
+        "signedOut": "Ei ole kirjautunut sisään.",
+        "inShare": "On tässä osassa.",
+        "notInShare": "Ei ole tässä osassa."
       },
       "choosePerson": "Valitse vähintään yksi henkilö.",
       "chooseRole": "Valitse rooli.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Löytyy myös kohdasta Asetukset, ”Kuka näkee mitä”. Muutos täällä muuttaa sen myös siellä.",
       "change": "Muuta",
       "unused": "Ei enää käytössä",
-      "unusedHelp": "Sivustolla ei ole enää sitä, mihin nämä kuuluivat."
+      "unusedHelp": "Sivustolla ei ole enää sitä, mihin nämä kuuluivat.",
+      "share": "Osa ihmisistä",
+      "shareHelp": "Satunnainen osa, jota kasvatat vähitellen",
+      "compare": "Vertaa kahta versiota",
+      "compareHelp": "Puolet näkee yhden, puolet toisen",
+      "compareNotCounted": "Täällä ei ole vielä mitään, mikä laskisi tuloksen. Siihen tarvitaan tilastolisäosa.",
+      "sharePercent": "{{percent}} % ihmisistä",
+      "comparison": "Vertailu",
+      "comparisonAt": "Vertailu · {{percent}} %",
+      "comparisonDone": "Vertailu · valmis",
+      "comparisonStarted": "Vertailu on alkanut: ”{{feature}}”. Tulos näkyy tässä.",
+      "shareSize": "Kuinka suuri osa",
+      "shareAbout": "Noin {{count}} ihmistä {{of}}:sta. Ne, jotka näkevät sen nyt, näkevät sen myös, kun kasvatat osaa.",
+      "visitors": "Ihmiset ilman tiliä",
+      "visitorsAsked": "He ovat mukana vain, jos ovat hyväksyneet analytiikkaevästeet. Kaikki muut näkevät sivuston kuten ennenkin.",
+      "visitorsNotAsked": "He eivät ole mukana, koska sivusto ei kysy heiltä evästeistä. He näkevät sen kuten ennenkin.",
+      "without": "Ilman sitä",
+      "with": "Sen kanssa",
+      "compared": "Mitä verrataan",
+      "half": {
+        "without": "Puolet näkee",
+        "with": "Toinen puoli"
+      },
+      "goal": "Tavoite",
+      "goalWanted": "Minkä pitäisi tapahtua useammin",
+      "goalChoose": "Valitse",
+      "chooseGoal": "Valitse, minkä haluat tapahtuvan useammin.",
+      "noGoals": "Täällä ei ole vielä laskettu ketään. Voit vertailla, kun kävijät ovat hyväksyneet analytiikkaevästeet.",
+      "goalNeverReached": "Tätä ei ole tapahtunut viimeisten 30 päivän aikana, joten sitä ei voi laskea. Valitse jotakin, mikä tapahtuu useammin.",
+      "difference": "Kuinka suurta eroa etsit",
+      "differences": {
+        "50": "Suuri",
+        "50Help": "Vähintään puolet enemmän",
+        "25": "Keskisuuri",
+        "25Help": "Vähintään neljänneksen enemmän",
+        "10": "Pieni",
+        "10Help": "Vähintään kymmenyksen enemmän"
+      },
+      "howLong": "Kuinka kauan se kestää",
+      "neededPeople": "Tarvitaan noin {{people}} ihmistä. Nykyisillä kävijämäärillä aikaa kuluu: {{time}}.",
+      "neededLess": "Saat vastauksen nopeammin, kun valitset suuremman eron tai useammin saavutettavan tavoitteen.",
+      "start": "Aloita vertailu",
+      "noResult": "Ei vielä tulosta",
+      "peopleSoFar": "Tähän mennessä {{people}}, tarvitaan {{needed}} ihmistä.",
+      "timeLeft": "Aikaa jäljellä noin: {{time}}.",
+      "untilThen": "Siihen asti ero voi johtua sattumasta.",
+      "better": {
+        "named": "”{{name}}” toimii paremmin",
+        "with": "Sen kanssa menee paremmin",
+        "without": "Ilman sitä menee paremmin"
+      },
+      "moreOften": "”{{goal}}” tapahtuu noin {{percent}} % useammin.",
+      "onlyThere": "”{{goal}}” tapahtuu vain siellä.",
+      "notChance": "Ero ei näytä sattumalta.",
+      "noDifference": "Ei huomattavaa eroa",
+      "noDifferenceHelp": "Ihmisiä on käynyt riittävästi, ja molemmat puolet toimivat lähes samoin. Valitse se, josta pidät.",
+      "variant": "Versio",
+      "peopleColumn": "Ihmiset",
+      "reachedColumn": "Tavoitteessa",
+      "ofHundred": "Sadasta",
+      "giveAll": {
+        "named": "Anna ”{{name}}” kaikille",
+        "with": "Avaa kaikille"
+      },
+      "leave": {
+        "named": "Pidä ”{{name}}”",
+        "without": "Jätä pois"
+      },
+      "stop": "Lopeta vertailu",
+      "stopTitle": "Lopetetaanko vertailu?",
+      "stopHelp": "Tähän mennessä lasketut tiedot menetetään, eikä vertailua voi jatkaa myöhemmin. Kuka näkee kohteen ”{{feature}}”: {{value}}.",
+      "goalCounted": "Lasketaan",
+      "goalGone": "Mikään ei enää laske sitä",
+      "started": "Aloitettu"
     }
   },
   "users": {

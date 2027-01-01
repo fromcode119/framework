@@ -3719,7 +3719,9 @@
         "inGroup": "在此群组中。",
         "notInGroup": "不在此群组中。",
         "groupGone": "网站上已没有此群组。",
-        "signedOut": "未登录。"
+        "signedOut": "未登录。",
+        "inShare": "在这部分人之中。",
+        "notInShare": "不在这部分人之中。"
       },
       "choosePerson": "请至少选择一个人。",
       "chooseRole": "请选择一个角色。",
@@ -3731,7 +3733,80 @@
       "rowHelp": "它也在“设置”的“谁能看到什么”中。在这里更改，那里也会随之更改。",
       "change": "更改",
       "unused": "不再使用",
-      "unusedHelp": "网站上已没有它们所属的内容。"
+      "unusedHelp": "网站上已没有它们所属的内容。",
+      "share": "一部分人",
+      "shareHelp": "随机的一部分人，由您逐步扩大",
+      "compare": "比较两个版本",
+      "compareHelp": "一半人看到一个，另一半看到另一个",
+      "compareNotCounted": "目前这里没有可以统计结果的功能。需要一个统计插件。",
+      "sharePercent": "{{percent}}% 的人",
+      "comparison": "比较",
+      "comparisonAt": "比较 · {{percent}}%",
+      "comparisonDone": "比较 · 已完成",
+      "comparisonStarted": "“{{feature}}”的比较已开始。结果将显示在这里。",
+      "shareSize": "多大一部分",
+      "shareAbout": "{{of}} 人中约 {{count}} 人。现在能看到的人，在您扩大比例后仍然能看到。",
+      "visitors": "没有账户的人",
+      "visitorsAsked": "只有接受了分析 Cookie 的人才会参与。其他人看到的网站和以前一样。",
+      "visitorsNotAsked": "他们不参与，因为网站不会向他们询问 Cookie。他们看到的和以前一样。",
+      "without": "不带此功能",
+      "with": "带此功能",
+      "compared": "比较什么",
+      "half": {
+        "without": "一半人看到",
+        "with": "另一半人"
+      },
+      "goal": "目标",
+      "goalWanted": "希望什么更常发生",
+      "goalChoose": "请选择",
+      "chooseGoal": "请选择您希望更常发生的事情。",
+      "noGoals": "这里还没有统计到任何人。访客接受分析 Cookie 后，您就可以进行比较。",
+      "goalNeverReached": "过去 30 天内从未发生过，因此无法计算。请选择更常发生的事情。",
+      "difference": "您要找多大的差异",
+      "differences": {
+        "50": "大",
+        "50Help": "至少多一半",
+        "25": "中",
+        "25Help": "至少多四分之一",
+        "10": "小",
+        "10Help": "至少多十分之一"
+      },
+      "howLong": "需要多长时间",
+      "neededPeople": "大约需要 {{people}} 人。按目前的访问量需要{{time}}。",
+      "neededLess": "想更快得到答案，请选择更大的差异，或更常达成的目标。",
+      "start": "开始比较",
+      "noResult": "还没有结果",
+      "peopleSoFar": "目前 {{people}} 人，需要 {{needed}} 人。",
+      "timeLeft": "大约还需{{time}}。",
+      "untilThen": "在此之前，差异可能只是偶然。",
+      "better": {
+        "named": "“{{name}}”效果更好",
+        "with": "带此功能效果更好",
+        "without": "不带此功能效果更好"
+      },
+      "moreOften": "“{{goal}}”发生的次数约多 {{percent}}%。",
+      "onlyThere": "“{{goal}}”只在那一边发生。",
+      "notChance": "这个差异看起来并非偶然。",
+      "noDifference": "没有明显差异",
+      "noDifferenceHelp": "来访人数已经足够，两半人的表现几乎相同。选您喜欢的那个即可。",
+      "variant": "版本",
+      "peopleColumn": "人数",
+      "reachedColumn": "达成目标",
+      "ofHundred": "每 100 人",
+      "giveAll": {
+        "named": "向所有人提供“{{name}}”",
+        "with": "向所有人开放"
+      },
+      "leave": {
+        "named": "保留“{{name}}”",
+        "without": "不启用"
+      },
+      "stop": "停止比较",
+      "stopTitle": "要停止比较吗？",
+      "stopHelp": "目前统计的数据将丢失，以后无法继续。谁能看到“{{feature}}”：{{value}}。",
+      "goalCounted": "统计中",
+      "goalGone": "已没有功能统计它",
+      "started": "开始时间"
     }
   },
   "users": {

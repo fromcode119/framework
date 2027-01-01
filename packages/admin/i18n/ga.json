@@ -3719,7 +3719,9 @@
         "inGroup": "Sa ghrúpa seo.",
         "notInGroup": "Gan a bheith sa ghrúpa seo.",
         "groupGone": "Níl an grúpa seo ar an suíomh a thuilleadh.",
-        "signedOut": "Gan a bheith logáilte isteach."
+        "signedOut": "Gan a bheith logáilte isteach.",
+        "inShare": "Sa chuid seo.",
+        "notInShare": "Gan a bheith sa chuid seo."
       },
       "choosePerson": "Roghnaigh duine amháin ar a laghad.",
       "chooseRole": "Roghnaigh ról.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Tá sé in Socruithe freisin, “Cé a fheiceann cad”. Má athraíonn tú anseo é, athraíonn sé ansin freisin.",
       "change": "Athraigh",
       "unused": "Gan úsáid a thuilleadh",
-      "unusedHelp": "Níl an rud lenar bhain siad seo ar an suíomh a thuilleadh."
+      "unusedHelp": "Níl an rud lenar bhain siad seo ar an suíomh a thuilleadh.",
+      "share": "Cuid de na daoine",
+      "shareHelp": "Cuid randamach a mhéadaíonn tú céim ar chéim",
+      "compare": "Cuir dhá leagan i gcomparáid",
+      "compareHelp": "Feiceann leath ceann amháin, an leath eile an ceann eile",
+      "compareNotCounted": "Níl aon rud anseo fós a d’fhéadfadh an toradh a chomhaireamh. Tá breiseán staitisticí ag teastáil.",
+      "sharePercent": "{{percent}}% de na daoine",
+      "comparison": "Comparáid",
+      "comparisonAt": "Comparáid · {{percent}}%",
+      "comparisonDone": "Comparáid · críochnaithe",
+      "comparisonStarted": "Tá comparáid “{{feature}}” tosaithe. Feicfear an toradh anseo.",
+      "shareSize": "Cé chomh mór is atá an chuid",
+      "shareAbout": "Thart ar {{count}} as {{of}} duine. Leanfaidh aon duine a fheiceann anois é á fheiceáil nuair a mhéadóidh tú an chuid.",
+      "visitors": "Daoine gan chuntas",
+      "visitorsAsked": "Ní ghlacann siad páirt ach má ghlac siad leis na fianáin anailíseacha. Feiceann gach duine eile an suíomh mar a bhí.",
+      "visitorsNotAsked": "Ní ghlacann siad páirt, toisc nach gcuireann an suíomh ceist orthu faoi fhianáin. Feiceann siad é mar a bhí.",
+      "without": "Gan é",
+      "with": "Leis",
+      "compared": "Cad atá á chur i gcomparáid",
+      "half": {
+        "without": "Feiceann a leath",
+        "with": "An leath eile"
+      },
+      "goal": "Sprioc",
+      "goalWanted": "Cad ba cheart a tharlú níos minice",
+      "goalChoose": "Roghnaigh",
+      "chooseGoal": "Roghnaigh cad ba mhaith leat a tharlú níos minice.",
+      "noGoals": "Níor comhaireadh aon duine anseo fós. Is féidir leat comparáid a dhéanamh nuair a ghlacfaidh cuairteoirí leis na fianáin anailíseacha.",
+      "goalNeverReached": "Níor tharla sé seo le 30 lá anuas, mar sin ní féidir é a ríomh. Roghnaigh rud a tharlaíonn níos minice.",
+      "difference": "Cé chomh mór is atá an difríocht atá uait",
+      "differences": {
+        "50": "Mór",
+        "50Help": "Leath níos mó ar a laghad",
+        "25": "Meánach",
+        "25Help": "Ceathrú níos mó ar a laghad",
+        "10": "Beag",
+        "10Help": "An deichiú cuid níos mó ar a laghad"
+      },
+      "howLong": "Cá fhad a thógfaidh sé",
+      "neededPeople": "Tá thart ar {{people}} duine ag teastáil. Leis an líon cuairteanna atá ann faoi láthair, tógfaidh sé: {{time}}.",
+      "neededLess": "Chun freagra níos tapúla a fháil, roghnaigh difríocht níos mó nó sprioc a bhaintear amach níos minice.",
+      "start": "Tosaigh an chomparáid",
+      "noResult": "Gan toradh fós",
+      "peopleSoFar": "{{people}} as an {{needed}} duine atá ag teastáil go dtí seo.",
+      "timeLeft": "Am fágtha, thart ar: {{time}}.",
+      "untilThen": "Go dtí sin d’fhéadfadh an difríocht a bheith ina timpiste.",
+      "better": {
+        "named": "Is fearr a éiríonn le “{{name}}”",
+        "with": "Is fearr a éiríonn leis",
+        "without": "Is fearr a éiríonn gan é"
+      },
+      "moreOften": "Tarlaíonn “{{goal}}” thart ar {{percent}}% níos minice.",
+      "onlyThere": "Ní tharlaíonn “{{goal}}” ach ansin.",
+      "notChance": "Ní cosúil gur de sheans atá an difríocht ann.",
+      "noDifference": "Gan difríocht shuntasach",
+      "noDifferenceHelp": "Tháinig go leor daoine, agus déanann an dá leath an rud céanna, geall leis. Roghnaigh an ceann is maith leat.",
+      "variant": "Leagan",
+      "peopleColumn": "Daoine",
+      "reachedColumn": "Sprioc bainte",
+      "ofHundred": "As 100",
+      "giveAll": {
+        "named": "Tabhair “{{name}}” do chách",
+        "with": "Oscail do chách é"
+      },
+      "leave": {
+        "named": "Coinnigh “{{name}}”",
+        "without": "Fág amach é"
+      },
+      "stop": "Stop an chomparáid",
+      "stopTitle": "An stopfar an chomparáid?",
+      "stopHelp": "Caillfear a bhfuil comhairthe go dtí seo agus ní féidir leanúint de níos déanaí. Cé a fheicfidh “{{feature}}”: {{value}}.",
+      "goalCounted": "Á chomhaireamh",
+      "goalGone": "Níl aon rud á chomhaireamh a thuilleadh",
+      "started": "Tosaithe"
     }
   },
   "users": {

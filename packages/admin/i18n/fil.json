@@ -3719,7 +3719,9 @@
         "inGroup": "Nasa grupong ito.",
         "notInGroup": "Wala sa grupong ito.",
         "groupGone": "Wala na sa site ang grupong ito.",
-        "signedOut": "Hindi naka-sign in."
+        "signedOut": "Hindi naka-sign in.",
+        "inShare": "Kasama sa bahaging ito.",
+        "notInShare": "Hindi kasama sa bahaging ito."
       },
       "choosePerson": "Pumili ng kahit isang tao.",
       "chooseRole": "Pumili ng role.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Nasa Mga Setting din ito, “Sino ang nakakakita ng ano”. Kapag binago mo rito, magbabago rin doon.",
       "change": "Baguhin",
       "unused": "Hindi na ginagamit",
-      "unusedHelp": "Wala na sa site ang kinabibilangan ng mga ito."
+      "unusedHelp": "Wala na sa site ang kinabibilangan ng mga ito.",
+      "share": "Bahagi ng mga tao",
+      "shareHelp": "Random na bahagi na unti-unti mong dinadagdagan",
+      "compare": "Ikumpara ang dalawang bersyon",
+      "compareHelp": "Kalahati sa isa, kalahati sa isa pa",
+      "compareNotCounted": "Wala pang makakabilang ng resulta rito. Kailangan ng plugin para sa estadistika.",
+      "sharePercent": "{{percent}}% ng mga tao",
+      "comparison": "Paghahambing",
+      "comparisonAt": "Paghahambing · {{percent}}%",
+      "comparisonDone": "Paghahambing · tapos na",
+      "comparisonStarted": "Nagsimula na ang paghahambing ng “{{feature}}”. Dito lalabas ang resulta.",
+      "shareSize": "Gaano kalaking bahagi",
+      "shareAbout": "Mga {{count}} sa {{of}} tao. Ang nakakakita nito ngayon ay patuloy na makakakita nito kapag dinagdagan mo ang bahagi.",
+      "visitors": "Mga taong walang account",
+      "visitorsAsked": "Kasali lang sila kung tinanggap nila ang analytics cookies. Nakikita ng iba ang site gaya ng dati.",
+      "visitorsNotAsked": "Hindi sila kasali dahil hindi sila tinatanong ng site tungkol sa cookies. Nakikita nila ito gaya ng dati.",
+      "without": "Wala ito",
+      "with": "Mayroon nito",
+      "compared": "Ano ang inihahambing",
+      "half": {
+        "without": "Nakikita ng kalahati",
+        "with": "Ang kalahati pa"
+      },
+      "goal": "Layunin",
+      "goalWanted": "Ano ang dapat mangyari nang mas madalas",
+      "goalChoose": "Pumili",
+      "chooseGoal": "Piliin kung ano ang gusto mong mangyari nang mas madalas.",
+      "noGoals": "Wala pang nabibilang dito. Makakapaghambing ka kapag tinanggap na ng mga bisita ang analytics cookies.",
+      "goalNeverReached": "Hindi ito nangyari sa huling 30 araw, kaya hindi ito makalkula. Pumili ng bagay na mas madalas mangyari.",
+      "difference": "Gaano kalaking pagkakaiba ang hinahanap mo",
+      "differences": {
+        "50": "Malaki",
+        "50Help": "Mas marami nang kahit kalahati",
+        "25": "Katamtaman",
+        "25Help": "Mas marami nang kahit sangkapat",
+        "10": "Maliit",
+        "10Help": "Mas marami nang kahit ikasampu"
+      },
+      "howLong": "Gaano ito katagal",
+      "neededPeople": "Kailangan ng mga {{people}} tao. Sa kasalukuyang dami ng bisita, aabutin ito ng: {{time}}.",
+      "neededLess": "Para mas mabilis ang sagot, pumili ng mas malaking pagkakaiba o layuning mas madalas maabot.",
+      "start": "Simulan ang paghahambing",
+      "noResult": "Wala pang resulta",
+      "peopleSoFar": "{{people}} na sa {{needed}} taong kailangan.",
+      "timeLeft": "Natitirang oras, humigit-kumulang: {{time}}.",
+      "untilThen": "Hangga't hindi pa, maaaring nagkataon lang ang pagkakaiba.",
+      "better": {
+        "named": "Mas maganda ang “{{name}}”",
+        "with": "Mas maganda kapag mayroon nito",
+        "without": "Mas maganda kapag wala ito"
+      },
+      "moreOften": "Mas madalas nang mga {{percent}}% ang “{{goal}}”.",
+      "onlyThere": "Doon lang nangyayari ang “{{goal}}”.",
+      "notChance": "Mukhang hindi nagkataon ang pagkakaiba.",
+      "noDifference": "Walang kapansin-pansing pagkakaiba",
+      "noDifferenceHelp": "Sapat na ang dumaang tao, at halos pareho ang ginagawa ng dalawang kalahati. Piliin ang gusto mo.",
+      "variant": "Bersyon",
+      "peopleColumn": "Tao",
+      "reachedColumn": "Nakaabot",
+      "ofHundred": "Sa 100",
+      "giveAll": {
+        "named": "Ibigay ang “{{name}}” sa lahat",
+        "with": "Buksan sa lahat"
+      },
+      "leave": {
+        "named": "Panatilihin ang “{{name}}”",
+        "without": "Huwag isama"
+      },
+      "stop": "Ihinto ang paghahambing",
+      "stopTitle": "Ihinto ang paghahambing?",
+      "stopHelp": "Mawawala ang nabilang na hanggang ngayon at hindi na maitutuloy. Sino ang makakakita ng “{{feature}}”: {{value}}.",
+      "goalCounted": "Binibilang",
+      "goalGone": "Wala nang bumibilang nito",
+      "started": "Sinimulan"
     }
   },
   "users": {

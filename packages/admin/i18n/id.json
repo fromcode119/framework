@@ -3719,7 +3719,9 @@
         "inGroup": "Ada dalam grup ini.",
         "notInGroup": "Tidak ada dalam grup ini.",
         "groupGone": "Situs tidak lagi memiliki grup ini.",
-        "signedOut": "Belum masuk."
+        "signedOut": "Belum masuk.",
+        "inShare": "Termasuk bagian ini.",
+        "notInShare": "Tidak termasuk bagian ini."
       },
       "choosePerson": "Pilih setidaknya satu orang.",
       "chooseRole": "Pilih peran.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Juga ada di Pengaturan, “Siapa melihat apa”. Jika diubah di sini, di sana juga berubah.",
       "change": "Ubah",
       "unused": "Tidak dipakai lagi",
-      "unusedHelp": "Situs tidak lagi memiliki hal yang terkait dengan ini."
+      "unusedHelp": "Situs tidak lagi memiliki hal yang terkait dengan ini.",
+      "share": "Sebagian orang",
+      "shareHelp": "Bagian acak yang Anda naikkan sedikit demi sedikit",
+      "compare": "Bandingkan dua versi",
+      "compareHelp": "Separuh melihat satu, separuh lainnya yang lain",
+      "compareNotCounted": "Di sini belum ada yang bisa menghitung hasilnya. Diperlukan plugin statistik.",
+      "sharePercent": "{{percent}}% orang",
+      "comparison": "Perbandingan",
+      "comparisonAt": "Perbandingan · {{percent}}%",
+      "comparisonDone": "Perbandingan · selesai",
+      "comparisonStarted": "Perbandingan “{{feature}}” sudah dimulai. Hasilnya akan muncul di sini.",
+      "shareSize": "Seberapa besar bagiannya",
+      "shareAbout": "Sekitar {{count}} dari {{of}} orang. Yang sekarang sudah melihatnya akan tetap melihatnya saat bagiannya Anda naikkan.",
+      "visitors": "Orang tanpa akun",
+      "visitorsAsked": "Mereka ikut hanya jika sudah menerima cookie analitik. Yang lain melihat situs seperti sebelumnya.",
+      "visitorsNotAsked": "Mereka tidak ikut, karena situs tidak menanyakan soal cookie kepada mereka. Mereka melihat situs seperti sebelumnya.",
+      "without": "Tanpa ini",
+      "with": "Dengan ini",
+      "compared": "Yang dibandingkan",
+      "half": {
+        "without": "Separuhnya melihat",
+        "with": "Separuh lainnya"
+      },
+      "goal": "Tujuan",
+      "goalWanted": "Apa yang harus lebih sering terjadi",
+      "goalChoose": "Pilih",
+      "chooseGoal": "Pilih apa yang ingin Anda buat lebih sering terjadi.",
+      "noGoals": "Belum ada orang yang dihitung di sini. Anda bisa membandingkan setelah pengunjung menerima cookie analitik.",
+      "goalNeverReached": "Ini tidak terjadi dalam 30 hari terakhir, jadi tidak bisa dihitung. Pilih sesuatu yang lebih sering terjadi.",
+      "difference": "Seberapa besar perbedaan yang dicari",
+      "differences": {
+        "50": "Besar",
+        "50Help": "Setidaknya setengah lebih banyak",
+        "25": "Sedang",
+        "25Help": "Setidaknya seperempat lebih banyak",
+        "10": "Kecil",
+        "10Help": "Setidaknya sepersepuluh lebih banyak"
+      },
+      "howLong": "Berapa lama",
+      "neededPeople": "Dibutuhkan sekitar {{people}} orang. Dengan jumlah kunjungan saat ini, waktunya {{time}}.",
+      "neededLess": "Agar lebih cepat, pilih perbedaan yang lebih besar atau tujuan yang lebih sering tercapai.",
+      "start": "Mulai perbandingan",
+      "noResult": "Belum ada hasil",
+      "peopleSoFar": "Sejauh ini {{people}} dari {{needed}} orang yang dibutuhkan.",
+      "timeLeft": "Sisa waktu sekitar {{time}}.",
+      "untilThen": "Sampai saat itu, perbedaannya bisa jadi kebetulan.",
+      "better": {
+        "named": "“{{name}}” lebih baik",
+        "with": "Lebih baik dengan ini",
+        "without": "Lebih baik tanpa ini"
+      },
+      "moreOften": "“{{goal}}” sekitar {{percent}}% lebih sering terjadi.",
+      "onlyThere": "“{{goal}}” hanya terjadi di sana.",
+      "notChance": "Perbedaannya tampaknya bukan kebetulan.",
+      "noDifference": "Tidak ada perbedaan berarti",
+      "noDifferenceHelp": "Orang yang datang sudah cukup, dan kedua separuh berperilaku hampir sama. Pilih yang Anda suka.",
+      "variant": "Versi",
+      "peopleColumn": "Orang",
+      "reachedColumn": "Capai tujuan",
+      "ofHundred": "Dari 100",
+      "giveAll": {
+        "named": "Berikan “{{name}}” ke semua",
+        "with": "Buka untuk semua orang"
+      },
+      "leave": {
+        "named": "Pertahankan “{{name}}”",
+        "without": "Jangan pakai"
+      },
+      "stop": "Hentikan perbandingan",
+      "stopTitle": "Hentikan perbandingan?",
+      "stopHelp": "Hitungan sejauh ini akan hilang dan tidak bisa dilanjutkan nanti. Siapa yang akan melihat “{{feature}}”: {{value}}.",
+      "goalCounted": "Dihitung",
+      "goalGone": "Tidak ada lagi yang menghitungnya",
+      "started": "Dimulai"
     }
   },
   "users": {

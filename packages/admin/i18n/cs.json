@@ -3719,7 +3719,9 @@
         "inGroup": "Je v této skupině.",
         "notInGroup": "Není v této skupině.",
         "groupGone": "Tato skupina už na webu není.",
-        "signedOut": "Není přihlášená osoba."
+        "signedOut": "Není přihlášená osoba.",
+        "inShare": "Je v této části.",
+        "notInShare": "Není v této části."
       },
       "choosePerson": "Vyberte alespoň jednu osobu.",
       "chooseRole": "Vyberte roli.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Je to i v Nastavení, „Kdo co vidí“. Změna zde platí i tam.",
       "change": "Změnit",
       "unused": "Už se nepoužívá",
-      "unusedHelp": "Web už nemá to, k čemu patřily."
+      "unusedHelp": "Web už nemá to, k čemu patřily.",
+      "share": "Část lidí",
+      "shareHelp": "Náhodná část, kterou postupně zvětšujete",
+      "compare": "Porovnat dvě verze",
+      "compareHelp": "Polovina vidí jednu, polovina druhou",
+      "compareNotCounted": "Zatím tu není nic, co by výsledek spočítalo. Je potřeba plugin pro statistiky.",
+      "sharePercent": "{{percent}} % lidí",
+      "comparison": "Porovnání",
+      "comparisonAt": "Porovnání · {{percent}} %",
+      "comparisonDone": "Porovnání · hotovo",
+      "comparisonStarted": "Porovnání „{{feature}}“ začalo. Výsledek se objeví tady.",
+      "shareSize": "Jak velká část",
+      "shareAbout": "Přibližně {{count}} z {{of}} lidí. Kdo to vidí teď, uvidí to i po zvětšení části.",
+      "visitors": "Lidé bez účtu",
+      "visitorsAsked": "Zapojí se jen ti, kdo přijali analytické soubory cookie. Ostatní vidí web jako dosud.",
+      "visitorsNotAsked": "Nezapojí se, protože web se jich na soubory cookie neptá. Vidí ho jako dosud.",
+      "without": "Bez toho",
+      "with": "S tím",
+      "compared": "Co se porovnává",
+      "half": {
+        "without": "Polovina vidí",
+        "with": "Druhá polovina"
+      },
+      "goal": "Cíl",
+      "goalWanted": "Co se má dít častěji",
+      "goalChoose": "Vyberte",
+      "chooseGoal": "Vyberte, co se má dít častěji.",
+      "noGoals": "Zatím tu nebyl nikdo započítán. Porovnávat můžete, až návštěvníci přijmou analytické soubory cookie.",
+      "goalNeverReached": "Za posledních 30 dní se to nestalo, takže to nelze spočítat. Vyberte něco, co se děje častěji.",
+      "difference": "Jak velký rozdíl hledáte",
+      "differences": {
+        "50": "Velký",
+        "50Help": "Alespoň o polovinu víc",
+        "25": "Střední",
+        "25Help": "Alespoň o čtvrtinu víc",
+        "10": "Malý",
+        "10Help": "Alespoň o desetinu víc"
+      },
+      "howLong": "Jak dlouho to potrvá",
+      "neededPeople": "Bude potřeba přibližně {{people}} lidí. Při současné návštěvnosti to vychází na: {{time}}.",
+      "neededLess": "Pro rychlejší odpověď vyberte větší rozdíl nebo cíl, kterého se dosahuje častěji.",
+      "start": "Spustit porovnání",
+      "noResult": "Zatím bez výsledku",
+      "peopleSoFar": "Zatím {{people}} z potřebných {{needed}} lidí.",
+      "timeLeft": "Zbývá přibližně: {{time}}.",
+      "untilThen": "Do té doby může být rozdíl náhoda.",
+      "better": {
+        "named": "„{{name}}“ si vede lépe",
+        "with": "S tím je to lepší",
+        "without": "Bez toho je to lepší"
+      },
+      "moreOften": "„{{goal}}“ nastává asi o {{percent}} % častěji.",
+      "onlyThere": "„{{goal}}“ nastává jen tam.",
+      "notChance": "Rozdíl nevypadá jako náhoda.",
+      "noDifference": "Žádný znatelný rozdíl",
+      "noDifferenceHelp": "Prošlo dost lidí a obě poloviny se chovají téměř stejně. Vyberte, co se vám líbí.",
+      "variant": "Verze",
+      "peopleColumn": "Lidé",
+      "reachedColumn": "Dosáhli cíle",
+      "ofHundred": "Ze 100 lidí",
+      "giveAll": {
+        "named": "Dát „{{name}}“ všem",
+        "with": "Otevřít všem"
+      },
+      "leave": {
+        "named": "Ponechat „{{name}}“",
+        "without": "Nezavádět"
+      },
+      "stop": "Zastavit porovnání",
+      "stopTitle": "Zastavit porovnání?",
+      "stopHelp": "Dosud spočítané údaje se ztratí a nebude možné později pokračovat. Kdo uvidí „{{feature}}“: {{value}}.",
+      "goalCounted": "Počítá se",
+      "goalGone": "Už to nic nepočítá",
+      "started": "Zahájeno"
     }
   },
   "users": {

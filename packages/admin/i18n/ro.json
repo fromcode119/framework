@@ -3719,7 +3719,9 @@
         "inGroup": "Este în acest grup.",
         "notInGroup": "Nu este în acest grup.",
         "groupGone": "Site-ul nu mai are acest grup.",
-        "signedOut": "Nu este autentificat."
+        "signedOut": "Nu este autentificat.",
+        "inShare": "Este în această parte.",
+        "notInShare": "Nu este în această parte."
       },
       "choosePerson": "Alegeți cel puțin o persoană.",
       "chooseRole": "Alegeți un rol.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Se află și în Setări, „Cine ce vede”. Dacă schimbați aici, se schimbă și acolo.",
       "change": "Schimbă",
       "unused": "Nu se mai folosește",
-      "unusedHelp": "Site-ul nu mai are lucrul de care țineau acestea."
+      "unusedHelp": "Site-ul nu mai are lucrul de care țineau acestea.",
+      "share": "O parte din persoane",
+      "shareHelp": "O parte aleasă la întâmplare, pe care o creșteți treptat",
+      "compare": "Comparați două versiuni",
+      "compareHelp": "Jumătate văd una, jumătate cealaltă",
+      "compareNotCounted": "Nimic de aici nu poate număra încă rezultatul. Este nevoie de un plugin de statistici.",
+      "sharePercent": "{{percent}}% din persoane",
+      "comparison": "Comparație",
+      "comparisonAt": "Comparație · {{percent}}%",
+      "comparisonDone": "Comparație · gata",
+      "comparisonStarted": "Comparația pentru „{{feature}}” a început. Rezultatul va apărea aici.",
+      "shareSize": "Cât de mare să fie partea",
+      "shareAbout": "Cam {{count}} din {{of}} persoane. Cine vede acum va vedea în continuare când creșteți partea.",
+      "visitors": "Persoane fără cont",
+      "visitorsAsked": "Participă doar dacă au acceptat cookie-urile de analiză. Toți ceilalți văd site-ul ca înainte.",
+      "visitorsNotAsked": "Nu participă, deoarece site-ul nu îi întreabă despre cookie-uri. Îl văd ca înainte.",
+      "without": "Fără",
+      "with": "Cu",
+      "compared": "Ce se compară",
+      "half": {
+        "without": "Jumătate văd",
+        "with": "Cealaltă jumătate"
+      },
+      "goal": "Obiectiv",
+      "goalWanted": "Ce ar trebui să se întâmple mai des",
+      "goalChoose": "Alegeți",
+      "chooseGoal": "Alegeți ce doriți să se întâmple mai des.",
+      "noGoals": "Încă nu a fost numărat nimeni aici. Puteți compara după ce vizitatorii acceptă cookie-urile de analiză.",
+      "goalNeverReached": "Acest lucru nu s-a întâmplat în ultimele 30 de zile, deci nu se poate calcula. Alegeți ceva care se întâmplă mai des.",
+      "difference": "Cât de mare este diferența căutată",
+      "differences": {
+        "50": "Mare",
+        "50Help": "Cu cel puțin jumătate mai mult",
+        "25": "Medie",
+        "25Help": "Cu cel puțin un sfert mai mult",
+        "10": "Mică",
+        "10Help": "Cu cel puțin o zecime mai mult"
+      },
+      "howLong": "Cât durează",
+      "neededPeople": "Este nevoie de circa {{people}} persoane. La numărul actual de vizite, asta înseamnă: {{time}}.",
+      "neededLess": "Pentru un răspuns mai rapid, alegeți o diferență mai mare sau un obiectiv atins mai des.",
+      "start": "Începeți comparația",
+      "noResult": "Încă niciun rezultat",
+      "peopleSoFar": "Până acum {{people}} din cele {{needed}} persoane necesare.",
+      "timeLeft": "Timp rămas, aproximativ: {{time}}.",
+      "untilThen": "Până atunci diferența poate fi întâmplătoare.",
+      "better": {
+        "named": "„{{name}}” merge mai bine",
+        "with": "Merge mai bine cu",
+        "without": "Merge mai bine fără"
+      },
+      "moreOften": "„{{goal}}” se întâmplă cu circa {{percent}}% mai des.",
+      "onlyThere": "„{{goal}}” se întâmplă doar acolo.",
+      "notChance": "Diferența nu pare întâmplătoare.",
+      "noDifference": "Nicio diferență vizibilă",
+      "noDifferenceHelp": "Au trecut destule persoane, iar ambele jumătăți fac aproape la fel. Alegeți ce vă place.",
+      "variant": "Versiune",
+      "peopleColumn": "Persoane",
+      "reachedColumn": "La obiectiv",
+      "ofHundred": "Din 100",
+      "giveAll": {
+        "named": "Dați „{{name}}” tuturor",
+        "with": "Deschideți pentru toți"
+      },
+      "leave": {
+        "named": "Păstrați „{{name}}”",
+        "without": "Lăsați pe dinafară"
+      },
+      "stop": "Opriți comparația",
+      "stopTitle": "Opriți comparația?",
+      "stopHelp": "Ce s-a numărat până acum se pierde și nu poate fi reluat mai târziu. Cine va vedea „{{feature}}”: {{value}}.",
+      "goalCounted": "Se numără",
+      "goalGone": "Nimic nu-l mai numără",
+      "started": "Început"
     }
   },
   "users": {

@@ -3719,7 +3719,9 @@
         "inGroup": "Yra šioje grupėje.",
         "notInGroup": "Nėra šioje grupėje.",
         "groupGone": "Šios grupės svetainėje nebėra.",
-        "signedOut": "Nėra prisijungęs."
+        "signedOut": "Nėra prisijungęs.",
+        "inShare": "Yra šioje dalyje.",
+        "notInShare": "Nėra šioje dalyje."
       },
       "choosePerson": "Pasirinkite bent vieną žmogų.",
       "chooseRole": "Pasirinkite vaidmenį.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Tai yra ir skiltyje Nustatymai, „Kas ką mato“. Pakeitimas čia galioja ir ten.",
       "change": "Keisti",
       "unused": "Nebenaudojama",
-      "unusedHelp": "Svetainėje nebėra to, kam jie priklausė."
+      "unusedHelp": "Svetainėje nebėra to, kam jie priklausė.",
+      "share": "Dalis žmonių",
+      "shareHelp": "Atsitiktinė dalis, kurią didinate palaipsniui",
+      "compare": "Palyginti du variantus",
+      "compareHelp": "Pusė mato vieną, pusė kitą",
+      "compareNotCounted": "Čia dar niekas negali suskaičiuoti rezultato. Reikia statistikos įskiepio.",
+      "sharePercent": "{{percent}}% žmonių",
+      "comparison": "Palyginimas",
+      "comparisonAt": "Palyginimas · {{percent}}%",
+      "comparisonDone": "Palyginimas · baigtas",
+      "comparisonStarted": "„{{feature}}“ palyginimas prasidėjo. Rezultatas atsiras čia.",
+      "shareSize": "Kokia dalis",
+      "shareAbout": "Maždaug {{count}} iš {{of}} žmonių. Kas tai mato dabar, matys ir padidinus dalį.",
+      "visitors": "Žmonės be paskyros",
+      "visitorsAsked": "Jie dalyvauja tik jei sutiko su analitiniais slapukais. Visi kiti mato svetainę kaip anksčiau.",
+      "visitorsNotAsked": "Jie nedalyvauja, nes svetainė jų neklausia apie slapukus. Jie ją mato kaip anksčiau.",
+      "without": "Be jos",
+      "with": "Su ja",
+      "compared": "Kas lyginama",
+      "half": {
+        "without": "Pusė jų mato",
+        "with": "Kita pusė"
+      },
+      "goal": "Tikslas",
+      "goalWanted": "Kas turėtų nutikti dažniau",
+      "goalChoose": "Pasirinkite",
+      "chooseGoal": "Pasirinkite, ko norite dažniau.",
+      "noGoals": "Čia dar niekas nesuskaičiuotas. Galėsite lyginti, kai lankytojai sutiks su analitiniais slapukais.",
+      "goalNeverReached": "Per pastarąsias 30 dienų tai nenutiko, todėl apskaičiuoti negalima. Pasirinkite tai, kas nutinka dažniau.",
+      "difference": "Kokio skirtumo ieškote",
+      "differences": {
+        "50": "Didelis",
+        "50Help": "Bent puse daugiau",
+        "25": "Vidutinis",
+        "25Help": "Bent ketvirtadaliu daugiau",
+        "10": "Mažas",
+        "10Help": "Bent dešimtadaliu daugiau"
+      },
+      "howLong": "Kiek tai truks",
+      "neededPeople": "Reikės apie {{people}} žmonių. Esant dabartiniam apsilankymų skaičiui, trukmė: {{time}}.",
+      "neededLess": "Norėdami atsakymo greičiau, pasirinkite didesnį skirtumą arba dažniau pasiekiamą tikslą.",
+      "start": "Pradėti palyginimą",
+      "noResult": "Rezultato dar nėra",
+      "peopleSoFar": "Kol kas {{people}} iš {{needed}} reikalingų žmonių.",
+      "timeLeft": "Liko maždaug: {{time}}.",
+      "untilThen": "Iki tol skirtumas gali būti atsitiktinis.",
+      "better": {
+        "named": "„{{name}}“ sekasi geriau",
+        "with": "Su ja sekasi geriau",
+        "without": "Be jos sekasi geriau"
+      },
+      "moreOften": "„{{goal}}“ nutinka apie {{percent}}% dažniau.",
+      "onlyThere": "„{{goal}}“ nutinka tik ten.",
+      "notChance": "Skirtumas neatrodo atsitiktinis.",
+      "noDifference": "Pastebimo skirtumo nėra",
+      "noDifferenceHelp": "Apsilankė pakankamai žmonių, ir abi pusės elgiasi beveik vienodai. Pasirinkite, kuris jums patinka.",
+      "variant": "Variantas",
+      "peopleColumn": "Žmonės",
+      "reachedColumn": "Pasiekė tikslą",
+      "ofHundred": "Iš 100",
+      "giveAll": {
+        "named": "Duoti „{{name}}“ visiems",
+        "with": "Atidaryti visiems"
+      },
+      "leave": {
+        "named": "Palikti „{{name}}“",
+        "without": "Neįtraukti"
+      },
+      "stop": "Sustabdyti palyginimą",
+      "stopTitle": "Sustabdyti palyginimą?",
+      "stopHelp": "Tai, kas suskaičiuota iki šiol, dings, ir vėliau tęsti nebus galima. Kas matys „{{feature}}“: {{value}}.",
+      "goalCounted": "Skaičiuojama",
+      "goalGone": "To niekas nebeskaičiuoja",
+      "started": "Pradėta"
     }
   },
   "users": {

@@ -3719,7 +3719,9 @@
         "inGroup": "Bu grupta.",
         "notInGroup": "Bu grupta değil.",
         "groupGone": "Sitede artık bu grup yok.",
-        "signedOut": "Oturum açmamış."
+        "signedOut": "Oturum açmamış.",
+        "inShare": "Bu kısımda.",
+        "notInShare": "Bu kısımda değil."
       },
       "choosePerson": "En az bir kişi seçin.",
       "chooseRole": "Bir rol seçin.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Ayarlar içinde, “Kim neyi görüyor” sayfasında da var. Burada değiştirirseniz orada da değişir.",
       "change": "Değiştir",
       "unused": "Artık kullanılmıyor",
-      "unusedHelp": "Bunların ait olduğu şey artık sitede yok."
+      "unusedHelp": "Bunların ait olduğu şey artık sitede yok.",
+      "share": "Kişilerin bir kısmı",
+      "shareHelp": "Adım adım artırdığınız rastgele bir kısım",
+      "compare": "İki sürümü karşılaştır",
+      "compareHelp": "Yarısı birini, yarısı diğerini görür",
+      "compareNotCounted": "Burada henüz sonucu sayabilecek bir şey yok. Bir istatistik eklentisi gerekiyor.",
+      "sharePercent": "Kişilerin %{{percent}} kadarı",
+      "comparison": "Karşılaştırma",
+      "comparisonAt": "Karşılaştırma · %{{percent}}",
+      "comparisonDone": "Karşılaştırma · bitti",
+      "comparisonStarted": "“{{feature}}” karşılaştırması başladı. Sonuç burada görünecek.",
+      "shareSize": "Ne kadarlık bir kısım",
+      "shareAbout": "Her {{of}} kişiden yaklaşık {{count}} kişi. Şu an görenler, kısmı artırdığınızda da görmeye devam eder.",
+      "visitors": "Hesabı olmayan kişiler",
+      "visitorsAsked": "Yalnızca analiz çerezlerini kabul ettilerse katılırlar. Diğer herkes siteyi eskisi gibi görür.",
+      "visitorsNotAsked": "Katılmazlar, çünkü site onlara çerezleri sormuyor. Siteyi eskisi gibi görürler.",
+      "without": "O olmadan",
+      "with": "Onunla",
+      "compared": "Ne karşılaştırılıyor",
+      "half": {
+        "without": "Yarısının gördüğü",
+        "with": "Diğer yarı"
+      },
+      "goal": "Hedef",
+      "goalWanted": "Daha sık ne olmalı",
+      "goalChoose": "Seçin",
+      "chooseGoal": "Daha sık olmasını istediğiniz şeyi seçin.",
+      "noGoals": "Burada henüz kimse sayılmadı. Ziyaretçiler analiz çerezlerini kabul ettikten sonra karşılaştırabilirsiniz.",
+      "goalNeverReached": "Bu, son 30 günde hiç olmadı, bu yüzden hesaplanamıyor. Daha sık olan bir şey seçin.",
+      "difference": "Ne kadarlık bir fark arıyorsunuz",
+      "differences": {
+        "50": "Büyük",
+        "50Help": "En az yarı yarıya daha fazla",
+        "25": "Orta",
+        "25Help": "En az dörtte bir daha fazla",
+        "10": "Küçük",
+        "10Help": "En az onda bir daha fazla"
+      },
+      "howLong": "Ne kadar sürer",
+      "neededPeople": "Yaklaşık {{people}} kişi gerekiyor. Şu anki ziyaret sayısıyla süre: {{time}}.",
+      "neededLess": "Daha hızlı sonuç için daha büyük bir fark veya daha sık ulaşılan bir hedef seçin.",
+      "start": "Karşılaştırmayı başlat",
+      "noResult": "Henüz sonuç yok",
+      "peopleSoFar": "Şu ana kadar gereken {{needed}} kişiden {{people}} kişi.",
+      "timeLeft": "Kalan süre: yaklaşık {{time}}.",
+      "untilThen": "O zamana kadar fark tesadüf olabilir.",
+      "better": {
+        "named": "“{{name}}” daha iyi",
+        "with": "Onunla daha iyi",
+        "without": "O olmadan daha iyi"
+      },
+      "moreOften": "“{{goal}}” yaklaşık %{{percent}} daha sık oluyor.",
+      "onlyThere": "“{{goal}}” yalnızca orada oluyor.",
+      "notChance": "Fark tesadüf gibi görünmüyor.",
+      "noDifference": "Belirgin bir fark yok",
+      "noDifferenceHelp": "Yeterince kişi geldi ve iki yarı neredeyse aynı davranıyor. Beğendiğinizi seçin.",
+      "variant": "Sürüm",
+      "peopleColumn": "Kişi",
+      "reachedColumn": "Hedefe ulaşan",
+      "ofHundred": "100 kişide",
+      "giveAll": {
+        "named": "“{{name}}” herkese verilsin",
+        "with": "Herkese aç"
+      },
+      "leave": {
+        "named": "“{{name}}” kalsın",
+        "without": "Ekleme"
+      },
+      "stop": "Karşılaştırmayı durdur",
+      "stopTitle": "Karşılaştırma durdurulsun mu?",
+      "stopHelp": "Şimdiye kadar sayılanlar kaybolur ve sonradan devam edilemez. “{{feature}}” bölümünü kim görecek: {{value}}.",
+      "goalCounted": "Sayılıyor",
+      "goalGone": "Artık hiçbir şey saymıyor",
+      "started": "Başlangıç"
     }
   },
   "users": {

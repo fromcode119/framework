@@ -27,7 +27,7 @@ export class FeatureComparisonResult extends PureReactor {
 
   @state private isStopping = false;
 
-  private get winner(): 'with' | 'without' | null {
+  private get winner(): (typeof FeatureVariantText.SIDES)[number] | null {
     const { verdict } = this.standing;
     if (verdict === FeatureComparisonVerdict.WITH.value) return 'with';
     return verdict === FeatureComparisonVerdict.WITHOUT.value ? 'without' : null;
@@ -37,7 +37,7 @@ export class FeatureComparisonResult extends PureReactor {
     return this.standing.verdict === FeatureComparisonVerdict.WAITING.value;
   }
 
-  private rate(side: 'with' | 'without'): number {
+  private rate(side: (typeof FeatureVariantText.SIDES)[number]): number {
     const { people, reached } = this.standing[side];
     return people ? reached / people : 0;
   }
@@ -65,10 +65,10 @@ export class FeatureComparisonResult extends PureReactor {
   private get columns(): any[] {
     const count = (value: number, digits = 0) => FeatureAudienceText.number(value, digits);
     return [
-      { header: AdminI18n.t('settings.features.variant'), id: 'variant', className: 'fc-feature-variant fc-dt-wrap', accessor: (row: { side: 'with' | 'without' }) => FeatureVariantText.of(this.feature, row.side) },
-      { header: AdminI18n.t('settings.features.peopleColumn'), id: 'people', className: 'text-end fc-feature-count', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].people) },
-      { header: AdminI18n.t('settings.features.reachedColumn'), id: 'reached', className: 'text-end fc-feature-count', accessor: (row: { side: 'with' | 'without' }) => count(this.standing[row.side].reached) },
-      { header: AdminI18n.t('settings.features.ofHundred'), id: 'rate', className: 'text-end fc-feature-count', accessor: (row: { side: 'with' | 'without' }) => count(this.rate(row.side) * 100, 1) },
+      { header: AdminI18n.t('settings.features.variant'), id: 'variant', className: 'fc-feature-variant fc-dt-wrap', accessor: (row: { side: (typeof FeatureVariantText.SIDES)[number] }) => FeatureVariantText.of(this.feature, row.side) },
+      { header: AdminI18n.t('settings.features.peopleColumn'), id: 'people', className: 'text-end fc-feature-count', accessor: (row: { side: (typeof FeatureVariantText.SIDES)[number] }) => count(this.standing[row.side].people) },
+      { header: AdminI18n.t('settings.features.reachedColumn'), id: 'reached', className: 'text-end fc-feature-count', accessor: (row: { side: (typeof FeatureVariantText.SIDES)[number] }) => count(this.standing[row.side].reached) },
+      { header: AdminI18n.t('settings.features.ofHundred'), id: 'rate', className: 'text-end fc-feature-count', accessor: (row: { side: (typeof FeatureVariantText.SIDES)[number] }) => count(this.rate(row.side) * 100, 1) },
     ];
   }
 
@@ -95,7 +95,7 @@ export class FeatureComparisonResult extends PureReactor {
 
   private renderActions(): ReactNode {
     if (this.isWaiting) return <Button type="button" variant={ButtonVariant.OUTLINE} disabled={this.saving} onClick={this.askToStop}>{AdminI18n.t('settings.features.stop')}</Button>;
-    const button = (side: 'with' | 'without', key: string, onClick: () => void) => (
+    const button = (side: (typeof FeatureVariantText.SIDES)[number], key: string, onClick: () => void) => (
       <Button key={side} type="button" variant={this.winner === side ? ButtonVariant.PRIMARY : ButtonVariant.OUTLINE} disabled={this.saving} onClick={onClick}>{FeatureVariantText.say(this.feature, side, key)}</Button>
     );
     const choices = [button('with', 'giveAll', this.giveAll), button('without', 'leave', this.leaveOut)];

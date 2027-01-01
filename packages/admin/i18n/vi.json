@@ -3719,7 +3719,9 @@
         "inGroup": "Thuộc nhóm này.",
         "notInGroup": "Không thuộc nhóm này.",
         "groupGone": "Trang web không còn nhóm này.",
-        "signedOut": "Chưa đăng nhập."
+        "signedOut": "Chưa đăng nhập.",
+        "inShare": "Nằm trong phần này.",
+        "notInShare": "Không nằm trong phần này."
       },
       "choosePerson": "Hãy chọn ít nhất một người.",
       "chooseRole": "Hãy chọn một vai trò.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Mục này cũng nằm trong Cài đặt, “Ai thấy gì”. Đổi ở đây thì ở đó cũng đổi.",
       "change": "Thay đổi",
       "unused": "Không còn dùng",
-      "unusedHelp": "Trang web không còn thứ mà các mục này thuộc về."
+      "unusedHelp": "Trang web không còn thứ mà các mục này thuộc về.",
+      "share": "Một phần người dùng",
+      "shareHelp": "Một phần ngẫu nhiên mà bạn tăng dần từng bước",
+      "compare": "So sánh hai phiên bản",
+      "compareHelp": "Một nửa thấy bản này, một nửa thấy bản kia",
+      "compareNotCounted": "Ở đây chưa có gì đếm được kết quả. Cần có plugin thống kê.",
+      "sharePercent": "{{percent}}% số người",
+      "comparison": "So sánh",
+      "comparisonAt": "So sánh · {{percent}}%",
+      "comparisonDone": "So sánh · đã xong",
+      "comparisonStarted": "Đã bắt đầu so sánh “{{feature}}”. Kết quả sẽ hiện ở đây.",
+      "shareSize": "Phần lớn cỡ nào",
+      "shareAbout": "Khoảng {{count}} trong {{of}} người. Ai đang thấy thì vẫn thấy khi bạn tăng phần này.",
+      "visitors": "Người không có tài khoản",
+      "visitorsAsked": "Họ chỉ tham gia nếu đã chấp nhận cookie phân tích. Những người khác thấy trang web như trước.",
+      "visitorsNotAsked": "Họ không tham gia, vì trang web không hỏi họ về cookie. Họ thấy trang như trước.",
+      "without": "Không có",
+      "with": "Có",
+      "compared": "So sánh cái gì",
+      "half": {
+        "without": "Một nửa thấy",
+        "with": "Nửa còn lại"
+      },
+      "goal": "Mục tiêu",
+      "goalWanted": "Điều nên xảy ra thường xuyên hơn",
+      "goalChoose": "Chọn",
+      "chooseGoal": "Hãy chọn điều bạn muốn xảy ra thường xuyên hơn.",
+      "noGoals": "Chưa có ai được đếm ở đây. Bạn có thể so sánh sau khi khách truy cập chấp nhận cookie phân tích.",
+      "goalNeverReached": "Điều này không xảy ra trong 30 ngày qua nên không thể tính được. Hãy chọn điều xảy ra thường xuyên hơn.",
+      "difference": "Bạn tìm mức chênh lệch nào",
+      "differences": {
+        "50": "Lớn",
+        "50Help": "Nhiều hơn ít nhất một nửa",
+        "25": "Vừa",
+        "25Help": "Nhiều hơn ít nhất một phần tư",
+        "10": "Nhỏ",
+        "10Help": "Nhiều hơn ít nhất một phần mười"
+      },
+      "howLong": "Mất bao lâu",
+      "neededPeople": "Cần khoảng {{people}} người. Với lượng truy cập hiện nay, thời gian là {{time}}.",
+      "neededLess": "Để có câu trả lời nhanh hơn, hãy chọn mức chênh lệch lớn hơn hoặc mục tiêu đạt được thường xuyên hơn.",
+      "start": "Bắt đầu so sánh",
+      "noResult": "Chưa có kết quả",
+      "peopleSoFar": "Đến nay được {{people}} trên {{needed}} người cần có.",
+      "timeLeft": "Còn khoảng {{time}}.",
+      "untilThen": "Trước lúc đó, sự khác biệt có thể chỉ là ngẫu nhiên.",
+      "better": {
+        "named": "“{{name}}” hiệu quả hơn",
+        "with": "Có thì hiệu quả hơn",
+        "without": "Không có thì hiệu quả hơn"
+      },
+      "moreOften": "“{{goal}}” xảy ra thường hơn khoảng {{percent}}%.",
+      "onlyThere": "“{{goal}}” chỉ xảy ra ở đó.",
+      "notChance": "Sự khác biệt này không giống ngẫu nhiên.",
+      "noDifference": "Không khác biệt đáng kể",
+      "noDifferenceHelp": "Đã có đủ người ghé qua và hai nửa hành động gần như nhau. Hãy chọn bản bạn thích.",
+      "variant": "Phiên bản",
+      "peopleColumn": "Số người",
+      "reachedColumn": "Đạt mục tiêu",
+      "ofHundred": "Trên 100 người",
+      "giveAll": {
+        "named": "Cho mọi người dùng “{{name}}”",
+        "with": "Mở cho mọi người"
+      },
+      "leave": {
+        "named": "Giữ “{{name}}”",
+        "without": "Không đưa vào"
+      },
+      "stop": "Dừng so sánh",
+      "stopTitle": "Dừng so sánh?",
+      "stopHelp": "Những gì đã đếm đến nay sẽ mất và không thể tiếp tục sau này. Ai sẽ thấy “{{feature}}”: {{value}}.",
+      "goalCounted": "Đang được đếm",
+      "goalGone": "Không còn gì đếm nữa",
+      "started": "Đã bắt đầu"
     }
   },
   "users": {
