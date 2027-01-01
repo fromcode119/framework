@@ -26,13 +26,16 @@ import { StackImagePackages } from '@cli/services/stack/stack-image-packages';
 export class StackService {
   constructor(private readonly store: StackStore = new StackStore()) {}
 
+  /** Asked before anything is claimed or built: a start refused later is cleaned up, and that would take the running stack with it. */
+  assertNameFree(name: string): void {
+    if (this.store.exists(name)) throw new Error(`Stack "${name}" already exists. Use \`fromcode stack down ${name}\` first.`);
+  }
+
   /** Creates the stack's files and starts it, optionally from a captured template. */
   async up(request: IStackRequest, template?: string): Promise<IStackRecord> {
     // A release run as published has nothing to build: the images are the platform.
     if (!request.checkout) this.assertFrameworkBuilt(request.framework);
-    if (this.store.exists(request.name)) {
-      throw new Error(`Stack "${request.name}" already exists. Use \`fromcode stack down ${request.name}\` first.`);
-    }
+    this.assertNameFree(request.name);
 
     const plan = new StackPlan(request);
     const root = this.store.rootFor(request.name);
