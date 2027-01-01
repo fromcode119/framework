@@ -695,6 +695,19 @@
       "none": "Be apribojimo",
       "set": "Ribojama",
       "missing": "įrašykite skaičių arba pasirinkite „Be apribojimo“."
+    },
+    "picture": {
+      "address": "Įrašyti adresą",
+      "none": "Niekas nepasirinkta",
+      "choose": "Pasirinkti",
+      "broken": "Šio failo parodyti negalima."
+    },
+    "link": {
+      "empty": "Pasirinkite puslapį arba įrašykite adresą",
+      "search": "Ieškokite arba įrašykite adresą",
+      "none": "Nieko nerasta.",
+      "hint": "Čia galima įrašyti ir svetainės adresą, el. paštą ar telefono numerį.",
+      "use": "Naudoti „{{address}}“"
     }
   },
   "shell": {

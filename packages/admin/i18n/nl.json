@@ -695,6 +695,19 @@
       "none": "Onbeperkt",
       "set": "Beperkt",
       "missing": "typ een getal of kies ‘Onbeperkt’."
+    },
+    "picture": {
+      "address": "Adres typen",
+      "none": "Niets gekozen",
+      "choose": "Kiezen",
+      "broken": "Dit bestand kan niet worden getoond."
+    },
+    "link": {
+      "empty": "Kies een pagina of typ een adres",
+      "search": "Zoek of typ een adres",
+      "none": "Niets gevonden.",
+      "hint": "Je kunt hier ook een webadres, e-mailadres of telefoonnummer typen.",
+      "use": "‘{{address}}’ gebruiken"
     }
   },
   "shell": {

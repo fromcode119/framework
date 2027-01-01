@@ -695,6 +695,19 @@
       "none": "Sans limite",
       "set": "Limité",
       "missing": "saisissez un nombre ou choisissez « Sans limite »."
+    },
+    "picture": {
+      "address": "Saisir une adresse",
+      "none": "Rien de choisi",
+      "choose": "Choisir",
+      "broken": "Ce fichier ne peut pas être affiché."
+    },
+    "link": {
+      "empty": "Choisissez une page ou saisissez une adresse",
+      "search": "Cherchez ou saisissez une adresse",
+      "none": "Aucun résultat.",
+      "hint": "Vous pouvez aussi saisir ici une adresse web, un e-mail ou un numéro de téléphone.",
+      "use": "Utiliser « {{address}} »"
     }
   },
   "shell": {

@@ -695,6 +695,19 @@
       "none": "Walang limitasyon",
       "set": "May limitasyon",
       "missing": "mag-type ng numero o piliin ang “Walang limitasyon”."
+    },
+    "picture": {
+      "address": "Mag-type ng address",
+      "none": "Walang napili",
+      "choose": "Pumili",
+      "broken": "Hindi maipakita ang file na ito."
+    },
+    "link": {
+      "empty": "Pumili ng page o mag-type ng address",
+      "search": "Maghanap o mag-type ng address",
+      "none": "Walang nakita.",
+      "hint": "Puwede ring mag-type dito ng web address, email o numero ng telepono.",
+      "use": "Gamitin ang “{{address}}”"
     }
   },
   "shell": {

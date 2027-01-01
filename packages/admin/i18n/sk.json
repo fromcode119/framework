@@ -695,6 +695,19 @@
       "none": "Bez obmedzenia",
       "set": "Obmedzené",
       "missing": "zadajte číslo alebo zvoľte „Bez obmedzenia“."
+    },
+    "picture": {
+      "address": "Napísať adresu",
+      "none": "Nič nie je vybrané",
+      "choose": "Vybrať",
+      "broken": "Tento súbor sa nedá zobraziť."
+    },
+    "link": {
+      "empty": "Vyberte stránku alebo napíšte adresu",
+      "search": "Hľadajte alebo napíšte adresu",
+      "none": "Nič sa nenašlo.",
+      "hint": "Môžete sem napísať aj webovú adresu, e-mail alebo telefón.",
+      "use": "Použiť „{{address}}“"
     }
   },
   "shell": {

@@ -695,6 +695,19 @@
       "none": "Ingen gräns",
       "set": "Begränsat",
       "missing": "skriv ett tal eller välj ”Ingen gräns”."
+    },
+    "picture": {
+      "address": "Skriv en adress",
+      "none": "Inget valt",
+      "choose": "Välj",
+      "broken": "Filen kan inte visas."
+    },
+    "link": {
+      "empty": "Välj en sida eller skriv en adress",
+      "search": "Sök, eller skriv en adress",
+      "none": "Inget hittades.",
+      "hint": "Du kan också skriva en webbadress, e-post eller ett telefonnummer här.",
+      "use": "Använd ”{{address}}”"
     }
   },
   "shell": {

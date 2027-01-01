@@ -695,6 +695,19 @@
       "none": "Gan teorainn",
       "set": "Teoranta",
       "missing": "clóscríobh uimhir nó roghnaigh “Gan teorainn”."
+    },
+    "picture": {
+      "address": "Scríobh seoladh",
+      "none": "Níl aon rud roghnaithe",
+      "choose": "Roghnaigh",
+      "broken": "Ní féidir an comhad seo a thaispeáint."
+    },
+    "link": {
+      "empty": "Roghnaigh leathanach nó scríobh seoladh",
+      "search": "Cuardaigh nó scríobh seoladh",
+      "none": "Níor aimsíodh aon rud.",
+      "hint": "Is féidir seoladh gréasáin, ríomhphost nó uimhir ghutháin a scríobh anseo freisin.",
+      "use": "Úsáid “{{address}}”"
     }
   },
   "shell": {
