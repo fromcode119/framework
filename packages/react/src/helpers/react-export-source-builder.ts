@@ -66,6 +66,10 @@ export class ReactExportSourceBuilder {
     'PluginRuntimeProvider',
     'PluginComponent',
     'PluginDefaultStyle',
+    // Who sees a feature. An extension draws by it in the browser, and a consent banner reports the visitor's answer.
+    'FeatureGate',
+    'OpenFeatures',
+    'VisitorConsent',
     // The platform's own words, which `/system/i18n` does not carry.
     'FrameworkTranslations',
     'Reactor',

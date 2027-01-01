@@ -17,6 +17,7 @@ export class FeatureTestSite {
       for (const row of this.rows(table)) if (FeatureTestSite.matches(row, where)) Object.assign(row, values);
     },
     delete: async (table: string, where: Record<string, unknown>) => { this.tables[table] = this.rows(table).filter((row) => !FeatureTestSite.matches(row, where)); },
+    count: async (table: string, options: { where?: Record<string, unknown> } = {}) => this.rows(table).filter((row) => FeatureTestSite.matches(row, options.where)).length,
   };
 
   getPlugins(): any[] {

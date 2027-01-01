@@ -3719,7 +3719,9 @@
         "inGroup": "Ada dalam kumpulan ini.",
         "notInGroup": "Tiada dalam kumpulan ini.",
         "groupGone": "Laman tidak lagi mempunyai kumpulan ini.",
-        "signedOut": "Belum log masuk."
+        "signedOut": "Belum log masuk.",
+        "inShare": "Ada dalam bahagian ini.",
+        "notInShare": "Tiada dalam bahagian ini."
       },
       "choosePerson": "Pilih sekurang-kurangnya seorang.",
       "chooseRole": "Pilih peranan.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Turut ada di Tetapan, “Siapa melihat apa”. Jika diubah di sini, di sana juga berubah.",
       "change": "Ubah",
       "unused": "Tidak digunakan lagi",
-      "unusedHelp": "Laman tidak lagi mempunyai perkara yang berkaitan dengan ini."
+      "unusedHelp": "Laman tidak lagi mempunyai perkara yang berkaitan dengan ini.",
+      "share": "Sebahagian orang",
+      "shareHelp": "Bahagian rawak yang anda naikkan sedikit demi sedikit",
+      "compare": "Bandingkan dua versi",
+      "compareHelp": "Separuh melihat satu, separuh lagi melihat yang lain",
+      "compareNotCounted": "Belum ada apa-apa di sini yang boleh mengira hasilnya. Ia memerlukan pemalam statistik.",
+      "sharePercent": "{{percent}}% orang",
+      "comparison": "Perbandingan",
+      "comparisonAt": "Perbandingan · {{percent}}%",
+      "comparisonDone": "Perbandingan · selesai",
+      "comparisonStarted": "Perbandingan “{{feature}}” sudah bermula. Hasilnya akan muncul di sini.",
+      "shareSize": "Sebesar mana bahagiannya",
+      "shareAbout": "Kira-kira {{count}} daripada {{of}} orang. Sesiapa yang melihatnya sekarang akan terus melihatnya apabila anda menaikkan bahagian itu.",
+      "visitors": "Orang tanpa akaun",
+      "visitorsAsked": "Mereka hanya mengambil bahagian jika menerima kuki analitis. Orang lain melihat laman seperti sebelumnya.",
+      "visitorsNotAsked": "Mereka tidak mengambil bahagian kerana laman tidak bertanya tentang kuki. Mereka melihatnya seperti sebelumnya.",
+      "without": "Tanpanya",
+      "with": "Dengannya",
+      "compared": "Apa yang dibandingkan",
+      "half": {
+        "without": "Separuh melihat",
+        "with": "Separuh lagi"
+      },
+      "goal": "Matlamat",
+      "goalWanted": "Apa yang patut berlaku lebih kerap",
+      "goalChoose": "Pilih",
+      "chooseGoal": "Pilih apa yang anda mahu berlaku lebih kerap.",
+      "noGoals": "Belum ada sesiapa dikira di sini. Anda boleh membandingkan selepas pelawat menerima kuki analitis.",
+      "goalNeverReached": "Ini tidak berlaku dalam 30 hari lepas, jadi tidak dapat dikira. Pilih sesuatu yang berlaku lebih kerap.",
+      "difference": "Sebesar mana perbezaan yang anda cari",
+      "differences": {
+        "50": "Besar",
+        "50Help": "Sekurang-kurangnya separuh lebih banyak",
+        "25": "Sederhana",
+        "25Help": "Sekurang-kurangnya suku lebih banyak",
+        "10": "Kecil",
+        "10Help": "Sekurang-kurangnya sepersepuluh lebih banyak"
+      },
+      "howLong": "Berapa lama masa diperlukan",
+      "neededPeople": "Memerlukan kira-kira {{people}} orang. Dengan jumlah lawatan semasa, itu mengambil masa: {{time}}.",
+      "neededLess": "Untuk jawapan lebih cepat, pilih perbezaan yang lebih besar atau matlamat yang lebih kerap dicapai.",
+      "start": "Mulakan perbandingan",
+      "noResult": "Belum ada hasil",
+      "peopleSoFar": "Setakat ini {{people}} daripada {{needed}} orang yang diperlukan.",
+      "timeLeft": "Baki kira-kira: {{time}}.",
+      "untilThen": "Sebelum itu, perbezaannya mungkin kebetulan.",
+      "better": {
+        "named": "“{{name}}” lebih baik",
+        "with": "Lebih baik dengannya",
+        "without": "Lebih baik tanpanya"
+      },
+      "moreOften": "“{{goal}}” berlaku kira-kira {{percent}}% lebih kerap.",
+      "onlyThere": "“{{goal}}” hanya berlaku di situ.",
+      "notChance": "Perbezaan ini nampaknya bukan kebetulan.",
+      "noDifference": "Tiada perbezaan ketara",
+      "noDifferenceHelp": "Cukup orang sudah datang, dan kedua-dua bahagian bertindak hampir sama. Pilih yang anda suka.",
+      "variant": "Versi",
+      "peopleColumn": "Orang",
+      "reachedColumn": "Capai matlamat",
+      "ofHundred": "Per 100 orang",
+      "giveAll": {
+        "named": "Beri “{{name}}” kepada semua",
+        "with": "Buka kepada semua orang"
+      },
+      "leave": {
+        "named": "Kekalkan “{{name}}”",
+        "without": "Jangan masukkan"
+      },
+      "stop": "Hentikan perbandingan",
+      "stopTitle": "Hentikan perbandingan?",
+      "stopHelp": "Apa yang dikira setakat ini akan hilang dan tidak boleh disambung kemudian. Siapa yang akan melihat “{{feature}}”: {{value}}.",
+      "goalCounted": "Dikira",
+      "goalGone": "Tiada lagi yang mengiranya",
+      "started": "Dimulakan"
     }
   },
   "users": {

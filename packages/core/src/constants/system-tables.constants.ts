@@ -82,6 +82,8 @@ export class SystemTables {
     PERMISSIONS: '_system_permissions',
     /** Who sees each feature on a site, where the site chose (Settings → Who sees what). */
     FEATURE_RULES: '_system_feature_rules',
+    FEATURE_COMPARISONS: '_system_feature_comparisons',
+    FEATURE_COMPARISON_PEOPLE: '_system_feature_comparison_people',
     PLUGINS: '_system_plugins',
     PLUGIN_SETTINGS: '_system_plugin_settings',
     THEMES: '_system_themes',

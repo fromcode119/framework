@@ -3719,7 +3719,9 @@
         "inGroup": "Është në këtë grup.",
         "notInGroup": "Nuk është në këtë grup.",
         "groupGone": "Faqja nuk e ka më këtë grup.",
-        "signedOut": "Nuk ka hyrë në llogari."
+        "signedOut": "Nuk ka hyrë në llogari.",
+        "inShare": "Është në këtë pjesë.",
+        "notInShare": "Nuk është në këtë pjesë."
       },
       "choosePerson": "Zgjidhni të paktën një person.",
       "chooseRole": "Zgjidhni një rol.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Është edhe te Cilësime, “Kush sheh çfarë”. Po ta ndryshoni këtu, ndryshon edhe atje.",
       "change": "Ndrysho",
       "unused": "Nuk përdoret më",
-      "unusedHelp": "Faqja nuk e ka më atë të cilës i përkisnin."
+      "unusedHelp": "Faqja nuk e ka më atë të cilës i përkisnin.",
+      "share": "Një pjesë e njerëzve",
+      "shareHelp": "Një pjesë e rastësishme që e rritni hap pas hapi",
+      "compare": "Krahaso dy versione",
+      "compareHelp": "Gjysma sheh njërin, gjysma tjetrin",
+      "compareNotCounted": "Këtu ende asgjë nuk mund ta numërojë rezultatin. Duhet një shtojcë statistikash.",
+      "sharePercent": "{{percent}}% e njerëzve",
+      "comparison": "Krahasim",
+      "comparisonAt": "Krahasim · {{percent}}%",
+      "comparisonDone": "Krahasim · përfundoi",
+      "comparisonStarted": "Krahasimi i “{{feature}}” filloi. Rezultati do të shfaqet këtu.",
+      "shareSize": "Sa e madhe pjesa",
+      "shareAbout": "Rreth {{count}} në {{of}} njerëz. Kush e sheh tani, do ta shohë edhe pasi ta rritni pjesën.",
+      "visitors": "Njerëz pa llogari",
+      "visitorsAsked": "Marrin pjesë vetëm nëse kanë pranuar cookie-t e analizës. Të gjithë të tjerët e shohin faqen si më parë.",
+      "visitorsNotAsked": "Nuk marrin pjesë, sepse faqja nuk i pyet për cookie-t. E shohin si më parë.",
+      "without": "Pa të",
+      "with": "Me të",
+      "compared": "Çfarë krahasohet",
+      "half": {
+        "without": "Gjysma sheh",
+        "with": "Gjysma tjetër"
+      },
+      "goal": "Synimi",
+      "goalWanted": "Çfarë të ndodhë më shpesh",
+      "goalChoose": "Zgjidhni",
+      "chooseGoal": "Zgjidhni çfarë doni të ndodhë më shpesh.",
+      "noGoals": "Këtu ende nuk është numëruar askush. Mund të krahasoni pasi vizitorët të kenë pranuar cookie-t e analizës.",
+      "goalNeverReached": "Kjo nuk ka ndodhur në 30 ditët e fundit, prandaj nuk mund të llogaritet. Zgjidhni diçka që ndodh më shpesh.",
+      "difference": "Sa ndryshim kërkoni",
+      "differences": {
+        "50": "I madh",
+        "50Help": "Të paktën gjysma më shumë",
+        "25": "Mesatar",
+        "25Help": "Të paktën një çerek më shumë",
+        "10": "I vogël",
+        "10Help": "Të paktën një e dhjeta më shumë"
+      },
+      "howLong": "Sa zgjat",
+      "neededPeople": "Duhen rreth {{people}} njerëz. Me numrin e tanishëm të vizitave, koha është: {{time}}.",
+      "neededLess": "Për një përgjigje më të shpejtë, zgjidhni një ndryshim më të madh ose një synim që arrihet më shpesh.",
+      "start": "Fillo krahasimin",
+      "noResult": "Ende pa rezultat",
+      "peopleSoFar": "Deri tani: {{people}} nga {{needed}} njerëzit e nevojshëm.",
+      "timeLeft": "Koha e mbetur: rreth {{time}}.",
+      "untilThen": "Deri atëherë ndryshimi mund të jetë rastësi.",
+      "better": {
+        "named": "“{{name}}” shkon më mirë",
+        "with": "Me të shkon më mirë",
+        "without": "Pa të shkon më mirë"
+      },
+      "moreOften": "“{{goal}}” ndodh rreth {{percent}}% më shpesh.",
+      "onlyThere": "“{{goal}}” ndodh vetëm atje.",
+      "notChance": "Ndryshimi nuk duket rastësi.",
+      "noDifference": "Nuk ka ndryshim të dukshëm",
+      "noDifferenceHelp": "Erdhën mjaft njerëz dhe të dyja gjysmat veprojnë pothuajse njësoj. Zgjidhni atë që ju pëlqen.",
+      "variant": "Versioni",
+      "peopleColumn": "Njerëz",
+      "reachedColumn": "Te synimi",
+      "ofHundred": "Nga 100 veta",
+      "giveAll": {
+        "named": "Jepjani “{{name}}” të gjithëve",
+        "with": "Hape për të gjithë"
+      },
+      "leave": {
+        "named": "Mbaj “{{name}}”",
+        "without": "Mos e përfshi"
+      },
+      "stop": "Ndalo krahasimin",
+      "stopTitle": "Të ndalet krahasimi?",
+      "stopHelp": "Ajo që është numëruar deri tani humbet dhe nuk mund të vazhdojë më vonë. Kush do ta shohë “{{feature}}”: {{value}}.",
+      "goalCounted": "Numërohet",
+      "goalGone": "Asgjë nuk e numëron më",
+      "started": "Filloi"
     }
   },
   "users": {

@@ -3719,7 +3719,9 @@
         "inGroup": "Ebben a csoportban van.",
         "notInGroup": "Nincs ebben a csoportban.",
         "groupGone": "Ez a csoport már nincs a webhelyen.",
-        "signedOut": "Nincs bejelentkezve."
+        "signedOut": "Nincs bejelentkezve.",
+        "inShare": "Benne van ebben a részben.",
+        "notInShare": "Nincs benne ebben a részben."
       },
       "choosePerson": "Válasszon legalább egy embert.",
       "chooseRole": "Válasszon szerepkört.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Itt is megvan: Beállítások, „Ki mit lát”. Ami itt változik, ott is változik.",
       "change": "Módosítás",
       "unused": "Már nem használt",
-      "unusedHelp": "A webhelyen már nincs meg az, amihez ezek tartoztak."
+      "unusedHelp": "A webhelyen már nincs meg az, amihez ezek tartoztak.",
+      "share": "Az emberek egy része",
+      "shareHelp": "Véletlenszerű rész, amelyet fokozatosan növel",
+      "compare": "Két változat összehasonlítása",
+      "compareHelp": "Az egyik fele ezt látja, a másik azt",
+      "compareNotCounted": "Itt még semmi sem tudja mérni az eredményt. Ehhez statisztikai bővítmény kell.",
+      "sharePercent": "Az emberek {{percent}}%-a",
+      "comparison": "Összehasonlítás",
+      "comparisonAt": "Összehasonlítás · {{percent}}%",
+      "comparisonDone": "Összehasonlítás · kész",
+      "comparisonStarted": "Elindult az összehasonlítás: „{{feature}}”. Az eredmény itt fog megjelenni.",
+      "shareSize": "Mekkora rész",
+      "shareAbout": "{{of}} emberből kb. {{count}}. Aki most látja, a rész növelése után is látni fogja.",
+      "visitors": "Fiók nélküli emberek",
+      "visitorsAsked": "Csak akkor vesznek részt, ha elfogadták az elemző sütiket. Mindenki más a megszokott webhelyet látja.",
+      "visitorsNotAsked": "Nem vesznek részt, mert a webhely nem kérdezi őket a sütikről. Ugyanazt látják, mint eddig.",
+      "without": "Nélküle",
+      "with": "Vele",
+      "compared": "Mit hasonlítunk össze",
+      "half": {
+        "without": "Az egyik fele ezt látja",
+        "with": "A másik fele"
+      },
+      "goal": "Cél",
+      "goalWanted": "Mi történjen gyakrabban",
+      "goalChoose": "Válasszon",
+      "chooseGoal": "Válassza ki, mi történjen gyakrabban.",
+      "noGoals": "Itt még senkit sem számoltunk meg. Akkor hasonlíthat össze, ha a látogatók már elfogadták az elemző sütiket.",
+      "goalNeverReached": "Ez az elmúlt 30 napban nem történt meg, ezért nem lehet kiszámolni. Válasszon gyakoribb dolgot.",
+      "difference": "Mekkora különbséget keres",
+      "differences": {
+        "50": "Nagy",
+        "50Help": "Legalább másfélszer annyi",
+        "25": "Közepes",
+        "25Help": "Legalább negyedével több",
+        "10": "Kicsi",
+        "10Help": "Legalább tizedével több"
+      },
+      "howLong": "Mennyi ideig tart",
+      "neededPeople": "Körülbelül {{people}} ember kell hozzá. A mostani látogatottság mellett ez: {{time}}.",
+      "neededLess": "Gyorsabb válaszhoz válasszon nagyobb különbséget vagy gyakrabban teljesülő célt.",
+      "start": "Összehasonlítás indítása",
+      "noResult": "Még nincs eredmény",
+      "peopleSoFar": "Eddig {{people}} ember a szükséges {{needed}} közül.",
+      "timeLeft": "Hátralévő idő kb.: {{time}}.",
+      "untilThen": "Addig a különbség lehet véletlen is.",
+      "better": {
+        "named": "„{{name}}” teljesít jobban",
+        "with": "Vele jobb az eredmény",
+        "without": "Nélküle jobb az eredmény"
+      },
+      "moreOften": "„{{goal}}”: kb. {{percent}}%-kal gyakrabban történik meg.",
+      "onlyThere": "„{{goal}}”: csak ott történik meg.",
+      "notChance": "A különbség nem tűnik véletlennek.",
+      "noDifference": "Nincs észrevehető különbség",
+      "noDifferenceHelp": "Elég ember járt itt, és a két fél szinte ugyanúgy viselkedik. Válassza azt, amelyik tetszik.",
+      "variant": "Változat",
+      "peopleColumn": "Emberek",
+      "reachedColumn": "Célba ért",
+      "ofHundred": "100-ból",
+      "giveAll": {
+        "named": "„{{name}}” mindenkinek",
+        "with": "Megnyitás mindenkinek"
+      },
+      "leave": {
+        "named": "„{{name}}” megtartása",
+        "without": "Ne kerüljön be"
+      },
+      "stop": "Összehasonlítás leállítása",
+      "stopTitle": "Leállítja az összehasonlítást?",
+      "stopHelp": "Az eddig számolt adatok elvesznek, és később nem folytatható. Ki fogja látni: „{{feature}}”: {{value}}.",
+      "goalCounted": "Számoljuk",
+      "goalGone": "Már semmi sem számolja",
+      "started": "Elindítva"
     }
   },
   "users": {

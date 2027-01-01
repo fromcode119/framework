@@ -3,6 +3,7 @@ import path from 'path';
 import { PhysicalTableNameUtils } from '@fromcode119/database/physical-table-name-utils';
 import { IDatabaseManager } from '@fromcode119/database';
 import { IPluginManifest } from '@core/plugin/interfaces/plugin-manifest.interface';
+import { FeatureGoals } from '@core/features/feature-goals';
 import { Feature } from '@core/features/feature';
 import { FeatureOwnerKind } from '@core/features/enums/feature-owner-kind.enum';
 import { SystemConstants } from '@core/constants/system.constants';
@@ -137,8 +138,11 @@ export class PluginSuccessionService {
   }
 
   /** Who sees the plugin's features, filed under its slug. */
-  private renameFeatureRules(from: string, to: string): Promise<void> {
-    return this.renameKeys(SystemConstants.TABLE.FEATURE_RULES, 'feature_id', Feature.idOf(FeatureOwnerKind.PLUGIN, from, ''), Feature.idOf(FeatureOwnerKind.PLUGIN, to, ''));
+  private async renameFeatureRules(from: string, to: string): Promise<void> {
+    for (const table of [SystemConstants.TABLE.FEATURE_RULES, SystemConstants.TABLE.FEATURE_COMPARISONS]) {
+      await this.renameKeys(table, 'feature_id', Feature.idOf(FeatureOwnerKind.PLUGIN, from, ''), Feature.idOf(FeatureOwnerKind.PLUGIN, to, ''));
+    }
+    await this.renameKeys(SystemConstants.TABLE.FEATURE_COMPARISONS, 'goal', FeatureGoals.idOf(from, ''), FeatureGoals.idOf(to, ''));
   }
 
   /** A role's permissions named after the plugin (`<slug>:manage`, `<slug>:<collection>:<action>`, `<slug>:*`). */

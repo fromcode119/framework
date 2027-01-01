@@ -1,5 +1,5 @@
 import { NextFunction, Request, Response } from 'express';
-import { ApiResponseCache, CoercionUtils, Logger, PluginState, PluginTenantAccess, ReadRouteMatch, RequestServerTiming, TenantMode } from '@fromcode119/core';
+import { ApiResponseCache, CoercionUtils, Logger, PluginState, PluginTenantAccess, ReadRouteMatch, RequestContextUtils, RequestServerTiming, TenantMode } from '@fromcode119/core';
 import { ICollection, IPluginReadRoute, PluginManager } from '@fromcode119/core';
 import { Sql } from '@fromcode119/database';
 import { RESTController } from '@api/controllers/rest/rest-controller';
@@ -151,8 +151,7 @@ export class PluginReadRoutes {
     // has outlived the moment it was exact until: the plugin answers instead, so a list never comes back
     // short, missing a record it should hold, or showing what is no longer true.
     if (items.some((item: unknown) => item == null)) return next();
-    const cacheSeconds = Number(route.cacheSeconds) || 0;
-    res.set('Cache-Control', cacheSeconds > 0 && !(req as any).user ? `public, max-age=${cacheSeconds}` : 'private, no-store');
+    res.set('Cache-Control', PluginReadRoutes.cacheControl(route, req));
     res.json(items);
   }
 
@@ -181,8 +180,7 @@ export class PluginReadRoutes {
     // language's wording is not what the plugin would have said.
     const item = PluginReadRouteDocument.pick(route, stored, query);
     if (item == null) return next();
-    const cacheSeconds = Number(route.cacheSeconds) || 0;
-    res.set('Cache-Control', cacheSeconds > 0 && !(req as any).user ? `public, max-age=${cacheSeconds}` : 'private, no-store');
+    res.set('Cache-Control', PluginReadRoutes.cacheControl(route, req));
     res.json(item);
   }
 
@@ -261,4 +259,10 @@ export class PluginReadRoutes {
     return PluginReadRouteOrder.parseSort(value, route);
   }
 
+  /** Only an answer that is the same for everybody may be kept between: not a signed-in person's, nor one for a visitor who takes part in a share or a comparison. */
+  private static cacheControl(route: { cacheSeconds?: unknown }, req: Request): string {
+    const cacheSeconds = Number(route.cacheSeconds) || 0;
+    const personal = Boolean((req as any).user) || Boolean(RequestContextUtils.getVisitorPass());
+    return cacheSeconds > 0 && !personal ? `public, max-age=${cacheSeconds}` : 'private, no-store';
+  }
 }

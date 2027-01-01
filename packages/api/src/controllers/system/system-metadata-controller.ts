@@ -1,12 +1,13 @@
 import { PluginOwners, PluginTenantAccess, RequestContextUtils, RequestServerTiming, SiteContentRevision, StandaloneSitePolicy, TenantMode, TenantResolverService, AdminScope, CircleSignInDirectory, TenantRegistryService } from '@fromcode119/core';
 import { Request, Response } from 'express';
-import { ApplicationUrlUtils, FeatureAccess, Logger, PluginState, SignupPageMedia, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
+import { ApplicationUrlUtils, Logger, PluginState, SignupPageMedia, SiteIconResolver, StorefrontContentSecurityPolicy, SystemConstants, SystemSettingsExposureUtils, ThemeState } from '@fromcode119/core';
 import path from 'path';
 import { SystemControllerRuntime } from '@api/controllers/system/system-controller-runtime';
 import { AdminNavigationPayload } from '@api/services/system/admin-navigation-payload';
 import { AdminNavigationScopeFilter } from '@api/services/system/admin-navigation-scope-filter';
 import { SiteHoldingPage } from '@api/services/tenants/site-holding-page';
 import { SiteVisibilityGate } from '@api/server/site-visibility-gate';
+import { FeatureParticipation } from '@api/services/features/feature-participation';
 import { FrontendMetadataCachePolicy } from '@api/services/system/frontend-metadata-cache-policy';
 import { FrontendMetadataMenuPolicy } from '@api/services/system/frontend-metadata-menu-policy';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
@@ -29,10 +30,10 @@ export class SystemMetadataController {
   /** The site's parts of `/system/frontend`, computed once per site and content revision. */
   private readonly frontendParts = new FrontendMetadataCache();
 
-  private readonly features: FeatureAccess;
+  private readonly participation: FeatureParticipation;
 
   constructor(private readonly runtime: SystemControllerRuntime) {
-    this.features = new FeatureAccess(runtime.manager as any);
+    this.participation = new FeatureParticipation(runtime.manager);
   }
 
   async getAdminMetadata(req: Request, res: Response) {
@@ -128,8 +129,8 @@ export class SystemMetadataController {
     ]);
     const parts = await this.frontendParts.get(signature, () => this.computeFrontendParts(steps, (metadata as any)?.menu));
     steps.mark('parts');
-    // Open to everyone, so the same for every visitor; what one person sees beyond it is asked for apart.
-    const openFeatures = await this.features.openTo(null);
+    // Open to whoever asks. The same for every visitor, until somebody signs in or a part of the people is shown more.
+    const { features, personal } = await this.participation.settings(req);
     steps.mark('features');
     const { publicSettings, pluginPublicSettings, ssrGenerationCap, ssrRenderMemoryMb, ssrRenderTimeoutMs, siteIcon, menu } = parts;
 
@@ -149,7 +150,7 @@ export class SystemMetadataController {
     // A private site's answer is not cacheable at the edge: it changes the moment somebody presses
     // Publish, and a cached "closed" would outlive the decision. A console request is never shared
     // either — see FrontendMetadataCachePolicy.
-    res.set('Cache-Control', FrontendMetadataCachePolicy.resolve((req as any).tenantSurface, Boolean(site && !site.isIndexable)));
+    res.set('Cache-Control', FrontendMetadataCachePolicy.resolve((req as any).tenantSurface, Boolean(site && !site.isIndexable), personal));
     // A single-site deployment has no site row, so the same two answers come from its platform
     // settings (Settings → General → Site). Null on a deployment with sites: a request with no tenant
     // there is the platform's own, and the storefront must keep treating it as it always has.
@@ -200,7 +201,7 @@ export class SystemMetadataController {
       plugins,
       publicSettings,
       // The runtime `globalSettings`: each plugin's public settings, plus the site's own public ones.
-      settings: { ...pluginPublicSettings, [SystemConstants.PUBLIC_SETTINGS_NAMESPACE]: publicSettings, [SystemConstants.OPEN_FEATURES_NAMESPACE]: { open: openFeatures } },
+      settings: { ...pluginPublicSettings, [SystemConstants.PUBLIC_SETTINGS_NAMESPACE]: publicSettings, [SystemConstants.OPEN_FEATURES_NAMESPACE]: features },
       ssrGenerationCap,
       ssrRenderMemoryMb,
       ssrRenderTimeoutMs,

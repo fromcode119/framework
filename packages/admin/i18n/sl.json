@@ -3719,7 +3719,9 @@
         "inGroup": "Je v tej skupini.",
         "notInGroup": "Ni v tej skupini.",
         "groupGone": "Te skupine na spletnem mestu ni več.",
-        "signedOut": "Ni prijavljena oseba."
+        "signedOut": "Ni prijavljena oseba.",
+        "inShare": "Je v tem delu.",
+        "notInShare": "Ni v tem delu."
       },
       "choosePerson": "Izberite vsaj eno osebo.",
       "chooseRole": "Izberite vlogo.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Je tudi v Nastavitve, »Kdo kaj vidi«. Sprememba tukaj velja tudi tam.",
       "change": "Spremeni",
       "unused": "Ni več v uporabi",
-      "unusedHelp": "Na spletnem mestu ni več tistega, čemur so pripadali."
+      "unusedHelp": "Na spletnem mestu ni več tistega, čemur so pripadali.",
+      "share": "Del ljudi",
+      "shareHelp": "Naključen del, ki ga postopoma povečujete",
+      "compare": "Primerjava dveh različic",
+      "compareHelp": "Polovica vidi eno, polovica drugo",
+      "compareNotCounted": "Tukaj še nič ne more prešteti rezultata. Potreben je vtičnik za statistiko.",
+      "sharePercent": "{{percent}}% ljudi",
+      "comparison": "Primerjava",
+      "comparisonAt": "Primerjava · {{percent}}%",
+      "comparisonDone": "Primerjava · končano",
+      "comparisonStarted": "Primerjava za »{{feature}}« se je začela. Rezultat se bo prikazal tukaj.",
+      "shareSize": "Kolikšen del",
+      "shareAbout": "Približno {{count}} od {{of}} ljudi. Kdor to vidi zdaj, bo videl tudi, ko del povečate.",
+      "visitors": "Ljudje brez računa",
+      "visitorsAsked": "Sodelujejo le, če so sprejeli analitične piškotke. Vsi drugi vidijo spletno mesto kot prej.",
+      "visitorsNotAsked": "Ne sodelujejo, ker jih spletno mesto ne vpraša o piškotkih. Vidijo ga kot prej.",
+      "without": "Brez tega",
+      "with": "S tem",
+      "compared": "Kaj se primerja",
+      "half": {
+        "without": "Polovica vidi",
+        "with": "Druga polovica"
+      },
+      "goal": "Cilj",
+      "goalWanted": "Kaj naj se zgodi pogosteje",
+      "goalChoose": "Izberite",
+      "chooseGoal": "Izberite, kaj naj se zgodi pogosteje.",
+      "noGoals": "Tukaj še ni bil nihče preštet. Primerjate lahko, ko obiskovalci sprejmejo analitične piškotke.",
+      "goalNeverReached": "To se v zadnjih 30 dneh ni zgodilo, zato izračun ni mogoč. Izberite nekaj, kar se dogaja pogosteje.",
+      "difference": "Kolikšno razliko iščete",
+      "differences": {
+        "50": "Velika",
+        "50Help": "Vsaj za polovico več",
+        "25": "Srednja",
+        "25Help": "Vsaj za četrtino več",
+        "10": "Majhna",
+        "10Help": "Vsaj za desetino več"
+      },
+      "howLong": "Koliko časa traja",
+      "neededPeople": "Potrebnih je približno toliko ljudi: {{people}}. Pri sedanjem obisku to traja: {{time}}.",
+      "neededLess": "Za hitrejši odgovor izberite večjo razliko ali cilj, ki je dosežen pogosteje.",
+      "start": "Začni primerjavo",
+      "noResult": "Rezultata še ni",
+      "peopleSoFar": "Doslej ljudi: {{people}} od potrebnih {{needed}}.",
+      "timeLeft": "Preostali čas: približno {{time}}.",
+      "untilThen": "Do takrat je razlika lahko naključje.",
+      "better": {
+        "named": "»{{name}}« je boljša",
+        "with": "S tem je bolje",
+        "without": "Brez tega je bolje"
+      },
+      "moreOften": "»{{goal}}« se zgodi približno {{percent}}% pogosteje.",
+      "onlyThere": "»{{goal}}« se zgodi samo tam.",
+      "notChance": "Razlika ne kaže na naključje.",
+      "noDifference": "Ni opazne razlike",
+      "noDifferenceHelp": "Prišlo je dovolj ljudi in obe polovici ravnata skoraj enako. Izberite tisto, ki vam je všeč.",
+      "variant": "Različica",
+      "peopleColumn": "Ljudje",
+      "reachedColumn": "Do cilja",
+      "ofHundred": "Od 100 ljudi",
+      "giveAll": {
+        "named": "Daj »{{name}}« vsem",
+        "with": "Odpri za vse"
+      },
+      "leave": {
+        "named": "Obdrži »{{name}}«",
+        "without": "Ne vključi"
+      },
+      "stop": "Ustavi primerjavo",
+      "stopTitle": "Ustavim primerjavo?",
+      "stopHelp": "Kar je bilo doslej prešteto, se izgubi in se pozneje ne more nadaljevati. Kdo bo videl »{{feature}}«: {{value}}.",
+      "goalCounted": "Se šteje",
+      "goalGone": "Nič tega več ne šteje",
+      "started": "Začetek"
     }
   },
   "users": {

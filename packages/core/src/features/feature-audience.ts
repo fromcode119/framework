@@ -18,11 +18,22 @@ export class FeatureAudience {
     return new FeatureAudience(kind, [...new Set(members)]);
   }
 
-  /** Chosen people with nobody chosen, or a role without one, is an unfinished choice. */
+  /** Open to one half of everybody while comparison `id` runs. */
+  static comparison(id: string): FeatureAudience {
+    return new FeatureAudience(FeatureAudienceKind.COMPARISON, [id]);
+  }
+
+  /** Chosen people with nobody chosen, a role without one or a share that is not a part is an unfinished choice. */
   get isComplete(): boolean {
     if (this.kind === FeatureAudienceKind.PEOPLE) return this.members.length > 0;
-    if (this.kind === FeatureAudienceKind.ROLE || this.kind === FeatureAudienceKind.GROUP) return this.members.length === 1;
-    return true;
+    if (this.kind === FeatureAudienceKind.SHARE) return this.members.length === 1 && this.percent > 0;
+    return this.kind === FeatureAudienceKind.EVERYONE || this.kind === FeatureAudienceKind.NOBODY || this.members.length === 1;
+  }
+
+  /** How many of every hundred people a share is; 0 for anything else, and for a figure that is not a part. */
+  get percent(): number {
+    const percent = this.kind === FeatureAudienceKind.SHARE ? Number(this.members[0]) : 0;
+    return Number.isInteger(percent) && percent > 0 && percent < 100 ? percent : 0;
   }
 
   equals(other: FeatureAudience): boolean {

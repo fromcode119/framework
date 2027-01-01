@@ -41,7 +41,7 @@ export class ApiResponseCache {
   static readonly STATUS_HEADER = 'X-Fc-Api-Cache';
   private static readonly MAX_BYTES = 32 * 1024 * 1024;
   private static readonly MAX_ENTRY_BYTES = 2 * 1024 * 1024;
-  private static readonly PERSONAL_COOKIES = new Set<string>([...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW]);
+  private static readonly PERSONAL_COOKIES = new Set<string>([...CookieConstants.AUTH_COOKIES_TO_CLEAR, CookieConstants.SITE_PREVIEW, CookieConstants.VISITOR_PASS]);
   private static readonly entries = new Map<string, IStoredApiResponse>();
   private static bytes = 0;
   private static generation = 0;

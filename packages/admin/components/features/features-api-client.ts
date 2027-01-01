@@ -1,6 +1,7 @@
 import { ApiPathUtils, IFeatureAudienceRecord, SystemConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { IConsoleFeature } from '@/components/features/interfaces/console-feature.interface';
+import { IConsoleFeatureGoal } from '@/components/features/interfaces/console-feature-goal.interface';
 import { IFeaturePerson } from '@/components/features/interfaces/feature-person.interface';
 import { IFeaturesOverview } from '@/components/features/interfaces/features-overview.interface';
 
@@ -21,8 +22,23 @@ export class FeaturesApiClient {
     return answer.people;
   }
 
+  /** The one person a whole name or email is, or null when it is nobody's or more than one person's. */
+  static async personNamed(typed: string): Promise<IFeaturePerson | null> {
+    const named = (await FeaturesApiClient.people(typed)).filter((person) => [person.name, person.email].some((text) => text.toLowerCase() === typed.toLowerCase()));
+    return named.length === 1 ? named[0] : null;
+  }
+
   static async save(id: string, audience: IFeatureAudienceRecord): Promise<IConsoleFeature> {
     return (await AdminApi.put(FeaturesApiClient.path(FeaturesApiClient.PATHS.ADMIN_FEATURE, id), { audience })).feature;
+  }
+
+  /** What a comparison can be judged by here. */
+  static async goals(): Promise<IConsoleFeatureGoal[]> {
+    return (await AdminApi.get(FeaturesApiClient.PATHS.ADMIN_FEATURES_GOALS, { noDedupe: true })).goals;
+  }
+
+  static async compare(id: string, goal: string, difference: number): Promise<IConsoleFeature> {
+    return (await AdminApi.post(FeaturesApiClient.path(FeaturesApiClient.PATHS.ADMIN_FEATURE_COMPARISON, id), { goal, difference })).feature;
   }
 
   static async check(id: string, person: string, audience: IFeatureAudienceRecord): Promise<{ open: boolean; reason: string }> {

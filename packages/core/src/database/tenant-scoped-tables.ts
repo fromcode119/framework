@@ -86,6 +86,8 @@ export class TenantScopedTables {
     String(SystemConstants.TABLE.SITE_ROLES).toLowerCase(),
     // Who sees each feature is the site's own choice, and the people it names are the site's people.
     String(SystemConstants.TABLE.FEATURE_RULES).toLowerCase(),
+    String(SystemConstants.TABLE.FEATURE_COMPARISONS).toLowerCase(),
+    String(SystemConstants.TABLE.FEATURE_COMPARISON_PEOPLE).toLowerCase(),
     String(SystemConstants.TABLE.WEBHOOKS).toLowerCase(),
     String(SystemConstants.TABLE.WEBHOOK_DELIVERIES).toLowerCase(),
     // A person's devices that accept this SITE's push messages. A subscription is made against one

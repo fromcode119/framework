@@ -3719,7 +3719,9 @@
         "inGroup": "Qiegħed f’dan il-grupp.",
         "notInGroup": "Mhux f’dan il-grupp.",
         "groupGone": "Is-sit m’għadux għandu dan il-grupp.",
-        "signedOut": "Mhux illoggjat."
+        "signedOut": "Mhux illoggjat.",
+        "inShare": "Qiegħed f’din il-parti.",
+        "notInShare": "Mhux f’din il-parti."
       },
       "choosePerson": "Agħżel mill-inqas persuna waħda.",
       "chooseRole": "Agħżel rwol.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Jinsab ukoll f’Settings, “Min jara xiex”. Jekk tibdlu hawn, jinbidel hemm ukoll.",
       "change": "Ibdel",
       "unused": "M’għadux jintuża",
-      "unusedHelp": "Is-sit m’għadux għandu dak li kienu jappartjenu għalih."
+      "unusedHelp": "Is-sit m’għadux għandu dak li kienu jappartjenu għalih.",
+      "share": "Parti min-nies",
+      "shareHelp": "Parti magħżula b’kumbinazzjoni li żżid ftit ftit",
+      "compare": "Qabbel żewġ verżjonijiet",
+      "compareHelp": "Nofs jaraw waħda, in-nofs l-ieħor jaraw l-oħra",
+      "compareNotCounted": "Hawn għad m’hemm xejn li jista’ jgħodd ir-riżultat. Hemm bżonn plugin tal-istatistika.",
+      "sharePercent": "{{percent}}% tan-nies",
+      "comparison": "Tqabbil",
+      "comparisonAt": "Tqabbil · {{percent}}%",
+      "comparisonDone": "Tqabbil · lest",
+      "comparisonStarted": "It-tqabbil ta’ “{{feature}}” beda. Ir-riżultat jidher hawn.",
+      "shareSize": "Kemm tkun kbira l-parti",
+      "shareAbout": "Madwar {{count}} minn kull {{of}} persuni. Min jaraha issa jibqa’ jaraha meta żżid il-parti.",
+      "visitors": "Nies mingħajr kont",
+      "visitorsAsked": "Jieħdu sehem biss jekk aċċettaw il-cookies tal-analiżi. Il-bqija jaraw is-sit bħal qabel.",
+      "visitorsNotAsked": "Ma jiħdux sehem, għax is-sit ma jistaqsihomx dwar il-cookies. Jarawh bħal qabel.",
+      "without": "Mingħajrha",
+      "with": "Biha",
+      "compared": "X’jitqabbel",
+      "half": {
+        "without": "Nofshom jaraw",
+        "with": "In-nofs l-ieħor"
+      },
+      "goal": "Għan",
+      "goalWanted": "X’għandu jiġri aktar spiss",
+      "goalChoose": "Agħżel",
+      "chooseGoal": "Agħżel x’tixtieq li jiġri aktar spiss.",
+      "noGoals": "Hawn għadu ma ngħadd ħadd. Tkun tista’ tqabbel ladarba l-viżitaturi jaċċettaw il-cookies tal-analiżi.",
+      "goalNeverReached": "Dan ma ġarax f’dawn l-aħħar 30 jum, u għalhekk ma jistax jinħadem. Agħżel xi ħaġa li tiġri aktar spiss.",
+      "difference": "Kemm hi kbira d-differenza li qed tfittex",
+      "differences": {
+        "50": "Kbira",
+        "50Help": "Mill-inqas nofs darba aktar",
+        "25": "Medja",
+        "25Help": "Mill-inqas kwart aktar",
+        "10": "Żgħira",
+        "10Help": "Mill-inqas għaxra aktar"
+      },
+      "howLong": "Kemm idum",
+      "neededPeople": "Hemm bżonn madwar {{people}} persuni. Bin-numru ta’ żjarat tal-lum dan ifisser: {{time}}.",
+      "neededLess": "Għal tweġiba aktar malajr agħżel differenza akbar jew għan li jintlaħaq aktar spiss.",
+      "start": "Ibda t-tqabbil",
+      "noResult": "Għad m’hemmx riżultat",
+      "peopleSoFar": "S’issa {{people}} mill-{{needed}} persuni meħtieġa.",
+      "timeLeft": "Fadal madwar: {{time}}.",
+      "untilThen": "Sa dakinhar id-differenza tista’ tkun kumbinazzjoni.",
+      "better": {
+        "named": "“{{name}}” tmur aħjar",
+        "with": "Biha tmur aħjar",
+        "without": "Mingħajrha tmur aħjar"
+      },
+      "moreOften": "“{{goal}}” jiġri madwar {{percent}}% aktar spiss.",
+      "onlyThere": "“{{goal}}” jiġri hemm biss.",
+      "notChance": "Id-differenza ma tidhirx kumbinazzjoni.",
+      "noDifference": "L-ebda differenza li tinnota",
+      "noDifferenceHelp": "Għaddew biżżejjed nies, u ż-żewġ nofsijiet jagħmlu kważi l-istess. Agħżel dik li togħġbok.",
+      "variant": "Verżjoni",
+      "peopleColumn": "Nies",
+      "reachedColumn": "Laħqu l-għan",
+      "ofHundred": "Minn 100",
+      "giveAll": {
+        "named": "Agħti “{{name}}” lil kulħadd",
+        "with": "Iftaħha għal kulħadd"
+      },
+      "leave": {
+        "named": "Żomm “{{name}}”",
+        "without": "Ħalliha barra"
+      },
+      "stop": "Waqqaf it-tqabbil",
+      "stopTitle": "Twaqqaf it-tqabbil?",
+      "stopHelp": "Dak li ngħadd s’issa jintilef u ma jistax jitkompla aktar tard. Min se jara “{{feature}}”: {{value}}.",
+      "goalCounted": "Jingħadd",
+      "goalGone": "Xejn ma għadu jgħoddu",
+      "started": "Beda"
     }
   },
   "users": {

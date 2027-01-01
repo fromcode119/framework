@@ -245,7 +245,7 @@ export class SiteRevisionMemo {
     const config = await FrontendConfigCache.read();
     const revision = String(config?.contentRevision ?? '');
     if (!config || !revision) return '';
-    return `${revision}|${PayloadFingerprint.of(config)}`;
+    return `${revision}|${PayloadFingerprint.ofSite(config)}`;
   }
 
   /**

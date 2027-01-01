@@ -25,7 +25,7 @@ export class SystemConstants {
    * can claim it.
    */
   static readonly PUBLIC_SETTINGS_NAMESPACE = '_system';
-  /** Beside it in the storefront's settings: `{ open }`, the features open to every visitor. */
+  /** Beside it in the storefront's settings: the features open to whoever asked (`IOpenFeaturesSettings`). */
   static readonly OPEN_FEATURES_NAMESPACE = '_features';
 
   /**

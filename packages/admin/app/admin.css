@@ -2601,8 +2601,14 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-person-picker__none { padding: 8px; }
 .fc-feature-before, .fc-feature-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
 .fc-feature-name { display: flex; flex-direction: column; gap: 2px; font-weight: 600; white-space: normal; }
-/* The name column gives way, so this heading keeps to one line in a narrow table too. */
-.fc-dt-th.fc-feature-who { white-space: nowrap; }
+/* The name column gives way, so these headings keep to one line in a narrow table too. */
+.fc-dt-th.fc-feature-who, .fc-dt-th.fc-feature-count { white-space: nowrap; }
+/* A variant is a word or two, so its column may be as narrow as a phone needs; a longer one takes a second line. */
+.fc-feature-variant { width: 100%; }
+/* A small table boxed inside a sheet: the same space at both ends. */
+.fc-sheet__body .fc-dt--dense .fc-dt-th:first-child, .fc-sheet__body .fc-dt--dense .fc-dt-td:first-child { padding-inline-start: 12px; }
+.fc-sheet__body .fc-dt--dense .fc-dt-th:last-child, .fc-sheet__body .fc-dt--dense .fc-dt-td:last-child { padding-inline-end: 12px; }
+.fc-feature-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .fc-feature-name small { font-size: 12px; font-weight: 400; color: var(--fc-text-muted); }
 .fc-chip--removable { display: inline-flex; align-items: center; gap: 4px; padding-inline-end: 3px; }
 .fc-chip__remove {

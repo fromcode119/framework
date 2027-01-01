@@ -16,6 +16,11 @@ export interface IFeatureDeclaration {
   starts?: string;
   /** The tab of the extension's settings its choice stands on, by the tab's id. The first one when left out. */
   settingsTab?: string;
+  /**
+   * What the site is called without it and with it, where a comparison names both: `{ without: 'Today\'s page',
+   * with: 'The new page' }`, each text or text per language. Left out, the console says "without it" and "with it".
+   */
+  variants?: { without: string | Record<string, string>; with: string | Record<string, string> };
   /** Content block types that belong to it: left out of a page for whoever does not see the feature. */
   blocks?: string[];
 }

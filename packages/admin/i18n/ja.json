@@ -3719,7 +3719,9 @@
         "inGroup": "このグループに入っています。",
         "notInGroup": "このグループに入っていません。",
         "groupGone": "このグループはサイトにもうありません。",
-        "signedOut": "ログインしていません。"
+        "signedOut": "ログインしていません。",
+        "inShare": "この一部に含まれています。",
+        "notInShare": "この一部に含まれていません。"
       },
       "choosePerson": "少なくとも1人選んでください。",
       "chooseRole": "ロールを選んでください。",
@@ -3731,7 +3733,80 @@
       "rowHelp": "設定の「誰に何が見えるか」にもあります。ここで変更すると、そちらも変わります。",
       "change": "変更",
       "unused": "使われなくなったもの",
-      "unusedHelp": "これらが属していたものは、サイトにもうありません。"
+      "unusedHelp": "これらが属していたものは、サイトにもうありません。",
+      "share": "一部の人",
+      "shareHelp": "ランダムに選んだ一部の人。少しずつ増やせます",
+      "compare": "2つのバージョンを比較",
+      "compareHelp": "半分は一方、もう半分は他方を見ます",
+      "compareNotCounted": "ここには結果を数えるものがまだありません。統計のプラグインが必要です。",
+      "sharePercent": "{{percent}}%の人",
+      "comparison": "比較",
+      "comparisonAt": "比較 · {{percent}}%",
+      "comparisonDone": "比較 · 完了",
+      "comparisonStarted": "「{{feature}}」の比較を始めました。結果はここに表示されます。",
+      "shareSize": "どのくらいの割合か",
+      "shareAbout": "{{of}}人のうち約{{count}}人です。今見えている人は、割合を増やしても引き続き見えます。",
+      "visitors": "アカウントのない人",
+      "visitorsAsked": "分析Cookieに同意した人だけが対象です。それ以外の人には、サイトは今までどおり表示されます。",
+      "visitorsNotAsked": "サイトがCookieについて尋ねないため、対象になりません。サイトは今までどおり表示されます。",
+      "without": "なし",
+      "with": "あり",
+      "compared": "比較するもの",
+      "half": {
+        "without": "半分の人に見えるもの",
+        "with": "残りの半分"
+      },
+      "goal": "目標",
+      "goalWanted": "もっと増やしたいこと",
+      "goalChoose": "選択",
+      "chooseGoal": "もっと増やしたいことを選んでください。",
+      "noGoals": "ここではまだ誰も数えられていません。訪問者が分析Cookieに同意すると、比較できるようになります。",
+      "goalNeverReached": "過去30日間に一度も起きていないため、計算できません。もっと頻繁に起きることを選んでください。",
+      "difference": "見つけたい差の大きさ",
+      "differences": {
+        "50": "大",
+        "50Help": "少なくとも5割増し",
+        "25": "中",
+        "25Help": "少なくとも4分の1増し",
+        "10": "小",
+        "10Help": "少なくとも1割増し"
+      },
+      "howLong": "かかる期間",
+      "neededPeople": "約{{people}}人が必要です。今の訪問数だと、期間は{{time}}です。",
+      "neededLess": "早く結果を知りたい場合は、より大きい差か、より達成されやすい目標を選んでください。",
+      "start": "比較を始める",
+      "noResult": "結果はまだありません",
+      "peopleSoFar": "必要な{{needed}}人のうち、これまでに{{people}}人です。",
+      "timeLeft": "残りの期間: 約{{time}}",
+      "untilThen": "それまでは、差が偶然の可能性があります。",
+      "better": {
+        "named": "「{{name}}」のほうが良い結果です",
+        "with": "ありのほうが良い結果です",
+        "without": "なしのほうが良い結果です"
+      },
+      "moreOften": "「{{goal}}」が約{{percent}}%多く起きています。",
+      "onlyThere": "「{{goal}}」はそちらでだけ起きています。",
+      "notChance": "この差は偶然ではなさそうです。",
+      "noDifference": "目立った差はありません",
+      "noDifferenceHelp": "十分な人数が訪れましたが、両方の結果はほぼ同じです。好きなほうを選んでください。",
+      "variant": "バージョン",
+      "peopleColumn": "人数",
+      "reachedColumn": "目標達成",
+      "ofHundred": "100人中",
+      "giveAll": {
+        "named": "「{{name}}」を全員に公開",
+        "with": "全員に公開"
+      },
+      "leave": {
+        "named": "「{{name}}」のままにする",
+        "without": "導入しない"
+      },
+      "stop": "比較を中止",
+      "stopTitle": "比較を中止しますか？",
+      "stopHelp": "これまでに数えた分は失われ、後で再開できません。「{{feature}}」を見られる人: {{value}}",
+      "goalCounted": "集計中",
+      "goalGone": "数えるものがなくなりました",
+      "started": "開始"
     }
   },
   "users": {

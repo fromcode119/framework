@@ -12,6 +12,9 @@ export class FeatureAccessReason extends Enum {
   static readonly NOT_IN_GROUP = new FeatureAccessReason('notInGroup');
   /** The extension that answers for the group is not running here. */
   static readonly GROUP_GONE = new FeatureAccessReason('groupGone');
+  /** Which part of everybody the person falls in, for a share and for a comparison. */
+  static readonly IN_SHARE = new FeatureAccessReason('inShare');
+  static readonly NOT_IN_SHARE = new FeatureAccessReason('notInShare');
   static readonly SIGNED_OUT = new FeatureAccessReason('signedOut');
 
   private constructor(value: string) {

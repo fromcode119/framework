@@ -10,6 +10,13 @@ export interface IPluginContextFeatures {
   isOpen(key: string, userId?: number | string | null): Promise<boolean>;
 
   /**
+   * Says that somebody reached one of the goals this plugin lists (`listFeatureGoals`, see `FeatureGoals`): `userId`
+   * when the plugin knows the account, otherwise whoever makes this request. The comparisons that go by this goal
+   * count it, once per person; without one nothing happens.
+   */
+  reached(goal: string, userId?: number | string | null): Promise<void>;
+
+  /**
    * Hands over a choice the plugin used to keep itself, on a site where nobody has chosen yet. Returns whether it
    * was taken: a choice already made here always stands, so calling it again changes nothing.
    */

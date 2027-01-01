@@ -3719,7 +3719,9 @@
         "inGroup": "Je v tejto skupine.",
         "notInGroup": "Nie je v tejto skupine.",
         "groupGone": "Táto skupina už na webe nie je.",
-        "signedOut": "Nie je prihlásená osoba."
+        "signedOut": "Nie je prihlásená osoba.",
+        "inShare": "Je v tejto časti.",
+        "notInShare": "Nie je v tejto časti."
       },
       "choosePerson": "Vyberte aspoň jednu osobu.",
       "chooseRole": "Vyberte rolu.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Je to aj v Nastavenia, „Kto čo vidí“. Zmena tu platí aj tam.",
       "change": "Zmeniť",
       "unused": "Už sa nepoužíva",
-      "unusedHelp": "Web už nemá to, k čomu patrili."
+      "unusedHelp": "Web už nemá to, k čomu patrili.",
+      "share": "Časť ľudí",
+      "shareHelp": "Náhodná časť, ktorú postupne zväčšujete",
+      "compare": "Porovnať dve verzie",
+      "compareHelp": "Polovica vidí jednu, polovica druhú",
+      "compareNotCounted": "Zatiaľ tu nie je nič, čo by spočítalo výsledok. Treba na to štatistický plugin.",
+      "sharePercent": "{{percent}}% ľudí",
+      "comparison": "Porovnanie",
+      "comparisonAt": "Porovnanie · {{percent}}%",
+      "comparisonDone": "Porovnanie · hotovo",
+      "comparisonStarted": "Porovnanie „{{feature}}“ sa začalo. Výsledok sa zobrazí tu.",
+      "shareSize": "Aká veľká časť",
+      "shareAbout": "Približne {{count}} z {{of}} ľudí. Kto to vidí teraz, uvidí to aj po zväčšení časti.",
+      "visitors": "Ľudia bez účtu",
+      "visitorsAsked": "Zúčastnia sa, len ak prijali analytické súbory cookie. Všetci ostatní vidia web ako doteraz.",
+      "visitorsNotAsked": "Nezúčastnia sa, pretože web sa ich na súbory cookie nepýta. Vidia ho ako doteraz.",
+      "without": "Bez toho",
+      "with": "S tým",
+      "compared": "Čo sa porovnáva",
+      "half": {
+        "without": "Polovica vidí",
+        "with": "Druhá polovica"
+      },
+      "goal": "Cieľ",
+      "goalWanted": "Čo sa má diať častejšie",
+      "goalChoose": "Vybrať",
+      "chooseGoal": "Vyberte, čo sa má diať častejšie.",
+      "noGoals": "Zatiaľ tu nebol nikto započítaný. Porovnávať budete môcť, keď návštevníci prijmú analytické súbory cookie.",
+      "goalNeverReached": "Za posledných 30 dní sa to nestalo, takže sa to nedá vypočítať. Vyberte niečo, čo sa deje častejšie.",
+      "difference": "Aký veľký rozdiel hľadáte",
+      "differences": {
+        "50": "Veľký",
+        "50Help": "Aspoň o polovicu viac",
+        "25": "Stredný",
+        "25Help": "Aspoň o štvrtinu viac",
+        "10": "Malý",
+        "10Help": "Aspoň o desatinu viac"
+      },
+      "howLong": "Ako dlho to potrvá",
+      "neededPeople": "Treba približne {{people}} ľudí. Pri súčasnej návštevnosti je to: {{time}}.",
+      "neededLess": "Ak chcete odpoveď rýchlejšie, vyberte väčší rozdiel alebo cieľ, ktorý sa dosahuje častejšie.",
+      "start": "Spustiť porovnanie",
+      "noResult": "Zatiaľ bez výsledku",
+      "peopleSoFar": "Doteraz {{people}} z {{needed}} potrebných ľudí.",
+      "timeLeft": "Zostáva približne: {{time}}.",
+      "untilThen": "Dovtedy môže byť rozdiel náhodný.",
+      "better": {
+        "named": "„{{name}}“ vychádza lepšie",
+        "with": "S tým to vychádza lepšie",
+        "without": "Bez toho to vychádza lepšie"
+      },
+      "moreOften": "„{{goal}}“ sa deje približne o {{percent}}% častejšie.",
+      "onlyThere": "„{{goal}}“ sa deje len tam.",
+      "notChance": "Rozdiel nevyzerá náhodný.",
+      "noDifference": "Žiadny badateľný rozdiel",
+      "noDifferenceHelp": "Prišlo dosť ľudí a obe polovice sa správajú takmer rovnako. Vyberte to, čo sa vám páči.",
+      "variant": "Verzia",
+      "peopleColumn": "Ľudia",
+      "reachedColumn": "Dosiahli cieľ",
+      "ofHundred": "Zo 100",
+      "giveAll": {
+        "named": "Dať „{{name}}“ všetkým",
+        "with": "Otvoriť pre všetkých"
+      },
+      "leave": {
+        "named": "Ponechať „{{name}}“",
+        "without": "Nezapínať"
+      },
+      "stop": "Zastaviť porovnanie",
+      "stopTitle": "Zastaviť porovnanie?",
+      "stopHelp": "Doteraz spočítané sa stratí a neskôr sa v tom nedá pokračovať. Kto uvidí „{{feature}}“: {{value}}.",
+      "goalCounted": "Počíta sa",
+      "goalGone": "Už to nič nepočíta",
+      "started": "Spustené"
     }
   },
   "users": {

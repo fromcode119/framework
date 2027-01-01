@@ -3719,7 +3719,9 @@
         "inGroup": "Ist in dieser Gruppe.",
         "notInGroup": "Ist nicht in dieser Gruppe.",
         "groupGone": "Diese Gruppe gibt es auf der Website nicht mehr.",
-        "signedOut": "Ist nicht angemeldet."
+        "signedOut": "Ist nicht angemeldet.",
+        "inShare": "Gehört zu diesem Teil.",
+        "notInShare": "Gehört nicht zu diesem Teil."
       },
       "choosePerson": "Wählen Sie mindestens eine Person.",
       "chooseRole": "Wählen Sie eine Rolle.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "Steht auch unter Einstellungen, „Wer sieht was“. Eine Änderung hier gilt auch dort.",
       "change": "Ändern",
       "unused": "Nicht mehr verwendet",
-      "unusedHelp": "Das, wozu diese gehörten, gibt es auf der Website nicht mehr."
+      "unusedHelp": "Das, wozu diese gehörten, gibt es auf der Website nicht mehr.",
+      "share": "Ein Teil der Personen",
+      "shareHelp": "Ein zufälliger Teil, den Sie Schritt für Schritt vergrößern",
+      "compare": "Zwei Varianten vergleichen",
+      "compareHelp": "Die Hälfte sieht die eine, die Hälfte die andere",
+      "compareNotCounted": "Hier kann noch nichts das Ergebnis zählen. Dafür braucht es ein Statistik-Plugin.",
+      "sharePercent": "{{percent}} % der Personen",
+      "comparison": "Vergleich",
+      "comparisonAt": "Vergleich · {{percent}} %",
+      "comparisonDone": "Vergleich · fertig",
+      "comparisonStarted": "Der Vergleich von „{{feature}}“ hat begonnen. Das Ergebnis erscheint hier.",
+      "shareSize": "Wie groß der Teil ist",
+      "shareAbout": "Etwa {{count}} von {{of}} Personen. Wer es jetzt sieht, sieht es auch, wenn Sie den Teil vergrößern.",
+      "visitors": "Personen ohne Konto",
+      "visitorsAsked": "Sie nehmen nur teil, wenn sie die Analyse-Cookies akzeptiert haben. Alle anderen sehen die Website wie bisher.",
+      "visitorsNotAsked": "Sie nehmen nicht teil, weil die Website sie nicht nach Cookies fragt. Sie sehen sie wie bisher.",
+      "without": "Ohne",
+      "with": "Mit",
+      "compared": "Was verglichen wird",
+      "half": {
+        "without": "Die Hälfte sieht",
+        "with": "Die andere Hälfte"
+      },
+      "goal": "Ziel",
+      "goalWanted": "Was öfter passieren soll",
+      "goalChoose": "Auswählen",
+      "chooseGoal": "Wählen Sie, was öfter passieren soll.",
+      "noGoals": "Hier wurde noch niemand gezählt. Sie können vergleichen, sobald Besucher die Analyse-Cookies akzeptiert haben.",
+      "goalNeverReached": "Das ist in den letzten 30 Tagen nicht passiert und lässt sich deshalb nicht berechnen. Wählen Sie etwas, das öfter passiert.",
+      "difference": "Wie groß der gesuchte Unterschied ist",
+      "differences": {
+        "50": "Groß",
+        "50Help": "Mindestens um die Hälfte mehr",
+        "25": "Mittel",
+        "25Help": "Mindestens ein Viertel mehr",
+        "10": "Klein",
+        "10Help": "Mindestens ein Zehntel mehr"
+      },
+      "howLong": "Wie lange es dauert",
+      "neededPeople": "Nötig sind etwa {{people}} Personen. Bei der jetzigen Besucherzahl dauert das: {{time}}.",
+      "neededLess": "Für eine schnellere Antwort wählen Sie einen größeren Unterschied oder ein Ziel, das öfter erreicht wird.",
+      "start": "Vergleich starten",
+      "noResult": "Noch kein Ergebnis",
+      "peopleSoFar": "Bisher {{people}} von {{needed}} benötigten Personen.",
+      "timeLeft": "Noch etwa: {{time}}.",
+      "untilThen": "Bis dahin kann der Unterschied Zufall sein.",
+      "better": {
+        "named": "„{{name}}“ schneidet besser ab",
+        "with": "Mit läuft es besser",
+        "without": "Ohne läuft es besser"
+      },
+      "moreOften": "„{{goal}}“ passiert etwa {{percent}} % öfter.",
+      "onlyThere": "„{{goal}}“ passiert nur dort.",
+      "notChance": "Der Unterschied sieht nicht nach Zufall aus.",
+      "noDifference": "Kein spürbarer Unterschied",
+      "noDifferenceHelp": "Es waren genug Personen da, und beide Hälften verhalten sich fast gleich. Wählen Sie, was Ihnen gefällt.",
+      "variant": "Variante",
+      "peopleColumn": "Personen",
+      "reachedColumn": "Am Ziel",
+      "ofHundred": "Von 100",
+      "giveAll": {
+        "named": "„{{name}}“ für alle freigeben",
+        "with": "Für alle öffnen"
+      },
+      "leave": {
+        "named": "„{{name}}“ behalten",
+        "without": "Weglassen"
+      },
+      "stop": "Vergleich stoppen",
+      "stopTitle": "Vergleich stoppen?",
+      "stopHelp": "Das bisher Gezählte geht verloren und kann später nicht fortgesetzt werden. Wer „{{feature}}“ sehen wird: {{value}}.",
+      "goalCounted": "Wird gezählt",
+      "goalGone": "Wird nicht mehr gezählt",
+      "started": "Gestartet"
     }
   },
   "users": {

@@ -2,8 +2,7 @@ import { OverlayLayer } from '@/components/ui/overlay-layer';
 import { FieldSize } from '@/components/ui/enums/field-size.enum';
 import { ThemeMode } from '@fromcode119/core/client';
 import { ReactNode } from 'react';
-import { Reactor, prop, state, bound, ref, watch } from '@fromcode119/react-class-components';
-import { Ref } from '@fromcode119/react-class-components';
+import { Reactor, Ref, prop, state, bound, ref, watch } from '@fromcode119/react-class-components';
 import { FrameworkIcons } from '@fromcode119/react';
 import { UiFieldUtils } from '@/lib/ui';
 import { SelectUtils } from '@/components/ui/select-utils';
@@ -115,9 +114,11 @@ export class Select extends Reactor {
   }
 
   private layer = new OverlayLayer();
-
-  /** Escape with the focus still on the field, where a list without a search box leaves it. */
-  @bound private onKeyDown(event: KeyboardEvent): void { if (this.isOpen && this.layer.answers(event)) this.handleEscape(); }
+  /** Escape, or Down into the list, with the focus still on the field, where a list without a search box leaves it. */
+  @bound private onKeyDown(event: KeyboardEvent): void {
+    if (this.isOpen && this.layer.answers(event)) this.handleEscape();
+    else if (this.isOpen && event.key === 'ArrowDown' && this.triggerRef.current?.querySelector('button') === document.activeElement) SelectUtils.enter(this.menuRef.current, event);
+  }
 
   // Escape closes the list and gives the focus back to the field, as any console menu does.
   @bound handleEscape(): void { this.clearSearch(); this.isOpen = false; this.triggerRef.current?.querySelector('button')?.focus(); }

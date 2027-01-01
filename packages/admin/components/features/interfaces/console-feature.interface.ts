@@ -1,4 +1,5 @@
 import { IFeatureAudienceRecord } from '@fromcode119/core/client';
+import { IFeatureComparisonStanding } from '@/components/features/interfaces/feature-comparison-standing.interface';
 
 /** A feature as the console shows it, with who sees it on this site. */
 export interface IConsoleFeature {
@@ -14,4 +15,8 @@ export interface IConsoleFeature {
   /** The people chosen last, kept while somebody else sees it. */
   people: readonly string[];
   changedAt: string;
+  /** What the site without it and with it are called; '' where the extension names neither. */
+  variants: { without: string; with: string };
+  /** The comparison that runs for it, when that is who sees it now. */
+  comparison: IFeatureComparisonStanding | null;
 }

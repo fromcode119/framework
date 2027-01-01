@@ -244,10 +244,10 @@ export class RouteAuthSegments {
   ADMIN_PERSONAL_DATA_POLICY: '/admin/personal-data/policy',
   ADMIN_REDIRECTS: '/admin/redirects', ADMIN_REDIRECTS_ID: '/admin/redirects/:id',
   /** What is open to the person asking (Settings → Who sees what decides it). */
-  FEATURES: '/features', ADMIN_FEATURES: '/admin/features', ADMIN_FEATURES_PEOPLE: '/admin/features/people',
+  FEATURES: '/features', FEATURES_TAKE_PART: '/features/take-part', ADMIN_FEATURES: '/admin/features', ADMIN_FEATURES_PEOPLE: '/admin/features/people', ADMIN_FEATURES_GOALS: '/admin/features/goals',
   ADMIN_FEATURES_ID: '/admin/features/:id', ADMIN_FEATURES_ID_CHECK: '/admin/features/:id/check',
-  ADMIN_ROLES: '/admin/roles',
-  ADMIN_ROLES_SLUG: '/admin/roles/:slug',
+  /** Starts a comparison; saving who sees the feature ends one. */ ADMIN_FEATURES_ID_COMPARISON: '/admin/features/:id/comparison',
+  ADMIN_ROLES: '/admin/roles', ADMIN_ROLES_SLUG: '/admin/roles/:slug',
   ADMIN_PERMISSIONS: '/admin/permissions',
   ADMIN_USERS: '/admin/users',
   ADMIN_USERS_ID: '/admin/users/:id',

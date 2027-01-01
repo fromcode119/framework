@@ -30,7 +30,7 @@ export class UnusedFeaturesCard extends PureReactor {
   private get columns(): any[] {
     return [
       { header: AdminI18n.t('users.name'), id: 'name', className: 'fc-dt-fill', accessor: (feature: IUnusedFeature) => feature.name },
-      { header: AdminI18n.t('settings.features.partOf'), id: 'owner', accessor: (feature: IUnusedFeature) => feature.owner },
+      { header: AdminI18n.t('settings.features.partOf'), id: 'owner', className: 'fc-feature-count', accessor: (feature: IUnusedFeature) => feature.owner },
       { header: AdminI18n.t('settings.features.whoSees'), id: 'who', accessor: (feature: IUnusedFeature) => FeatureAudienceText.of(feature.audience, this.overview) },
     ];
   }

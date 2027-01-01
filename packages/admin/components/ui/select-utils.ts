@@ -81,4 +81,9 @@ export class SelectUtils {
     return { trigger: '', emptyLabel: 'fc-field__empty', chevron: 'fc-field__chevron' };
   }
 
+  /** Moves the focus from the field into its open list: to the chosen row, or the first one. */
+  static enter(menu: HTMLElement | null, event: KeyboardEvent): void {
+    event.preventDefault();
+    (menu?.querySelector<HTMLElement>('button.fc-menu-action[aria-current]') ?? menu?.querySelector<HTMLElement>('button.fc-menu-action'))?.focus();
+  }
 }

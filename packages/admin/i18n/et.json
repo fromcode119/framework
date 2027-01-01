@@ -3719,7 +3719,9 @@
         "inGroup": "On selles rühmas.",
         "notInGroup": "Ei ole selles rühmas.",
         "groupGone": "Seda rühma saidil enam pole.",
-        "signedOut": "Ei ole sisse logitud."
+        "signedOut": "Ei ole sisse logitud.",
+        "inShare": "On selles osas.",
+        "notInShare": "Ei ole selles osas."
       },
       "choosePerson": "Valige vähemalt üks inimene.",
       "chooseRole": "Valige roll.",
@@ -3731,7 +3733,80 @@
       "rowHelp": "See on ka jaotises Seaded, „Kes mida näeb“. Muudatus siin kehtib ka seal.",
       "change": "Muuda",
       "unused": "Pole enam kasutusel",
-      "unusedHelp": "Saidil pole enam seda, mille juurde need kuulusid."
+      "unusedHelp": "Saidil pole enam seda, mille juurde need kuulusid.",
+      "share": "Osa inimestest",
+      "shareHelp": "Juhuslik osa, mida te samm-sammult suurendate",
+      "compare": "Võrdle kahte versiooni",
+      "compareHelp": "Pooled näevad üht, pooled teist",
+      "compareNotCounted": "Siin pole veel midagi, mis tulemust loendaks. Selleks on vaja statistikapluginat.",
+      "sharePercent": "{{percent}}% inimestest",
+      "comparison": "Võrdlus",
+      "comparisonAt": "Võrdlus · {{percent}}%",
+      "comparisonDone": "Võrdlus · valmis",
+      "comparisonStarted": "Võrdlus on alanud: „{{feature}}“. Tulemus ilmub siia.",
+      "shareSize": "Kui suur osa",
+      "shareAbout": "Umbes {{count}} inimest {{of}}-st. Kes seda praegu näeb, näeb seda ka siis, kui osa suurendate.",
+      "visitors": "Kontota inimesed",
+      "visitorsAsked": "Nad osalevad ainult siis, kui on analüütika küpsistega nõustunud. Kõik teised näevad saiti nagu enne.",
+      "visitorsNotAsked": "Nad ei osale, sest sait ei küsi neilt küpsiste kohta. Nad näevad seda nagu enne.",
+      "without": "Ilma selleta",
+      "with": "Sellega",
+      "compared": "Mida võrreldakse",
+      "half": {
+        "without": "Pooled näevad",
+        "with": "Teine pool"
+      },
+      "goal": "Eesmärk",
+      "goalWanted": "Mida peaks juhtuma sagedamini",
+      "goalChoose": "Vali",
+      "chooseGoal": "Valige, mida peaks juhtuma sagedamini.",
+      "noGoals": "Siin pole veel kedagi loendatud. Võrrelda saab siis, kui külastajad on analüütika küpsistega nõustunud.",
+      "goalNeverReached": "Viimase 30 päeva jooksul pole seda juhtunud, seega ei saa seda arvutada. Valige midagi, mis juhtub sagedamini.",
+      "difference": "Kui suurt erinevust otsite",
+      "differences": {
+        "50": "Suur",
+        "50Help": "Vähemalt poole võrra rohkem",
+        "25": "Keskmine",
+        "25Help": "Vähemalt veerandi võrra rohkem",
+        "10": "Väike",
+        "10Help": "Vähemalt kümnendiku võrra rohkem"
+      },
+      "howLong": "Kui kaua see kestab",
+      "neededPeople": "Vaja on umbes {{people}} inimest. Praeguse külastatavuse juures kulub: {{time}}.",
+      "neededLess": "Kiirema vastuse saamiseks valige suurem erinevus või eesmärk, mis täitub sagedamini.",
+      "start": "Alusta võrdlust",
+      "noResult": "Tulemust veel pole",
+      "peopleSoFar": "Praeguseks {{people}} inimest vajalikust {{needed}}-st.",
+      "timeLeft": "Aega jäänud umbes: {{time}}.",
+      "untilThen": "Seni võib erinevus olla juhuslik.",
+      "better": {
+        "named": "„{{name}}“ toimib paremini",
+        "with": "Sellega läheb paremini",
+        "without": "Ilma selleta läheb paremini"
+      },
+      "moreOften": "„{{goal}}“ juhtub umbes {{percent}}% sagedamini.",
+      "onlyThere": "„{{goal}}“ juhtub ainult seal.",
+      "notChance": "Erinevus ei paista juhuslik.",
+      "noDifference": "Märgatavat erinevust pole",
+      "noDifferenceHelp": "Piisavalt inimesi on käinud ja mõlemad pooled teevad peaaegu sama. Valige see, mis teile meeldib.",
+      "variant": "Versioon",
+      "peopleColumn": "Inimesi",
+      "reachedColumn": "Eesmärgini",
+      "ofHundred": "100 kohta",
+      "giveAll": {
+        "named": "Anna „{{name}}“ kõigile",
+        "with": "Ava kõigile"
+      },
+      "leave": {
+        "named": "Jäta alles „{{name}}“",
+        "without": "Jäta lisamata"
+      },
+      "stop": "Peata võrdlus",
+      "stopTitle": "Kas peatada võrdlus?",
+      "stopHelp": "Seni loendatu läheb kaotsi ja hiljem jätkata ei saa. Kes näeb: „{{feature}}“: {{value}}.",
+      "goalCounted": "Loendatakse",
+      "goalGone": "Miski seda enam ei loenda",
+      "started": "Alustatud"
     }
   },
   "users": {

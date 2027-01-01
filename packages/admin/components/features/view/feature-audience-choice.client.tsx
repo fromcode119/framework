@@ -15,14 +15,19 @@ export class FeatureAudienceChoice extends PureReactor {
   @prop declare member: string;
   @prop declare overview: IFeaturesOverview;
   @prop declare onChoose: (kind: string, member?: string) => void;
+  /** A comparison runs for this feature: it stays a choice even where nothing counts goals any more. */
+  @prop declare isCompared: boolean;
 
-  private get options(): Array<{ value: string; label: string; description: string }> {
+  private get options(): Array<{ value: string; label: string; description: string; disabled?: boolean }> {
+    const canCompare = this.overview.counted.goals || this.isCompared;
     const option = (kind: FeatureAudienceKind, key: string) => ({ value: kind.value, label: AdminI18n.t(`settings.features.${key}`), description: AdminI18n.t(`settings.features.${key}Help`) });
     return [
       option(FeatureAudienceKind.NOBODY, 'nobody'),
       option(FeatureAudienceKind.PEOPLE, 'people'),
       option(FeatureAudienceKind.ROLE, 'role'),
       ...this.overview.groups.map((group) => ({ value: `${FeatureAudienceChoice.GROUP}${group.id}`, label: group.label, description: AdminI18n.t('settings.features.groupHelp') })),
+      option(FeatureAudienceKind.SHARE, 'share'),
+      { ...option(FeatureAudienceKind.COMPARISON, 'compare'), ...(canCompare ? {} : { description: AdminI18n.t('settings.features.compareNotCounted'), disabled: true }) },
       option(FeatureAudienceKind.EVERYONE, 'everyone'),
     ];
   }
