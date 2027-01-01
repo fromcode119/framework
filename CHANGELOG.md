@@ -20,6 +20,10 @@ version has no section (`npm run check:changelog`). To say more about a change, 
   `context.features.reached(goal)` reports a goal, and the capabilities `feature.goals` and `visitor.consent` say what can be
   counted and that the site asks for consent.
 
+### Fixed
+
+- A list without a search box can be used with the arrow keys from its field.
+
 ## [0.2.986] - 2027-01-01
 
 ### Fixed

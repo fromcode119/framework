@@ -117,7 +117,7 @@ export class Select extends Reactor {
   /** Escape, or Down into the list, with the focus still on the field, where a list without a search box leaves it. */
   @bound private onKeyDown(event: KeyboardEvent): void {
     if (this.isOpen && this.layer.answers(event)) this.handleEscape();
-    else if (this.isOpen && event.key === 'ArrowDown' && this.triggerRef.current?.contains(document.activeElement)) SelectUtils.enter(this.menuRef.current, event);
+    else if (this.isOpen && event.key === 'ArrowDown' && this.triggerRef.current?.querySelector('button') === document.activeElement) SelectUtils.enter(this.menuRef.current, event);
   }
 
   // Escape closes the list and gives the focus back to the field, as any console menu does.
