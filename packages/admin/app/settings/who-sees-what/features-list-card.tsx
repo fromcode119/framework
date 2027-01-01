@@ -8,6 +8,7 @@ import { ListShell } from '@/components/ui/view/list-shell.client';
 import { SearchField } from '@/components/ui/view/search-field.client';
 import { StateBadge } from '@/components/ui/view/state-badge.client';
 import { Tabs } from '@/components/ui/view/tabs.client';
+import { SearchWords } from '@/lib/search-words';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { FeatureAudienceText } from '@/components/features/feature-audience-text';
 import { IConsoleFeature } from '@/components/features/interfaces/console-feature.interface';
@@ -32,10 +33,10 @@ export class FeaturesListCard extends PureReactor {
   }
 
   private get shown(): IConsoleFeature[] {
-    const typed = this.search.trim().toLowerCase();
+    const typed = new SearchWords(this.search);
     return this.overview.features.filter((feature) => {
       const open = feature.audience.kind === FeatureAudienceKind.EVERYONE.value;
-      return (this.tab === 'all' || (this.tab === 'open') === open) && `${feature.name} ${feature.owner.name}`.toLowerCase().includes(typed);
+      return (this.tab === 'all' || (this.tab === 'open') === open) && typed.in(feature.name, feature.owner.name);
     });
   }
 

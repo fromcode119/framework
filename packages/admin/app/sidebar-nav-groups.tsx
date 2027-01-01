@@ -3,6 +3,7 @@ import { ReactNode } from 'react';
 import { PureReactor, prop } from '@fromcode119/react-class-components';
 import { Icon } from '@/components/view/icon.client';
 import { AdminConstants } from '@/lib/constants/admin.constants';
+import { SearchWords } from '@/lib/search-words';
 import { NavUtils } from '@/lib/nav-utils';
 import { NavItem } from '@/app/components/view/sidebar-nav-item.client';
 import { IConsoleMenuColumn } from '@/app/interfaces/console-menu-column.interface';
@@ -100,9 +101,9 @@ export class SidebarNavGroups extends PureReactor {
     );
   }
 
-  /** Every page the menu reaches, in either part, whose name holds the query. */
+  /** Every page the menu reaches, in either part, whose name holds the words typed. */
   private renderMatches(query: string): ReactNode {
-    const needle = query.trim().toLocaleLowerCase();
+    const typed = new SearchWords(query);
     const seen = new Set<string>();
     const site = [...(this.site?.sections || []), ...(this.site?.settings ? [this.site.settings] : []), ...(this.site?.settingsPages || [])]
       .flatMap((item) => [item, ...(item.children || []).map((child: any) => ({ ...child, icon: child.icon || item.icon, pluginSlug: child.pluginSlug || item.pluginSlug }))]);
@@ -111,7 +112,7 @@ export class SidebarNavGroups extends PureReactor {
       .filter(({ item, mount }) => {
         const path = NavUtils.normalizePath(item.path);
         const key = `${mount}|${path}`;
-        if (!path || seen.has(key) || !AdminNavText.label(item).toLocaleLowerCase().includes(needle)) return false;
+        if (!path || seen.has(key) || !typed.in(AdminNavText.label(item))) return false;
         seen.add(key);
         return true;
       });

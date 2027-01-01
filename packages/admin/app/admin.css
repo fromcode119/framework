@@ -3326,6 +3326,16 @@ textarea.fc-field, .fc-field[data-multiline] { height: auto; min-height: 60px; }
    magnifying glass in every list's search. */
 .fc-field.fc-field--icon { padding-inline-start: 40px; }
 .fc-field.fc-field--icon-sm { padding-inline-start: 28px; }
+/* A field written per language carries the language button inside its end, and its text stops before it; for the
+   same reason as above no `pe-*` utility can keep it clear. A tag such as ZH-HANT needs the wider place. The mark
+   of a refused value stands before the button, which used to lie on top of it. */
+.fc-field-localized { --fc-locale-room: 76px; }
+.fc-field-localized:has(.fc-locale-code--long) { --fc-locale-room: 112px; }
+.fc-field-localized .fc-field { padding-inline-end: var(--fc-locale-room); }
+.fc-field-localized .fc-field.fc-field--error { padding-inline-end: calc(var(--fc-locale-room) + 22px); }
+.fc-field-localized .fc-field-mark { inset-inline-end: calc(var(--fc-locale-room) - 4px); }
+.fc-field-localized__switch { position: absolute; inset-inline-end: 8px; top: 6px; z-index: 20; }
+.fc-field-localized__switch:has([role=menu]) { z-index: 50; }
 
 /* The search box at the head of a list: a field with its magnifier inside, on the left. The left
    inset lives on the COMPOUND selector because `.fc-field { padding: … }` is a shorthand that resets

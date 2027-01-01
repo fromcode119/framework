@@ -30,6 +30,8 @@ export class AdminSearchService {
   private static readonly PER_SOURCE_LIMIT = 5;
   /** Read from each collection before the best are kept: the database answers in no order of merit. */
   private static readonly PER_SOURCE_READ = 40;
+  /** Read instead when several words were typed: only one of them is asked of the database. */
+  private static readonly PER_SOURCE_READ_WORDS = 200;
   private static readonly TOTAL_LIMIT = 30;
   private static readonly MIN_QUERY_LENGTH = 2;
 
@@ -58,12 +60,8 @@ export class AdminSearchService {
   private async searchSystemPeople(query: string, accounts: TenantUserScope, out: IAdminSearchResult[]): Promise<void> {
     try {
       const within = accounts.ids;
-      const users = within?.length === 0 ? [] : await this.db.find('users', {
-        ...(within ? { where: { id: { in: within } } } : {}),
-        search: { columns: ['email', 'first_name', 'last_name'], value: query },
-        limit: AdminSearchService.PER_SOURCE_LIMIT,
-      });
-      for (const u of users || []) {
+      const users = within?.length === 0 ? [] : await this.holding('users', ['email', 'first_name', 'last_name'], query, within ? { where: { id: { in: within } } } : {});
+      for (const u of users.slice(0, AdminSearchService.PER_SOURCE_LIMIT)) {
         out.push({
           group: 'Users', source: 'users', pluginSlug: '',
           id: u.id,
@@ -73,11 +71,8 @@ export class AdminSearchService {
       }
     } catch { /* table shape drift must never break search */ }
     try {
-      const people = await this.db.find('people', {
-        search: { columns: ['display_name', 'first_name', 'last_name', 'email'], value: query },
-        limit: AdminSearchService.PER_SOURCE_LIMIT,
-      });
-      for (const p of people || []) {
+      const people = await this.holding('people', ['display_name', 'first_name', 'last_name', 'email'], query);
+      for (const p of people.slice(0, AdminSearchService.PER_SOURCE_LIMIT)) {
         out.push({
           group: 'People', source: 'people', pluginSlug: '',
           id: p.id,
@@ -88,6 +83,23 @@ export class AdminSearchService {
     } catch { /* ignore */ }
   }
 
+  /**
+   * The records whose columns together hold every word typed, in any order. The database looks for one
+   * phrase in one column, so "name surname" found nobody: it is asked for the longest word, and the rest
+   * are looked for in what it answers.
+   */
+  private async holding(table: string, columns: string[], query: string, options: Record<string, unknown> = {}): Promise<any[]> {
+    const words = AdminSearchRank.words(query).sort((a, b) => b.length - a.length);
+    const limit = words.length > 1 ? AdminSearchService.PER_SOURCE_READ_WORDS : AdminSearchService.PER_SOURCE_READ;
+    const rows = await this.db.find(table, {
+      ...options,
+      search: { columns, value: words[0] },
+      limit,
+    });
+    if (words.length === 1) return rows || [];
+    return (rows || []).filter((row: any) => AdminSearchRank.holds(query, columns.map((column) => row[column] ?? row[this.toCamel(column)])));
+  }
+
   /** Every registered, non-hidden plugin collection, matched on its title-ish text fields. */
   private async searchCollections(query: string, out: IAdminSearchResult[]): Promise<void> {
     for (const [, entry] of this.manager.registeredCollections) {
@@ -96,12 +108,8 @@ export class AdminSearchService {
       const fieldNames = this.searchableFields(collection);
       if (!fieldNames.length) continue;
       try {
-        const rows = await this.db.find(String(collection.slug), {
-          search: { columns: fieldNames.map((f) => this.toSnake(f)), value: query },
-          limit: AdminSearchService.PER_SOURCE_READ,
-          orderBy: { id: 'desc' },
-        });
-        const found = (rows || []).map((row: any) => this.mapRow(collection, entry.pluginSlug, row, fieldNames));
+        const rows = await this.holding(String(collection.slug), fieldNames.map((f) => this.toSnake(f)), query, { orderBy: { id: 'desc' } });
+        const found = rows.map((row: any) => this.mapRow(collection, entry.pluginSlug, row, fieldNames));
         const rank = (result: IAdminSearchResult) => AdminSearchRank.of(query, result.label);
         out.push(...found.sort((a: IAdminSearchResult, b: IAdminSearchResult) => rank(a) - rank(b)).slice(0, AdminSearchService.PER_SOURCE_LIMIT));
       } catch { /* a single collection failing (missing table, dialect quirk) must never break search */ }
@@ -164,6 +172,10 @@ export class AdminSearchService {
     const words = (stripped || slug).split(/[-_]+/).filter(Boolean);
     if (!words.length) return 'Records';
     return words.map((w) => w.charAt(0).toUpperCase() + w.slice(1)).join(' ');
+  }
+
+  private toCamel(column: string): string {
+    return column.replace(/_([a-z])/g, (_, letter: string) => letter.toUpperCase());
   }
 
   private toSnake(name: string): string {

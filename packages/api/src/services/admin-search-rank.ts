@@ -22,7 +22,17 @@ export class AdminSearchRank {
     if (AdminSearchRank.isNumberOf(words, text)) return AdminSearchRank.NUMBER;
     if (text.startsWith(words)) return AdminSearchRank.STARTS;
     if (text.split(/[^\p{L}\p{N}]+/u).some((word) => word.startsWith(words))) return AdminSearchRank.WORD;
-    return text.includes(words) ? AdminSearchRank.CONTAINS : AdminSearchRank.ELSEWHERE;
+    return AdminSearchRank.holds(query, [name]) ? AdminSearchRank.CONTAINS : AdminSearchRank.ELSEWHERE;
+  }
+
+  /** Whether the texts together hold every word typed, in any order: a name and a surname are two fields. */
+  static holds(query: string, texts: unknown[]): boolean {
+    const text = texts.map(AdminSearchRank.fold).join(' ');
+    return AdminSearchRank.words(query).every((word) => text.includes(word));
+  }
+
+  static words(query: string): string[] {
+    return AdminSearchRank.fold(query).split(/\s+/).filter(Boolean);
   }
 
   /** `818` is the number of `ord-000818`: the digits the name ends in, without the zeros that pad them. */

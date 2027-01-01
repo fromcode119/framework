@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.989] - 2027-01-01
+
+### Added
+
+- The console's search finds the features of "Who sees what" by name; choosing one opens its panel.
+
+### Fixed
+
+- The console's searches (the big one, the menu's, the site switcher's and the list of features) find a name by its
+  words in any order. A person is found by name and surname together.
+- A console opened right after an update no longer shows text keys in place of an extension's words: the missing texts
+  are left blank, asked for again and filled in without a reload.
+- The language button in a field no longer covers the end of its text or the mark of a refused value.
+
 ## [0.2.988] - 2027-01-01
 
 ### Added

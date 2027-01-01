@@ -1,4 +1,4 @@
-import { ApiPathUtils, IFeatureAudienceRecord, SystemConstants } from '@fromcode119/core/client';
+import { ApiPathUtils, ConsoleScopeHeaders, IFeatureAudienceRecord, SystemConstants } from '@fromcode119/core/client';
 import { AdminApi } from '@/lib/api';
 import { IConsoleFeature } from '@/components/features/interfaces/console-feature.interface';
 import { IConsoleFeatureGoal } from '@/components/features/interfaces/console-feature-goal.interface';
@@ -15,6 +15,11 @@ export class FeaturesApiClient {
 
   static async overview(): Promise<IFeaturesOverview> {
     return AdminApi.get(FeaturesApiClient.PATHS.ADMIN_FEATURES, { noDedupe: true });
+  }
+
+  /** The site's features for the console's search; none for who may not choose who sees them. */
+  static async ofSite(): Promise<IConsoleFeature[]> {
+    return AdminApi.get(FeaturesApiClient.PATHS.ADMIN_FEATURES, { headers: ConsoleScopeHeaders.site() }).then((answer) => answer.features, () => []);
   }
 
   static async people(typed: string): Promise<IFeaturePerson[]> {

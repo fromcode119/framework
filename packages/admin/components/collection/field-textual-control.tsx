@@ -49,17 +49,16 @@ export class FieldTextualControl extends PureReactor {
 
     if (kind === TextualFieldKind.TEXTAREA) {
       return wrapWithReadOnlyOverride(
-        <div className="relative">
+        <div className={`relative ${switcher ? 'fc-field-localized' : ''}`}>
           <TextArea
             value={typeof currentValue === 'string' ? currentValue : resolvedCurrentText}
             onChange={(e) => updateValue(e.target.value)}
             disabled={isFieldReadOnly}
             placeholder={isFieldReadOnly ? AdminI18n.t('ui.field.notSet') : this.field.placeholder}
             error={errors?.[0]}
-            inputClassName={switcher ? 'pr-16' : ''}
           />
           {switcher && (
-            <div className="absolute end-2 top-2 z-20 has-[[role=menu]]:z-50">{localeSwitcher()}</div>
+            <div className="fc-field-localized__switch">{localeSwitcher()}</div>
           )}
         </div>
       );
@@ -67,7 +66,7 @@ export class FieldTextualControl extends PureReactor {
 
     if (kind === TextualFieldKind.JSON) {
       return wrapWithReadOnlyOverride(
-        <div className="relative">
+        <div className={`relative ${switcher ? 'fc-field-localized' : ''}`}>
           <TextArea
             value={typeof currentValue === 'object' ? JSON.stringify(currentValue, null, 2) : currentValue || ''}
             onChange={(e) => {
@@ -79,17 +78,17 @@ export class FieldTextualControl extends PureReactor {
               }
             }}
             disabled={isFieldReadOnly}
-            inputClassName={`font-mono fc-size-xs ${switcher ? 'pr-16' : ''}`}
+            inputClassName="font-mono fc-size-xs"
           />
           {switcher && (
-            <div className="absolute end-2 top-2 z-20 has-[[role=menu]]:z-50">{localeSwitcher()}</div>
+            <div className="fc-field-localized__switch">{localeSwitcher()}</div>
           )}
         </div>
       );
     }
 
     return wrapWithReadOnlyOverride(
-      <div className="relative">
+      <div className={`relative ${switcher ? 'fc-field-localized' : ''}`}>
         <Input
           type="password"
           value={typeof currentValue === 'string' ? currentValue : resolvedCurrentText}
@@ -97,10 +96,9 @@ export class FieldTextualControl extends PureReactor {
           placeholder="••••••••"
           disabled={isFieldReadOnly}
           error={errors?.[0]}
-          inputClassName={switcher ? 'pr-16' : ''}
         />
         {switcher && (
-          <div className="absolute end-2 top-1/2 -translate-y-1/2 z-20 has-[[role=menu]]:z-50">{localeSwitcher()}</div>
+          <div className="fc-field-localized__switch">{localeSwitcher()}</div>
         )}
       </div>
     );

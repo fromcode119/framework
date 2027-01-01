@@ -156,6 +156,7 @@ export class PluginsProviderInternal extends Bridge<IPluginsProviderRuntimeValue
       api, locale, translations, registeredTranslations, themeTranslations, loadedConfigPathsRef, setTranslations,
       setRefreshVersion, setMenuItems, setSecondaryPanel, setCollections,
       seededTranslationsLocale: seed.seededTranslationsLocale,
+      activeExtensions: clientType === ClientType.ADMIN_UI ? plugins.map((plugin) => String(plugin?.slug ?? '')) : [],
     });
 
     ContextProviderStabilityHooks.useStabilitySnapshot({

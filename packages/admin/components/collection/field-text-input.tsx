@@ -66,7 +66,7 @@ export class FieldTextInput extends PureReactor {
       );
     }
     return wrapWithReadOnlyOverride(
-      <div className="relative">
+      <div className={`relative ${isLocalizedField && shouldInlineLocaleSwitcher ? 'fc-field-localized' : ''}`}>
         <Input
           type={field.type === 'number' ? 'number' : 'text'}
           value={field.type === 'number' ? (typeof currentValue === 'number' || typeof currentValue === 'string' ? currentValue : '') : (typeof currentValue === 'string' ? currentValue : resolvedCurrentText)}
@@ -86,10 +86,10 @@ export class FieldTextInput extends PureReactor {
           placeholder={isFieldReadOnly ? AdminI18n.t('ui.field.notSet') : field.placeholder}
           disabled={isFieldReadOnly}
           error={errors?.[0]}
-          inputClassName={`${field.name === 'slug' && slugWarning ? 'fc-tone-warning-edge ' : ''}${isLocalizedField && shouldInlineLocaleSwitcher ? 'pe-16' : ''}`}
+          inputClassName={`${field.name === 'slug' && slugWarning ? 'fc-tone-warning-edge ' : ''}`}
         />
         {isLocalizedField && shouldInlineLocaleSwitcher && (
-          <div className="absolute end-2 top-1/2 -translate-y-1/2 z-20 has-[[role=menu]]:z-50">{localeSwitcher()}</div>
+          <div className="fc-field-localized__switch">{localeSwitcher()}</div>
         )}
         {field.name === 'slug' && slugWarning && (
           <div className="absolute top-full start-0 mt-2 flex items-center gap-2 text-xs font-medium fc-tone-warning animate-in fade-in slide-in-from-top-1 px-1">
