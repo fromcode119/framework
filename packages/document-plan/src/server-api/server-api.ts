@@ -48,6 +48,10 @@ export class ServerApi {
       const preview = await visitor.cookie(CookieConstants.SITE_PREVIEW);
       if (preview) forwardedCookies.push(`${CookieConstants.SITE_PREVIEW}=${preview}`);
 
+      // Which features this visitor sees while one of them is shown to a part of everybody.
+      const pass = await visitor.cookie(CookieConstants.VISITOR_PASS);
+      if (pass) forwardedCookies.push(`${CookieConstants.VISITOR_PASS}=${pass}`);
+
       if (forwardedCookies.length) forwarded.cookie = forwardedCookies.join('; ');
 
       if (options.forwardOperatorSession) {

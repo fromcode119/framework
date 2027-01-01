@@ -6,6 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.987] - 2027-01-01
+
+### Added
+
+- Settings → Who sees what: a feature can be open to a part of everybody (5, 10, 25, 50 or 75 percent). Raising the part only
+  adds people. The same account is on the same side on every device; a signed-out visitor takes part only after agreeing in
+  the site's consent banner, and everybody else sees the usual site.
+- Settings → Who sees what: a comparison of two variants. Half of the people see the feature and half do not, the site counts
+  how many in each half reach a chosen goal, and the result names the better variant only when enough people were counted.
+  How many that is, and about how long it takes, is said before it starts.
+- Extensions: a feature may name its two variants (`variants`), `FeatureGate` draws the other one (`without`),
+  `context.features.reached(goal)` reports a goal, and the capabilities `feature.goals` and `visitor.consent` say what can be
+  counted and that the site asks for consent.
+
 ## [0.2.986] - 2027-01-01
 
 ### Fixed
