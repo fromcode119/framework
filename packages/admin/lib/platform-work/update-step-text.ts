@@ -13,8 +13,12 @@ export class UpdateStepText {
     [/^(Removing|Rolling the gateway|Recreating|Leaving|Could not bring)/, 'finish'],
   ];
 
+  /** Which part a step belongs to: `download`, `replace`, `check`, `finish` or `undo`. */
+  static part(step: unknown): string {
+    return UpdateStepText.PARTS.find(([pattern]) => pattern.test(String(step ?? '')))?.[1] ?? 'replace';
+  }
+
   static of(step: unknown): string {
-    const part = UpdateStepText.PARTS.find(([pattern]) => pattern.test(String(step ?? '')))?.[1] ?? 'replace';
-    return AdminI18n.t(`settings.updates.selfUpdate.steps.${part}`);
+    return AdminI18n.t(`settings.updates.selfUpdate.steps.${UpdateStepText.part(step)}`);
   }
 }

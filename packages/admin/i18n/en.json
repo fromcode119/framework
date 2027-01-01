@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js runs this site's theme and plugins. Pages drawn natively: {{native}}; by Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js runs everything this site's theme and plugins use.",
       "nativeStatusChecks": "Compared with Node since {{since}}: {{identical}} identical, {{different}} different, {{notRendered}} not drawn natively.",
-      "nativeStatusLastDifferent": "Last different page: {{path}}, in {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Last different page: {{path}}, in {{where}} ({{when}}).",
+      "usageReportAsk": "May we count this installation?",
+      "usageReportShort": "Sends versions, site count and plugins, never addresses or people.",
+      "usageReportDetails": "What exactly"
     },
     "appearance": {
       "appearance": "Appearance",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "A system update replaces the framework every site on this platform runs on, so only a platform admin can check for or apply one. Nothing here is specific to your site.",
       "checkingTheUpdateRegistry": "Checking the update registry...",
       "systemUpdates": "System Updates",
-      "frameworkCoreRegistrySynchronization": "Framework core & registry synchronization",
-      "verifyingRegistry": "Verifying Registry...",
       "checkForUpdates": "Check For Updates",
-      "updateAvailable": "Update Available",
       "frameworkUpToDate": "Framework Up to Date",
-      "theCoreEnginePowersAll": "The core engine powers all API, Database, and Plugin infrastructure. Keeping it updated ensures the highest security, stability, and performance for your enterprise platform.",
-      "installedVersion": "Installed Version",
-      "latestRegistryVersion": "Latest Registry Version",
-      "unknown": "Unknown",
       "theRegistryDidNotReport": "The registry did not report a latest version, so whether an update exists is unknown.",
       "applyingUpdate": "Applying Update...",
       "applySystemUpdate": "Apply System Update?",
       "youAreAboutToUpdate": "You are about to update {{PRODUCT_NAME}} from v{{installedVersion}} to v{{latestVersion}}. A complete system backup will be created automatically before proceeding. This process will overwrite system files and may cause a temporary service disruption while the server restarts.",
       "youAreAboutToUpdateBesideRunning": "You are about to update {{PRODUCT_NAME}} from v{{installedVersion}} to v{{latestVersion}}. The new version starts beside the running one; if it does not start, the previous version keeps running. No backup is created automatically — create one first if you need it.",
       "noNotesWereWrittenFor": "No notes were written for this release.",
-      "recommendedUpdate": "v{{version}} Recommended Update",
-      "installCore": "Install Core v{{version}}",
-      "lastRegistrySync": "Last Registry Sync: {{at}}",
-      "releasesSinceOne": "1 release since this one",
-      "releasesSinceMany": "{{count}} releases since this one",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} is waiting: plugins are being installed right now. The update starts by itself once they are done.",
-        "automatic": "Install updates automatically",
-        "automaticExplained": "New versions are installed as they are released. A version marked breaking always waits for the Install button.",
         "notRunning": "The updater service is not running on this installation, so updates cannot be installed from here. Start the stack again with the current compose files to add it.",
         "turnedOff": "Updates are turned off for this installation in its .env (FROMCODE_UPDATER=off): it is updated another way.",
         "updating": "Updating to v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} is marked breaking, so it is not installed automatically. Read its notes, then press the Install button.",
         "succeeded": "Updated to v{{to}}.",
-        "ready": "The updater is running and checks for new versions every minute.",
         "saveFailed": "The setting could not be saved",
         "requestedTitle": "Update requested",
         "requested": "The updater installs v{{version}} within a minute. Progress is shown on this page.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Install marketplace plugin updates automatically",
-        "automaticExplained": "Newer versions of installed marketplace plugins are installed by themselves, checked every hour. A version that asks for a new permission always waits for your approval in Plugins.",
         "off": "Automatic plugin updates are off. Update plugins from the marketplace yourself.",
         "notChecked": "Not checked yet. The first check runs shortly after the platform starts, then every hour.",
-        "current": "Checked {{at}}. Every installed plugin is at its latest marketplace version.",
-        "updated": "Checked {{at}}. Last installed {{when}}: {{plugins}}.",
-        "failed": "Checked {{at}}. These could not be updated: {{failed}}. Update them from the marketplace to see the full error.",
         "unreachable": "Checked {{at}}, but the marketplace did not answer: {{error}}. It is tried again in an hour.",
-        "saveFailed": "The setting could not be saved",
         "loadFailed": "The setting could not be loaded"
+      },
+      "platformAndMarketplacePlugins": "The platform and the marketplace plugins",
+      "status": {
+        "cannotInstall": "Updates cannot be installed",
+        "installing": "Installing version {{version}}",
+        "notInstalled": "Version {{version}} was not installed",
+        "newVersion": "New version {{version}} is available",
+        "unknown": "It is not known whether there is a new version",
+        "nowRunning": "{{product}}, now running {{version}}",
+        "sitesWork": "The sites keep working.",
+        "sitesStop": "The sites stop for a moment while the parts are replaced.",
+        "canClose": "You can close this page.",
+        "updatedRolling": "{{product}} {{version}}, updated {{when}} without stopping the sites",
+        "updated": "{{product}} {{version}}, updated {{when}}",
+        "todayAt": "today at {{time}}",
+        "whatsNew": "What's new",
+        "steps": {
+          "download": "Download",
+          "replace": "Replace the parts",
+          "check": "Check",
+          "finish": "Finish"
+        }
+      },
+      "waiting": {
+        "title": "Waiting for you",
+        "asks": "Version {{version}} asks for: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatic updates",
+        "platform": "The platform",
+        "platformOn": "New versions install by themselves. An incompatible version waits for you.",
+        "platformOff": "New versions wait for you to install them.",
+        "plugins": "Marketplace plugins",
+        "pluginsOn": "Checked every hour, last {{at}}. A new permission waits for you."
       }
     },
     "components": {

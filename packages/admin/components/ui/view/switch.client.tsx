@@ -7,7 +7,7 @@ import { PureReactor, prop, bound } from '@fromcode119/react-class-components';
  * applies to the whole control (callers size it: `scale-75 origin-right shrink-0`).
  */
 export class Switch extends PureReactor {
-  declare props: Pick<Switch, 'checked' | 'onChange' | 'label' | 'description' | 'disabled' | 'className'>;
+  declare props: Pick<Switch, 'checked' | 'onChange' | 'label' | 'description' | 'disabled' | 'className' | 'ariaLabel'>;
 
   @prop declare checked: boolean;
   @prop declare onChange: (checked: boolean) => void | Promise<void>;
@@ -15,6 +15,8 @@ export class Switch extends PureReactor {
   @prop declare description?: string;
   @prop declare disabled?: boolean;
   @prop declare className?: string;
+  /** Its name for a screen reader where the words beside it are not its own label. */
+  @prop declare ariaLabel?: string;
 
   @bound handleToggle(): void {
     void this.onChange(!this.checked);
@@ -37,7 +39,7 @@ export class Switch extends PureReactor {
         type="button"
         role="switch"
         aria-checked={checked}
-        aria-label={label || description}
+        aria-label={label || description || this.ariaLabel}
         disabled={disabled}
         onClick={this.handleToggle}
         // 32×18, the figure the record pages this console follows keep; it was 44×24, the size a

@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "A lyite.js futtatja a webhely témáját és bővítményeit. Natívan rajzolt oldalak: {{native}}; Node által: {{node}}.",
       "nativeStatusCanRun": "A lyite.js mindent futtat, amit a webhely témája és bővítményei használnak.",
       "nativeStatusChecks": "Node-dal összevetve {{since}} óta: {{identical}} azonos, {{different}} eltérő, {{notRendered}} natívan nem rajzolt.",
-      "nativeStatusLastDifferent": "Legutóbbi eltérő oldal: {{path}}, itt: {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Legutóbbi eltérő oldal: {{path}}, itt: {{where}} ({{when}}).",
+      "usageReportAsk": "Beleszámíthatjuk ezt a telepítést?",
+      "usageReportShort": "A verziókat, a webhelyek számát és a bővítményeket küldi, címek és személyek nélkül.",
+      "usageReportDetails": "Mit pontosan"
     },
     "appearance": {
       "appearance": "Megjelenés",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "A rendszerfrissítés lecseréli azt a keretrendszert, amelyen a platform összes webhelye fut, ezért csak platformadminisztrátor kereshet vagy telepíthet frissítést. Az itt látható adatok nem az Ön webhelyére vonatkoznak.",
       "checkingTheUpdateRegistry": "A frissítési regisztrációs adatbázis ellenőrzése...",
       "systemUpdates": "Rendszerfrissítések",
-      "frameworkCoreRegistrySynchronization": "Keretrendszer-mag és regisztrációs adatbázis szinkronizálása",
-      "verifyingRegistry": "Regisztrációs adatbázis ellenőrzése...",
       "checkForUpdates": "Frissítések keresése",
-      "updateAvailable": "Frissítés érhető el",
       "frameworkUpToDate": "A keretrendszer naprakész",
-      "theCoreEnginePowersAll": "A magmotor működteti a teljes API-, adatbázis- és bővítményinfrastruktúrát. Naprakészen tartása biztosítja vállalati platformja legmagasabb szintű biztonságát, stabilitását és teljesítményét.",
-      "installedVersion": "Telepített verzió",
-      "latestRegistryVersion": "Legújabb elérhető verzió",
-      "unknown": "Ismeretlen",
       "theRegistryDidNotReport": "A regisztrációs adatbázis nem jelzett legújabb verziót, így nem ismert, hogy van-e frissítés.",
       "applyingUpdate": "Frissítés alkalmazása...",
       "applySystemUpdate": "Alkalmazza a rendszerfrissítést?",
       "youAreAboutToUpdate": "A(z) {{PRODUCT_NAME}} frissítésére készül a v{{installedVersion}} verzióról a v{{latestVersion}} verzióra. A folytatás előtt automatikusan teljes rendszermentés készül. A folyamat felülírja a rendszerfájlokat, és a szerver újraindítása alatt átmeneti szolgáltatáskiesést okozhat.",
       "youAreAboutToUpdateBesideRunning": "A(z) {{PRODUCT_NAME}} frissítésére készül v{{installedVersion}} verzióról v{{latestVersion}} verzióra. Az új verzió a futó mellett indul el; ha nem indul el, az előző verzió fut tovább. Biztonsági mentés nem készül automatikusan — ha szüksége van rá, előbb készítsen egyet.",
       "noNotesWereWrittenFor": "Ehhez a kiadáshoz nem készült kiadási megjegyzés.",
-      "recommendedUpdate": "v{{version}} – ajánlott frissítés",
-      "installCore": "Mag v{{version}} telepítése",
-      "lastRegistrySync": "Utolsó szinkronizálás: {{at}}",
-      "releasesSinceOne": "Azóta 1 újabb kiadás jelent meg",
-      "releasesSinceMany": "Azóta {{count}} újabb kiadás jelent meg",
       "selfUpdate": {
         "waitingPlugins": "A v{{version}} várakozik: éppen bővítmények települnek. A frissítés magától elindul, amint elkészültek.",
-        "automatic": "Frissítések automatikus telepítése",
-        "automaticExplained": "Az új verziók megjelenésükkor települnek. A nem kompatibilisként jelölt verziók mindig a Telepítés gombra várnak.",
         "notRunning": "Ezen a telepítésen nem fut a frissítőszolgáltatás, így innen nem telepíthetők frissítések. Indítsa újra a stacket a jelenlegi compose fájlokkal a hozzáadásához.",
         "turnedOff": "A frissítések ki vannak kapcsolva ennél a telepítésnél a .env fájlban (FROMCODE_UPDATER=off): a frissítése más módon történik.",
         "updating": "Frissítés a v{{to}} verzióra: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "A v{{version}} nem kompatibilisként van jelölve, ezért nem települ automatikusan. Olvassa el a kiadási megjegyzéseket, majd nyomja meg a Telepítés gombot.",
         "succeeded": "Frissítve a v{{to}} verzióra.",
-        "ready": "A frissítő fut, és percenként keres új verziókat.",
         "saveFailed": "A beállítást nem sikerült menteni",
         "requestedTitle": "Frissítés kérelmezve",
         "requested": "A frissítő egy percen belül telepíti a v{{version}} verziót. A folyamat ezen az oldalon követhető.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Piactéri bővítményfrissítések automatikus telepítése",
-        "automaticExplained": "A telepített piactéri bővítmények újabb verziói maguktól települnek, óránkénti ellenőrzéssel. Az új engedélyt kérő verzió mindig a jóváhagyásodra vár a Bővítmények menüben.",
         "off": "A bővítmények automatikus frissítése ki van kapcsolva. Frissítsd a bővítményeket a piactérről magad.",
         "notChecked": "Még nincs ellenőrizve. Az első ellenőrzés röviddel a platform indulása után fut le, azután óránként.",
-        "current": "Ellenőrizve {{at}}. Minden telepített bővítmény a legújabb piactéri verzióján van.",
-        "updated": "Ellenőrizve {{at}}. Utoljára telepítve {{when}}: {{plugins}}.",
-        "failed": "Ellenőrizve {{at}}. Ezeket nem sikerült frissíteni: {{failed}}. Frissítsd őket a piactérről a teljes hiba megtekintéséhez.",
         "unreachable": "Ellenőrizve {{at}}, de a piactér nem válaszolt: {{error}}. Egy óra múlva újra megpróbálja.",
-        "saveFailed": "A beállítást nem sikerült menteni",
         "loadFailed": "A beállítást nem sikerült betölteni"
+      },
+      "platformAndMarketplacePlugins": "A platform és a piactér bővítményei",
+      "status": {
+        "cannotInstall": "A frissítések nem telepíthetők",
+        "installing": "A(z) {{version}} verzió telepítése folyik",
+        "notInstalled": "A(z) {{version}} verzió nem lett telepítve",
+        "newVersion": "Új verzió érhető el: {{version}}",
+        "unknown": "Nem tudni, van-e új verzió",
+        "nowRunning": "{{product}}, most a(z) {{version}} fut",
+        "sitesWork": "A webhelyek működnek.",
+        "sitesStop": "A webhelyek rövid időre leállnak, amíg a részek cserélődnek.",
+        "canClose": "Az oldalt bezárhatja.",
+        "updatedRolling": "{{product}} {{version}}, frissítve {{when}}, a webhelyek leállása nélkül",
+        "updated": "{{product}} {{version}}, frissítve {{when}}",
+        "todayAt": "ma {{time}}-kor",
+        "whatsNew": "Újdonságok",
+        "steps": {
+          "download": "Letöltés",
+          "replace": "A részek cseréje",
+          "check": "Ellenőrzés",
+          "finish": "Befejezés"
+        }
+      },
+      "waiting": {
+        "title": "Önre vár",
+        "asks": "A(z) {{version}} verzió ezt kéri: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatikus frissítés",
+        "platform": "Platform",
+        "platformOn": "Az új verziók maguktól települnek. Egy nem kompatibilis verzió Önre vár.",
+        "platformOff": "Az új verziók arra várnak, hogy Ön telepítse őket.",
+        "plugins": "A piactér bővítményei",
+        "pluginsOn": "Ellenőrzés óránként, legutóbb {{at}}. Az új engedély Önre vár."
       }
     },
     "components": {

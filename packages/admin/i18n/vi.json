@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js chạy giao diện và plugin của trang web này. Trang vẽ bằng bản gốc: {{native}}; bằng Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js chạy mọi thứ mà giao diện và plugin của trang web này dùng.",
       "nativeStatusChecks": "So với Node từ {{since}}: {{identical}} giống nhau, {{different}} khác nhau, {{notRendered}} không vẽ bằng bản gốc.",
-      "nativeStatusLastDifferent": "Trang khác nhau gần nhất: {{path}}, tại {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Trang khác nhau gần nhất: {{path}}, tại {{where}} ({{when}}).",
+      "usageReportAsk": "Cho phép tính bản cài đặt này?",
+      "usageReportShort": "Gửi phiên bản, số trang web và plugin, không có địa chỉ hay thông tin người dùng.",
+      "usageReportDetails": "Chính xác là gì"
     },
     "appearance": {
       "appearance": "Giao diện quản trị",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Bản cập nhật hệ thống sẽ thay thế framework mà mọi trang trên nền tảng này đang chạy, vì vậy chỉ quản trị viên nền tảng mới có thể kiểm tra hoặc áp dụng. Không có nội dung nào ở đây dành riêng cho trang của bạn.",
       "checkingTheUpdateRegistry": "Đang kiểm tra kho cập nhật...",
       "systemUpdates": "Cập nhật hệ thống",
-      "frameworkCoreRegistrySynchronization": "Đồng bộ lõi framework & kho",
-      "verifyingRegistry": "Đang xác minh kho...",
       "checkForUpdates": "Kiểm tra cập nhật",
-      "updateAvailable": "Có bản cập nhật",
       "frameworkUpToDate": "Framework đã là bản mới nhất",
-      "theCoreEnginePowersAll": "Lõi hệ thống vận hành toàn bộ hạ tầng API, cơ sở dữ liệu và plugin. Việc cập nhật thường xuyên giúp đảm bảo bảo mật, độ ổn định và hiệu năng cao nhất cho nền tảng doanh nghiệp của bạn.",
-      "installedVersion": "Phiên bản đã cài",
-      "latestRegistryVersion": "Phiên bản mới nhất trên kho",
-      "unknown": "Không rõ",
       "theRegistryDidNotReport": "Kho không báo cáo phiên bản mới nhất, nên không xác định được có bản cập nhật hay không.",
       "applyingUpdate": "Đang áp dụng cập nhật...",
       "applySystemUpdate": "Áp dụng cập nhật hệ thống?",
       "youAreAboutToUpdate": "Bạn sắp cập nhật {{PRODUCT_NAME}} từ v{{installedVersion}} lên v{{latestVersion}}. Một bản sao lưu toàn bộ hệ thống sẽ được tạo tự động trước khi tiến hành. Quá trình này sẽ ghi đè các tệp hệ thống và có thể gây gián đoạn dịch vụ tạm thời trong lúc máy chủ khởi động lại.",
       "youAreAboutToUpdateBesideRunning": "Bạn sắp cập nhật {{PRODUCT_NAME}} từ v{{installedVersion}} lên v{{latestVersion}}. Phiên bản mới khởi động bên cạnh phiên bản đang chạy; nếu không khởi động được, phiên bản trước vẫn tiếp tục chạy. Bản sao lưu không được tạo tự động — hãy tạo trước nếu bạn cần.",
       "noNotesWereWrittenFor": "Không có ghi chú nào cho bản phát hành này.",
-      "recommendedUpdate": "Bản cập nhật khuyến nghị v{{version}}",
-      "installCore": "Cài đặt lõi v{{version}}",
-      "lastRegistrySync": "Lần đồng bộ kho gần nhất: {{at}}",
-      "releasesSinceOne": "1 bản phát hành kể từ bản này",
-      "releasesSinceMany": "{{count}} bản phát hành kể từ bản này",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} đang chờ: các plugin đang được cài đặt. Bản cập nhật tự bắt đầu ngay khi chúng xong.",
-        "automatic": "Tự động cài đặt cập nhật",
-        "automaticExplained": "Phiên bản mới được cài đặt ngay khi phát hành. Phiên bản được đánh dấu có thay đổi phá vỡ tương thích luôn chờ bạn nhấn nút Cài đặt.",
         "notRunning": "Dịch vụ cập nhật không chạy trên bản cài đặt này, nên không thể cài đặt cập nhật từ đây. Hãy khởi động lại stack với các tệp compose hiện tại để thêm dịch vụ này.",
         "turnedOff": "Cập nhật đã bị tắt cho bản cài đặt này trong tệp .env (FROMCODE_UPDATER=off): bản cài đặt được cập nhật theo cách khác.",
         "updating": "Đang cập nhật lên v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} được đánh dấu có thay đổi phá vỡ tương thích, nên không được cài đặt tự động. Hãy đọc ghi chú, sau đó nhấn nút Cài đặt.",
         "succeeded": "Đã cập nhật lên v{{to}}.",
-        "ready": "Trình cập nhật đang chạy và kiểm tra phiên bản mới mỗi phút.",
         "saveFailed": "Không thể lưu cài đặt",
         "requestedTitle": "Đã yêu cầu cập nhật",
         "requested": "Trình cập nhật sẽ cài đặt v{{version}} trong vòng một phút. Tiến trình được hiển thị trên trang này.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Tự động cài đặt bản cập nhật plugin từ chợ ứng dụng",
-        "automaticExplained": "Các phiên bản mới hơn của plugin chợ ứng dụng đã cài sẽ tự cài đặt, kiểm tra mỗi giờ. Phiên bản yêu cầu quyền mới luôn chờ bạn phê duyệt trong mục Plugin.",
         "off": "Cập nhật plugin tự động đang tắt. Hãy tự cập nhật plugin từ chợ ứng dụng.",
         "notChecked": "Chưa kiểm tra. Lần kiểm tra đầu tiên chạy ngay sau khi nền tảng khởi động, sau đó mỗi giờ.",
-        "current": "Đã kiểm tra {{at}}. Mọi plugin đã cài đều ở phiên bản chợ ứng dụng mới nhất.",
-        "updated": "Đã kiểm tra {{at}}. Cài gần nhất {{when}}: {{plugins}}.",
-        "failed": "Đã kiểm tra {{at}}. Không thể cập nhật những plugin này: {{failed}}. Cập nhật chúng từ chợ ứng dụng để xem lỗi đầy đủ.",
         "unreachable": "Đã kiểm tra {{at}}, nhưng chợ ứng dụng không phản hồi: {{error}}. Sẽ thử lại sau một giờ.",
-        "saveFailed": "Không thể lưu cài đặt",
         "loadFailed": "Không thể tải cài đặt"
+      },
+      "platformAndMarketplacePlugins": "Nền tảng và plugin từ marketplace",
+      "status": {
+        "cannotInstall": "Không thể cài đặt bản cập nhật",
+        "installing": "Đang cài đặt phiên bản {{version}}",
+        "notInstalled": "Phiên bản {{version}} chưa được cài đặt",
+        "newVersion": "Có phiên bản mới {{version}}",
+        "unknown": "Chưa biết có phiên bản mới hay không",
+        "nowRunning": "{{product}}, hiện đang chạy {{version}}",
+        "sitesWork": "Các trang web vẫn hoạt động.",
+        "sitesStop": "Các trang web dừng một lát trong khi thay các phần.",
+        "canClose": "Bạn có thể đóng trang này.",
+        "updatedRolling": "{{product}} {{version}}, cập nhật {{when}} mà không dừng các trang web",
+        "updated": "{{product}} {{version}}, cập nhật {{when}}",
+        "todayAt": "hôm nay lúc {{time}}",
+        "whatsNew": "Có gì mới",
+        "steps": {
+          "download": "Tải xuống",
+          "replace": "Thay các phần",
+          "check": "Kiểm tra",
+          "finish": "Hoàn tất"
+        }
+      },
+      "waiting": {
+        "title": "Đang chờ bạn",
+        "asks": "Phiên bản {{version}} yêu cầu: {{entries}}"
+      },
+      "automatic": {
+        "title": "Cập nhật tự động",
+        "platform": "Nền tảng",
+        "platformOn": "Phiên bản mới tự cài đặt. Phiên bản không tương thích sẽ chờ bạn.",
+        "platformOff": "Phiên bản mới chờ bạn cài đặt.",
+        "plugins": "Plugin từ marketplace",
+        "pluginsOn": "Kiểm tra mỗi giờ, lần cuối {{at}}. Quyền mới sẽ chờ bạn."
       }
     },
     "components": {

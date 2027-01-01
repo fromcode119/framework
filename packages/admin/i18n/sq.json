@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js ekzekuton temën dhe shtojcat e këtij sajti. Faqe të vizatuara në mënyrë vendase: {{native}}; nga Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js ekzekuton gjithçka që përdorin tema dhe shtojcat e këtij sajti.",
       "nativeStatusChecks": "Krahasuar me Node që nga {{since}}: {{identical}} identike, {{different}} të ndryshme, {{notRendered}} të pavizatuara në mënyrë vendase.",
-      "nativeStatusLastDifferent": "Faqja e fundit e ndryshme: {{path}}, në {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Faqja e fundit e ndryshme: {{path}}, në {{where}} ({{when}}).",
+      "usageReportAsk": "A ta numërojmë këtë instalim?",
+      "usageReportShort": "Dërgon versionet, numrin e sajteve dhe shtojcat, pa adresa dhe njerëz.",
+      "usageReportDetails": "Çfarë saktësisht"
     },
     "appearance": {
       "appearance": "Pamja",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Një përditësim sistemi zëvendëson framework-un mbi të cilin funksionon çdo sajt i kësaj platforme, prandaj vetëm një administrator i platformës mund të kontrollojë ose të zbatojë përditësime. Asgjë këtu nuk është specifike për sajtin tuaj.",
       "checkingTheUpdateRegistry": "Po kontrollohet regjistri i përditësimeve...",
       "systemUpdates": "Përditësimet e sistemit",
-      "frameworkCoreRegistrySynchronization": "Bërthama e framework-ut dhe sinkronizimi i regjistrit",
-      "verifyingRegistry": "Po verifikohet regjistri...",
       "checkForUpdates": "Kontrollo për përditësime",
-      "updateAvailable": "Ka përditësim të disponueshëm",
       "frameworkUpToDate": "Framework-u është i përditësuar",
-      "theCoreEnginePowersAll": "Motori bazë mundëson gjithë infrastrukturën e API-së, bazës së të dhënave dhe shtojcave. Mbajtja e tij e përditësuar garanton sigurinë, qëndrueshmërinë dhe performancën më të lartë për platformën tuaj.",
-      "installedVersion": "Versioni i instaluar",
-      "latestRegistryVersion": "Versioni më i fundit në regjistër",
-      "unknown": "I panjohur",
       "theRegistryDidNotReport": "Regjistri nuk raportoi versionin më të fundit, prandaj nuk dihet nëse ka përditësim.",
       "applyingUpdate": "Po zbatohet përditësimi...",
       "applySystemUpdate": "Të zbatohet përditësimi i sistemit?",
       "youAreAboutToUpdate": "Jeni duke përditësuar {{PRODUCT_NAME}} nga v{{installedVersion}} në v{{latestVersion}}. Para se të vazhdohet, do të krijohet automatikisht një kopje rezervë e plotë e sistemit. Ky proces do të mbishkruajë skedarët e sistemit dhe mund të shkaktojë një ndërprerje të përkohshme të shërbimit gjatë rinisjes së serverit.",
       "youAreAboutToUpdateBesideRunning": "Jeni gati të përditësoni {{PRODUCT_NAME}} nga v{{installedVersion}} në v{{latestVersion}}. Versioni i ri niset përkrah atij që po punon; nëse nuk niset, versioni i mëparshëm vazhdon të punojë. Nuk krijohet kopje rezervë automatikisht — krijoni një më parë nëse ju nevojitet.",
       "noNotesWereWrittenFor": "Nuk janë shkruar shënime për këtë version.",
-      "recommendedUpdate": "v{{version}} Përditësim i rekomanduar",
-      "installCore": "Instalo bërthamën v{{version}}",
-      "lastRegistrySync": "Sinkronizimi i fundit i regjistrit: {{at}}",
-      "releasesSinceOne": "1 version i ri pas këtij",
-      "releasesSinceMany": "{{count}} versione të reja pas këtij",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} është në pritje: po instalohen shtojca. Përditësimi nis vetë sapo të përfundojnë.",
-        "automatic": "Instalo përditësimet automatikisht",
-        "automaticExplained": "Versionet e reja instalohen sapo publikohen. Një version i shënuar si ndryshim thelbësor pret gjithmonë butonin Instalo.",
         "notRunning": "Shërbimi i përditësimit nuk po funksionon në këtë instalim, prandaj përditësimet nuk mund të instalohen nga këtu. Rinisni stack-un me skedarët aktualë compose për ta shtuar.",
         "turnedOff": "Përditësimet janë çaktivizuar për këtë instalim në .env (FROMCODE_UPDATER=off): ai përditësohet në mënyrë tjetër.",
         "updating": "Po përditësohet në v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} është shënuar si ndryshim thelbësor, prandaj nuk instalohet automatikisht. Lexoni shënimet e tij, pastaj shtypni butonin Instalo.",
         "succeeded": "U përditësua në v{{to}}.",
-        "ready": "Shërbimi i përditësimit po funksionon dhe kontrollon për versione të reja çdo minutë.",
         "saveFailed": "Cilësimi nuk mund të ruhej",
         "requestedTitle": "Përditësimi u kërkua",
         "requested": "Shërbimi i përditësimit do të instalojë v{{version}} brenda një minute. Ecuria shfaqet në këtë faqe.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Instalo automatikisht përditësimet e shtojcave nga tregu",
-        "automaticExplained": "Versionet më të reja të shtojcave të instaluara nga tregu instalohen vetë, me kontroll çdo orë. Një version që kërkon një leje të re pret gjithmonë miratimin tënd te Shtojcat.",
         "off": "Përditësimi automatik i shtojcave është i fikur. Përditëso shtojcat nga tregu vetë.",
         "notChecked": "Ende i pakontrolluar. Kontrolli i parë niset pak pas nisjes së platformës, pastaj çdo orë.",
-        "current": "Kontrolluar {{at}}. Çdo shtojcë e instaluar është në versionin e saj më të ri nga tregu.",
-        "updated": "Kontrolluar {{at}}. Instaluar së fundi {{when}}: {{plugins}}.",
-        "failed": "Kontrolluar {{at}}. Këto nuk u përditësuan dot: {{failed}}. Përditësoji nga tregu për të parë gabimin e plotë.",
         "unreachable": "Kontrolluar {{at}}, por tregu nuk u përgjigj: {{error}}. Do të provohet sërish pas një ore.",
-        "saveFailed": "Cilësimi nuk u ruajt dot",
         "loadFailed": "Cilësimi nuk u ngarkua dot"
+      },
+      "platformAndMarketplacePlugins": "Platforma dhe shtojcat nga tregu",
+      "status": {
+        "cannotInstall": "Përditësimet nuk mund të instalohen",
+        "installing": "Po instalohet versioni {{version}}",
+        "notInstalled": "Versioni {{version}} nuk u instalua",
+        "newVersion": "Ka një version të ri {{version}}",
+        "unknown": "Nuk dihet nëse ka një version të ri",
+        "nowRunning": "{{product}}, tani punon {{version}}",
+        "sitesWork": "Sajtet punojnë.",
+        "sitesStop": "Sajtet ndalen për pak kohë ndërsa pjesët zëvendësohen.",
+        "canClose": "Mund ta mbyllni faqen.",
+        "updatedRolling": "{{product}} {{version}}, përditësuar {{when}} pa ndalur sajtet",
+        "updated": "{{product}} {{version}}, përditësuar {{when}}",
+        "todayAt": "sot në {{time}}",
+        "whatsNew": "Çfarë ka të re",
+        "steps": {
+          "download": "Shkarkimi",
+          "replace": "Zëvendësimi i pjesëve",
+          "check": "Kontrolli",
+          "finish": "Përfundimi"
+        }
+      },
+      "waiting": {
+        "title": "Ju pret juve",
+        "asks": "Versioni {{version}} kërkon: {{entries}}"
+      },
+      "automatic": {
+        "title": "Përditësim automatik",
+        "platform": "Platforma",
+        "platformOn": "Versionet e reja instalohen vetë. Një version i papajtueshëm ju pret juve.",
+        "platformOff": "Versionet e reja presin t'i instaloni.",
+        "plugins": "Shtojcat nga tregu",
+        "pluginsOn": "Kontroll çdo orë, i fundit {{at}}. Një leje e re ju pret juve."
       }
     },
     "components": {

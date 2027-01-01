@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js izvaja temo in vtičnike tega mesta. Domorodno izrisanih strani: {{native}}; z Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js izvaja vse, kar uporabljata tema in vtičniki tega mesta.",
       "nativeStatusChecks": "Primerjano z Node od {{since}}: {{identical}} enakih, {{different}} različnih, {{notRendered}} ni izrisanih domorodno.",
-      "nativeStatusLastDifferent": "Zadnja različna stran: {{path}}, v {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Zadnja različna stran: {{path}}, v {{where}} ({{when}}).",
+      "usageReportAsk": "Ali smemo šteti to namestitev?",
+      "usageReportShort": "Pošlje različice, število spletnih mest in vtičnike, brez naslovov in oseb.",
+      "usageReportDetails": "Kaj točno"
     },
     "appearance": {
       "appearance": "Videz",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Sistemska posodobitev zamenja ogrodje, na katerem delujejo vsa spletna mesta na tej platformi, zato jo lahko preveri ali namesti le skrbnik platforme. Nič tukaj ni značilno za vaše spletno mesto.",
       "checkingTheUpdateRegistry": "Preverjanje registra posodobitev ...",
       "systemUpdates": "Sistemske posodobitve",
-      "frameworkCoreRegistrySynchronization": "Jedro ogrodja in sinhronizacija registra",
-      "verifyingRegistry": "Preverjanje registra ...",
       "checkForUpdates": "Preveri posodobitve",
-      "updateAvailable": "Na voljo je posodobitev",
       "frameworkUpToDate": "Ogrodje je posodobljeno",
-      "theCoreEnginePowersAll": "Jedro poganja celotno infrastrukturo API-ja, podatkovne zbirke in vtičnikov. Redne posodobitve zagotavljajo najvišjo varnost, stabilnost in zmogljivost vaše platforme.",
-      "installedVersion": "Nameščena različica",
-      "latestRegistryVersion": "Najnovejša različica v registru",
-      "unknown": "Neznano",
       "theRegistryDidNotReport": "Register ni sporočil najnovejše različice, zato ni znano, ali posodobitev obstaja.",
       "applyingUpdate": "Nameščanje posodobitve ...",
       "applySystemUpdate": "Namestim sistemsko posodobitev?",
       "youAreAboutToUpdate": "{{PRODUCT_NAME}} boste posodobili z v{{installedVersion}} na v{{latestVersion}}. Pred nadaljevanjem bo samodejno ustvarjena popolna sistemska varnostna kopija. Postopek bo prepisal sistemske datoteke in lahko med ponovnim zagonom strežnika povzroči začasno prekinitev storitve.",
       "youAreAboutToUpdateBesideRunning": "Posodobili boste {{PRODUCT_NAME}} z v{{installedVersion}} na v{{latestVersion}}. Nova različica se zažene ob delujoči; če se ne zažene, prejšnja različica deluje naprej. Varnostna kopija se ne ustvari samodejno — če jo potrebujete, jo najprej ustvarite.",
       "noNotesWereWrittenFor": "Za to izdajo ni bilo napisanih opomb.",
-      "recommendedUpdate": "v{{version}} – priporočena posodobitev",
-      "installCore": "Namesti jedro v{{version}}",
-      "lastRegistrySync": "Zadnja sinhronizacija registra: {{at}}",
-      "releasesSinceOne": "1 izdaja od te",
-      "releasesSinceMany": "Število izdaj od te: {{count}}",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} čaka: trenutno se nameščajo vtičniki. Posodobitev se začne sama, ko bodo končani.",
-        "automatic": "Samodejno nameščaj posodobitve",
-        "automaticExplained": "Nove različice se namestijo ob izidu. Različica, označena kot nezdružljiva, vedno počaka na gumb Namesti.",
         "notRunning": "Storitev za posodabljanje v tej namestitvi ne deluje, zato posodobitev od tu ni mogoče namestiti. Za dodajanje znova zaženite sklad s trenutnimi datotekami compose.",
         "turnedOff": "Posodobitve so za to namestitev izklopljene v datoteki .env (FROMCODE_UPDATER=off): posodablja se na drug način.",
         "updating": "Posodabljanje na v{{to}}: {{step}} …",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} je označena kot nezdružljiva, zato se ne namesti samodejno. Preberite opombe in nato pritisnite gumb Namesti.",
         "succeeded": "Posodobljeno na v{{to}}.",
-        "ready": "Storitev za posodabljanje deluje in vsako minuto preveri nove različice.",
         "saveFailed": "Nastavitve ni bilo mogoče shraniti",
         "requestedTitle": "Posodobitev zahtevana",
         "requested": "Storitev za posodabljanje bo v minuti namestila v{{version}}. Napredek je prikazan na tej strani.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Samodejno namesti posodobitve vtičnikov s tržnice",
-        "automaticExplained": "Novejše različice nameščenih vtičnikov s tržnice se namestijo same, preverjanje vsako uro. Različica, ki zahteva novo dovoljenje, vedno čaka na vašo odobritev v razdelku Vtičniki.",
         "off": "Samodejno posodabljanje vtičnikov je izklopljeno. Vtičnike s tržnice posodobite sami.",
         "notChecked": "Še ni preverjeno. Prvo preverjanje se izvede kmalu po zagonu platforme, nato vsako uro.",
-        "current": "Preverjeno {{at}}. Vsak nameščen vtičnik je v svoji najnovejši različici s tržnice.",
-        "updated": "Preverjeno {{at}}. Nazadnje nameščeno {{when}}: {{plugins}}.",
-        "failed": "Preverjeno {{at}}. Teh ni bilo mogoče posodobiti: {{failed}}. Posodobite jih s tržnice, da vidite celotno napako.",
         "unreachable": "Preverjeno {{at}}, a tržnica ni odgovorila: {{error}}. Čez eno uro bo poskus ponovljen.",
-        "saveFailed": "Nastavitve ni bilo mogoče shraniti",
         "loadFailed": "Nastavitve ni bilo mogoče naložiti"
+      },
+      "platformAndMarketplacePlugins": "Platforma in vtičniki s tržnice",
+      "status": {
+        "cannotInstall": "Posodobitev ni mogoče namestiti",
+        "installing": "Nameščanje različice {{version}}",
+        "notInstalled": "Različica {{version}} ni bila nameščena",
+        "newVersion": "Na voljo je nova različica {{version}}",
+        "unknown": "Ni znano, ali obstaja nova različica",
+        "nowRunning": "{{product}}, zdaj deluje {{version}}",
+        "sitesWork": "Spletna mesta delujejo.",
+        "sitesStop": "Spletna mesta se med zamenjavo delov za kratek čas ustavijo.",
+        "canClose": "Stran lahko zaprete.",
+        "updatedRolling": "{{product}} {{version}}, posodobljeno {{when}} brez ustavitve spletnih mest",
+        "updated": "{{product}} {{version}}, posodobljeno {{when}}",
+        "todayAt": "danes ob {{time}}",
+        "whatsNew": "Kaj je novega",
+        "steps": {
+          "download": "Prenos",
+          "replace": "Zamenjava delov",
+          "check": "Preverjanje",
+          "finish": "Zaključek"
+        }
+      },
+      "waiting": {
+        "title": "Čaka na vas",
+        "asks": "Različica {{version}} zahteva: {{entries}}"
+      },
+      "automatic": {
+        "title": "Samodejno posodabljanje",
+        "platform": "Platforma",
+        "platformOn": "Nove različice se namestijo same. Nezdružljiva različica čaka na vas.",
+        "platformOff": "Nove različice čakajo, da jih namestite.",
+        "plugins": "Vtičniki s tržnice",
+        "pluginsOn": "Preverjanje vsako uro, zadnje {{at}}. Novo dovoljenje čaka na vas."
       }
     },
     "components": {

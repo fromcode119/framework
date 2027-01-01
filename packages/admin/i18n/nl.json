@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js voert het thema en de plugins van deze site uit. Native getekende pagina's: {{native}}; door Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js voert alles uit wat het thema en de plugins van deze site gebruiken.",
       "nativeStatusChecks": "Vergeleken met Node sinds {{since}}: {{identical}} identiek, {{different}} verschillend, {{notRendered}} niet native getekend.",
-      "nativeStatusLastDifferent": "Laatste afwijkende pagina: {{path}}, in {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Laatste afwijkende pagina: {{path}}, in {{where}} ({{when}}).",
+      "usageReportAsk": "Mogen we deze installatie meetellen?",
+      "usageReportShort": "Verstuurt de versies, het aantal sites en de plug-ins, zonder adressen of personen.",
+      "usageReportDetails": "Wat precies"
     },
     "appearance": {
       "appearance": "Weergave",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Een systeemupdate vervangt het framework waarop elke site van dit platform draait. Daarom kan alleen een platformbeheerder updates zoeken of toepassen. Niets hier is specifiek voor uw site.",
       "checkingTheUpdateRegistry": "Updateregister controleren...",
       "systemUpdates": "Systeemupdates",
-      "frameworkCoreRegistrySynchronization": "Synchronisatie van framework-core en register",
-      "verifyingRegistry": "Register verifiëren...",
       "checkForUpdates": "Controleren op updates",
-      "updateAvailable": "Update beschikbaar",
       "frameworkUpToDate": "Framework is up-to-date",
-      "theCoreEnginePowersAll": "De core-engine drijft alle API-, database- en plugin-infrastructuur aan. Door deze bij te werken zorgt u voor de hoogste beveiliging, stabiliteit en prestaties van uw zakelijke platform.",
-      "installedVersion": "Geïnstalleerde versie",
-      "latestRegistryVersion": "Nieuwste versie in register",
-      "unknown": "Onbekend",
       "theRegistryDidNotReport": "Het register heeft geen nieuwste versie gemeld, dus het is onbekend of er een update is.",
       "applyingUpdate": "Update toepassen...",
       "applySystemUpdate": "Systeemupdate toepassen?",
       "youAreAboutToUpdate": "U staat op het punt {{PRODUCT_NAME}} bij te werken van v{{installedVersion}} naar v{{latestVersion}}. Voordat de update begint, wordt automatisch een volledige systeemback-up gemaakt. Hierbij worden systeembestanden overschreven en kan de dienst tijdelijk onderbroken zijn terwijl de server opnieuw opstart.",
       "youAreAboutToUpdateBesideRunning": "U staat op het punt {{PRODUCT_NAME}} bij te werken van v{{installedVersion}} naar v{{latestVersion}}. De nieuwe versie start naast de actieve; als die niet start, blijft de vorige versie draaien. Er wordt niet automatisch een back-up gemaakt — maak er eerst een als u die nodig hebt.",
       "noNotesWereWrittenFor": "Voor deze release zijn geen notities geschreven.",
-      "recommendedUpdate": "v{{version}} Aanbevolen update",
-      "installCore": "Core v{{version}} installeren",
-      "lastRegistrySync": "Laatste registersynchronisatie: {{at}}",
-      "releasesSinceOne": "1 release sinds deze",
-      "releasesSinceMany": "{{count}} releases sinds deze",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} wacht: er worden nu plugins geïnstalleerd. De update start vanzelf zodra ze klaar zijn.",
-        "automatic": "Updates automatisch installeren",
-        "automaticExplained": "Nieuwe versies worden geïnstalleerd zodra ze uitkomen. Een versie die als breaking is gemarkeerd, wacht altijd op de knop Installeren.",
         "notRunning": "De updaterservice draait niet op deze installatie, dus updates kunnen hier niet worden geïnstalleerd. Start de stack opnieuw met de huidige compose-bestanden om deze toe te voegen.",
         "turnedOff": "Updates zijn voor deze installatie uitgeschakeld in de .env (FROMCODE_UPDATER=off): deze wordt op een andere manier bijgewerkt.",
         "updating": "Bijwerken naar v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} is gemarkeerd als breaking en wordt daarom niet automatisch geïnstalleerd. Lees de notities en druk dan op de knop Installeren.",
         "succeeded": "Bijgewerkt naar v{{to}}.",
-        "ready": "De updater draait en controleert elke minuut op nieuwe versies.",
         "saveFailed": "De instelling kon niet worden opgeslagen",
         "requestedTitle": "Update aangevraagd",
         "requested": "De updater installeert v{{version}} binnen een minuut. De voortgang wordt op deze pagina getoond.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Marktplaats-plug-inupdates automatisch installeren",
-        "automaticExplained": "Nieuwere versies van geïnstalleerde marktplaats-plug-ins worden vanzelf geïnstalleerd, elk uur gecontroleerd. Een versie die een nieuwe toestemming vraagt, wacht altijd op je goedkeuring onder Plug-ins.",
         "off": "Automatische plug-inupdates staan uit. Werk plug-ins zelf bij vanaf de marktplaats.",
         "notChecked": "Nog niet gecontroleerd. De eerste controle loopt kort nadat het platform start, daarna elk uur.",
-        "current": "Gecontroleerd {{at}}. Elke geïnstalleerde plug-in heeft zijn nieuwste marktplaatsversie.",
-        "updated": "Gecontroleerd {{at}}. Laatst geïnstalleerd {{when}}: {{plugins}}.",
-        "failed": "Gecontroleerd {{at}}. Deze konden niet worden bijgewerkt: {{failed}}. Werk ze bij vanaf de marktplaats om de volledige fout te zien.",
         "unreachable": "Gecontroleerd {{at}}, maar de marktplaats antwoordde niet: {{error}}. Over een uur wordt het opnieuw geprobeerd.",
-        "saveFailed": "De instelling kon niet worden opgeslagen",
         "loadFailed": "De instelling kon niet worden geladen"
+      },
+      "platformAndMarketplacePlugins": "Het platform en de plug-ins van de marktplaats",
+      "status": {
+        "cannotInstall": "Updates kunnen niet worden geïnstalleerd",
+        "installing": "Versie {{version}} wordt geïnstalleerd",
+        "notInstalled": "Versie {{version}} is niet geïnstalleerd",
+        "newVersion": "Nieuwe versie {{version}} beschikbaar",
+        "unknown": "Het is niet bekend of er een nieuwe versie is",
+        "nowRunning": "{{product}}, nu draait {{version}}",
+        "sitesWork": "De sites werken.",
+        "sitesStop": "De sites staan even stil terwijl de onderdelen worden vervangen.",
+        "canClose": "U kunt de pagina sluiten.",
+        "updatedRolling": "{{product}} {{version}}, bijgewerkt {{when}} zonder de sites te stoppen",
+        "updated": "{{product}} {{version}}, bijgewerkt {{when}}",
+        "todayAt": "vandaag om {{time}}",
+        "whatsNew": "Wat is er nieuw",
+        "steps": {
+          "download": "Downloaden",
+          "replace": "Onderdelen vervangen",
+          "check": "Controle",
+          "finish": "Afronden"
+        }
+      },
+      "waiting": {
+        "title": "Wacht op u",
+        "asks": "Versie {{version}} vraagt om: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatisch bijwerken",
+        "platform": "Platform",
+        "platformOn": "Nieuwe versies worden vanzelf geïnstalleerd. Een incompatibele versie wacht op u.",
+        "platformOff": "Nieuwe versies wachten tot u ze installeert.",
+        "plugins": "Plug-ins van de marktplaats",
+        "pluginsOn": "Controle elk uur, laatst {{at}}. Een nieuwe toestemming wacht op u."
       }
     },
     "components": {

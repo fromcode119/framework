@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js spúšťa tému a pluginy tohto webu. Stránok natívne: {{native}}; cez Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js spúšťa všetko, čo téma a pluginy tohto webu používajú.",
       "nativeStatusChecks": "Porovnané s Node od {{since}}: {{identical}} zhodných, {{different}} odlišných, {{notRendered}} nevykreslených natívne.",
-      "nativeStatusLastDifferent": "Posledná odlišná stránka: {{path}}, v {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Posledná odlišná stránka: {{path}}, v {{where}} ({{when}}).",
+      "usageReportAsk": "Môžeme započítať túto inštaláciu?",
+      "usageReportShort": "Odosiela verzie, počet webov a pluginy, bez adries a osôb.",
+      "usageReportDetails": "Čo presne"
     },
     "appearance": {
       "appearance": "Vzhľad",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Aktualizácia systému nahrádza framework, na ktorom bežia všetky lokality tejto platformy, preto ju môže skontrolovať alebo nainštalovať iba správca platformy. Nič z tohto sa netýka iba vašej lokality.",
       "checkingTheUpdateRegistry": "Kontroluje sa register aktualizácií...",
       "systemUpdates": "Aktualizácie systému",
-      "frameworkCoreRegistrySynchronization": "Jadro frameworku a synchronizácia registra",
-      "verifyingRegistry": "Overuje sa register...",
       "checkForUpdates": "Skontrolovať aktualizácie",
-      "updateAvailable": "Aktualizácia je k dispozícii",
       "frameworkUpToDate": "Framework je aktuálny",
-      "theCoreEnginePowersAll": "Jadro poháňa celú infraštruktúru API, databázy a pluginov. Jeho aktualizovanie zaručuje najvyššiu bezpečnosť, stabilitu a výkon vašej podnikovej platformy.",
-      "installedVersion": "Nainštalovaná verzia",
-      "latestRegistryVersion": "Najnovšia verzia v registri",
-      "unknown": "Neznáme",
       "theRegistryDidNotReport": "Register neuviedol najnovšiu verziu, preto nie je známe, či existuje aktualizácia.",
       "applyingUpdate": "Aplikuje sa aktualizácia...",
       "applySystemUpdate": "Aplikovať aktualizáciu systému?",
       "youAreAboutToUpdate": "Chystáte sa aktualizovať {{PRODUCT_NAME}} z v{{installedVersion}} na v{{latestVersion}}. Pred pokračovaním sa automaticky vytvorí úplná záloha systému. Tento proces prepíše systémové súbory a počas reštartu servera môže spôsobiť dočasný výpadok služby.",
       "youAreAboutToUpdateBesideRunning": "Chystáte sa aktualizovať {{PRODUCT_NAME}} z v{{installedVersion}} na v{{latestVersion}}. Nová verzia sa spustí vedľa bežiacej; ak sa nespustí, predchádzajúca verzia beží ďalej. Záloha sa nevytvára automaticky — ak ju potrebujete, vytvorte ju vopred.",
       "noNotesWereWrittenFor": "K tomuto vydaniu neboli napísané žiadne poznámky.",
-      "recommendedUpdate": "v{{version}} Odporúčaná aktualizácia",
-      "installCore": "Nainštalovať jadro v{{version}}",
-      "lastRegistrySync": "Posledná synchronizácia registra: {{at}}",
-      "releasesSinceOne": "Od tohto vydania vyšlo 1 ďalšie",
-      "releasesSinceMany": "Počet vydaní od tohto: {{count}}",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} čaká: práve sa inštalujú pluginy. Aktualizácia sa spustí sama, keď budú hotové.",
-        "automatic": "Inštalovať aktualizácie automaticky",
-        "automaticExplained": "Nové verzie sa inštalujú hneď po vydaní. Verzia označená ako nekompatibilná vždy čaká na tlačidlo Inštalovať.",
         "notRunning": "Služba aktualizátora v tejto inštalácii nebeží, preto odtiaľto nemožno inštalovať aktualizácie. Ak ju chcete pridať, spustite stack znova s aktuálnymi súbormi compose.",
         "turnedOff": "Aktualizácie sú pre túto inštaláciu vypnuté v jej .env (FROMCODE_UPDATER=off): aktualizuje sa iným spôsobom.",
         "updating": "Aktualizuje sa na v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} je označená ako nekompatibilná, preto sa neinštaluje automaticky. Prečítajte si jej poznámky a potom stlačte tlačidlo Inštalovať.",
         "succeeded": "Aktualizované na v{{to}}.",
-        "ready": "Aktualizátor beží a každú minútu kontroluje nové verzie.",
         "saveFailed": "Nastavenie sa nepodarilo uložiť",
         "requestedTitle": "Aktualizácia vyžiadaná",
         "requested": "Aktualizátor nainštaluje v{{version}} do minúty. Priebeh sa zobrazuje na tejto stránke.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Automaticky inštalovať aktualizácie pluginov z trhoviska",
-        "automaticExplained": "Novšie verzie nainštalovaných pluginov z trhoviska sa inštalujú samy, kontrola každú hodinu. Verzia, ktorá žiada o nové povolenie, vždy čaká na vaše schválenie v sekcii Pluginy.",
         "off": "Automatické aktualizácie pluginov sú vypnuté. Aktualizujte pluginy z trhoviska ručne.",
         "notChecked": "Zatiaľ neskontrolované. Prvá kontrola prebehne krátko po spustení platformy, potom každú hodinu.",
-        "current": "Skontrolované {{at}}. Každý nainštalovaný plugin má najnovšiu verziu z trhoviska.",
-        "updated": "Skontrolované {{at}}. Naposledy nainštalované {{when}}: {{plugins}}.",
-        "failed": "Skontrolované {{at}}. Tieto sa nepodarilo aktualizovať: {{failed}}. Aktualizujte ich z trhoviska, aby ste videli celú chybu.",
         "unreachable": "Skontrolované {{at}}, ale trhovisko neodpovedalo: {{error}}. Skúsi sa znova o hodinu.",
-        "saveFailed": "Nastavenie sa nepodarilo uložiť",
         "loadFailed": "Nastavenie sa nepodarilo načítať"
+      },
+      "platformAndMarketplacePlugins": "Platforma a pluginy z trhoviska",
+      "status": {
+        "cannotInstall": "Aktualizácie sa nedajú nainštalovať",
+        "installing": "Inštaluje sa verzia {{version}}",
+        "notInstalled": "Verzia {{version}} nebola nainštalovaná",
+        "newVersion": "K dispozícii je nová verzia {{version}}",
+        "unknown": "Nie je známe, či existuje nová verzia",
+        "nowRunning": "{{product}}, teraz beží {{version}}",
+        "sitesWork": "Weby fungujú.",
+        "sitesStop": "Weby sa pri výmene častí nakrátko zastavia.",
+        "canClose": "Stránku môžete zavrieť.",
+        "updatedRolling": "{{product}} {{version}}, aktualizované {{when}} bez zastavenia webov",
+        "updated": "{{product}} {{version}}, aktualizované {{when}}",
+        "todayAt": "dnes o {{time}}",
+        "whatsNew": "Čo je nové",
+        "steps": {
+          "download": "Sťahovanie",
+          "replace": "Výmena častí",
+          "check": "Kontrola",
+          "finish": "Dokončenie"
+        }
+      },
+      "waiting": {
+        "title": "Čaká na vás",
+        "asks": "Verzia {{version}} žiada: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatické aktualizácie",
+        "platform": "Platforma",
+        "platformOn": "Nové verzie sa inštalujú samy. Nekompatibilná verzia čaká na vás.",
+        "platformOff": "Nové verzie čakajú, kým ich nainštalujete.",
+        "plugins": "Pluginy z trhoviska",
+        "pluginsOn": "Kontrola každú hodinu, posledná {{at}}. Nové oprávnenie čaká na vás."
       }
     },
     "components": {

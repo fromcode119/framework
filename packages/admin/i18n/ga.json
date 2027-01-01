@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "Ritheann lyite.js téama agus breiseáin an tsuímh seo. Leathanaigh dhúchasacha: {{native}}; ó Node: {{node}}.",
       "nativeStatusCanRun": "Ritheann lyite.js gach rud a úsáideann téama agus breiseáin an tsuímh seo.",
       "nativeStatusChecks": "I gcomparáid le Node ó {{since}}: {{identical}} comhionann, {{different}} difriúil, {{notRendered}} nár tarraingíodh go dúchasach.",
-      "nativeStatusLastDifferent": "An leathanach difriúil is déanaí: {{path}}, in {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "An leathanach difriúil is déanaí: {{path}}, in {{where}} ({{when}}).",
+      "usageReportAsk": "An gcomhairfimid an tsuiteáil seo?",
+      "usageReportShort": "Seolann sé na leaganacha, líon na suíomhanna agus na breiseáin, gan seoltaí ná daoine.",
+      "usageReportDetails": "Cad go díreach"
     },
     "appearance": {
       "appearance": "Cuma",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Cuireann nuashonrú córais an creat a ritheann gach suíomh ar an ardán seo in ionad an tseanchinn, mar sin ní féidir ach le riarthóir ardáin ceann a sheiceáil nó a chur i bhfeidhm. Níl aon rud anseo sainiúil do do shuíomh.",
       "checkingTheUpdateRegistry": "Clárlann na nuashonruithe á seiceáil...",
       "systemUpdates": "Nuashonruithe Córais",
-      "frameworkCoreRegistrySynchronization": "Croí an chreata agus sioncrónú na clárlainne",
-      "verifyingRegistry": "Clárlann á fíorú...",
       "checkForUpdates": "Seiceáil le haghaidh nuashonruithe",
-      "updateAvailable": "Nuashonrú ar fáil",
       "frameworkUpToDate": "Tá an creat cothrom le dáta",
-      "theCoreEnginePowersAll": "Is é an croí-inneall a thiomáineann bonneagar uile an API, an bhunachair sonraí agus na mbreiseán. Má choinnítear cothrom le dáta é, cinntítear an tslándáil, an chobhsaíocht agus an fheidhmíocht is airde d'ardán d'fhiontair.",
-      "installedVersion": "Leagan Suiteáilte",
-      "latestRegistryVersion": "An Leagan is Déanaí sa Chlárlann",
-      "unknown": "Anaithnid",
       "theRegistryDidNotReport": "Níor thuairiscigh an chlárlann an leagan is déanaí, mar sin ní fios an bhfuil nuashonrú ann.",
       "applyingUpdate": "Nuashonrú á chur i bhfeidhm...",
       "applySystemUpdate": "An bhfuil fonn ort an nuashonrú córais a chur i bhfeidhm?",
       "youAreAboutToUpdate": "Tá tú ar tí {{PRODUCT_NAME}} a nuashonrú ó v{{installedVersion}} go v{{latestVersion}}. Cruthófar cúltaca iomlán den chóras go huathoibríoch roimh dul ar aghaidh. Scríobhfaidh an próiseas seo thar chomhaid an chórais agus d'fhéadfadh sé cur isteach sealadach a dhéanamh ar an tseirbhís fad a atosaíonn an freastalaí.",
       "youAreAboutToUpdateBesideRunning": "Tá tú ar tí {{PRODUCT_NAME}} a nuashonrú ó v{{installedVersion}} go v{{latestVersion}}. Tosaíonn an leagan nua taobh leis an gceann atá ar siúl; mura dtosaíonn sé, leanann an leagan roimhe ag obair. Ní chruthaítear cúltaca go huathoibríoch — cruthaigh ceann ar dtús más gá duit é.",
       "noNotesWereWrittenFor": "Níor scríobhadh aon nótaí don eisiúint seo.",
-      "recommendedUpdate": "v{{version}} Nuashonrú Molta",
-      "installCore": "Suiteáil an Croí v{{version}}",
-      "lastRegistrySync": "Sioncrónú deireanach clárlainne: {{at}}",
-      "releasesSinceOne": "1 eisiúint ó shin",
-      "releasesSinceMany": "{{count}} eisiúint ó shin",
       "selfUpdate": {
         "waitingPlugins": "Tá v{{version}} ag fanacht: tá breiseáin á suiteáil faoi láthair. Tosóidh an nuashonrú uaidh féin a luaithe a bheidh siad críochnaithe.",
-        "automatic": "Suiteáil nuashonruithe go huathoibríoch",
-        "automaticExplained": "Suiteáiltear leaganacha nua de réir mar a eisítear iad. Fanann leagan atá marcáilte mar leagan briste i gcónaí leis an gcnaipe Suiteáil.",
         "notRunning": "Níl seirbhís an nuashonraitheora ag rith ar an suiteáil seo, mar sin ní féidir nuashonruithe a shuiteáil as seo. Atosaigh an stack leis na comhaid compose reatha chun é a chur leis.",
         "turnedOff": "Tá nuashonruithe múchta don suiteáil seo ina .env (FROMCODE_UPDATER=off): nuashonraítear í ar bhealach eile.",
         "updating": "Nuashonrú go v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "Tá v{{version}} marcáilte mar leagan briste, mar sin ní shuiteáiltear go huathoibríoch é. Léigh a nótaí, ansin brúigh an cnaipe Suiteáil.",
         "succeeded": "Nuashonraithe go v{{to}}.",
-        "ready": "Tá an nuashonraitheoir ag rith agus seiceálann sé le haghaidh leaganacha nua gach nóiméad.",
         "saveFailed": "Níorbh fhéidir an socrú a shábháil",
         "requestedTitle": "Iarradh nuashonrú",
         "requested": "Suiteálann an nuashonraitheoir v{{version}} laistigh de nóiméad. Taispeántar an dul chun cinn ar an leathanach seo.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Suiteáil nuashonruithe breiseán ón margadh go huathoibríoch",
-        "automaticExplained": "Suiteáiltear leaganacha níos nuaí de bhreiseáin an mhargaidh atá suiteáilte astu féin, seiceáil gach uair an chloig. Fanann leagan a iarrann cead nua i gcónaí le do cheadú faoi Bhreiseáin.",
         "off": "Tá nuashonrú uathoibríoch na mbreiseán múchta. Nuashonraigh na breiseáin ón margadh tú féin.",
         "notChecked": "Gan seiceáil fós. Ritheann an chéad seiceáil go gairid tar éis don ardán tosú, ansin gach uair an chloig.",
-        "current": "Seiceáladh {{at}}. Tá gach breiseán suiteáilte ar an leagan margaidh is déanaí aige.",
-        "updated": "Seiceáladh {{at}}. Suiteáladh is déanaí {{when}}: {{plugins}}.",
-        "failed": "Seiceáladh {{at}}. Níorbh fhéidir iad seo a nuashonrú: {{failed}}. Nuashonraigh ón margadh iad chun an earráid iomlán a fheiceáil.",
         "unreachable": "Seiceáladh {{at}}, ach níor fhreagair an margadh: {{error}}. Déanfar iarracht arís i gceann uair an chloig.",
-        "saveFailed": "Níorbh fhéidir an socrú a shábháil",
         "loadFailed": "Níorbh fhéidir an socrú a lódáil"
+      },
+      "platformAndMarketplacePlugins": "An t-ardán agus breiseáin an mhargaidh",
+      "status": {
+        "cannotInstall": "Ní féidir nuashonruithe a shuiteáil",
+        "installing": "Leagan {{version}} á shuiteáil",
+        "notInstalled": "Níor suiteáladh leagan {{version}}",
+        "newVersion": "Tá leagan nua {{version}} ar fáil",
+        "unknown": "Ní fios an bhfuil leagan nua ann",
+        "nowRunning": "{{product}}, {{version}} ag rith anois",
+        "sitesWork": "Tá na suíomhanna ag obair.",
+        "sitesStop": "Stopann na suíomhanna ar feadh nóiméid fad a athraítear na páirteanna.",
+        "canClose": "Is féidir leat an leathanach a dhúnadh.",
+        "updatedRolling": "{{product}} {{version}}, nuashonraithe {{when}} gan na suíomhanna a stopadh",
+        "updated": "{{product}} {{version}}, nuashonraithe {{when}}",
+        "todayAt": "inniu ag {{time}}",
+        "whatsNew": "Cad atá nua",
+        "steps": {
+          "download": "Íoslódáil",
+          "replace": "Athrú na bpáirteanna",
+          "check": "Seiceáil",
+          "finish": "Críochnú"
+        }
+      },
+      "waiting": {
+        "title": "Ag fanacht leat",
+        "asks": "Iarrann leagan {{version}}: {{entries}}"
+      },
+      "automatic": {
+        "title": "Nuashonrú uathoibríoch",
+        "platform": "Ardán",
+        "platformOn": "Suiteáiltear leaganacha nua leo féin. Fanann leagan neamh-chomhoiriúnach leat.",
+        "platformOff": "Fanann leaganacha nua go suiteálfaidh tú iad.",
+        "plugins": "Breiseáin an mhargaidh",
+        "pluginsOn": "Seiceáil gach uair an chloig, an ceann deireanach {{at}}. Fanann cead nua leat."
       }
     },
     "components": {

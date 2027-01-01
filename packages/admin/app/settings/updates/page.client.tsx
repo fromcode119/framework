@@ -6,11 +6,6 @@ import { PlatformScopeGate } from '@/components/view/platform-scope-gate.client'
 import { PlatformAccess } from '@/lib/tenants/platform-access';
 import { AdminComponent } from '@/components/view/admin-component.client';
 import { Loader } from '@/components/ui/view/loader.client';
-import { RecordCard } from '@/components/ui/view/record-card.client';
-import { StateBadge } from '@/components/ui/view/state-badge.client';
-import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
-import { Alert } from '@/components/ui/view/alert.client';
-import { Text } from '@/components/ui/view/text.client';
 import { Button } from '@/components/ui/view/button.client';
 import { ButtonVariant } from '@/components/ui/enums/button-variant.enum';
 import { ConfirmDialog } from '@/components/ui/view/confirm-dialog.client';
@@ -19,9 +14,11 @@ import { AdminConstants } from '@/lib/constants/admin.constants';
 import { FrameworkIcons } from '@fromcode119/react';
 import { AppEnv } from '@/lib/env';
 import { CompactPageHeader } from '@/components/ui/view/compact-page-header.client';
-import { PendingReleaseList } from '@/app/settings/updates/pending-release-list.client';
-import { SelfUpdatePanel } from '@/app/settings/updates/self-update-panel.client';
-import { PluginAutoUpdatePanel } from '@/app/settings/updates/plugin-auto-update-panel.client';
+import { AutomaticUpdatesCard } from '@/app/settings/updates/automatic-updates-card.client';
+import { PlatformUpdateCard } from '@/app/settings/updates/platform-update-card.client';
+import { PlatformUpdateView } from '@/app/settings/updates/platform-update-view';
+import { WaitingPluginUpdates } from '@/app/settings/updates/waiting-plugin-updates.client';
+import { IPluginUpdateReport } from '@/app/settings/updates/interfaces/plugin-update-report.interface';
 import { PendingSavesBar } from '@/components/ui/view/pending-saves-bar.client';
 import { AdminI18n } from '@/lib/i18n/admin-i18n';
 import { PlatformUpdateFollower } from '@/lib/platform-work/platform-update-follower';
@@ -31,14 +28,9 @@ export class UpdatesPage extends AdminComponent {
   @state loading = true;
   @state updating = false;
   @state showConfirm = false;
-  /**
-   * Set when the registry check FAILED, or answered without a `latest`.
-   *
-   * "We could not check" used to render as "you are current": `latestVersion` fell back to the
-   * installed version and the badge went green "Framework Up to Date". An unreachable registry now
-   * says so and the badge stays neutral.
-   */
+  /** Set when the check FAILED: that is "not known", never "up to date". */
   @state checkError: string | null = null;
+  @state pluginReport: IPluginUpdateReport | null = null;
 
   /** Updating replaces the platform's own code, under every site at once. */
   private get canManagePlatform(): boolean {
@@ -61,39 +53,12 @@ export class UpdatesPage extends AdminComponent {
     return String(this.status?.current || AppEnv.APP_VERSION || '').trim();
   }
 
-  /** The registry's answer, or `''` when it did not give one. NEVER the installed version. */
-  private get latestVersion(): string {
-    return String(this.status?.latest ?? '').trim();
-  }
-
-  /** True only when the registry answered AND named a different version. */
-  private get hasUpdate(): boolean {
-    return Boolean(this.status?.hasUpdate && this.latestVersion && this.latestVersion !== this.installedVersion);
-  }
-
   /**
    * Whether this installation can rewrite its own files. The API says so; it is not inferred here,
    * because the admin cannot see the filesystem the api runs on.
    */
   private get canApplyInPlace(): boolean {
     return this.status?.canApplyInPlace !== false;
-  }
-
-  /**
-   * The updater service was asked for a version, or is installing one. The request returns at once and
-   * the work happens in that service, so without this the button went straight back to "Install core"
-   * and pressing it looked like nothing had happened. A held update (rolling was not possible) is not
-   * in progress: the panel below offers the restart for it.
-   */
-  private get updateInProgress(): boolean {
-    const selfUpdate = this.status?.selfUpdate;
-    if (!selfUpdate || selfUpdate.plan?.reason === 'heldRolling') return false;
-    return Boolean(selfUpdate.requested) || selfUpdate.status?.state === 'updating';
-  }
-
-  /** True when we do not know what the latest version is — distinct from "you are up to date". */
-  private get latestVersionUnknown(): boolean {
-    return Boolean(this.checkError) || !this.latestVersion;
   }
 
   @bound
@@ -116,6 +81,21 @@ export class UpdatesPage extends AdminComponent {
   @bound
   takeStatus(check: any): void {
     this.status = check;
+  }
+
+  @bound
+  takeReport(report: IPluginUpdateReport | null): void {
+    this.pluginReport = report;
+  }
+
+  @bound
+  checkAgain(): void {
+    void this.fetchStatus(true); // look again, not from the api's memory
+  }
+
+  @bound
+  refresh(): void {
+    void this.fetchStatus();
   }
 
   @bound
@@ -175,71 +155,28 @@ export class UpdatesPage extends AdminComponent {
       );
     }
 
-    const theme = this.theme;
-    const loading = this.loading;
-    const updating = this.updating;
-    const status = this.status;
-
+    const { loading, updating, status } = this;
     if (loading && !status) return <Loader fullPage label={AdminI18n.t('settings.updates.checkingTheUpdateRegistry')} />;
 
-    const installedVersion = this.installedVersion;
-    const latestVersion = this.latestVersion;
-    const hasUpdate = this.hasUpdate;
-    const latestVersionUnknown = this.latestVersionUnknown;
-
+    const view = new PlatformUpdateView(status, this.checkError, this.installedVersion);
     return (
       <div className="flex flex-col h-full">
         <CompactPageHeader
-          theme={theme}
+          theme={this.theme}
           title={AdminI18n.t('settings.updates.systemUpdates')}
-          subtitle={AdminI18n.t('settings.updates.frameworkCoreRegistrySynchronization')}
+          subtitle={AdminI18n.t('settings.updates.platformAndMarketplacePlugins')}
           actions={(
-            <Button variant={ButtonVariant.SECONDARY} isLoading={loading} icon={<FrameworkIcons.Refresh size={15} />} onClick={() => this.fetchStatus(true) /* look again, not from the api's memory */}>
-              {loading ? AdminI18n.t('settings.updates.verifyingRegistry') : AdminI18n.t('settings.updates.checkForUpdates')}
+            <Button variant={ButtonVariant.SECONDARY} isLoading={loading} icon={<FrameworkIcons.Refresh size={15} />} onClick={this.checkAgain}>
+              {AdminI18n.t('settings.updates.checkForUpdates')}
             </Button>
           )}
         />
 
         <div className="fc-columns__stack">
-          <RecordCard
-            title={AppEnv.PRODUCT_NAME}
-            aside={(
-              <StateBadge tone={this.updateInProgress || hasUpdate ? 'warning' : latestVersionUnknown ? 'default' : 'success'}>
-                {this.updateInProgress ? AdminI18n.t('settings.updates.applyingUpdate') : hasUpdate ? AdminI18n.t('settings.updates.updateAvailable') : latestVersionUnknown ? AdminI18n.t('settings.updates.updateCheckFailed') : AdminI18n.t('settings.updates.frameworkUpToDate')}
-              </StateBadge>
-            )}
-          >
-            <div className="fc-stack">
-              <Text muted>{AdminI18n.t('settings.updates.theCoreEnginePowersAll')}</Text>
-              {/* NEVER echo the installed version as the latest. That is what made an unreachable
-                  registry look like "you are current". */}
-              <AdminFactGrid facts={[
-                { key: 'installed', label: AdminI18n.t('settings.updates.installedVersion'), value: installedVersion ? `v${installedVersion}` : '-' },
-                { key: 'latest', label: AdminI18n.t('settings.updates.latestRegistryVersion'), value: latestVersionUnknown ? AdminI18n.t('settings.updates.unknown') : `v${latestVersion}` },
-              ]} />
-              {latestVersionUnknown ? <Alert tone="danger">{this.checkError || AdminI18n.t('settings.updates.theRegistryDidNotReport')}</Alert> : null}
-
-              {hasUpdate ? (
-                <>
-                  {/* An image installation's button asks its updater service; any other installs in place. */}
-                  <Alert tone="warning" title={AdminI18n.t('settings.updates.recommendedUpdate', { version: latestVersion })}
-                    action={this.canApplyInPlace || this.status?.selfUpdate ? (
-                      <Button variant={ButtonVariant.PRIMARY} isLoading={updating || this.updateInProgress} onClick={this.openConfirm}>
-                        {updating || this.updateInProgress ? AdminI18n.t('settings.updates.applyingUpdate') : AdminI18n.t('settings.updates.installCore', { version: latestVersion })}
-                      </Button>
-                    ) : undefined} />
-                  {/* The notes are the release's own; nothing is written here for a release that said nothing. */}
-                  <PendingReleaseList releases={this.status?.releases || []} />
-                </>
-              ) : null}
-            </div>
-          </RecordCard>
-
-          {status?.selfUpdate && <SelfUpdatePanel selfUpdate={status.selfUpdate} onChanged={this.fetchStatus} onPolled={this.takeStatus} />}
-          <PluginAutoUpdatePanel />
+          <PlatformUpdateCard update={view} releases={status?.releases || []} installing={updating} onInstall={this.openConfirm} onChanged={this.refresh} onPolled={this.takeStatus} />
+          <WaitingPluginUpdates report={this.pluginReport} />
+          <AutomaticUpdatesCard platform={status?.selfUpdate ? status.selfUpdate.plan?.automatic === true : undefined} onPlatformSaved={this.refresh} onReport={this.takeReport} />
           <PendingSavesBar />
-
-          {status?.lastUpdated ? <Text size="xsmall" muted>{AdminI18n.t('settings.updates.lastRegistrySync', { at: new Date(status.lastUpdated).toLocaleString(AdminI18n.locale) })}</Text> : null}
 
           <ConfirmDialog
             isOpen={this.showConfirm}
@@ -247,7 +184,7 @@ export class UpdatesPage extends AdminComponent {
             onConfirm={this.handleUpdate}
             isLoading={updating}
             title={AdminI18n.t('settings.updates.applySystemUpdate')}
-            description={AdminI18n.t(this.canApplyInPlace ? 'settings.updates.youAreAboutToUpdate' : 'settings.updates.youAreAboutToUpdateBesideRunning', { PRODUCT_NAME: AppEnv.PRODUCT_NAME, installedVersion: installedVersion, latestVersion: latestVersion })}
+            description={AdminI18n.t(this.canApplyInPlace ? 'settings.updates.youAreAboutToUpdate' : 'settings.updates.youAreAboutToUpdateBesideRunning', { PRODUCT_NAME: AppEnv.PRODUCT_NAME, installedVersion: this.installedVersion, latestVersion: view.latest })}
           />
         </div>
       </div>

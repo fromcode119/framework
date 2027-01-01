@@ -3646,6 +3646,37 @@ button.fc-timeline__step:hover .fc-timeline__value { text-decoration-style: soli
   .fc-timeline__tag { grid-column: 3; }
 }
 
+/* ---------- How one thing is right now, said large (StatusCard) ---------- */
+.fc-status-card { --fc-tone: var(--fc-info); container-type: inline-size; overflow: hidden; }
+.fc-status-card[data-tone="success"] { --fc-tone: var(--fc-success); }
+.fc-status-card[data-tone="warning"] { --fc-tone: var(--fc-warning); }
+.fc-status-card[data-tone="danger"] { --fc-tone: var(--fc-danger); }
+.fc-status-card__head { display: flex; align-items: center; gap: 16px; padding: 20px var(--fc-card-pad-x); }
+.fc-status-card__mark { display: inline-flex; flex: none; align-items: center; justify-content: center; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--fc-tone) 12%, var(--fc-surface)); color: var(--fc-tone); }
+.fc-status-card__text { flex: 1 1 auto; min-width: 0; }
+.fc-status-card__title { margin: 0; font-size: 18px; line-height: 26px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
+.fc-status-card__line { max-width: 80ch; margin: 2px 0 0; font-size: 13px; line-height: 20px; color: var(--fc-text-muted); overflow-wrap: anywhere; }
+.fc-status-card__action { flex: none; }
+.fc-status-card__body { padding: 16px var(--fc-card-pad-x) 20px; border-top: 1px solid var(--fc-border); }
+.fc-status-card .fc-timeline__step[data-state="past"] .fc-timeline__bar { background: var(--fc-success); }
+.fc-status-card__points-title { margin: 0 0 8px; font-size: 13px; line-height: 20px; font-weight: var(--fc-weight-strong); color: var(--fc-text); }
+.fc-status-card__points { display: grid; gap: 4px; max-width: 80ch; margin: 0; padding-inline-start: 18px; list-style: disc; font-size: 13px; line-height: 20px; color: var(--fc-text-muted); overflow-wrap: anywhere; }
+.fc-status-card__release + .fc-status-card__release { margin-top: 16px; }
+@container (max-width: 480px) {
+  .fc-status-card__head { flex-wrap: wrap; padding: 16px; }
+  .fc-status-card__text { flex-basis: calc(100% - 56px); }
+  .fc-status-card__action { width: 100%; }
+  .fc-status-card__action > .fc-btn { width: 100%; justify-content: center; }
+  .fc-status-card__body { padding: 16px; }
+  .fc-status-card .fc-timeline__line { flex-direction: column; }
+  .fc-status-card .fc-timeline__item { flex: none; }
+  .fc-status-card .fc-timeline__step { grid-template-columns: 6px minmax(0, 1fr); column-gap: 12px; }
+  .fc-status-card .fc-timeline__bar { grid-row: auto; height: auto; min-height: 24px; margin: 0; }
+}
+/* The rows under a status card start on the same edge as its text. */
+.fc-status-rows { --fc-settings-pad-x: var(--fc-card-pad-x); }
+@media (max-width: 639.98px) { .fc-status-rows { --fc-settings-pad-x: 16px; } }
+
 /* ---------- From when to when: two choices and one calendar ---------- */
 .fc-period { display: grid; gap: 22px; }
 .fc-period__edge { display: grid; gap: 6px; }
@@ -3985,6 +4016,8 @@ body:has(.fc-edit-footer) main { padding-bottom: 88px; }
 .fc-alert__text { flex: 1 1 16rem; min-width: 0; margin: 0; color: var(--fc-text-muted); }
 .fc-alert__title { margin-inline-end: 8px; color: var(--fc-text); font-weight: var(--fc-weight-strong); }
 .fc-alert__text strong { color: var(--fc-text); font-weight: var(--fc-weight-strong); }
+.fc-alert__link { color: inherit; white-space: nowrap; text-decoration: underline; text-underline-offset: 2px; }
+.fc-alert__link:hover { color: var(--fc-text); }
 .fc-alert__action { display: flex; flex: none; align-items: center; gap: 8px; }
 .fc-page-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 16px; margin-bottom: 16px; }
 .fc-page-bar__lead { display: flex; flex: 1 1 auto; min-width: 0; }

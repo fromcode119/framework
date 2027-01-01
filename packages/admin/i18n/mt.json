@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js iħaddem it-tema u l-plugins ta' dan is-sit. Paġni nattivi: {{native}}; minn Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js iħaddem kull ma jużaw it-tema u l-plugins ta' dan is-sit.",
       "nativeStatusChecks": "Imqabbel ma' Node minn {{since}}: {{identical}} identiċi, {{different}} differenti, {{notRendered}} mhux miġbuda b'mod nattiv.",
-      "nativeStatusLastDifferent": "L-aħħar paġna differenti: {{path}}, f'{{where}} ({{when}})."
+      "nativeStatusLastDifferent": "L-aħħar paġna differenti: {{path}}, f'{{where}} ({{when}}).",
+      "usageReportAsk": "Nistgħu ngħoddu din l-installazzjoni?",
+      "usageReportShort": "Tibgħat il-verżjonijiet, in-numru ta' siti u l-plugins, mingħajr indirizzi jew nies.",
+      "usageReportDetails": "X'inhu eżattament"
     },
     "appearance": {
       "appearance": "Dehra",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Aġġornament tas-sistema jissostitwixxi l-framework li fuqu jaħdem kull sit f'din il-pjattaforma, għalhekk amministratur tal-pjattaforma biss jista' jfittex jew japplika wieħed. Xejn minn dan mhu speċifiku għas-sit tiegħek.",
       "checkingTheUpdateRegistry": "Qed jiġi vverifikat ir-reġistru tal-aġġornamenti...",
       "systemUpdates": "Aġġornamenti tas-sistema",
-      "frameworkCoreRegistrySynchronization": "Sinkronizzazzjoni tal-qalba tal-framework u tar-reġistru",
-      "verifyingRegistry": "Qed jiġi vverifikat ir-reġistru...",
       "checkForUpdates": "Fittex aġġornamenti",
-      "updateAvailable": "Hemm aġġornament disponibbli",
       "frameworkUpToDate": "Il-framework huwa aġġornat",
-      "theCoreEnginePowersAll": "Il-magna ewlenija tħaddem l-infrastruttura kollha tal-API, tad-Database u tal-Plugins. Iż-żamma aġġornata tiżgura l-ogħla sigurtà, stabbiltà u prestazzjoni għall-pjattaforma tiegħek.",
-      "installedVersion": "Verżjoni installata",
-      "latestRegistryVersion": "L-aħħar verżjoni fir-reġistru",
-      "unknown": "Mhux magħruf",
       "theRegistryDidNotReport": "Ir-reġistru ma rrappurtax l-aħħar verżjoni, għalhekk mhux magħruf jekk hemmx aġġornament.",
       "applyingUpdate": "Qed jiġi applikat l-aġġornament...",
       "applySystemUpdate": "Tapplika l-aġġornament tas-sistema?",
       "youAreAboutToUpdate": "Se taġġorna {{PRODUCT_NAME}} minn v{{installedVersion}} għal v{{latestVersion}}. Qabel ma jkompli, jinħoloq awtomatikament backup sħiħ tas-sistema. Dan il-proċess jikteb fuq il-fajls tas-sistema u jista' jikkawża interruzzjoni temporanja tas-servizz waqt li s-server jerġa' jibda.",
       "youAreAboutToUpdateBesideRunning": "Se taġġorna {{PRODUCT_NAME}} minn v{{installedVersion}} għal v{{latestVersion}}. Il-verżjoni l-ġdida tibda ħdejn dik li qed taħdem; jekk ma tibdiex, il-verżjoni ta’ qabel tibqa’ taħdem. Ma tinħoloq l-ebda kopja ta’ sigurtà awtomatikament — oħloq waħda qabel jekk teħtieġha.",
       "noNotesWereWrittenFor": "Ma nkitbu l-ebda noti għal din il-verżjoni.",
-      "recommendedUpdate": "v{{version}} Aġġornament rakkomandat",
-      "installCore": "Installa l-Qalba v{{version}}",
-      "lastRegistrySync": "L-aħħar sinkronizzazzjoni tar-reġistru: {{at}}",
-      "releasesSinceOne": "Verżjoni waħda ġdida minn din",
-      "releasesSinceMany": "{{count}} verżjonijiet ġodda minn din",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} qed tistenna: bħalissa qed jiġu installati plugins. L-aġġornament jibda waħdu hekk kif ikunu lesti.",
-        "automatic": "Installa l-aġġornamenti awtomatikament",
-        "automaticExplained": "Il-verżjonijiet il-ġodda jiġu installati hekk kif joħorġu. Verżjoni mmarkata bħala breaking dejjem tistenna l-buttuna Installa.",
         "notRunning": "Is-servizz tal-aġġornament mhux qed jaħdem f'din l-installazzjoni, għalhekk l-aġġornamenti ma jistgħux jiġu installati minn hawn. Erġa' ibda l-istack bil-fajls compose attwali biex iżżidu.",
         "turnedOff": "L-aġġornamenti huma mitfija għal din l-installazzjoni fil-.env tagħha (FROMCODE_UPDATER=off): tiġi aġġornata b'mod ieħor.",
         "updating": "Qed jiġi aġġornat għal v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} hija mmarkata bħala breaking, għalhekk ma tiġix installata awtomatikament. Aqra n-noti tagħha, imbagħad agħfas il-buttuna Installa.",
         "succeeded": "Ġie aġġornat għal v{{to}}.",
-        "ready": "Is-servizz tal-aġġornament qed jaħdem u jfittex verżjonijiet ġodda kull minuta.",
         "saveFailed": "Is-setting ma setax jiġi ssejvjat",
         "requestedTitle": "Aġġornament mitlub",
         "requested": "Is-servizz tal-aġġornament jinstalla v{{version}} fi żmien minuta. Il-progress jidher f'din il-paġna.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Installa l-aġġornamenti tal-plugins mis-suq awtomatikament",
-        "automaticExplained": "Verżjonijiet aktar ġodda tal-plugins installati mis-suq jiġu installati waħedhom, bi kontroll kull siegħa. Verżjoni li titlob permess ġdid dejjem tistenna l-approvazzjoni tiegħek fi Plugins.",
         "off": "L-aġġornament awtomatiku tal-plugins huwa mitfi. Aġġorna l-plugins mis-suq inti stess.",
         "notChecked": "Għadu ma ġiex ikkontrollat. L-ewwel kontroll jitħaddem ftit wara li tibda l-pjattaforma, imbagħad kull siegħa.",
-        "current": "Ikkontrollat {{at}}. Kull plugin installat jinsab fl-aħħar verżjoni tas-suq tiegħu.",
-        "updated": "Ikkontrollat {{at}}. L-aħħar installat {{when}}: {{plugins}}.",
-        "failed": "Ikkontrollat {{at}}. Dawn ma setgħux jiġu aġġornati: {{failed}}. Aġġornahom mis-suq biex tara l-iżball sħiħ.",
         "unreachable": "Ikkontrollat {{at}}, iżda s-suq ma weġibx: {{error}}. Jerġa’ jiġi ppruvat f’siegħa.",
-        "saveFailed": "Is-setting ma setax jiġi salvat",
         "loadFailed": "Is-setting ma setax jittella’"
+      },
+      "platformAndMarketplacePlugins": "Il-pjattaforma u l-plugins tas-suq",
+      "status": {
+        "cannotInstall": "L-aġġornamenti ma jistgħux jiġu installati",
+        "installing": "Qed tiġi installata l-verżjoni {{version}}",
+        "notInstalled": "Il-verżjoni {{version}} ma ġietx installata",
+        "newVersion": "Hemm verżjoni ġdida {{version}}",
+        "unknown": "Mhux magħruf jekk hemmx verżjoni ġdida",
+        "nowRunning": "{{product}}, issa taħdem il-{{version}}",
+        "sitesWork": "Is-siti jaħdmu.",
+        "sitesStop": "Is-siti jieqfu għal mument waqt li jinbidlu l-partijiet.",
+        "canClose": "Tista' tagħlaq il-paġna.",
+        "updatedRolling": "{{product}} {{version}}, aġġornata {{when}} mingħajr ma twaqqfu s-siti",
+        "updated": "{{product}} {{version}}, aġġornata {{when}}",
+        "todayAt": "illum fi {{time}}",
+        "whatsNew": "X'hemm ġdid",
+        "steps": {
+          "download": "Tniżżil",
+          "replace": "Bdil tal-partijiet",
+          "check": "Verifika",
+          "finish": "Tmiem"
+        }
+      },
+      "waiting": {
+        "title": "Qed tistenna lilek",
+        "asks": "Il-verżjoni {{version}} titlob: {{entries}}"
+      },
+      "automatic": {
+        "title": "Aġġornament awtomatiku",
+        "platform": "Pjattaforma",
+        "platformOn": "Il-verżjonijiet ġodda jiġu installati waħedhom. Verżjoni inkompatibbli tistenna lilek.",
+        "platformOff": "Il-verżjonijiet ġodda jistennew li tinstallahom.",
+        "plugins": "Plugins tas-suq",
+        "pluginsOn": "Verifika kull siegħa, l-aħħar {{at}}. Permess ġdid jistenna lilek."
       }
     },
     "components": {

@@ -142,7 +142,7 @@ export class PluginInstallationService {
    */
   async updateAllFromMarketplace(
     options: { progressReporter?: IPluginInstallProgressReporter } = {},
-  ): Promise<{ updated: string[]; failed: { slug: string; error: string }[]; heldForCore: { slug: string; version: string; required: string }[] }> {
+  ): Promise<{ updated: string[]; failed: { slug: string; error: string; needsApproval?: boolean }[]; heldForCore: { slug: string; version: string; required: string }[] }> {
     const catalog = await this.marketplace.fetchCatalog();
     const newer = (catalog || []).filter((entry) => {
       const installed = this.plugins.get(entry.slug);
@@ -171,7 +171,7 @@ export class PluginInstallationService {
     }
 
     const updated: string[] = [];
-    const failed: { slug: string; error: string }[] = [];
+    const failed: { slug: string; error: string; needsApproval?: boolean }[] = [];
 
     if (!updates.length) {
       PluginBatchEndReport.report({ updated, failed, held: heldForCore, running, restarting: false }, options.progressReporter);
@@ -195,7 +195,7 @@ export class PluginInstallationService {
           this.logger.warn(`Update for "${entry.slug}" to v${entry.version} held back: ${error.message}`);
           continue;
         }
-        failed.push({ slug: entry.slug, error: (error as Error).message });
+        failed.push({ slug: entry.slug, error: (error as Error).message, ...(PluginConsentRequiredError.is(error) ? { needsApproval: true } : {}) });
         options.progressReporter?.({ phase: 'plugin-failed', message: `Update failed for ${entry.slug}: ${(error as Error).message} — continuing with the rest.`, messageKey: 'pluginUpdateFailed', messageParams: { pluginSlug: entry.slug, error: String((error as Error).message) }, pluginSlug: entry.slug });
       }
     }

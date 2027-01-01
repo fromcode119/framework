@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js 可執行本站的主題和外掛。原生繪製的頁面：{{native}}；由 Node 繪製：{{node}}。",
       "nativeStatusCanRun": "lyite.js 可執行本站主題和外掛用到的全部內容。",
       "nativeStatusChecks": "自 {{since}} 起與 Node 比較：{{identical}} 個相同，{{different}} 個不同，{{notRendered}} 個未原生繪製。",
-      "nativeStatusLastDifferent": "最近一個不同的頁面：{{path}}，位於 {{where}}（{{when}}）。"
+      "nativeStatusLastDifferent": "最近一個不同的頁面：{{path}}，位於 {{where}}（{{when}}）。",
+      "usageReportAsk": "可以將此安裝計入統計嗎？",
+      "usageReportShort": "傳送版本、網站數量和外掛，不含網址和個人資料。",
+      "usageReportDetails": "具體內容"
     },
     "appearance": {
       "appearance": "外觀",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "系統更新會取代此平台上所有網站執行的框架，因此只有平台管理員能檢查或套用更新。此處內容並非專屬於您的網站。",
       "checkingTheUpdateRegistry": "正在檢查更新登錄庫...",
       "systemUpdates": "系統更新",
-      "frameworkCoreRegistrySynchronization": "框架核心與登錄庫同步",
-      "verifyingRegistry": "正在驗證登錄庫...",
       "checkForUpdates": "檢查更新",
-      "updateAvailable": "有可用的更新",
       "frameworkUpToDate": "框架已是最新版本",
-      "theCoreEnginePowersAll": "核心引擎支撐所有 API、資料庫與外掛基礎架構。保持更新可確保您的企業平台擁有最高的安全性、穩定性與效能。",
-      "installedVersion": "已安裝版本",
-      "latestRegistryVersion": "登錄庫最新版本",
-      "unknown": "未知",
       "theRegistryDidNotReport": "登錄庫未回報最新版本，因此無法得知是否有可用的更新。",
       "applyingUpdate": "正在套用更新...",
       "applySystemUpdate": "要套用系統更新嗎？",
       "youAreAboutToUpdate": "您即將把 {{PRODUCT_NAME}} 從 v{{installedVersion}} 更新至 v{{latestVersion}}。繼續之前會自動建立完整的系統備份。此程序將覆寫系統檔案，伺服器重新啟動期間服務可能暫時中斷。",
       "youAreAboutToUpdateBesideRunning": "您即將把 {{PRODUCT_NAME}} 從 v{{installedVersion}} 更新到 v{{latestVersion}}。新版本會在執行中的版本旁啟動；若未能啟動，先前的版本會繼續執行。系統不會自動建立備份——如有需要，請先建立。",
       "noNotesWereWrittenFor": "此版本沒有版本說明。",
-      "recommendedUpdate": "v{{version}} 建議更新",
-      "installCore": "安裝核心 v{{version}}",
-      "lastRegistrySync": "上次登錄庫同步：{{at}}",
-      "releasesSinceOne": "此版本之後已有 1 個新版本",
-      "releasesSinceMany": "此版本之後已有 {{count}} 個新版本",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} 正在等待：目前正在安裝外掛程式。安裝完成後更新會自動開始。",
-        "automatic": "自動安裝更新",
-        "automaticExplained": "新版本發布時會自動安裝。標示為重大變更的版本一律需按下「安裝」按鈕才會安裝。",
         "notRunning": "此安裝環境未執行更新程式服務，因此無法從這裡安裝更新。請使用目前的 compose 檔案重新啟動堆疊以加入此服務。",
         "turnedOff": "此安裝環境已在其 .env 中關閉更新（FROMCODE_UPDATER=off）：改以其他方式更新。",
         "updating": "正在更新至 v{{to}}：{{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} 標示為重大變更，因此不會自動安裝。請先閱讀其版本說明，再按下「安裝」按鈕。",
         "succeeded": "已更新至 v{{to}}。",
-        "ready": "更新程式正在執行，每分鐘檢查一次新版本。",
         "saveFailed": "無法儲存此設定",
         "requestedTitle": "已要求更新",
         "requested": "更新程式將在一分鐘內安裝 v{{version}}，進度會顯示於此頁面。",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "自動安裝應用市集外掛更新",
-        "automaticExplained": "已安裝的應用市集外掛的較新版本會自行安裝，每小時檢查一次。要求新權限的版本一律會在「外掛」中等待你核准。",
         "off": "外掛自動更新已關閉。請自行從應用市集更新外掛。",
         "notChecked": "尚未檢查。首次檢查會在平台啟動後不久執行，之後每小時一次。",
-        "current": "已於 {{at}} 檢查。每個已安裝外掛皆為其最新的應用市集版本。",
-        "updated": "已於 {{at}} 檢查。最近安裝 {{when}}：{{plugins}}。",
-        "failed": "已於 {{at}} 檢查。以下外掛無法更新：{{failed}}。請從應用市集更新它們以查看完整錯誤。",
         "unreachable": "已於 {{at}} 檢查，但應用市集未回應：{{error}}。將於一小時後重試。",
-        "saveFailed": "無法儲存設定",
         "loadFailed": "無法載入設定"
+      },
+      "platformAndMarketplacePlugins": "平台與市集外掛",
+      "status": {
+        "cannotInstall": "無法安裝更新",
+        "installing": "正在安裝版本 {{version}}",
+        "notInstalled": "版本 {{version}} 未安裝",
+        "newVersion": "有新版本 {{version}}",
+        "unknown": "無法得知是否有新版本",
+        "nowRunning": "{{product}}，目前執行 {{version}}",
+        "sitesWork": "網站正常運作。",
+        "sitesStop": "更換元件時網站會短暫停止。",
+        "canClose": "您可以關閉此頁面。",
+        "updatedRolling": "{{product}} {{version}}，{{when}}更新，網站未中斷",
+        "updated": "{{product}} {{version}}，{{when}}更新",
+        "todayAt": "今天 {{time}}",
+        "whatsNew": "新功能",
+        "steps": {
+          "download": "下載",
+          "replace": "更換元件",
+          "check": "檢查",
+          "finish": "完成"
+        }
+      },
+      "waiting": {
+        "title": "等待您處理",
+        "asks": "版本 {{version}} 要求：{{entries}}"
+      },
+      "automatic": {
+        "title": "自動更新",
+        "platform": "平台",
+        "platformOn": "新版本會自動安裝。不相容的版本會等待您處理。",
+        "platformOff": "新版本等待您安裝。",
+        "plugins": "市集外掛",
+        "pluginsOn": "每小時檢查，上次為{{at}}。新權限會等待您處理。"
       }
     },
     "components": {

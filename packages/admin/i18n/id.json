@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js menjalankan tema dan plugin situs ini. Halaman native: {{native}}; oleh Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js menjalankan semua yang digunakan tema dan plugin situs ini.",
       "nativeStatusChecks": "Dibandingkan dengan Node sejak {{since}}: {{identical}} identik, {{different}} berbeda, {{notRendered}} tidak digambar native.",
-      "nativeStatusLastDifferent": "Halaman berbeda terakhir: {{path}}, di {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Halaman berbeda terakhir: {{path}}, di {{where}} ({{when}}).",
+      "usageReportAsk": "Bolehkah kami menghitung instalasi ini?",
+      "usageReportShort": "Mengirim versi, jumlah situs, dan plugin, tanpa alamat atau orang.",
+      "usageReportDetails": "Apa tepatnya"
     },
     "appearance": {
       "appearance": "Tampilan",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Pembaruan sistem mengganti framework yang digunakan oleh setiap situs di platform ini, sehingga hanya admin platform yang dapat memeriksa atau menerapkannya. Tidak ada yang khusus untuk situs Anda di sini.",
       "checkingTheUpdateRegistry": "Memeriksa registri pembaruan...",
       "systemUpdates": "Pembaruan Sistem",
-      "frameworkCoreRegistrySynchronization": "Sinkronisasi inti framework & registri",
-      "verifyingRegistry": "Memverifikasi Registri...",
       "checkForUpdates": "Periksa Pembaruan",
-      "updateAvailable": "Pembaruan Tersedia",
       "frameworkUpToDate": "Framework Sudah Terbaru",
-      "theCoreEnginePowersAll": "Mesin inti menjalankan seluruh infrastruktur API, Database, dan Plugin. Selalu memperbaruinya menjamin keamanan, stabilitas, dan kinerja terbaik untuk platform perusahaan Anda.",
-      "installedVersion": "Versi Terpasang",
-      "latestRegistryVersion": "Versi Terbaru di Registri",
-      "unknown": "Tidak diketahui",
       "theRegistryDidNotReport": "Registri tidak melaporkan versi terbaru, sehingga tidak diketahui apakah ada pembaruan.",
       "applyingUpdate": "Menerapkan Pembaruan...",
       "applySystemUpdate": "Terapkan Pembaruan Sistem?",
       "youAreAboutToUpdate": "Anda akan memperbarui {{PRODUCT_NAME}} dari v{{installedVersion}} ke v{{latestVersion}}. Cadangan sistem lengkap akan dibuat secara otomatis sebelum melanjutkan. Proses ini akan menimpa file sistem dan dapat menyebabkan gangguan layanan sementara saat server dimulai ulang.",
       "youAreAboutToUpdateBesideRunning": "Anda akan memperbarui {{PRODUCT_NAME}} dari v{{installedVersion}} ke v{{latestVersion}}. Versi baru dijalankan di samping versi yang sedang berjalan; jika tidak berhasil dijalankan, versi sebelumnya tetap berjalan. Cadangan tidak dibuat secara otomatis — buat terlebih dahulu jika Anda membutuhkannya.",
       "noNotesWereWrittenFor": "Tidak ada catatan untuk rilis ini.",
-      "recommendedUpdate": "v{{version}} Pembaruan yang Disarankan",
-      "installCore": "Pasang Inti v{{version}}",
-      "lastRegistrySync": "Sinkronisasi Registri Terakhir: {{at}}",
-      "releasesSinceOne": "1 rilis sejak versi ini",
-      "releasesSinceMany": "{{count}} rilis sejak versi ini",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} sedang menunggu: plugin sedang dipasang. Pembaruan dimulai sendiri setelah selesai.",
-        "automatic": "Pasang pembaruan secara otomatis",
-        "automaticExplained": "Versi baru dipasang begitu dirilis. Versi yang ditandai breaking selalu menunggu tombol Pasang.",
         "notRunning": "Layanan pembaru tidak berjalan di instalasi ini, sehingga pembaruan tidak dapat dipasang dari sini. Jalankan ulang stack dengan file compose terkini untuk menambahkannya.",
         "turnedOff": "Pembaruan dinonaktifkan untuk instalasi ini di .env-nya (FROMCODE_UPDATER=off): instalasi ini diperbarui dengan cara lain.",
         "updating": "Memperbarui ke v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} ditandai breaking, sehingga tidak dipasang secara otomatis. Baca catatannya, lalu tekan tombol Pasang.",
         "succeeded": "Diperbarui ke v{{to}}.",
-        "ready": "Pembaru sedang berjalan dan memeriksa versi baru setiap menit.",
         "saveFailed": "Pengaturan tidak dapat disimpan",
         "requestedTitle": "Pembaruan diminta",
         "requested": "Pembaru akan memasang v{{version}} dalam satu menit. Progres ditampilkan di halaman ini.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Pasang pembaruan plugin marketplace secara otomatis",
-        "automaticExplained": "Versi lebih baru dari plugin marketplace yang terpasang akan terpasang sendiri, diperiksa setiap jam. Versi yang meminta izin baru selalu menunggu persetujuan Anda di Plugin.",
         "off": "Pembaruan plugin otomatis nonaktif. Perbarui plugin dari marketplace sendiri.",
         "notChecked": "Belum diperiksa. Pemeriksaan pertama berjalan tak lama setelah platform dimulai, lalu setiap jam.",
-        "current": "Diperiksa {{at}}. Setiap plugin terpasang berada pada versi marketplace terbarunya.",
-        "updated": "Diperiksa {{at}}. Terakhir dipasang {{when}}: {{plugins}}.",
-        "failed": "Diperiksa {{at}}. Ini tidak dapat diperbarui: {{failed}}. Perbarui dari marketplace untuk melihat kesalahan lengkapnya.",
         "unreachable": "Diperiksa {{at}}, tetapi marketplace tidak menjawab: {{error}}. Akan dicoba lagi dalam satu jam.",
-        "saveFailed": "Pengaturan tidak dapat disimpan",
         "loadFailed": "Pengaturan tidak dapat dimuat"
+      },
+      "platformAndMarketplacePlugins": "Platform dan plugin dari marketplace",
+      "status": {
+        "cannotInstall": "Pembaruan tidak dapat dipasang",
+        "installing": "Memasang versi {{version}}",
+        "notInstalled": "Versi {{version}} tidak terpasang",
+        "newVersion": "Versi baru {{version}} tersedia",
+        "unknown": "Tidak diketahui apakah ada versi baru",
+        "nowRunning": "{{product}}, kini menjalankan {{version}}",
+        "sitesWork": "Situs tetap berjalan.",
+        "sitesStop": "Situs berhenti sebentar saat bagian-bagiannya diganti.",
+        "canClose": "Anda dapat menutup halaman ini.",
+        "updatedRolling": "{{product}} {{version}}, diperbarui {{when}} tanpa menghentikan situs",
+        "updated": "{{product}} {{version}}, diperbarui {{when}}",
+        "todayAt": "hari ini pukul {{time}}",
+        "whatsNew": "Yang baru",
+        "steps": {
+          "download": "Unduh",
+          "replace": "Penggantian bagian",
+          "check": "Pemeriksaan",
+          "finish": "Penyelesaian"
+        }
+      },
+      "waiting": {
+        "title": "Menunggu Anda",
+        "asks": "Versi {{version}} meminta: {{entries}}"
+      },
+      "automatic": {
+        "title": "Pembaruan otomatis",
+        "platform": "Platform",
+        "platformOn": "Versi baru terpasang sendiri. Versi yang tidak kompatibel menunggu Anda.",
+        "platformOff": "Versi baru menunggu Anda memasangnya.",
+        "plugins": "Plugin dari marketplace",
+        "pluginsOn": "Diperiksa setiap jam, terakhir {{at}}. Izin baru menunggu Anda."
       }
     },
     "components": {

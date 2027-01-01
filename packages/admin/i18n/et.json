@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js käivitab saidi teema ja pistikprogrammid. Natiivselt joonistatud lehti: {{native}}; Node'i poolt: {{node}}.",
       "nativeStatusCanRun": "lyite.js käivitab kõik, mida saidi teema ja pistikprogrammid kasutavad.",
       "nativeStatusChecks": "Võrreldud Node'iga alates {{since}}: {{identical}} identset, {{different}} erinevat, {{notRendered}} natiivselt joonistamata.",
-      "nativeStatusLastDifferent": "Viimane erinev leht: {{path}}, kohas {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Viimane erinev leht: {{path}}, kohas {{where}} ({{when}}).",
+      "usageReportAsk": "Kas loeme selle paigalduse kaasa?",
+      "usageReportShort": "Saadab versioonid, saitide arvu ja pluginad, ilma aadresside ja isikuteta.",
+      "usageReportDetails": "Mida täpselt"
     },
     "appearance": {
       "appearance": "Välimus",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Süsteemiuuendus asendab raamistiku, millel töötavad kõik selle platvormi saidid, seega saab uuendusi kontrollida ja rakendada ainult platvormi administraator. Miski siin ei ole teie saidipõhine.",
       "checkingTheUpdateRegistry": "Uuenduste registri kontrollimine...",
       "systemUpdates": "Süsteemiuuendused",
-      "frameworkCoreRegistrySynchronization": "Raamistiku tuuma ja registri sünkroonimine",
-      "verifyingRegistry": "Registri kontrollimine...",
       "checkForUpdates": "Otsi uuendusi",
-      "updateAvailable": "Uuendus saadaval",
       "frameworkUpToDate": "Raamistik on ajakohane",
-      "theCoreEnginePowersAll": "Tuumik käitab kogu API, andmebaasi ja pluginate infrastruktuuri. Selle ajakohasena hoidmine tagab teie ettevõtteplatvormile parima turvalisuse, stabiilsuse ja jõudluse.",
-      "installedVersion": "Paigaldatud versioon",
-      "latestRegistryVersion": "Registri uusim versioon",
-      "unknown": "Teadmata",
       "theRegistryDidNotReport": "Register ei teatanud uusimat versiooni, seega pole teada, kas uuendus on olemas.",
       "applyingUpdate": "Uuenduse rakendamine...",
       "applySystemUpdate": "Kas rakendada süsteemiuuendus?",
       "youAreAboutToUpdate": "Olete uuendamas toodet {{PRODUCT_NAME}} versioonilt v{{installedVersion}} versioonile v{{latestVersion}}. Enne jätkamist luuakse automaatselt täielik süsteemi varukoopia. See protsess kirjutab süsteemifailid üle ja võib serveri taaskäivitumise ajal põhjustada ajutise teenusekatkestuse.",
       "youAreAboutToUpdateBesideRunning": "Olete uuendamas toodet {{PRODUCT_NAME}} versioonilt v{{installedVersion}} versioonile v{{latestVersion}}. Uus versioon käivitub töötava kõrval; kui see ei käivitu, jätkab tööd eelmine versioon. Varukoopiat automaatselt ei looda — vajadusel looge see enne.",
       "noNotesWereWrittenFor": "Selle väljalaske kohta pole märkmeid kirjutatud.",
-      "recommendedUpdate": "v{{version}} Soovitatav uuendus",
-      "installCore": "Paigalda tuum v{{version}}",
-      "lastRegistrySync": "Viimane registri sünkroonimine: {{at}}",
-      "releasesSinceOne": "Pärast seda on ilmunud 1 väljalase",
-      "releasesSinceMany": "Pärast seda on ilmunud {{count}} väljalaset",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} ootab: praegu paigaldatakse pluginaid. Uuendus algab ise, kui need on valmis.",
-        "automatic": "Paigalda uuendused automaatselt",
-        "automaticExplained": "Uued versioonid paigaldatakse nende ilmumisel. Ühilduvust rikkuvaks märgitud versioon ootab alati nupu Paigalda vajutamist.",
         "notRunning": "Uuendusteenus ei tööta selles paigalduses, seega ei saa uuendusi siit paigaldada. Selle lisamiseks käivitage pakett uuesti praeguste compose-failidega.",
         "turnedOff": "Selle paigalduse uuendused on .env-failis välja lülitatud (FROMCODE_UPDATER=off): seda uuendatakse muul viisil.",
         "updating": "Uuendamine versioonile v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} on märgitud ühilduvust rikkuvaks, seega seda automaatselt ei paigaldata. Lugege selle märkmeid ja vajutage siis nuppu Paigalda.",
         "succeeded": "Uuendatud versioonile v{{to}}.",
-        "ready": "Uuendaja töötab ja kontrollib uusi versioone iga minut.",
         "saveFailed": "Seadet ei õnnestunud salvestada",
         "requestedTitle": "Uuendus taotletud",
         "requested": "Uuendaja paigaldab versiooni v{{version}} minuti jooksul. Edenemist näidatakse sellel lehel.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Paigalda poe pluginate uuendused automaatselt",
-        "automaticExplained": "Paigaldatud poe pluginate uuemad versioonid paigaldatakse ise, kontroll iga tunni tagant. Versioon, mis küsib uut luba, ootab alati sinu kinnitust jaotises Pluginad.",
         "off": "Pluginate automaatne uuendamine on väljas. Uuenda pluginaid poest ise.",
         "notChecked": "Veel kontrollimata. Esimene kontroll toimub veidi pärast platvormi käivitumist, seejärel iga tunni tagant.",
-        "current": "Kontrollitud {{at}}. Iga paigaldatud plugin on oma uusimas poeversioonis.",
-        "updated": "Kontrollitud {{at}}. Viimati paigaldatud {{when}}: {{plugins}}.",
-        "failed": "Kontrollitud {{at}}. Neid ei õnnestunud uuendada: {{failed}}. Uuenda neid poest, et näha täielikku viga.",
         "unreachable": "Kontrollitud {{at}}, kuid pood ei vastanud: {{error}}. Proovitakse uuesti tunni pärast.",
-        "saveFailed": "Sätet ei õnnestunud salvestada",
         "loadFailed": "Sätet ei õnnestunud laadida"
+      },
+      "platformAndMarketplacePlugins": "Platvorm ja turu pluginad",
+      "status": {
+        "cannotInstall": "Uuendusi ei saa paigaldada",
+        "installing": "Paigaldatakse versiooni {{version}}",
+        "notInstalled": "Versiooni {{version}} ei paigaldatud",
+        "newVersion": "Uus versioon {{version}} on saadaval",
+        "unknown": "Pole teada, kas uus versioon on olemas",
+        "nowRunning": "{{product}}, praegu töötab {{version}}",
+        "sitesWork": "Saidid töötavad.",
+        "sitesStop": "Saidid peatuvad korraks, kuni osi vahetatakse.",
+        "canClose": "Võite lehe sulgeda.",
+        "updatedRolling": "{{product}} {{version}}, uuendatud {{when}} saite peatamata",
+        "updated": "{{product}} {{version}}, uuendatud {{when}}",
+        "todayAt": "täna kell {{time}}",
+        "whatsNew": "Mis on uut",
+        "steps": {
+          "download": "Allalaadimine",
+          "replace": "Osade vahetamine",
+          "check": "Kontroll",
+          "finish": "Lõpetamine"
+        }
+      },
+      "waiting": {
+        "title": "Ootab teid",
+        "asks": "Versioon {{version}} küsib: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automaatne uuendamine",
+        "platform": "Platvorm",
+        "platformOn": "Uued versioonid paigaldatakse ise. Ühildumatu versioon ootab teid.",
+        "platformOff": "Uued versioonid ootavad, kuni te need paigaldate.",
+        "plugins": "Turu pluginad",
+        "pluginsOn": "Kontroll iga tund, viimati {{at}}. Uus luba ootab teid."
       }
     },
     "components": {

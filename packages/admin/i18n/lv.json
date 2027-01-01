@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js izpilda šīs vietnes motīvu un spraudņus. Natīvi zīmētas lapas: {{native}}; ar Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js izpilda visu, ko izmanto šīs vietnes motīvs un spraudņi.",
       "nativeStatusChecks": "Salīdzināts ar Node kopš {{since}}: {{identical}} vienādas, {{different}} atšķirīgas, {{notRendered}} nav zīmētas natīvi.",
-      "nativeStatusLastDifferent": "Pēdējā atšķirīgā lapa: {{path}}, vietā {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Pēdējā atšķirīgā lapa: {{path}}, vietā {{where}} ({{when}}).",
+      "usageReportAsk": "Vai drīkstam ieskaitīt šo instalāciju?",
+      "usageReportShort": "Sūta versijas, vietņu skaitu un spraudņus, bez adresēm un personām.",
+      "usageReportDetails": "Kas tieši"
     },
     "appearance": {
       "appearance": "Izskats",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Sistēmas atjauninājums aizstāj ietvaru, uz kura darbojas katra šīs platformas vietne, tāpēc tikai platformas administrators var to pārbaudīt vai lietot. Nekas šeit nav specifisks jūsu vietnei.",
       "checkingTheUpdateRegistry": "Pārbauda atjauninājumu reģistru...",
       "systemUpdates": "Sistēmas atjauninājumi",
-      "frameworkCoreRegistrySynchronization": "Ietvara kodola un reģistra sinhronizācija",
-      "verifyingRegistry": "Pārbauda reģistru...",
       "checkForUpdates": "Pārbaudīt atjauninājumus",
-      "updateAvailable": "Pieejams atjauninājums",
       "frameworkUpToDate": "Ietvars ir aktuāls",
-      "theCoreEnginePowersAll": "Kodola dzinējs nodrošina visu API, datubāzes un spraudņu infrastruktūru. Tā atjaunināšana nodrošina augstāko drošību, stabilitāti un veiktspēju jūsu uzņēmuma platformai.",
-      "installedVersion": "Instalētā versija",
-      "latestRegistryVersion": "Jaunākā reģistra versija",
-      "unknown": "Nezināms",
       "theRegistryDidNotReport": "Reģistrs nenorādīja jaunāko versiju, tāpēc nav zināms, vai atjauninājums ir pieejams.",
       "applyingUpdate": "Lieto atjauninājumu...",
       "applySystemUpdate": "Lietot sistēmas atjauninājumu?",
       "youAreAboutToUpdate": "Jūs gatavojaties atjaunināt {{PRODUCT_NAME}} no v{{installedVersion}} uz v{{latestVersion}}. Pirms turpināšanas automātiski tiks izveidota pilna sistēmas rezerves kopija. Šis process pārrakstīs sistēmas failus un var izraisīt īslaicīgu pakalpojuma pārtraukumu, kamēr serveris tiek restartēts.",
       "youAreAboutToUpdateBesideRunning": "Jūs gatavojaties atjaunināt {{PRODUCT_NAME}} no v{{installedVersion}} uz v{{latestVersion}}. Jaunā versija tiek palaista blakus strādājošajai; ja tā nepalaižas, turpina darboties iepriekšējā versija. Dublējums netiek izveidots automātiski — ja tas nepieciešams, vispirms izveidojiet to.",
       "noNotesWereWrittenFor": "Šim laidienam piezīmes nav sagatavotas.",
-      "recommendedUpdate": "v{{version}} Ieteicamais atjauninājums",
-      "installCore": "Instalēt kodolu v{{version}}",
-      "lastRegistrySync": "Pēdējā reģistra sinhronizācija: {{at}}",
-      "releasesSinceOne": "Kopš šī ir 1 laidiens",
-      "releasesSinceMany": "Kopš šī ir laidieni: {{count}}",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} gaida: pašlaik tiek instalēti spraudņi. Atjaunināšana sāksies pati, tiklīdz tie būs gatavi.",
-        "automatic": "Instalēt atjauninājumus automātiski",
-        "automaticExplained": "Jaunas versijas tiek instalētas, tiklīdz tās tiek izlaistas. Versija, kas atzīmēta kā nesaderīga, vienmēr gaida pogas Instalēt nospiešanu.",
         "notRunning": "Šajā instalācijā atjaunināšanas pakalpojums nedarbojas, tāpēc atjauninājumus nevar instalēt no šejienes. Lai to pievienotu, palaidiet steku vēlreiz ar pašreizējiem compose failiem.",
         "turnedOff": "Šai instalācijai atjauninājumi ir izslēgti tās .env failā (FROMCODE_UPDATER=off): tā tiek atjaunināta citā veidā.",
         "updating": "Atjaunina uz v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} ir atzīmēta kā nesaderīga, tāpēc tā netiek instalēta automātiski. Izlasiet tās piezīmes un tad nospiediet pogu Instalēt.",
         "succeeded": "Atjaunināts uz v{{to}}.",
-        "ready": "Atjauninātājs darbojas un ik minūti pārbauda jaunas versijas.",
         "saveFailed": "Iestatījumu neizdevās saglabāt",
         "requestedTitle": "Atjaunināšana pieprasīta",
         "requested": "Atjauninātājs instalēs v{{version}} minūtes laikā. Progress tiek rādīts šajā lapā.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Automātiski instalēt veikala spraudņu atjauninājumus",
-        "automaticExplained": "Instalēto veikala spraudņu jaunākās versijas instalējas pašas, pārbaude ik stundu. Versija, kas pieprasa jaunu atļauju, vienmēr gaida jūsu apstiprinājumu sadaļā Spraudņi.",
         "off": "Spraudņu automātiskā atjaunināšana ir izslēgta. Atjauniniet spraudņus no veikala paši.",
         "notChecked": "Vēl nav pārbaudīts. Pirmā pārbaude notiek neilgi pēc platformas palaišanas, pēc tam ik stundu.",
-        "current": "Pārbaudīts {{at}}. Katrs instalētais spraudnis ir savā jaunākajā veikala versijā.",
-        "updated": "Pārbaudīts {{at}}. Pēdējoreiz instalēts {{when}}: {{plugins}}.",
-        "failed": "Pārbaudīts {{at}}. Šos neizdevās atjaunināt: {{failed}}. Atjauniniet tos no veikala, lai redzētu pilnu kļūdu.",
         "unreachable": "Pārbaudīts {{at}}, bet veikals neatbildēja: {{error}}. Pēc stundas tiks mēģināts vēlreiz.",
-        "saveFailed": "Iestatījumu neizdevās saglabāt",
         "loadFailed": "Iestatījumu neizdevās ielādēt"
+      },
+      "platformAndMarketplacePlugins": "Platforma un tirgus spraudņi",
+      "status": {
+        "cannotInstall": "Atjauninājumus nevar instalēt",
+        "installing": "Tiek instalēta versija {{version}}",
+        "notInstalled": "Versija {{version}} netika instalēta",
+        "newVersion": "Pieejama jauna versija {{version}}",
+        "unknown": "Nav zināms, vai ir jauna versija",
+        "nowRunning": "{{product}}, tagad darbojas {{version}}",
+        "sitesWork": "Vietnes darbojas.",
+        "sitesStop": "Vietnes uz brīdi apstājas, kamēr daļas tiek nomainītas.",
+        "canClose": "Varat aizvērt lapu.",
+        "updatedRolling": "{{product}} {{version}}, atjaunināta {{when}}, neapturot vietnes",
+        "updated": "{{product}} {{version}}, atjaunināta {{when}}",
+        "todayAt": "šodien plkst. {{time}}",
+        "whatsNew": "Kas jauns",
+        "steps": {
+          "download": "Lejupielāde",
+          "replace": "Daļu nomaiņa",
+          "check": "Pārbaude",
+          "finish": "Pabeigšana"
+        }
+      },
+      "waiting": {
+        "title": "Gaida jūs",
+        "asks": "Versija {{version}} lūdz: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automātiska atjaunināšana",
+        "platform": "Platforma",
+        "platformOn": "Jaunas versijas instalējas pašas. Nesaderīga versija gaida jūs.",
+        "platformOff": "Jaunas versijas gaida, kad tās instalēsiet.",
+        "plugins": "Tirgus spraudņi",
+        "pluginsOn": "Pārbaude katru stundu, pēdējā {{at}}. Jauna atļauja gaida jūs."
       }
     },
     "components": {

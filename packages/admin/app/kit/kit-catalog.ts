@@ -10,6 +10,7 @@ import { SearchFieldKit } from '@/app/kit/docs/search-field.kit';
 import { FieldsMoreKit } from '@/app/kit/docs/fields-more.kit';
 import { BadgeKit } from '@/app/kit/docs/badge.kit';
 import { AlertKit } from '@/app/kit/docs/alert.kit';
+import { StatusCardKit } from '@/app/kit/docs/status-card.kit';
 import { TooltipKit } from '@/app/kit/docs/tooltip.kit';
 import { AvatarKit } from '@/app/kit/docs/avatar.kit';
 import { SmallKit } from '@/app/kit/docs/small.kit';
@@ -43,7 +44,7 @@ export class KitCatalog {
       KitCatalog.cache = [
         ButtonKit.doc(),
         InputKit.doc(), TextAreaKit.doc(), SelectKit.doc(), CheckboxKit.doc(), SwitchKit.doc(), RadioGroupKit.doc(), SearchFieldKit.doc(), ...FieldsMoreKit.docs(), PeriodFieldKit.doc(),
-        BadgeKit.doc(), AlertKit.doc(), TooltipKit.doc(), AvatarKit.doc(), ...SmallKit.docs(), PartsLineKit.doc(), RecordSummaryRowKit.doc(), ValueTimelineKit.doc(), QrCodeKit.doc(), ScanKit.doc(), LabelSheetKit.doc(),
+        BadgeKit.doc(), AlertKit.doc(), StatusCardKit.doc(), TooltipKit.doc(), AvatarKit.doc(), ...SmallKit.docs(), PartsLineKit.doc(), RecordSummaryRowKit.doc(), ValueTimelineKit.doc(), QrCodeKit.doc(), ScanKit.doc(), LabelSheetKit.doc(),
         ...TabsKit.docs(), ...SurfacesKit.docs(), PageHeaderKit.doc(), PagePiecesKit.doc(), ...RecordPiecesKit.docs(), ...OverlaysKit.docs(),
         ...FieldsRichKit.docs(), ...ShellKit.docs(), ...PanelsKit.docs(), ...NewPiecesKit.docs(), ...ChatKit.docs(), MotionKit.doc(),
       ];
