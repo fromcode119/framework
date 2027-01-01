@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js uruchamia motyw i wtyczki tej witryny. Stron natywnie: {{native}}; przez Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js uruchamia wszystko, czego używają motyw i wtyczki tej witryny.",
       "nativeStatusChecks": "Porównano z Node od {{since}}: {{identical}} identycznych, {{different}} różnych, {{notRendered}} nienarysowanych natywnie.",
-      "nativeStatusLastDifferent": "Ostatnia różna strona: {{path}}, w {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Ostatnia różna strona: {{path}}, w {{where}} ({{when}}).",
+      "usageReportAsk": "Czy możemy policzyć tę instalację?",
+      "usageReportShort": "Wysyła wersje, liczbę witryn i wtyczki, bez adresów i osób.",
+      "usageReportDetails": "Co dokładnie"
     },
     "appearance": {
       "appearance": "Wygląd",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Aktualizacja systemu zastępuje framework, na którym działają wszystkie witryny na tej platformie, dlatego tylko administrator platformy może ją sprawdzić lub zainstalować. Nic tutaj nie dotyczy wyłącznie Twojej witryny.",
       "checkingTheUpdateRegistry": "Sprawdzanie rejestru aktualizacji...",
       "systemUpdates": "Aktualizacje systemu",
-      "frameworkCoreRegistrySynchronization": "Rdzeń frameworka i synchronizacja z rejestrem",
-      "verifyingRegistry": "Weryfikowanie rejestru...",
       "checkForUpdates": "Sprawdź aktualizacje",
-      "updateAvailable": "Dostępna aktualizacja",
       "frameworkUpToDate": "Framework jest aktualny",
-      "theCoreEnginePowersAll": "Silnik rdzenia obsługuje całą infrastrukturę API, bazy danych i wtyczek. Regularne aktualizacje zapewniają najwyższy poziom bezpieczeństwa, stabilności i wydajności platformy.",
-      "installedVersion": "Zainstalowana wersja",
-      "latestRegistryVersion": "Najnowsza wersja w rejestrze",
-      "unknown": "Nieznana",
       "theRegistryDidNotReport": "Rejestr nie podał najnowszej wersji, więc nie wiadomo, czy jest dostępna aktualizacja.",
       "applyingUpdate": "Instalowanie aktualizacji...",
       "applySystemUpdate": "Zainstalować aktualizację systemu?",
       "youAreAboutToUpdate": "Zamierzasz zaktualizować {{PRODUCT_NAME}} z wersji v{{installedVersion}} do v{{latestVersion}}. Przed rozpoczęciem zostanie automatycznie utworzona pełna kopia zapasowa systemu. Proces ten nadpisze pliki systemowe i może spowodować chwilową niedostępność usługi podczas ponownego uruchamiania serwera.",
       "youAreAboutToUpdateBesideRunning": "Zamierzasz zaktualizować {{PRODUCT_NAME}} z v{{installedVersion}} do v{{latestVersion}}. Nowa wersja uruchamia się obok działającej; jeśli się nie uruchomi, poprzednia wersja działa dalej. Kopia zapasowa nie jest tworzona automatycznie — utwórz ją wcześniej, jeśli jej potrzebujesz.",
       "noNotesWereWrittenFor": "Dla tego wydania nie napisano informacji o zmianach.",
-      "recommendedUpdate": "v{{version}} – zalecana aktualizacja",
-      "installCore": "Zainstaluj rdzeń v{{version}}",
-      "lastRegistrySync": "Ostatnia synchronizacja z rejestrem: {{at}}",
-      "releasesSinceOne": "1 wydanie od tej wersji",
-      "releasesSinceMany": "Wydania od tej wersji: {{count}}",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} czeka: trwa instalowanie wtyczek. Aktualizacja rozpocznie się sama, gdy się zakończy.",
-        "automatic": "Instaluj aktualizacje automatycznie",
-        "automaticExplained": "Nowe wersje są instalowane od razu po wydaniu. Wersja oznaczona jako niezgodna wstecz zawsze czeka na kliknięcie przycisku Zainstaluj.",
         "notRunning": "Usługa aktualizacji nie działa w tej instalacji, więc nie można stąd instalować aktualizacji. Uruchom ponownie stos z bieżącymi plikami compose, aby ją dodać.",
         "turnedOff": "Aktualizacje są wyłączone dla tej instalacji w pliku .env (FROMCODE_UPDATER=off): jest ona aktualizowana w inny sposób.",
         "updating": "Aktualizowanie do v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "Wersja v{{version}} jest oznaczona jako niezgodna wstecz, więc nie zostanie zainstalowana automatycznie. Przeczytaj informacje o zmianach, a następnie kliknij przycisk Zainstaluj.",
         "succeeded": "Zaktualizowano do v{{to}}.",
-        "ready": "Usługa aktualizacji działa i co minutę sprawdza dostępność nowych wersji.",
         "saveFailed": "Nie udało się zapisać ustawienia",
         "requestedTitle": "Zlecono aktualizację",
         "requested": "Usługa aktualizacji zainstaluje v{{version}} w ciągu minuty. Postęp jest widoczny na tej stronie.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Automatycznie instaluj aktualizacje wtyczek z marketplace",
-        "automaticExplained": "Nowsze wersje zainstalowanych wtyczek z marketplace instalują się same, sprawdzane co godzinę. Wersja prosząca o nowe uprawnienie zawsze czeka na Twoją zgodę w sekcji Wtyczki.",
         "off": "Automatyczne aktualizacje wtyczek są wyłączone. Aktualizuj wtyczki z marketplace samodzielnie.",
         "notChecked": "Jeszcze nie sprawdzono. Pierwsze sprawdzenie następuje krótko po uruchomieniu platformy, potem co godzinę.",
-        "current": "Sprawdzono {{at}}. Każda zainstalowana wtyczka jest w najnowszej wersji z marketplace.",
-        "updated": "Sprawdzono {{at}}. Ostatnio zainstalowano {{when}}: {{plugins}}.",
-        "failed": "Sprawdzono {{at}}. Tych nie udało się zaktualizować: {{failed}}. Zaktualizuj je z marketplace, aby zobaczyć pełny błąd.",
         "unreachable": "Sprawdzono {{at}}, ale marketplace nie odpowiedział: {{error}}. Ponowna próba za godzinę.",
-        "saveFailed": "Nie udało się zapisać ustawienia",
         "loadFailed": "Nie udało się wczytać ustawienia"
+      },
+      "platformAndMarketplacePlugins": "Platforma i wtyczki z marketplace",
+      "status": {
+        "cannotInstall": "Nie można instalować aktualizacji",
+        "installing": "Instalowanie wersji {{version}}",
+        "notInstalled": "Wersja {{version}} nie została zainstalowana",
+        "newVersion": "Dostępna jest nowa wersja {{version}}",
+        "unknown": "Nie wiadomo, czy jest nowa wersja",
+        "nowRunning": "{{product}}, teraz działa {{version}}",
+        "sitesWork": "Witryny działają.",
+        "sitesStop": "Witryny zatrzymują się na chwilę podczas wymiany części.",
+        "canClose": "Możesz zamknąć stronę.",
+        "updatedRolling": "{{product}} {{version}}, zaktualizowano {{when}} bez zatrzymania witryn",
+        "updated": "{{product}} {{version}}, zaktualizowano {{when}}",
+        "todayAt": "dziś o {{time}}",
+        "whatsNew": "Co nowego",
+        "steps": {
+          "download": "Pobieranie",
+          "replace": "Wymiana części",
+          "check": "Sprawdzanie",
+          "finish": "Zakończenie"
+        }
+      },
+      "waiting": {
+        "title": "Czeka na Ciebie",
+        "asks": "Wersja {{version}} prosi o: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatyczna aktualizacja",
+        "platform": "Platforma",
+        "platformOn": "Nowe wersje instalują się same. Niezgodna wersja czeka na Ciebie.",
+        "platformOff": "Nowe wersje czekają, aż je zainstalujesz.",
+        "plugins": "Wtyczki z marketplace",
+        "pluginsOn": "Sprawdzanie co godzinę, ostatnie {{at}}. Nowe uprawnienie czeka na Ciebie."
       }
     },
     "components": {

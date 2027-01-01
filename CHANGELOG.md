@@ -6,6 +6,21 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.983] - 2027-01-01
+
+### Added
+
+- The admin kit has a status card: how one thing is right now as the largest words on the page, one thing to do about
+  it, and the steps of the work while it runs.
+
+### Changed
+
+- System updates opens with one card that says whether the platform is up to date, which new version there is and what
+  it changes, or which step its installation is at. Both automatic update switches are one short list under it.
+- A plugin update that waits for approval is listed there with what it asks for, and is approved in place. One that
+  could not be installed is listed with the reason.
+- The dashboard's question about the usage report is one line, with a link to what exactly is sent.
+
 ## [0.2.982] - 2027-01-01
 
 ### Changed

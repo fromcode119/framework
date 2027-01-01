@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js kører dette websteds tema og plugins. Sider tegnet native: {{native}}; af Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js kører alt, hvad dette websteds tema og plugins bruger.",
       "nativeStatusChecks": "Sammenlignet med Node siden {{since}}: {{identical}} identiske, {{different}} forskellige, {{notRendered}} ikke tegnet native.",
-      "nativeStatusLastDifferent": "Seneste forskellige side: {{path}}, i {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Seneste forskellige side: {{path}}, i {{where}} ({{when}}).",
+      "usageReportAsk": "Må vi tælle denne installation?",
+      "usageReportShort": "Sender versioner, antal websteder og plugins, uden adresser og personer.",
+      "usageReportDetails": "Hvad præcist"
     },
     "appearance": {
       "appearance": "Udseende",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "En systemopdatering udskifter det framework, som alle websteder på denne platform kører på, så kun en platformadministrator kan søge efter eller installere en. Intet her er specifikt for dit websted.",
       "checkingTheUpdateRegistry": "Kontrollerer opdateringsregistret...",
       "systemUpdates": "Systemopdateringer",
-      "frameworkCoreRegistrySynchronization": "Synkronisering af frameworkkerne og register",
-      "verifyingRegistry": "Verificerer register...",
       "checkForUpdates": "Søg efter opdateringer",
-      "updateAvailable": "Opdatering tilgængelig",
       "frameworkUpToDate": "Frameworket er opdateret",
-      "theCoreEnginePowersAll": "Kernemotoren driver hele API-, database- og plugininfrastrukturen. Når den holdes opdateret, sikres den højeste sikkerhed, stabilitet og ydeevne for din virksomhedsplatform.",
-      "installedVersion": "Installeret version",
-      "latestRegistryVersion": "Seneste version i registret",
-      "unknown": "Ukendt",
       "theRegistryDidNotReport": "Registret oplyste ikke en seneste version, så det vides ikke, om der findes en opdatering.",
       "applyingUpdate": "Installerer opdatering...",
       "applySystemUpdate": "Installer systemopdatering?",
       "youAreAboutToUpdate": "Du er ved at opdatere {{PRODUCT_NAME}} fra v{{installedVersion}} til v{{latestVersion}}. Der oprettes automatisk en komplet systembackup, før der fortsættes. Processen overskriver systemfiler og kan medføre en midlertidig driftsforstyrrelse, mens serveren genstarter.",
       "youAreAboutToUpdateBesideRunning": "Du er ved at opdatere {{PRODUCT_NAME}} fra v{{installedVersion}} til v{{latestVersion}}. Den nye version starter ved siden af den kørende; hvis den ikke starter, fortsætter den forrige version. Der oprettes ikke automatisk en sikkerhedskopi — opret en først, hvis du har brug for den.",
       "noNotesWereWrittenFor": "Der er ikke skrevet noter til denne udgivelse.",
-      "recommendedUpdate": "v{{version}} Anbefalet opdatering",
-      "installCore": "Installer kerne v{{version}}",
-      "lastRegistrySync": "Seneste registersynkronisering: {{at}}",
-      "releasesSinceOne": "1 udgivelse siden denne",
-      "releasesSinceMany": "{{count}} udgivelser siden denne",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} venter: der installeres plugins lige nu. Opdateringen starter af sig selv, når de er færdige.",
-        "automatic": "Installer opdateringer automatisk",
-        "automaticExplained": "Nye versioner installeres, efterhånden som de udgives. En version markeret som inkompatibel venter altid på knappen Installer.",
         "notRunning": "Opdateringstjenesten kører ikke på denne installation, så opdateringer kan ikke installeres herfra. Start stakken igen med de aktuelle compose-filer for at tilføje den.",
         "turnedOff": "Opdateringer er slået fra for denne installation i dens .env (FROMCODE_UPDATER=off): den opdateres på anden vis.",
         "updating": "Opdaterer til v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} er markeret som inkompatibel og installeres derfor ikke automatisk. Læs noterne, og tryk derefter på knappen Installer.",
         "succeeded": "Opdateret til v{{to}}.",
-        "ready": "Opdateringstjenesten kører og søger efter nye versioner hvert minut.",
         "saveFailed": "Indstillingen kunne ikke gemmes",
         "requestedTitle": "Opdatering anmodet",
         "requested": "Opdateringstjenesten installerer v{{version}} inden for et minut. Status vises på denne side.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Installer opdateringer til markedsplads-plugins automatisk",
-        "automaticExplained": "Nyere versioner af installerede markedsplads-plugins installeres af sig selv, tjekket hver time. En version, der beder om en ny tilladelse, venter altid på din godkendelse under Plugins.",
         "off": "Automatiske plugin-opdateringer er slået fra. Opdater selv plugins fra markedspladsen.",
         "notChecked": "Ikke tjekket endnu. Det første tjek køres kort efter platformen starter, derefter hver time.",
-        "current": "Tjekket {{at}}. Hvert installeret plugin har sin nyeste version fra markedspladsen.",
-        "updated": "Tjekket {{at}}. Senest installeret {{when}}: {{plugins}}.",
-        "failed": "Tjekket {{at}}. Disse kunne ikke opdateres: {{failed}}. Opdater dem fra markedspladsen for at se hele fejlen.",
         "unreachable": "Tjekket {{at}}, men markedspladsen svarede ikke: {{error}}. Den prøves igen om en time.",
-        "saveFailed": "Indstillingen kunne ikke gemmes",
         "loadFailed": "Indstillingen kunne ikke indlæses"
+      },
+      "platformAndMarketplacePlugins": "Platformen og plugins fra markedspladsen",
+      "status": {
+        "cannotInstall": "Opdateringer kan ikke installeres",
+        "installing": "Installerer version {{version}}",
+        "notInstalled": "Version {{version}} blev ikke installeret",
+        "newVersion": "Ny version {{version}} er klar",
+        "unknown": "Det vides ikke, om der er en ny version",
+        "nowRunning": "{{product}}, kører nu {{version}}",
+        "sitesWork": "Webstederne kører.",
+        "sitesStop": "Webstederne stopper kort, mens delene udskiftes.",
+        "canClose": "Du kan lukke siden.",
+        "updatedRolling": "{{product}} {{version}}, opdateret {{when}} uden at stoppe webstederne",
+        "updated": "{{product}} {{version}}, opdateret {{when}}",
+        "todayAt": "i dag kl. {{time}}",
+        "whatsNew": "Nyheder",
+        "steps": {
+          "download": "Download",
+          "replace": "Udskiftning af dele",
+          "check": "Kontrol",
+          "finish": "Afslutning"
+        }
+      },
+      "waiting": {
+        "title": "Venter på dig",
+        "asks": "Version {{version}} beder om: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatisk opdatering",
+        "platform": "Platform",
+        "platformOn": "Nye versioner installeres af sig selv. En inkompatibel version venter på dig.",
+        "platformOff": "Nye versioner venter på, at du installerer dem.",
+        "plugins": "Plugins fra markedspladsen",
+        "pluginsOn": "Kontrol hver time, senest {{at}}. En ny tilladelse venter på dig."
       }
     },
     "components": {

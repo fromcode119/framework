@@ -1328,6 +1328,31 @@
       "optMin": "The first day that can be picked",
       "optFixed": "Only the end can change",
       "optError": "Why the period was refused"
+    },
+    "status-card": {
+      "intro": "How one thing is right now, said large: for a page whose first question is \"is it all right?\". One per page, at its head. For a passing note use an Alert.",
+      "allRight": "All right",
+      "upToDate": "Everything is up to date",
+      "upToDateLine": "Version 2.4, checked today at 09:55",
+      "withAction": "With one thing to do",
+      "withActionText": "In a narrow card the button goes under the text, full width.",
+      "newVersion": "New version 2.5",
+      "newVersionLine": "Now running 2.4",
+      "install": "Install",
+      "withSteps": "While work runs",
+      "withStepsText": "Each step is over, being done, or still to come.",
+      "installing": "Installing 2.5",
+      "installingLine": "You can close this page.",
+      "download": "Download",
+      "check": "Check",
+      "toneDoes": "The colour of the mark.",
+      "iconDoes": "The sign in the mark, 20px.",
+      "titleDoes": "How it is, in a few words.",
+      "childrenDoes": "The line under the headline.",
+      "actionDoes": "The one thing that can be done about it.",
+      "stepsDoes": "The parts of the work that is running.",
+      "stepsLabelDoes": "What the steps are, for a screen reader.",
+      "bodyDoes": "What belongs to this state, under a line: what a new version changes."
     }
   },
   "page": {

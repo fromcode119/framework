@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js menjalankan tema dan pemalam tapak ini. Halaman asli: {{native}}; oleh Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js menjalankan semua yang digunakan oleh tema dan pemalam tapak ini.",
       "nativeStatusChecks": "Dibandingkan dengan Node sejak {{since}}: {{identical}} sama, {{different}} berbeza, {{notRendered}} tidak dilukis secara asli.",
-      "nativeStatusLastDifferent": "Halaman berbeza terakhir: {{path}}, di {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Halaman berbeza terakhir: {{path}}, di {{where}} ({{when}}).",
+      "usageReportAsk": "Bolehkah kami mengira pemasangan ini?",
+      "usageReportShort": "Menghantar versi, bilangan laman dan pemalam, tanpa alamat atau orang.",
+      "usageReportDetails": "Apa sebenarnya"
     },
     "appearance": {
       "appearance": "Penampilan",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Kemas kini sistem menggantikan rangka kerja yang digunakan oleh setiap tapak pada platform ini, jadi hanya pentadbir platform boleh menyemak atau menggunakannya. Tiada apa-apa di sini yang khusus untuk tapak anda.",
       "checkingTheUpdateRegistry": "Menyemak pendaftaran kemas kini...",
       "systemUpdates": "Kemas Kini Sistem",
-      "frameworkCoreRegistrySynchronization": "Penyegerakan teras rangka kerja & pendaftaran",
-      "verifyingRegistry": "Mengesahkan Pendaftaran...",
       "checkForUpdates": "Semak Kemas Kini",
-      "updateAvailable": "Kemas Kini Tersedia",
       "frameworkUpToDate": "Rangka Kerja Terkini",
-      "theCoreEnginePowersAll": "Enjin teras menggerakkan semua infrastruktur API, Pangkalan Data dan Pemalam. Mengemas kininya memastikan keselamatan, kestabilan dan prestasi tertinggi untuk platform perusahaan anda.",
-      "installedVersion": "Versi Dipasang",
-      "latestRegistryVersion": "Versi Pendaftaran Terkini",
-      "unknown": "Tidak Diketahui",
       "theRegistryDidNotReport": "Pendaftaran tidak melaporkan versi terkini, jadi tidak diketahui sama ada kemas kini wujud.",
       "applyingUpdate": "Menggunakan Kemas Kini...",
       "applySystemUpdate": "Gunakan Kemas Kini Sistem?",
       "youAreAboutToUpdate": "Anda akan mengemas kini {{PRODUCT_NAME}} daripada v{{installedVersion}} ke v{{latestVersion}}. Sandaran sistem lengkap akan dicipta secara automatik sebelum diteruskan. Proses ini akan menulis ganti fail sistem dan mungkin menyebabkan gangguan perkhidmatan sementara semasa pelayan dimulakan semula.",
       "youAreAboutToUpdateBesideRunning": "Anda akan mengemas kini {{PRODUCT_NAME}} daripada v{{installedVersion}} kepada v{{latestVersion}}. Versi baharu dimulakan di sebelah versi yang sedang berjalan; jika ia tidak bermula, versi sebelumnya terus berjalan. Sandaran tidak dibuat secara automatik — buat satu dahulu jika anda memerlukannya.",
       "noNotesWereWrittenFor": "Tiada nota ditulis untuk keluaran ini.",
-      "recommendedUpdate": "v{{version}} Kemas Kini Disyorkan",
-      "installCore": "Pasang Teras v{{version}}",
-      "lastRegistrySync": "Penyegerakan Pendaftaran Terakhir: {{at}}",
-      "releasesSinceOne": "1 keluaran sejak versi ini",
-      "releasesSinceMany": "{{count}} keluaran sejak versi ini",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} sedang menunggu: pemalam sedang dipasang. Kemas kini bermula sendiri sebaik sahaja selesai.",
-        "automatic": "Pasang kemas kini secara automatik",
-        "automaticExplained": "Versi baharu dipasang sebaik sahaja dikeluarkan. Versi yang ditanda sebagai breaking sentiasa menunggu butang Pasang.",
         "notRunning": "Perkhidmatan pengemas kini tidak berjalan pada pemasangan ini, jadi kemas kini tidak boleh dipasang dari sini. Mulakan semula stack dengan fail compose semasa untuk menambahkannya.",
         "turnedOff": "Kemas kini dimatikan untuk pemasangan ini dalam .env (FROMCODE_UPDATER=off): ia dikemas kini dengan cara lain.",
         "updating": "Mengemas kini ke v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} ditanda sebagai breaking, jadi ia tidak dipasang secara automatik. Baca notanya, kemudian tekan butang Pasang.",
         "succeeded": "Dikemas kini ke v{{to}}.",
-        "ready": "Pengemas kini sedang berjalan dan menyemak versi baharu setiap minit.",
         "saveFailed": "Tetapan tidak dapat disimpan",
         "requestedTitle": "Kemas kini diminta",
         "requested": "Pengemas kini akan memasang v{{version}} dalam masa seminit. Kemajuan ditunjukkan pada halaman ini.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Pasang kemas kini pemalam pasaran secara automatik",
-        "automaticExplained": "Versi lebih baharu bagi pemalam pasaran yang dipasang akan dipasang dengan sendirinya, disemak setiap jam. Versi yang meminta kebenaran baharu sentiasa menunggu kelulusan anda dalam Pemalam.",
         "off": "Kemas kini automatik pemalam dimatikan. Kemas kini pemalam dari pasaran sendiri.",
         "notChecked": "Belum disemak. Semakan pertama berjalan sebentar selepas platform bermula, kemudian setiap jam.",
-        "current": "Disemak {{at}}. Setiap pemalam yang dipasang berada pada versi pasaran terbarunya.",
-        "updated": "Disemak {{at}}. Terakhir dipasang {{when}}: {{plugins}}.",
-        "failed": "Disemak {{at}}. Ini tidak dapat dikemas kini: {{failed}}. Kemas kini daripada pasaran untuk melihat ralat penuh.",
         "unreachable": "Disemak {{at}}, tetapi pasaran tidak menjawab: {{error}}. Akan dicuba semula dalam sejam.",
-        "saveFailed": "Tetapan tidak dapat disimpan",
         "loadFailed": "Tetapan tidak dapat dimuatkan"
+      },
+      "platformAndMarketplacePlugins": "Platform dan pemalam dari pasaran",
+      "status": {
+        "cannotInstall": "Kemas kini tidak dapat dipasang",
+        "installing": "Memasang versi {{version}}",
+        "notInstalled": "Versi {{version}} tidak dipasang",
+        "newVersion": "Versi baharu {{version}} tersedia",
+        "unknown": "Tidak diketahui sama ada terdapat versi baharu",
+        "nowRunning": "{{product}}, kini menjalankan {{version}}",
+        "sitesWork": "Laman berfungsi.",
+        "sitesStop": "Laman terhenti seketika semasa bahagiannya diganti.",
+        "canClose": "Anda boleh menutup halaman ini.",
+        "updatedRolling": "{{product}} {{version}}, dikemas kini {{when}} tanpa menghentikan laman",
+        "updated": "{{product}} {{version}}, dikemas kini {{when}}",
+        "todayAt": "hari ini pada {{time}}",
+        "whatsNew": "Apa yang baharu",
+        "steps": {
+          "download": "Muat turun",
+          "replace": "Penggantian bahagian",
+          "check": "Semakan",
+          "finish": "Penyelesaian"
+        }
+      },
+      "waiting": {
+        "title": "Menunggu anda",
+        "asks": "Versi {{version}} meminta: {{entries}}"
+      },
+      "automatic": {
+        "title": "Kemas kini automatik",
+        "platform": "Platform",
+        "platformOn": "Versi baharu dipasang sendiri. Versi yang tidak serasi menunggu anda.",
+        "platformOff": "Versi baharu menunggu anda memasangnya.",
+        "plugins": "Pemalam dari pasaran",
+        "pluginsOn": "Disemak setiap jam, terakhir {{at}}. Kebenaran baharu menunggu anda."
       }
     },
     "components": {

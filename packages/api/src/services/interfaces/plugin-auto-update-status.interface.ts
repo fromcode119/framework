@@ -9,8 +9,8 @@ export interface IPluginAutoUpdateStatus {
   updatedAt: string;
   /** The plugins that last batch installed. */
   updated: string[];
-  /** The plugins the LAST check could not update, with why. */
-  failed: { slug: string; error: string }[];
+  /** The plugins the LAST check could not update, with why; `needsApproval` when one only waits for an admin to approve it. */
+  failed: { slug: string; error: string; needsApproval?: boolean }[];
   /** Set when the marketplace could not be asked at all; empty otherwise. */
   error: string;
 }

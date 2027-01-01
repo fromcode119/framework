@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js exécute le thème et les plugins de ce site. Pages rendues en natif : {{native}} ; par Node : {{node}}.",
       "nativeStatusCanRun": "lyite.js exécute tout ce qu'utilisent le thème et les plugins de ce site.",
       "nativeStatusChecks": "Comparé à Node depuis {{since}} : {{identical}} identiques, {{different}} différentes, {{notRendered}} non rendues en natif.",
-      "nativeStatusLastDifferent": "Dernière page différente : {{path}}, dans {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Dernière page différente : {{path}}, dans {{where}} ({{when}}).",
+      "usageReportAsk": "Pouvons-nous compter cette installation ?",
+      "usageReportShort": "Envoie les versions, le nombre de sites et les plugins, sans adresses ni personnes.",
+      "usageReportDetails": "Quoi exactement"
     },
     "appearance": {
       "appearance": "Apparence",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Une mise à jour du système remplace le framework sur lequel fonctionnent tous les sites de cette plateforme. Seul un administrateur de la plateforme peut donc rechercher ou appliquer une mise à jour. Rien ici n'est propre à votre site.",
       "checkingTheUpdateRegistry": "Vérification du registre des mises à jour...",
       "systemUpdates": "Mises à jour du système",
-      "frameworkCoreRegistrySynchronization": "Cœur du framework et synchronisation du registre",
-      "verifyingRegistry": "Vérification du registre...",
       "checkForUpdates": "Rechercher des mises à jour",
-      "updateAvailable": "Mise à jour disponible",
       "frameworkUpToDate": "Framework à jour",
-      "theCoreEnginePowersAll": "Le moteur principal alimente toute l'infrastructure de l'API, de la base de données et des plugins. Le maintenir à jour garantit le meilleur niveau de sécurité, de stabilité et de performances pour votre plateforme.",
-      "installedVersion": "Version installée",
-      "latestRegistryVersion": "Dernière version du registre",
-      "unknown": "Inconnue",
       "theRegistryDidNotReport": "Le registre n'a pas indiqué de dernière version : impossible de savoir si une mise à jour existe.",
       "applyingUpdate": "Application de la mise à jour...",
       "applySystemUpdate": "Appliquer la mise à jour du système ?",
       "youAreAboutToUpdate": "Vous êtes sur le point de mettre à jour {{PRODUCT_NAME}} de la v{{installedVersion}} vers la v{{latestVersion}}. Une sauvegarde complète du système sera créée automatiquement au préalable. Cette opération écrasera des fichiers système et peut provoquer une interruption temporaire du service pendant le redémarrage du serveur.",
       "youAreAboutToUpdateBesideRunning": "Vous êtes sur le point de mettre à jour {{PRODUCT_NAME}} de v{{installedVersion}} vers v{{latestVersion}}. La nouvelle version démarre à côté de celle en cours ; si elle ne démarre pas, la version précédente continue de fonctionner. Aucune sauvegarde n’est créée automatiquement — créez-en une au préalable si vous en avez besoin.",
       "noNotesWereWrittenFor": "Aucune note n'a été rédigée pour cette version.",
-      "recommendedUpdate": "v{{version}} Mise à jour recommandée",
-      "installCore": "Installer le cœur v{{version}}",
-      "lastRegistrySync": "Dernière synchronisation du registre : {{at}}",
-      "releasesSinceOne": "1 version publiée depuis celle-ci",
-      "releasesSinceMany": "{{count}} versions publiées depuis celle-ci",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} attend : des plugins sont en cours d'installation. La mise à jour démarre d'elle-même dès qu'ils sont installés.",
-        "automatic": "Installer les mises à jour automatiquement",
-        "automaticExplained": "Les nouvelles versions sont installées dès leur publication. Une version marquée comme incompatible attend toujours que vous cliquiez sur le bouton Installer.",
         "notRunning": "Le service de mise à jour ne tourne pas sur cette installation : les mises à jour ne peuvent donc pas être installées depuis cette page. Redémarrez la stack avec les fichiers compose actuels pour l'ajouter.",
         "turnedOff": "Les mises à jour sont désactivées pour cette installation dans son .env (FROMCODE_UPDATER=off) : elle est mise à jour par un autre moyen.",
         "updating": "Mise à jour vers la v{{to}} : {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "La v{{version}} est marquée comme incompatible : elle n'est donc pas installée automatiquement. Lisez ses notes, puis cliquez sur le bouton Installer.",
         "succeeded": "Mis à jour vers la v{{to}}.",
-        "ready": "Le service de mise à jour est actif et recherche de nouvelles versions chaque minute.",
         "saveFailed": "Impossible d'enregistrer le paramètre",
         "requestedTitle": "Mise à jour demandée",
         "requested": "Le service de mise à jour installera la v{{version}} dans la minute. La progression s'affiche sur cette page.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Installer automatiquement les mises à jour des plugins de la marketplace",
-        "automaticExplained": "Les versions plus récentes des plugins installés depuis la marketplace s’installent toutes seules, vérification toutes les heures. Une version qui demande une nouvelle autorisation attend toujours votre validation dans Plugins.",
         "off": "Les mises à jour automatiques des plugins sont désactivées. Mettez à jour les plugins depuis la marketplace vous-même.",
         "notChecked": "Pas encore vérifié. La première vérification a lieu peu après le démarrage de la plateforme, puis toutes les heures.",
-        "current": "Vérifié {{at}}. Chaque plugin installé est à sa dernière version de la marketplace.",
-        "updated": "Vérifié {{at}}. Dernière installation {{when}} : {{plugins}}.",
-        "failed": "Vérifié {{at}}. Ceux-ci n’ont pas pu être mis à jour : {{failed}}. Mettez-les à jour depuis la marketplace pour voir l’erreur complète.",
         "unreachable": "Vérifié {{at}}, mais la marketplace n’a pas répondu : {{error}}. Une nouvelle tentative a lieu dans une heure.",
-        "saveFailed": "Le réglage n’a pas pu être enregistré",
         "loadFailed": "Le réglage n’a pas pu être chargé"
+      },
+      "platformAndMarketplacePlugins": "La plateforme et les plugins de la place de marché",
+      "status": {
+        "cannotInstall": "Les mises à jour ne peuvent pas être installées",
+        "installing": "Installation de la version {{version}}",
+        "notInstalled": "La version {{version}} n'a pas été installée",
+        "newVersion": "Nouvelle version {{version}} disponible",
+        "unknown": "On ne sait pas s'il existe une nouvelle version",
+        "nowRunning": "{{product}}, version actuelle {{version}}",
+        "sitesWork": "Les sites fonctionnent.",
+        "sitesStop": "Les sites s'arrêtent un instant pendant le remplacement des éléments.",
+        "canClose": "Vous pouvez fermer la page.",
+        "updatedRolling": "{{product}} {{version}}, mise à jour {{when}} sans arrêt des sites",
+        "updated": "{{product}} {{version}}, mise à jour {{when}}",
+        "todayAt": "aujourd'hui à {{time}}",
+        "whatsNew": "Nouveautés",
+        "steps": {
+          "download": "Téléchargement",
+          "replace": "Remplacement des éléments",
+          "check": "Vérification",
+          "finish": "Finalisation"
+        }
+      },
+      "waiting": {
+        "title": "En attente de vous",
+        "asks": "La version {{version}} demande : {{entries}}"
+      },
+      "automatic": {
+        "title": "Mise à jour automatique",
+        "platform": "Plateforme",
+        "platformOn": "Les nouvelles versions s'installent toutes seules. Une version incompatible vous attend.",
+        "platformOff": "Les nouvelles versions attendent que vous les installiez.",
+        "plugins": "Plugins de la place de marché",
+        "pluginsOn": "Vérification toutes les heures, la dernière {{at}}. Une nouvelle autorisation vous attend."
       }
     },
     "components": {

@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js izvršava temu i dodatke ove web-lokacije. Nativno iscrtanih stranica: {{native}}; Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js izvršava sve što koriste tema i dodaci ove web-lokacije.",
       "nativeStatusChecks": "Uspoređeno s Nodeom od {{since}}: {{identical}} istih, {{different}} različitih, {{notRendered}} nije iscrtano nativno.",
-      "nativeStatusLastDifferent": "Zadnja različita stranica: {{path}}, u {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Zadnja različita stranica: {{path}}, u {{where}} ({{when}}).",
+      "usageReportAsk": "Smijemo li ubrojiti ovu instalaciju?",
+      "usageReportShort": "Šalje verzije, broj web-mjesta i dodatke, bez adresa i osoba.",
+      "usageReportDetails": "Što točno"
     },
     "appearance": {
       "appearance": "Izgled",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Ažuriranje sustava zamjenjuje okvir na kojem rade sve stranice ove platforme, pa ga samo administrator platforme može provjeriti ili primijeniti. Ništa ovdje nije specifično za vašu stranicu.",
       "checkingTheUpdateRegistry": "Provjera registra ažuriranja...",
       "systemUpdates": "Ažuriranja sustava",
-      "frameworkCoreRegistrySynchronization": "Jezgra okvira i sinkronizacija registra",
-      "verifyingRegistry": "Provjera registra...",
       "checkForUpdates": "Provjeri ažuriranja",
-      "updateAvailable": "Dostupno ažuriranje",
       "frameworkUpToDate": "Okvir je ažuran",
-      "theCoreEnginePowersAll": "Jezgra pokreće cjelokupnu infrastrukturu API-ja, baze podataka i dodataka. Redovito ažuriranje osigurava najvišu razinu sigurnosti, stabilnosti i performansi vaše platforme.",
-      "installedVersion": "Instalirana verzija",
-      "latestRegistryVersion": "Najnovija verzija u registru",
-      "unknown": "Nepoznato",
       "theRegistryDidNotReport": "Registar nije prijavio najnoviju verziju, pa nije poznato postoji li ažuriranje.",
       "applyingUpdate": "Primjena ažuriranja...",
       "applySystemUpdate": "Primijeniti ažuriranje sustava?",
       "youAreAboutToUpdate": "Ažurirat ćete {{PRODUCT_NAME}} s v{{installedVersion}} na v{{latestVersion}}. Prije nastavka automatski će se izraditi potpuna sigurnosna kopija sustava. Ovaj postupak prepisat će sistemske datoteke i može uzrokovati privremeni prekid usluge dok se poslužitelj ponovno pokreće.",
       "youAreAboutToUpdateBesideRunning": "Upravo ćete ažurirati {{PRODUCT_NAME}} s v{{installedVersion}} na v{{latestVersion}}. Nova verzija pokreće se uz onu koja radi; ako se ne pokrene, prethodna verzija nastavlja raditi. Sigurnosna kopija ne stvara se automatski — izradite je prije ako vam je potrebna.",
       "noNotesWereWrittenFor": "Za ovo izdanje nisu napisane bilješke.",
-      "recommendedUpdate": "v{{version}} Preporučeno ažuriranje",
-      "installCore": "Instaliraj jezgru v{{version}}",
-      "lastRegistrySync": "Zadnja sinkronizacija registra: {{at}}",
-      "releasesSinceOne": "1 izdanje nakon ovog",
-      "releasesSinceMany": "Broj izdanja nakon ovog: {{count}}",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} čeka: upravo se instaliraju dodaci. Ažuriranje počinje samo čim završe.",
-        "automatic": "Automatski instaliraj ažuriranja",
-        "automaticExplained": "Nove verzije instaliraju se čim izađu. Verzija označena kao nekompatibilna uvijek čeka gumb Instaliraj.",
         "notRunning": "Usluga za ažuriranje ne radi na ovoj instalaciji, pa se ažuriranja ne mogu instalirati odavde. Ponovno pokrenite stack s trenutačnim compose datotekama kako biste je dodali.",
         "turnedOff": "Ažuriranja su isključena za ovu instalaciju u njezinoj .env datoteci (FROMCODE_UPDATER=off): ažurira se na drugi način.",
         "updating": "Ažuriranje na v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} je označena kao nekompatibilna, pa se ne instalira automatski. Pročitajte bilješke, zatim pritisnite gumb Instaliraj.",
         "succeeded": "Ažurirano na v{{to}}.",
-        "ready": "Usluga za ažuriranje radi i svake minute provjerava nove verzije.",
         "saveFailed": "Postavku nije moguće spremiti",
         "requestedTitle": "Ažuriranje zatraženo",
         "requested": "Usluga za ažuriranje instalirat će v{{version}} unutar minute. Napredak je prikazan na ovoj stranici.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Automatski instaliraj ažuriranja dodataka s tržnice",
-        "automaticExplained": "Novije verzije instaliranih dodataka s tržnice instaliraju se same, provjera svaki sat. Verzija koja traži novo dopuštenje uvijek čeka vaše odobrenje u odjeljku Dodaci.",
         "off": "Automatsko ažuriranje dodataka je isključeno. Ažurirajte dodatke s tržnice sami.",
         "notChecked": "Još nije provjereno. Prva provjera pokreće se ubrzo nakon pokretanja platforme, zatim svaki sat.",
-        "current": "Provjereno {{at}}. Svaki instalirani dodatak na najnovijoj je verziji s tržnice.",
-        "updated": "Provjereno {{at}}. Zadnje instalirano {{when}}: {{plugins}}.",
-        "failed": "Provjereno {{at}}. Ove nije bilo moguće ažurirati: {{failed}}. Ažurirajte ih s tržnice da vidite cijelu pogrešku.",
         "unreachable": "Provjereno {{at}}, ali tržnica nije odgovorila: {{error}}. Pokušat će se ponovno za sat vremena.",
-        "saveFailed": "Postavku nije bilo moguće spremiti",
         "loadFailed": "Postavku nije bilo moguće učitati"
+      },
+      "platformAndMarketplacePlugins": "Platforma i dodaci s tržišta",
+      "status": {
+        "cannotInstall": "Ažuriranja se ne mogu instalirati",
+        "installing": "Instalira se verzija {{version}}",
+        "notInstalled": "Verzija {{version}} nije instalirana",
+        "newVersion": "Dostupna je nova verzija {{version}}",
+        "unknown": "Nije poznato postoji li nova verzija",
+        "nowRunning": "{{product}}, sada radi {{version}}",
+        "sitesWork": "Stranice rade.",
+        "sitesStop": "Stranice se nakratko zaustavljaju dok se dijelovi zamjenjuju.",
+        "canClose": "Možete zatvoriti ovu stranicu.",
+        "updatedRolling": "{{product}} {{version}}, ažurirano {{when}} bez zaustavljanja web-mjesta",
+        "updated": "{{product}} {{version}}, ažurirano {{when}}",
+        "todayAt": "danas u {{time}}",
+        "whatsNew": "Što je novo",
+        "steps": {
+          "download": "Preuzimanje",
+          "replace": "Zamjena dijelova",
+          "check": "Provjera",
+          "finish": "Završetak"
+        }
+      },
+      "waiting": {
+        "title": "Čeka vas",
+        "asks": "Verzija {{version}} traži: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatsko ažuriranje",
+        "platform": "Platforma",
+        "platformOn": "Nove verzije instaliraju se same. Nekompatibilna verzija čeka vas.",
+        "platformOff": "Nove verzije čekaju da ih instalirate.",
+        "plugins": "Dodaci s tržišta",
+        "pluginsOn": "Provjera svakih sat vremena, posljednja {{at}}. Novo dopuštenje čeka vas."
       }
     },
     "components": {

@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js bu sitenin temasını ve eklentilerini çalıştırıyor. Yerel çizilen sayfalar: {{native}}; Node ile: {{node}}.",
       "nativeStatusCanRun": "lyite.js bu sitenin teması ve eklentilerinin kullandığı her şeyi çalıştırıyor.",
       "nativeStatusChecks": "{{since}} tarihinden beri Node ile karşılaştırıldı: {{identical}} aynı, {{different}} farklı, {{notRendered}} yerel çizilmedi.",
-      "nativeStatusLastDifferent": "Son farklı sayfa: {{path}}, {{where}} içinde ({{when}})."
+      "nativeStatusLastDifferent": "Son farklı sayfa: {{path}}, {{where}} içinde ({{when}}).",
+      "usageReportAsk": "Bu kurulumu sayalım mı?",
+      "usageReportShort": "Sürümleri, site sayısını ve eklentileri gönderir, adres ve kişi göndermez.",
+      "usageReportDetails": "Tam olarak ne"
     },
     "appearance": {
       "appearance": "Görünüm",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Sistem güncellemesi, bu platformdaki tüm sitelerin üzerinde çalıştığı çatıyı değiştirir. Bu nedenle güncellemeleri yalnızca bir platform yöneticisi denetleyebilir veya uygulayabilir. Buradaki hiçbir şey sitenize özgü değildir.",
       "checkingTheUpdateRegistry": "Güncelleme kayıt deposu denetleniyor...",
       "systemUpdates": "Sistem Güncellemeleri",
-      "frameworkCoreRegistrySynchronization": "Çatı çekirdeği ve kayıt deposu eşitlemesi",
-      "verifyingRegistry": "Kayıt Deposu Doğrulanıyor...",
       "checkForUpdates": "Güncellemeleri Denetle",
-      "updateAvailable": "Güncelleme Mevcut",
       "frameworkUpToDate": "Çatı Güncel",
-      "theCoreEnginePowersAll": "Çekirdek motor tüm API, Veritabanı ve Eklenti altyapısını çalıştırır. Güncel tutulması, kurumsal platformunuz için en yüksek güvenlik, kararlılık ve performansı sağlar.",
-      "installedVersion": "Yüklü Sürüm",
-      "latestRegistryVersion": "Kayıt Deposundaki En Son Sürüm",
-      "unknown": "Bilinmiyor",
       "theRegistryDidNotReport": "Kayıt deposu en son sürümü bildirmedi, bu nedenle güncelleme olup olmadığı bilinmiyor.",
       "applyingUpdate": "Güncelleme Uygulanıyor...",
       "applySystemUpdate": "Sistem Güncellemesi Uygulansın mı?",
       "youAreAboutToUpdate": "{{PRODUCT_NAME}} ürününü v{{installedVersion}} sürümünden v{{latestVersion}} sürümüne güncellemek üzeresiniz. Devam etmeden önce otomatik olarak eksiksiz bir sistem yedeği oluşturulacak. Bu işlem sistem dosyalarının üzerine yazar ve sunucu yeniden başlatılırken hizmette geçici bir kesintiye neden olabilir.",
       "youAreAboutToUpdateBesideRunning": "{{PRODUCT_NAME}} ürününü v{{installedVersion}} sürümünden v{{latestVersion}} sürümüne güncellemek üzeresiniz. Yeni sürüm çalışan sürümün yanında başlatılır; başlamazsa önceki sürüm çalışmaya devam eder. Yedek otomatik olarak oluşturulmaz — gerekiyorsa önce bir yedek oluşturun.",
       "noNotesWereWrittenFor": "Bu sürüm için not yazılmamış.",
-      "recommendedUpdate": "v{{version}} Önerilen Güncelleme",
-      "installCore": "Çekirdek v{{version}} Sürümünü Yükle",
-      "lastRegistrySync": "Son Kayıt Deposu Eşitlemesi: {{at}}",
-      "releasesSinceOne": "Bundan sonra 1 sürüm yayımlandı",
-      "releasesSinceMany": "Bundan sonra {{count}} sürüm yayımlandı",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} bekliyor: şu anda eklentiler yükleniyor. Bittiklerinde güncelleme kendiliğinden başlar.",
-        "automatic": "Güncellemeleri otomatik olarak yükle",
-        "automaticExplained": "Yeni sürümler yayımlandıkça yüklenir. Uyumsuzluk yaratan olarak işaretlenmiş bir sürüm her zaman Yükle düğmesine basılmasını bekler.",
         "notRunning": "Bu kurulumda güncelleyici hizmeti çalışmıyor, bu nedenle güncellemeler buradan yüklenemez. Hizmeti eklemek için yığını güncel compose dosyalarıyla yeniden başlatın.",
         "turnedOff": "Bu kurulumun .env dosyasında güncellemeler kapatılmış (FROMCODE_UPDATER=off): kurulum başka bir yolla güncelleniyor.",
         "updating": "v{{to}} sürümüne güncelleniyor: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} uyumsuzluk yaratan olarak işaretlendiği için otomatik olarak yüklenmez. Sürüm notlarını okuyun, ardından Yükle düğmesine basın.",
         "succeeded": "v{{to}} sürümüne güncellendi.",
-        "ready": "Güncelleyici çalışıyor ve yeni sürümleri her dakika denetliyor.",
         "saveFailed": "Ayar kaydedilemedi",
         "requestedTitle": "Güncelleme istendi",
         "requested": "Güncelleyici v{{version}} sürümünü bir dakika içinde yükleyecek. İlerleme bu sayfada gösterilir.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Market eklenti güncellemelerini otomatik yükle",
-        "automaticExplained": "Kurulu market eklentilerinin daha yeni sürümleri kendiliğinden kurulur, her saat kontrol edilir. Yeni bir izin isteyen sürüm her zaman Eklentiler bölümünde onayınızı bekler.",
         "off": "Otomatik eklenti güncellemesi kapalı. Eklentileri marketten kendiniz güncelleyin.",
         "notChecked": "Henüz kontrol edilmedi. İlk kontrol, platform başladıktan kısa süre sonra, ardından her saat çalışır.",
-        "current": "{{at}} kontrol edildi. Kurulu her eklenti en son market sürümünde.",
-        "updated": "{{at}} kontrol edildi. Son kurulan {{when}}: {{plugins}}.",
-        "failed": "{{at}} kontrol edildi. Bunlar güncellenemedi: {{failed}}. Tam hatayı görmek için bunları marketten güncelleyin.",
         "unreachable": "{{at}} kontrol edildi, ancak market yanıt vermedi: {{error}}. Bir saat sonra yeniden denenecek.",
-        "saveFailed": "Ayar kaydedilemedi",
         "loadFailed": "Ayar yüklenemedi"
+      },
+      "platformAndMarketplacePlugins": "Platform ve pazar yeri eklentileri",
+      "status": {
+        "cannotInstall": "Güncellemeler yüklenemiyor",
+        "installing": "{{version}} sürümü yükleniyor",
+        "notInstalled": "{{version}} sürümü yüklenmedi",
+        "newVersion": "Yeni sürüm {{version}} var",
+        "unknown": "Yeni bir sürüm olup olmadığı bilinmiyor",
+        "nowRunning": "{{product}}, şu anda {{version}} çalışıyor",
+        "sitesWork": "Siteler çalışıyor.",
+        "sitesStop": "Parçalar değiştirilirken siteler kısa süre durur.",
+        "canClose": "Sayfayı kapatabilirsiniz.",
+        "updatedRolling": "{{product}} {{version}}, {{when}} siteler durdurulmadan güncellendi",
+        "updated": "{{product}} {{version}}, {{when}} güncellendi",
+        "todayAt": "bugün {{time}}",
+        "whatsNew": "Yenilikler",
+        "steps": {
+          "download": "İndirme",
+          "replace": "Parçaların değiştirilmesi",
+          "check": "Kontrol",
+          "finish": "Tamamlama"
+        }
+      },
+      "waiting": {
+        "title": "Sizi bekliyor",
+        "asks": "{{version}} sürümü şunları istiyor: {{entries}}"
+      },
+      "automatic": {
+        "title": "Otomatik güncelleme",
+        "platform": "Platform",
+        "platformOn": "Yeni sürümler kendiliğinden yüklenir. Uyumsuz bir sürüm sizi bekler.",
+        "platformOff": "Yeni sürümler yüklemenizi bekler.",
+        "plugins": "Pazar yeri eklentileri",
+        "pluginsOn": "Her saat kontrol edilir, son kontrol {{at}}. Yeni bir izin sizi bekler."
       }
     },
     "components": {

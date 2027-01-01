@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "O lyite.js executa o tema e os plugins deste site. Páginas desenhadas em nativo: {{native}}; pelo Node: {{node}}.",
       "nativeStatusCanRun": "O lyite.js executa tudo o que o tema e os plugins deste site usam.",
       "nativeStatusChecks": "Comparado com o Node desde {{since}}: {{identical}} idênticas, {{different}} diferentes, {{notRendered}} não desenhadas em nativo.",
-      "nativeStatusLastDifferent": "Última página diferente: {{path}}, em {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Última página diferente: {{path}}, em {{where}} ({{when}}).",
+      "usageReportAsk": "Podemos contar esta instalação?",
+      "usageReportShort": "Envia as versões, o número de sites e os plugins, sem endereços nem pessoas.",
+      "usageReportDetails": "O quê exatamente"
     },
     "appearance": {
       "appearance": "Aparência",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Uma atualização do sistema substitui a framework em que funcionam todos os sites desta plataforma, por isso só um administrador da plataforma pode procurar ou aplicar atualizações. Nada aqui é específico do seu site.",
       "checkingTheUpdateRegistry": "A verificar o registo de atualizações...",
       "systemUpdates": "Atualizações do sistema",
-      "frameworkCoreRegistrySynchronization": "Núcleo da framework e sincronização do registo",
-      "verifyingRegistry": "A verificar o registo...",
       "checkForUpdates": "Procurar atualizações",
-      "updateAvailable": "Atualização disponível",
       "frameworkUpToDate": "Framework atualizada",
-      "theCoreEnginePowersAll": "O motor principal suporta toda a infraestrutura de API, base de dados e plugins. Mantê-lo atualizado garante o máximo de segurança, estabilidade e desempenho para a sua plataforma empresarial.",
-      "installedVersion": "Versão instalada",
-      "latestRegistryVersion": "Versão mais recente no registo",
-      "unknown": "Desconhecida",
       "theRegistryDidNotReport": "O registo não indicou a versão mais recente, pelo que não se sabe se existe uma atualização.",
       "applyingUpdate": "A aplicar a atualização...",
       "applySystemUpdate": "Aplicar a atualização do sistema?",
       "youAreAboutToUpdate": "Está prestes a atualizar o {{PRODUCT_NAME}} de v{{installedVersion}} para v{{latestVersion}}. Será criada automaticamente uma cópia de segurança completa do sistema antes de prosseguir. Este processo substituirá ficheiros do sistema e poderá causar uma interrupção temporária do serviço enquanto o servidor reinicia.",
       "youAreAboutToUpdateBesideRunning": "Está prestes a atualizar {{PRODUCT_NAME}} de v{{installedVersion}} para v{{latestVersion}}. A nova versão inicia ao lado da que está em execução; se não iniciar, a versão anterior continua a funcionar. Nenhuma cópia de segurança é criada automaticamente — crie uma antes, se precisar.",
       "noNotesWereWrittenFor": "Não foram escritas notas para esta versão.",
-      "recommendedUpdate": "v{{version}} Atualização recomendada",
-      "installCore": "Instalar núcleo v{{version}}",
-      "lastRegistrySync": "Última sincronização do registo: {{at}}",
-      "releasesSinceOne": "1 versão desde esta",
-      "releasesSinceMany": "{{count}} versões desde esta",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} está em espera: há plugins a ser instalados. A atualização começa sozinha quando terminarem.",
-        "automatic": "Instalar atualizações automaticamente",
-        "automaticExplained": "As novas versões são instaladas à medida que são lançadas. Uma versão marcada como incompatível aguarda sempre pelo botão Instalar.",
         "notRunning": "O serviço de atualização não está em execução nesta instalação, pelo que não é possível instalar atualizações a partir daqui. Inicie novamente a stack com os ficheiros compose atuais para o adicionar.",
         "turnedOff": "As atualizações estão desativadas para esta instalação no respetivo .env (FROMCODE_UPDATER=off): é atualizada de outra forma.",
         "updating": "A atualizar para v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "A v{{version}} está marcada como incompatível, por isso não é instalada automaticamente. Leia as notas e, em seguida, prima o botão Instalar.",
         "succeeded": "Atualizado para v{{to}}.",
-        "ready": "O serviço de atualização está em execução e procura novas versões a cada minuto.",
         "saveFailed": "Não foi possível guardar a definição",
         "requestedTitle": "Atualização pedida",
         "requested": "O serviço de atualização instala a v{{version}} no espaço de um minuto. O progresso é apresentado nesta página.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Instalar automaticamente as atualizações de plugins do marketplace",
-        "automaticExplained": "As versões mais recentes dos plugins do marketplace instalados instalam-se sozinhas, com verificação a cada hora. Uma versão que pede uma nova permissão aguarda sempre a sua aprovação em Plugins.",
         "off": "As atualizações automáticas de plugins estão desativadas. Atualize os plugins do marketplace você mesmo.",
         "notChecked": "Ainda não verificado. A primeira verificação é executada pouco depois de a plataforma iniciar, depois a cada hora.",
-        "current": "Verificado {{at}}. Cada plugin instalado está na sua versão mais recente do marketplace.",
-        "updated": "Verificado {{at}}. Última instalação {{when}}: {{plugins}}.",
-        "failed": "Verificado {{at}}. Estes não puderam ser atualizados: {{failed}}. Atualize-os a partir do marketplace para ver o erro completo.",
         "unreachable": "Verificado {{at}}, mas o marketplace não respondeu: {{error}}. Será tentado novamente dentro de uma hora.",
-        "saveFailed": "Não foi possível guardar a definição",
         "loadFailed": "Não foi possível carregar a definição"
+      },
+      "platformAndMarketplacePlugins": "A plataforma e os plugins do marketplace",
+      "status": {
+        "cannotInstall": "Não é possível instalar atualizações",
+        "installing": "A instalar a versão {{version}}",
+        "notInstalled": "A versão {{version}} não foi instalada",
+        "newVersion": "Há uma nova versão {{version}}",
+        "unknown": "Não se sabe se existe uma nova versão",
+        "nowRunning": "{{product}}, agora em funcionamento a {{version}}",
+        "sitesWork": "Os sites funcionam.",
+        "sitesStop": "Os sites param por um momento enquanto as partes são substituídas.",
+        "canClose": "Pode fechar a página.",
+        "updatedRolling": "{{product}} {{version}}, atualizada {{when}} sem parar os sites",
+        "updated": "{{product}} {{version}}, atualizada {{when}}",
+        "todayAt": "hoje às {{time}}",
+        "whatsNew": "Novidades",
+        "steps": {
+          "download": "Transferência",
+          "replace": "Substituição das partes",
+          "check": "Verificação",
+          "finish": "Conclusão"
+        }
+      },
+      "waiting": {
+        "title": "À sua espera",
+        "asks": "A versão {{version}} pede: {{entries}}"
+      },
+      "automatic": {
+        "title": "Atualização automática",
+        "platform": "Plataforma",
+        "platformOn": "As novas versões instalam-se sozinhas. Uma versão incompatível espera por si.",
+        "platformOff": "As novas versões esperam que as instale.",
+        "plugins": "Plugins do marketplace",
+        "pluginsOn": "Verificação a cada hora, a última {{at}}. Uma nova permissão espera por si."
       }
     },
     "components": {

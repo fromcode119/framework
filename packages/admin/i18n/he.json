@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js מריץ את ערכת העיצוב והתוספים של האתר. דפים שצוירו במקורי: {{native}}; ב-Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js מריץ את כל מה שערכת העיצוב והתוספים של האתר משתמשים בו.",
       "nativeStatusChecks": "בהשוואה ל-Node מאז {{since}}: {{identical}} זהים, {{different}} שונים, {{notRendered}} לא צוירו במקורי.",
-      "nativeStatusLastDifferent": "הדף השונה האחרון: {{path}}, ב-{{where}} ({{when}})."
+      "nativeStatusLastDifferent": "הדף השונה האחרון: {{path}}, ב-{{where}} ({{when}}).",
+      "usageReportAsk": "לספור את ההתקנה הזו?",
+      "usageReportShort": "שולח את הגרסאות, מספר האתרים והתוספים, בלי כתובות ואנשים.",
+      "usageReportDetails": "מה בדיוק"
     },
     "appearance": {
       "appearance": "מראה",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "עדכון מערכת מחליף את המסגרת שעליה פועלים כל האתרים בפלטפורמה, ולכן רק מנהל פלטפורמה יכול לבדוק אם יש עדכון או להחיל אותו. שום דבר כאן אינו ייחודי לאתר שלך.",
       "checkingTheUpdateRegistry": "בודק את מאגר העדכונים...",
       "systemUpdates": "עדכוני מערכת",
-      "frameworkCoreRegistrySynchronization": "סנכרון ליבת המסגרת והמאגר",
-      "verifyingRegistry": "מאמת את המאגר...",
       "checkForUpdates": "בדיקת עדכונים",
-      "updateAvailable": "קיים עדכון",
       "frameworkUpToDate": "המסגרת מעודכנת",
-      "theCoreEnginePowersAll": "מנוע הליבה מפעיל את כל תשתיות ה-API, מסד הנתונים והתוספים. שמירה על עדכניותו מבטיחה את רמת האבטחה, היציבות והביצועים הגבוהה ביותר לפלטפורמה הארגונית שלך.",
-      "installedVersion": "הגרסה המותקנת",
-      "latestRegistryVersion": "הגרסה האחרונה במאגר",
-      "unknown": "לא ידוע",
       "theRegistryDidNotReport": "המאגר לא דיווח על גרסה אחרונה, ולכן לא ידוע אם קיים עדכון.",
       "applyingUpdate": "מחיל עדכון...",
       "applySystemUpdate": "להחיל את עדכון המערכת?",
       "youAreAboutToUpdate": "פעולה זו תעדכן את {{PRODUCT_NAME}} מגרסה v{{installedVersion}} לגרסה v{{latestVersion}}. לפני ההמשך ייווצר אוטומטית גיבוי מלא של המערכת. התהליך ידרוס קובצי מערכת ועלול לגרום להפרעה זמנית בשירות בזמן שהשרת מופעל מחדש.",
       "youAreAboutToUpdateBesideRunning": "אתם עומדים לעדכן את {{PRODUCT_NAME}} מ-v{{installedVersion}} ל-v{{latestVersion}}. הגרסה החדשה מופעלת לצד הגרסה הפועלת; אם היא לא תופעל, הגרסה הקודמת תמשיך לפעול. גיבוי אינו נוצר אוטומטית — צרו גיבוי מראש אם אתם זקוקים לו.",
       "noNotesWereWrittenFor": "לא נכתבו הערות לגרסה זו.",
-      "recommendedUpdate": "v{{version}} עדכון מומלץ",
-      "installCore": "התקנת ליבה v{{version}}",
-      "lastRegistrySync": "סנכרון מאגר אחרון: {{at}}",
-      "releasesSinceOne": "גרסה אחת מאז גרסה זו",
-      "releasesSinceMany": "{{count}} גרסאות מאז גרסה זו",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} בהמתנה: מותקנים כעת תוספים. העדכון יתחיל מעצמו ברגע שיסתיימו.",
-        "automatic": "התקנת עדכונים אוטומטית",
-        "automaticExplained": "גרסאות חדשות מותקנות מיד עם שחרורן. גרסה שמסומנת כשוברת תאימות תמיד ממתינה ללחיצה על כפתור ההתקנה.",
         "notRunning": "שירות העדכון אינו פועל בהתקנה זו, ולכן לא ניתן להתקין עדכונים מכאן. יש להפעיל מחדש את ה-stack עם קובצי ה-compose הנוכחיים כדי להוסיף אותו.",
         "turnedOff": "העדכונים כבויים עבור התקנה זו בקובץ ה-.env שלה (FROMCODE_UPDATER=off): היא מתעדכנת בדרך אחרת.",
         "updating": "מעדכן לגרסה v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "גרסה v{{version}} מסומנת כשוברת תאימות, ולכן אינה מותקנת אוטומטית. יש לקרוא את ההערות שלה ולאחר מכן ללחוץ על כפתור ההתקנה.",
         "succeeded": "עודכן לגרסה v{{to}}.",
-        "ready": "שירות העדכון פועל ובודק אם יש גרסאות חדשות בכל דקה.",
         "saveFailed": "לא ניתן לשמור את ההגדרה",
         "requestedTitle": "התבקש עדכון",
         "requested": "שירות העדכון יתקין את גרסה v{{version}} תוך דקה. ההתקדמות מוצגת בדף זה.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "התקן עדכוני תוספים מהחנות אוטומטית",
-        "automaticExplained": "גרסאות חדשות יותר של תוספים מותקנים מהחנות מותקנות מעצמן, בדיקה בכל שעה. גרסה המבקשת הרשאה חדשה תמיד ממתינה לאישורך במסך התוספים.",
         "off": "עדכון אוטומטי של תוספים כבוי. עדכן את התוספים מהחנות בעצמך.",
         "notChecked": "עדיין לא נבדק. הבדיקה הראשונה מתבצעת זמן קצר לאחר הפעלת הפלטפורמה, ולאחר מכן בכל שעה.",
-        "current": "נבדק {{at}}. כל תוסף מותקן נמצא בגרסתו העדכנית ביותר בחנות.",
-        "updated": "נבדק {{at}}. הותקן לאחרונה {{when}}: {{plugins}}.",
-        "failed": "נבדק {{at}}. לא ניתן היה לעדכן את אלה: {{failed}}. עדכן אותם מהחנות כדי לראות את השגיאה המלאה.",
         "unreachable": "נבדק {{at}}, אך החנות לא הגיבה: {{error}}. ייעשה ניסיון נוסף בעוד שעה.",
-        "saveFailed": "לא ניתן היה לשמור את ההגדרה",
         "loadFailed": "לא ניתן היה לטעון את ההגדרה"
+      },
+      "platformAndMarketplacePlugins": "הפלטפורמה והתוספים מהחנות",
+      "status": {
+        "cannotInstall": "לא ניתן להתקין עדכונים",
+        "installing": "גרסה {{version}} מותקנת כעת",
+        "notInstalled": "גרסה {{version}} לא הותקנה",
+        "newVersion": "יש גרסה חדשה {{version}}",
+        "unknown": "לא ידוע אם יש גרסה חדשה",
+        "nowRunning": "{{product}}, כעת פועלת {{version}}",
+        "sitesWork": "האתרים פועלים.",
+        "sitesStop": "האתרים נעצרים לרגע בזמן החלפת החלקים.",
+        "canClose": "אפשר לסגור את הדף.",
+        "updatedRolling": "{{product}} {{version}}, עודכנה {{when}} בלי לעצור את האתרים",
+        "updated": "{{product}} {{version}}, עודכנה {{when}}",
+        "todayAt": "היום בשעה {{time}}",
+        "whatsNew": "מה חדש",
+        "steps": {
+          "download": "הורדה",
+          "replace": "החלפת החלקים",
+          "check": "בדיקה",
+          "finish": "סיום"
+        }
+      },
+      "waiting": {
+        "title": "ממתין לך",
+        "asks": "גרסה {{version}} מבקשת: {{entries}}"
+      },
+      "automatic": {
+        "title": "עדכון אוטומטי",
+        "platform": "פלטפורמה",
+        "platformOn": "גרסאות חדשות מותקנות מעצמן. גרסה לא תואמת ממתינה לך.",
+        "platformOff": "גרסאות חדשות ממתינות שתתקינו אותן.",
+        "plugins": "תוספים מהחנות",
+        "pluginsOn": "בדיקה בכל שעה, האחרונה {{at}}. הרשאה חדשה ממתינה לך."
       }
     },
     "components": {

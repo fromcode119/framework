@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "Pinapatakbo ng lyite.js ang tema at mga plugin ng site na ito. Mga pahinang native: {{native}}; sa Node: {{node}}.",
       "nativeStatusCanRun": "Pinapatakbo ng lyite.js ang lahat ng ginagamit ng tema at mga plugin ng site na ito.",
       "nativeStatusChecks": "Inihambing sa Node mula {{since}}: {{identical}} magkapareho, {{different}} magkaiba, {{notRendered}} hindi naiguhit nang native.",
-      "nativeStatusLastDifferent": "Huling magkaibang pahina: {{path}}, sa {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Huling magkaibang pahina: {{path}}, sa {{where}} ({{when}}).",
+      "usageReportAsk": "Bibilangin ba namin ang installation na ito?",
+      "usageReportShort": "Ipinapadala ang mga bersyon, bilang ng site at mga plugin, walang address o tao.",
+      "usageReportDetails": "Ano mismo"
     },
     "appearance": {
       "appearance": "Hitsura",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Pinapalitan ng system update ang framework na pinapatakbo ng bawat site sa platform na ito, kaya platform admin lang ang puwedeng mag-check o mag-apply nito. Walang anuman dito na para lang sa iyong site.",
       "checkingTheUpdateRegistry": "Chine-check ang update registry...",
       "systemUpdates": "Mga System Update",
-      "frameworkCoreRegistrySynchronization": "Pag-synchronize ng framework core at registry",
-      "verifyingRegistry": "Bine-verify ang Registry...",
       "checkForUpdates": "Mag-check ng Mga Update",
-      "updateAvailable": "May Available na Update",
       "frameworkUpToDate": "Up to Date ang Framework",
-      "theCoreEnginePowersAll": "Ang core engine ang nagpapatakbo sa lahat ng imprastraktura ng API, Database, at Plugin. Ang pagpapanatili nitong updated ay tinitiyak ang pinakamataas na seguridad, katatagan, at performance ng iyong enterprise platform.",
-      "installedVersion": "Naka-install na Bersyon",
-      "latestRegistryVersion": "Pinakabagong Bersyon sa Registry",
-      "unknown": "Hindi alam",
       "theRegistryDidNotReport": "Hindi nag-ulat ang registry ng pinakabagong bersyon, kaya hindi alam kung may update.",
       "applyingUpdate": "Ina-apply ang Update...",
       "applySystemUpdate": "I-apply ang System Update?",
       "youAreAboutToUpdate": "Ia-update mo ang {{PRODUCT_NAME}} mula v{{installedVersion}} patungong v{{latestVersion}}. Awtomatikong gagawa ng kumpletong system backup bago magpatuloy. Mao-overwrite ng prosesong ito ang mga file ng system at maaaring magdulot ng pansamantalang pagkaantala ng serbisyo habang nagre-restart ang server.",
       "youAreAboutToUpdateBesideRunning": "Ia-update mo ang {{PRODUCT_NAME}} mula v{{installedVersion}} patungong v{{latestVersion}}. Magsisimula ang bagong bersyon katabi ng tumatakbo; kung hindi ito magsimula, patuloy na tatakbo ang nakaraang bersyon. Walang awtomatikong ginagawang backup — gumawa muna ng isa kung kailangan mo.",
       "noNotesWereWrittenFor": "Walang isinulat na notes para sa release na ito.",
-      "recommendedUpdate": "v{{version}} Inirerekomendang Update",
-      "installCore": "I-install ang Core v{{version}}",
-      "lastRegistrySync": "Huling Sync ng Registry: {{at}}",
-      "releasesSinceOne": "1 release mula sa bersyong ito",
-      "releasesSinceMany": "{{count}} release mula sa bersyong ito",
       "selfUpdate": {
         "waitingPlugins": "Naghihintay ang v{{version}}: may mga plugin na ini-install ngayon. Kusang magsisimula ang pag-update kapag tapos na ang mga ito.",
-        "automatic": "Awtomatikong i-install ang mga update",
-        "automaticExplained": "Ini-install ang mga bagong bersyon kapag na-release na. Ang bersyong may markang breaking ay laging naghihintay sa button na I-install.",
         "notRunning": "Hindi tumatakbo ang updater service sa installation na ito, kaya hindi makakapag-install ng mga update mula rito. Simulan muli ang stack gamit ang kasalukuyang mga compose file para maidagdag ito.",
         "turnedOff": "Naka-off ang mga update para sa installation na ito sa .env nito (FROMCODE_UPDATER=off): ina-update ito sa ibang paraan.",
         "updating": "Ina-update sa v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "May markang breaking ang v{{version}}, kaya hindi ito awtomatikong ini-install. Basahin ang notes nito, pagkatapos ay pindutin ang button na I-install.",
         "succeeded": "Na-update sa v{{to}}.",
-        "ready": "Tumatakbo ang updater at nagche-check ng mga bagong bersyon bawat minuto.",
         "saveFailed": "Hindi ma-save ang setting",
         "requestedTitle": "Hiniling ang update",
         "requested": "Ii-install ng updater ang v{{version}} sa loob ng isang minuto. Ipinapakita sa page na ito ang progreso.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Awtomatikong i-install ang mga update ng plugin mula sa marketplace",
-        "automaticExplained": "Ang mga mas bagong bersyon ng mga naka-install na plugin mula sa marketplace ay kusang nagi-install, sinusuri kada oras. Ang bersyong humihingi ng bagong pahintulot ay palaging naghihintay ng iyong pag-apruba sa Mga Plugin.",
         "off": "Naka-off ang awtomatikong pag-update ng plugin. I-update mo mismo ang mga plugin mula sa marketplace.",
         "notChecked": "Hindi pa nasusuri. Tumatakbo ang unang pagsusuri ilang sandali matapos mag-start ang platform, pagkatapos ay kada oras.",
-        "current": "Sinuri {{at}}. Bawat naka-install na plugin ay nasa pinakabagong bersyon nito sa marketplace.",
-        "updated": "Sinuri {{at}}. Huling na-install {{when}}: {{plugins}}.",
-        "failed": "Sinuri {{at}}. Hindi ma-update ang mga ito: {{failed}}. I-update ang mga ito mula sa marketplace para makita ang buong error.",
         "unreachable": "Sinuri {{at}}, ngunit hindi sumagot ang marketplace: {{error}}. Susubukan muli pagkalipas ng isang oras.",
-        "saveFailed": "Hindi ma-save ang setting",
         "loadFailed": "Hindi ma-load ang setting"
+      },
+      "platformAndMarketplacePlugins": "Ang platform at ang mga plugin mula sa marketplace",
+      "status": {
+        "cannotInstall": "Hindi ma-install ang mga update",
+        "installing": "Ini-install ang bersyon {{version}}",
+        "notInstalled": "Hindi na-install ang bersyon {{version}}",
+        "newVersion": "May bagong bersyon {{version}}",
+        "unknown": "Hindi alam kung may bagong bersyon",
+        "nowRunning": "{{product}}, tumatakbo ngayon ang {{version}}",
+        "sitesWork": "Gumagana ang mga site.",
+        "sitesStop": "Saglit na hihinto ang mga site habang pinapalitan ang mga bahagi.",
+        "canClose": "Maaari mong isara ang pahina.",
+        "updatedRolling": "{{product}} {{version}}, na-update {{when}} nang hindi inihinto ang mga site",
+        "updated": "{{product}} {{version}}, na-update {{when}}",
+        "todayAt": "ngayong araw nang {{time}}",
+        "whatsNew": "Ano ang bago",
+        "steps": {
+          "download": "Pag-download",
+          "replace": "Pagpalit ng mga bahagi",
+          "check": "Pagsuri",
+          "finish": "Pagtatapos"
+        }
+      },
+      "waiting": {
+        "title": "Naghihintay sa iyo",
+        "asks": "Humihingi ang bersyon {{version}} ng: {{entries}}"
+      },
+      "automatic": {
+        "title": "Awtomatikong pag-update",
+        "platform": "Platform",
+        "platformOn": "Kusang nai-install ang mga bagong bersyon. Naghihintay sa iyo ang hindi tugmang bersyon.",
+        "platformOff": "Naghihintay ang mga bagong bersyon na i-install mo.",
+        "plugins": "Mga plugin mula sa marketplace",
+        "pluginsOn": "Sinusuri bawat oras, huling {{at}}. Naghihintay sa iyo ang bagong pahintulot."
       }
     },
     "components": {

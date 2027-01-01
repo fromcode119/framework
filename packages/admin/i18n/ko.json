@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js가 이 사이트의 테마와 플러그인을 실행합니다. 네이티브로 그린 페이지: {{native}}; Node로 그린 페이지: {{node}}.",
       "nativeStatusCanRun": "lyite.js가 이 사이트의 테마와 플러그인이 사용하는 모든 것을 실행합니다.",
       "nativeStatusChecks": "{{since}} 이후 Node와 비교: 동일 {{identical}}, 다름 {{different}}, 네이티브로 그리지 못함 {{notRendered}}.",
-      "nativeStatusLastDifferent": "마지막으로 달랐던 페이지: {{path}}, {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "마지막으로 달랐던 페이지: {{path}}, {{where}} ({{when}}).",
+      "usageReportAsk": "이 설치를 집계해도 될까요?",
+      "usageReportShort": "버전, 사이트 수, 플러그인을 보냅니다. 주소와 개인 정보는 보내지 않습니다.",
+      "usageReportDetails": "정확히 무엇을"
     },
     "appearance": {
       "appearance": "모양",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "시스템 업데이트는 이 플랫폼의 모든 사이트가 실행되는 프레임워크를 교체하므로 플랫폼 관리자만 업데이트를 확인하거나 적용할 수 있습니다. 이곳의 내용은 사이트별 설정이 아닙니다.",
       "checkingTheUpdateRegistry": "업데이트 레지스트리를 확인하는 중...",
       "systemUpdates": "시스템 업데이트",
-      "frameworkCoreRegistrySynchronization": "프레임워크 코어 및 레지스트리 동기화",
-      "verifyingRegistry": "레지스트리 확인 중...",
       "checkForUpdates": "업데이트 확인",
-      "updateAvailable": "업데이트 가능",
       "frameworkUpToDate": "프레임워크가 최신 상태입니다",
-      "theCoreEnginePowersAll": "코어 엔진은 모든 API, 데이터베이스 및 플러그인 인프라를 구동합니다. 최신 상태로 유지하면 엔터프라이즈 플랫폼의 보안, 안정성 및 성능을 최상으로 유지할 수 있습니다.",
-      "installedVersion": "설치된 버전",
-      "latestRegistryVersion": "레지스트리 최신 버전",
-      "unknown": "알 수 없음",
       "theRegistryDidNotReport": "레지스트리가 최신 버전을 알려 주지 않아 업데이트 여부를 알 수 없습니다.",
       "applyingUpdate": "업데이트 적용 중...",
       "applySystemUpdate": "시스템 업데이트를 적용하시겠습니까?",
       "youAreAboutToUpdate": "{{PRODUCT_NAME}}을(를) v{{installedVersion}}에서 v{{latestVersion}}(으)로 업데이트하려고 합니다. 진행하기 전에 전체 시스템 백업이 자동으로 생성됩니다. 이 과정에서 시스템 파일을 덮어쓰며, 서버가 재시작되는 동안 서비스가 일시적으로 중단될 수 있습니다.",
       "youAreAboutToUpdateBesideRunning": "{{PRODUCT_NAME}}을(를) v{{installedVersion}}에서 v{{latestVersion}}(으)로 업데이트하려고 합니다. 새 버전은 실행 중인 버전 옆에서 시작되며, 시작되지 않으면 이전 버전이 계속 실행됩니다. 백업은 자동으로 생성되지 않습니다. 필요하면 먼저 만들어 두세요.",
       "noNotesWereWrittenFor": "이 릴리스에 대한 릴리스 노트가 없습니다.",
-      "recommendedUpdate": "v{{version}} 권장 업데이트",
-      "installCore": "코어 v{{version}} 설치",
-      "lastRegistrySync": "마지막 레지스트리 동기화: {{at}}",
-      "releasesSinceOne": "이후 릴리스 1개",
-      "releasesSinceMany": "이후 릴리스 {{count}}개",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} 대기 중: 지금 플러그인을 설치하고 있습니다. 설치가 끝나면 업데이트가 자동으로 시작됩니다.",
-        "automatic": "업데이트 자동 설치",
-        "automaticExplained": "새 버전이 출시되면 자동으로 설치됩니다. 호환성이 깨지는 변경으로 표시된 버전은 항상 설치 버튼을 누를 때까지 대기합니다.",
         "notRunning": "이 설치 환경에서 업데이터 서비스가 실행되고 있지 않아 여기에서 업데이트를 설치할 수 없습니다. 최신 compose 파일로 스택을 다시 시작하여 서비스를 추가하세요.",
         "turnedOff": "이 설치 환경은 .env에서 업데이트가 꺼져 있습니다(FROMCODE_UPDATER=off). 다른 방법으로 업데이트됩니다.",
         "updating": "v{{to}}(으)로 업데이트 중: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}}은(는) 호환성이 깨지는 변경으로 표시되어 자동으로 설치되지 않습니다. 릴리스 노트를 확인한 후 설치 버튼을 누르세요.",
         "succeeded": "v{{to}}(으)로 업데이트되었습니다.",
-        "ready": "업데이터가 실행 중이며 1분마다 새 버전을 확인합니다.",
         "saveFailed": "설정을 저장할 수 없습니다",
         "requestedTitle": "업데이트 요청됨",
         "requested": "업데이터가 1분 이내에 v{{version}}을(를) 설치합니다. 진행 상황은 이 페이지에 표시됩니다.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "마켓플레이스 플러그인 업데이트 자동 설치",
-        "automaticExplained": "설치된 마켓플레이스 플러그인의 새 버전이 스스로 설치되며, 매시간 확인합니다. 새 권한을 요청하는 버전은 항상 플러그인에서 승인을 기다립니다.",
         "off": "플러그인 자동 업데이트가 꺼져 있습니다. 마켓플레이스에서 플러그인을 직접 업데이트하세요.",
         "notChecked": "아직 확인하지 않았습니다. 첫 확인은 플랫폼 시작 직후에 실행되고, 이후 매시간 실행됩니다.",
-        "current": "{{at}}에 확인함. 설치된 모든 플러그인이 최신 마켓플레이스 버전입니다.",
-        "updated": "{{at}}에 확인함. 마지막 설치 {{when}}: {{plugins}}.",
-        "failed": "{{at}}에 확인함. 다음은 업데이트할 수 없었습니다: {{failed}}. 전체 오류를 보려면 마켓플레이스에서 업데이트하세요.",
         "unreachable": "{{at}}에 확인했지만 마켓플레이스가 응답하지 않았습니다: {{error}}. 한 시간 후 다시 시도합니다.",
-        "saveFailed": "설정을 저장할 수 없습니다",
         "loadFailed": "설정을 불러올 수 없습니다"
+      },
+      "platformAndMarketplacePlugins": "플랫폼과 마켓플레이스 플러그인",
+      "status": {
+        "cannotInstall": "업데이트를 설치할 수 없습니다",
+        "installing": "버전 {{version}} 설치 중",
+        "notInstalled": "버전 {{version}}이(가) 설치되지 않았습니다",
+        "newVersion": "새 버전 {{version}}이(가) 있습니다",
+        "unknown": "새 버전이 있는지 알 수 없습니다",
+        "nowRunning": "{{product}}, 현재 {{version}} 실행 중",
+        "sitesWork": "사이트가 작동 중입니다.",
+        "sitesStop": "부품을 교체하는 동안 사이트가 잠시 멈춥니다.",
+        "canClose": "이 페이지를 닫아도 됩니다.",
+        "updatedRolling": "{{product}} {{version}}, {{when}} 사이트 중단 없이 업데이트됨",
+        "updated": "{{product}} {{version}}, {{when}} 업데이트됨",
+        "todayAt": "오늘 {{time}}",
+        "whatsNew": "새로운 내용",
+        "steps": {
+          "download": "다운로드",
+          "replace": "부품 교체",
+          "check": "확인",
+          "finish": "마무리"
+        }
+      },
+      "waiting": {
+        "title": "확인 대기 중",
+        "asks": "버전 {{version}} 요청: {{entries}}"
+      },
+      "automatic": {
+        "title": "자동 업데이트",
+        "platform": "플랫폼",
+        "platformOn": "새 버전은 저절로 설치됩니다. 호환되지 않는 버전은 확인을 기다립니다.",
+        "platformOff": "새 버전은 직접 설치할 때까지 기다립니다.",
+        "plugins": "마켓플레이스 플러그인",
+        "pluginsOn": "매시간 확인, 마지막 {{at}}. 새 권한은 확인을 기다립니다."
       }
     },
     "components": {

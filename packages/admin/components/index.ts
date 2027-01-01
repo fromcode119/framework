@@ -92,6 +92,8 @@ export { DateTimePickerGranularity } from '@/components/ui/date-time-picker/enum
 export * from '@/components/ui/period-field/view/index.client';
 export { PeriodSelection } from '@/components/ui/period-field/period-selection';
 export * from '@/components/ui/view/value-timeline.client';
+export * from '@/components/ui/view/status-card.client';
+export { StatusTone } from '@/components/ui/enums/status-tone.enum';
 export { ValueTimelineState } from '@/components/ui/enums/value-timeline-state.enum';
 export { TimeOfDayUtils } from '@/components/ui/date-time-picker/time-of-day-utils';
 /** A slug from a title typed in any script, spelled the way a record's own slug field spells it. */

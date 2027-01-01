@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js ajaa sivuston teeman ja lisäosat. Natiivisti piirrettyjä sivuja: {{native}}; Noden piirtämiä: {{node}}.",
       "nativeStatusCanRun": "lyite.js ajaa kaiken, mitä sivuston teema ja lisäosat käyttävät.",
       "nativeStatusChecks": "Verrattu Nodeen {{since}} alkaen: {{identical}} samanlaista, {{different}} erilaista, {{notRendered}} ei piirretty natiivisti.",
-      "nativeStatusLastDifferent": "Viimeisin erilainen sivu: {{path}}, kohdassa {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Viimeisin erilainen sivu: {{path}}, kohdassa {{where}} ({{when}}).",
+      "usageReportAsk": "Lasketaanko tämä asennus mukaan?",
+      "usageReportShort": "Lähettää versiot, sivustojen määrän ja lisäosat, ilman osoitteita ja henkilöitä.",
+      "usageReportDetails": "Mitä tarkalleen"
     },
     "appearance": {
       "appearance": "Ulkoasu",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "Järjestelmäpäivitys korvaa kehyksen, jolla kaikki tämän alustan sivustot toimivat, joten vain alustan ylläpitäjä voi tarkistaa ja asentaa päivityksiä. Mikään tässä ei koske vain omaa sivustoasi.",
       "checkingTheUpdateRegistry": "Tarkistetaan päivitysrekisteriä...",
       "systemUpdates": "Järjestelmäpäivitykset",
-      "frameworkCoreRegistrySynchronization": "Kehyksen ytimen ja rekisterin synkronointi",
-      "verifyingRegistry": "Tarkistetaan rekisteriä...",
       "checkForUpdates": "Tarkista päivitykset",
-      "updateAvailable": "Päivitys saatavilla",
       "frameworkUpToDate": "Kehys on ajan tasalla",
-      "theCoreEnginePowersAll": "Ydinmoottori pyörittää kaikkea API-, tietokanta- ja lisäosainfrastruktuuria. Sen pitäminen ajan tasalla takaa yritysalustallesi parhaan tietoturvan, vakauden ja suorituskyvyn.",
-      "installedVersion": "Asennettu versio",
-      "latestRegistryVersion": "Rekisterin uusin versio",
-      "unknown": "Tuntematon",
       "theRegistryDidNotReport": "Rekisteri ei ilmoittanut uusinta versiota, joten päivityksen saatavuus on tuntematon.",
       "applyingUpdate": "Asennetaan päivitystä...",
       "applySystemUpdate": "Asennetaanko järjestelmäpäivitys?",
       "youAreAboutToUpdate": "Olet päivittämässä {{PRODUCT_NAME}}:n versiosta v{{installedVersion}} versioon v{{latestVersion}}. Täydellinen järjestelmän varmuuskopio luodaan automaattisesti ennen jatkamista. Toiminto korvaa järjestelmätiedostoja ja voi aiheuttaa tilapäisen palvelukatkon palvelimen käynnistyessä uudelleen.",
       "youAreAboutToUpdateBesideRunning": "Olet päivittämässä tuotetta {{PRODUCT_NAME}} versiosta v{{installedVersion}} versioon v{{latestVersion}}. Uusi versio käynnistyy käynnissä olevan rinnalle; jos se ei käynnisty, edellinen versio jatkaa toimintaa. Varmuuskopiota ei luoda automaattisesti — luo se ensin, jos tarvitset sitä.",
       "noNotesWereWrittenFor": "Tälle julkaisulle ei ole kirjoitettu julkaisutietoja.",
-      "recommendedUpdate": "v{{version}} – suositeltu päivitys",
-      "installCore": "Asenna ydin v{{version}}",
-      "lastRegistrySync": "Viimeisin rekisterin synkronointi: {{at}}",
-      "releasesSinceOne": "1 julkaisu tämän jälkeen",
-      "releasesSinceMany": "{{count}} julkaisua tämän jälkeen",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} odottaa: lisäosia asennetaan parhaillaan. Päivitys alkaa itsestään, kun ne ovat valmiit.",
-        "automatic": "Asenna päivitykset automaattisesti",
-        "automaticExplained": "Uudet versiot asennetaan niiden julkaisun myötä. Yhteensopimattomaksi merkitty versio odottaa aina Asenna-painiketta.",
         "notRunning": "Päivityspalvelu ei ole käynnissä tässä asennuksessa, joten päivityksiä ei voi asentaa täältä. Lisää se käynnistämällä pino uudelleen nykyisillä compose-tiedostoilla.",
         "turnedOff": "Päivitykset on poistettu käytöstä tämän asennuksen .env-tiedostossa (FROMCODE_UPDATER=off): se päivitetään muulla tavalla.",
         "updating": "Päivitetään versioon v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} on merkitty yhteensopimattomaksi, joten sitä ei asenneta automaattisesti. Lue sen julkaisutiedot ja paina sitten Asenna-painiketta.",
         "succeeded": "Päivitetty versioon v{{to}}.",
-        "ready": "Päivityspalvelu on käynnissä ja tarkistaa uudet versiot minuutin välein.",
         "saveFailed": "Asetusta ei voitu tallentaa",
         "requestedTitle": "Päivitystä pyydetty",
         "requested": "Päivityspalvelu asentaa version v{{version}} minuutin kuluessa. Edistyminen näkyy tällä sivulla.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Asenna kaupan laajennusten päivitykset automaattisesti",
-        "automaticExplained": "Asennettujen kauppalaajennusten uudemmat versiot asentuvat itsestään, tarkistus joka tunti. Versio, joka pyytää uutta käyttöoikeutta, odottaa aina hyväksyntääsi Laajennukset-kohdassa.",
         "off": "Laajennusten automaattinen päivitys on pois päältä. Päivitä laajennukset kaupasta itse.",
         "notChecked": "Ei vielä tarkistettu. Ensimmäinen tarkistus tehdään pian alustan käynnistyttyä, sitten joka tunti.",
-        "current": "Tarkistettu {{at}}. Jokainen asennettu laajennus on uusimmassa kauppaversiossaan.",
-        "updated": "Tarkistettu {{at}}. Viimeksi asennettu {{when}}: {{plugins}}.",
-        "failed": "Tarkistettu {{at}}. Näitä ei voitu päivittää: {{failed}}. Päivitä ne kaupasta nähdäksesi koko virheen.",
         "unreachable": "Tarkistettu {{at}}, mutta kauppa ei vastannut: {{error}}. Yritetään uudelleen tunnin kuluttua.",
-        "saveFailed": "Asetusta ei voitu tallentaa",
         "loadFailed": "Asetusta ei voitu ladata"
+      },
+      "platformAndMarketplacePlugins": "Alusta ja kauppapaikan lisäosat",
+      "status": {
+        "cannotInstall": "Päivityksiä ei voi asentaa",
+        "installing": "Asennetaan versiota {{version}}",
+        "notInstalled": "Versiota {{version}} ei asennettu",
+        "newVersion": "Uusi versio {{version}} on saatavilla",
+        "unknown": "Ei tiedetä, onko uutta versiota",
+        "nowRunning": "{{product}}, nyt käytössä {{version}}",
+        "sitesWork": "Sivustot toimivat.",
+        "sitesStop": "Sivustot pysähtyvät hetkeksi, kun osia vaihdetaan.",
+        "canClose": "Voit sulkea sivun.",
+        "updatedRolling": "{{product}} {{version}}, päivitetty {{when}} sivustoja pysäyttämättä",
+        "updated": "{{product}} {{version}}, päivitetty {{when}}",
+        "todayAt": "tänään klo {{time}}",
+        "whatsNew": "Mitä uutta",
+        "steps": {
+          "download": "Lataus",
+          "replace": "Osien vaihto",
+          "check": "Tarkistus",
+          "finish": "Viimeistely"
+        }
+      },
+      "waiting": {
+        "title": "Odottaa sinua",
+        "asks": "Versio {{version}} pyytää: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automaattinen päivitys",
+        "platform": "Alusta",
+        "platformOn": "Uudet versiot asentuvat itsestään. Yhteensopimaton versio odottaa sinua.",
+        "platformOff": "Uudet versiot odottavat, että asennat ne.",
+        "plugins": "Kauppapaikan lisäosat",
+        "pluginsOn": "Tarkistus joka tunti, viimeksi {{at}}. Uusi käyttöoikeus odottaa sinua."
       }
     },
     "components": {

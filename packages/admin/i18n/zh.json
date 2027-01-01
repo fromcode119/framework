@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js 可运行本站的主题和插件。原生绘制的页面：{{native}}；由 Node 绘制：{{node}}。",
       "nativeStatusCanRun": "lyite.js 可运行本站主题和插件用到的全部内容。",
       "nativeStatusChecks": "自 {{since}} 起与 Node 对比：{{identical}} 个相同，{{different}} 个不同，{{notRendered}} 个未原生绘制。",
-      "nativeStatusLastDifferent": "最近一个不同的页面：{{path}}，位于 {{where}}（{{when}}）。"
+      "nativeStatusLastDifferent": "最近一个不同的页面：{{path}}，位于 {{where}}（{{when}}）。",
+      "usageReportAsk": "可以将此安装计入统计吗？",
+      "usageReportShort": "发送版本、网站数量和插件，不含网址和个人信息。",
+      "usageReportDetails": "具体内容"
     },
     "appearance": {
       "appearance": "外观",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "系统更新会替换此平台上所有站点所运行的框架，因此只有平台管理员才能检查或应用更新。此处内容并非针对您的站点。",
       "checkingTheUpdateRegistry": "正在检查更新注册中心...",
       "systemUpdates": "系统更新",
-      "frameworkCoreRegistrySynchronization": "框架核心与注册中心同步",
-      "verifyingRegistry": "正在验证注册中心...",
       "checkForUpdates": "检查更新",
-      "updateAvailable": "有可用更新",
       "frameworkUpToDate": "框架已是最新版本",
-      "theCoreEnginePowersAll": "核心引擎支撑着所有 API、数据库和插件基础设施。保持更新可确保您的企业平台获得最高的安全性、稳定性和性能。",
-      "installedVersion": "已安装版本",
-      "latestRegistryVersion": "注册中心最新版本",
-      "unknown": "未知",
       "theRegistryDidNotReport": "注册中心未报告最新版本，因此无法确定是否有可用更新。",
       "applyingUpdate": "正在应用更新...",
       "applySystemUpdate": "应用系统更新？",
       "youAreAboutToUpdate": "您即将把 {{PRODUCT_NAME}} 从 v{{installedVersion}} 更新至 v{{latestVersion}}。继续之前将自动创建完整的系统备份。此过程将覆盖系统文件，服务器重启期间可能导致服务暂时中断。",
       "youAreAboutToUpdateBesideRunning": "您即将把 {{PRODUCT_NAME}} 从 v{{installedVersion}} 更新到 v{{latestVersion}}。新版本会在正在运行的版本旁启动；如果未能启动，之前的版本将继续运行。系统不会自动创建备份——如有需要，请先创建。",
       "noNotesWereWrittenFor": "此版本没有发布说明。",
-      "recommendedUpdate": "v{{version}} 推荐更新",
-      "installCore": "安装核心 v{{version}}",
-      "lastRegistrySync": "上次注册中心同步：{{at}}",
-      "releasesSinceOne": "此后已有 1 个新版本",
-      "releasesSinceMany": "此后已有 {{count}} 个新版本",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} 正在等待：当前正在安装插件。安装完成后更新会自动开始。",
-        "automatic": "自动安装更新",
-        "automaticExplained": "新版本发布后将自动安装。标记为破坏性更新的版本始终需要点击“安装”按钮。",
         "notRunning": "此安装上未运行更新服务，因此无法在此处安装更新。请使用当前的 compose 文件重新启动服务栈以添加该服务。",
         "turnedOff": "此安装已在其 .env 中关闭更新（FROMCODE_UPDATER=off）：它通过其他方式更新。",
         "updating": "正在更新至 v{{to}}：{{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} 被标记为破坏性更新，因此不会自动安装。请阅读其发布说明，然后点击“安装”按钮。",
         "succeeded": "已更新至 v{{to}}。",
-        "ready": "更新服务正在运行，每分钟检查一次新版本。",
         "saveFailed": "无法保存该设置",
         "requestedTitle": "已请求更新",
         "requested": "更新服务将在一分钟内安装 v{{version}}，进度将显示在此页面上。",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "自动安装应用市场插件更新",
-        "automaticExplained": "已安装的应用市场插件的较新版本会自行安装，每小时检查一次。请求新权限的版本始终会在“插件”中等待你批准。",
         "off": "插件自动更新已关闭。请自行从应用市场更新插件。",
         "notChecked": "尚未检查。首次检查在平台启动后不久运行，之后每小时一次。",
-        "current": "已于 {{at}} 检查。每个已安装插件均为其最新的应用市场版本。",
-        "updated": "已于 {{at}} 检查。最近安装 {{when}}：{{plugins}}。",
-        "failed": "已于 {{at}} 检查。以下插件无法更新：{{failed}}。请从应用市场更新它们以查看完整错误。",
         "unreachable": "已于 {{at}} 检查，但应用市场未响应：{{error}}。将在一小时后重试。",
-        "saveFailed": "无法保存设置",
         "loadFailed": "无法加载设置"
+      },
+      "platformAndMarketplacePlugins": "平台与市场插件",
+      "status": {
+        "cannotInstall": "无法安装更新",
+        "installing": "正在安装版本 {{version}}",
+        "notInstalled": "版本 {{version}} 未安装",
+        "newVersion": "有新版本 {{version}}",
+        "unknown": "无法得知是否有新版本",
+        "nowRunning": "{{product}}，当前运行 {{version}}",
+        "sitesWork": "网站正常运行。",
+        "sitesStop": "更换组件时网站会短暂停止。",
+        "canClose": "您可以关闭此页面。",
+        "updatedRolling": "{{product}} {{version}}，{{when}}更新，网站未中断",
+        "updated": "{{product}} {{version}}，{{when}}更新",
+        "todayAt": "今天 {{time}}",
+        "whatsNew": "新增内容",
+        "steps": {
+          "download": "下载",
+          "replace": "更换组件",
+          "check": "检查",
+          "finish": "完成"
+        }
+      },
+      "waiting": {
+        "title": "等待您处理",
+        "asks": "版本 {{version}} 请求：{{entries}}"
+      },
+      "automatic": {
+        "title": "自动更新",
+        "platform": "平台",
+        "platformOn": "新版本会自动安装。不兼容的版本会等待您处理。",
+        "platformOff": "新版本等待您安装。",
+        "plugins": "市场插件",
+        "pluginsOn": "每小时检查，上次为{{at}}。新权限会等待您处理。"
       }
     },
     "components": {

@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js kör webbplatsens tema och tillägg. Sidor ritade native: {{native}}; av Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js kör allt som webbplatsens tema och tillägg använder.",
       "nativeStatusChecks": "Jämfört med Node sedan {{since}}: {{identical}} identiska, {{different}} olika, {{notRendered}} inte ritade native.",
-      "nativeStatusLastDifferent": "Senaste avvikande sida: {{path}}, i {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Senaste avvikande sida: {{path}}, i {{where}} ({{when}}).",
+      "usageReportAsk": "Får vi räkna den här installationen?",
+      "usageReportShort": "Skickar versioner, antal webbplatser och tillägg, utan adresser och personer.",
+      "usageReportDetails": "Vad exakt"
     },
     "appearance": {
       "appearance": "Utseende",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "En systemuppdatering ersätter ramverket som alla webbplatser på plattformen körs på, så endast en plattformsadministratör kan söka efter eller installera uppdateringar. Inget här är specifikt för din webbplats.",
       "checkingTheUpdateRegistry": "Kontrollerar uppdateringsregistret...",
       "systemUpdates": "Systemuppdateringar",
-      "frameworkCoreRegistrySynchronization": "Synkronisering av ramverkskärna och register",
-      "verifyingRegistry": "Verifierar registret...",
       "checkForUpdates": "Sök efter uppdateringar",
-      "updateAvailable": "Uppdatering tillgänglig",
       "frameworkUpToDate": "Ramverket är uppdaterat",
-      "theCoreEnginePowersAll": "Kärnmotorn driver all API-, databas- och tilläggsinfrastruktur. Genom att hålla den uppdaterad får din företagsplattform högsta möjliga säkerhet, stabilitet och prestanda.",
-      "installedVersion": "Installerad version",
-      "latestRegistryVersion": "Senaste version i registret",
-      "unknown": "Okänd",
       "theRegistryDidNotReport": "Registret rapporterade ingen senaste version, så det är okänt om det finns en uppdatering.",
       "applyingUpdate": "Installerar uppdatering...",
       "applySystemUpdate": "Installera systemuppdatering?",
       "youAreAboutToUpdate": "Du håller på att uppdatera {{PRODUCT_NAME}} från v{{installedVersion}} till v{{latestVersion}}. En fullständig systemsäkerhetskopia skapas automatiskt innan uppdateringen fortsätter. Processen skriver över systemfiler och kan orsaka ett tillfälligt avbrott medan servern startas om.",
       "youAreAboutToUpdateBesideRunning": "Du är på väg att uppdatera {{PRODUCT_NAME}} från v{{installedVersion}} till v{{latestVersion}}. Den nya versionen startar bredvid den som körs; om den inte startar fortsätter den föregående versionen att köras. Ingen säkerhetskopia skapas automatiskt — skapa en först om du behöver den.",
       "noNotesWereWrittenFor": "Inga versionsanteckningar skrevs för den här versionen.",
-      "recommendedUpdate": "v{{version}} Rekommenderad uppdatering",
-      "installCore": "Installera kärna v{{version}}",
-      "lastRegistrySync": "Senaste registersynkronisering: {{at}}",
-      "releasesSinceOne": "1 version sedan denna",
-      "releasesSinceMany": "{{count}} versioner sedan denna",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} väntar: tillägg installeras just nu. Uppdateringen startar av sig själv när de är klara.",
-        "automatic": "Installera uppdateringar automatiskt",
-        "automaticExplained": "Nya versioner installeras när de släpps. En version som är markerad som bakåtinkompatibel väntar alltid på knappen Installera.",
         "notRunning": "Uppdateringstjänsten körs inte på den här installationen, så uppdateringar kan inte installeras härifrån. Starta stacken igen med de aktuella compose-filerna för att lägga till den.",
         "turnedOff": "Uppdateringar är avstängda för den här installationen i dess .env (FROMCODE_UPDATER=off): den uppdateras på annat sätt.",
         "updating": "Uppdaterar till v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} är markerad som bakåtinkompatibel och installeras därför inte automatiskt. Läs versionsanteckningarna och tryck sedan på knappen Installera.",
         "succeeded": "Uppdaterad till v{{to}}.",
-        "ready": "Uppdateraren körs och söker efter nya versioner varje minut.",
         "saveFailed": "Inställningen kunde inte sparas",
         "requestedTitle": "Uppdatering begärd",
         "requested": "Uppdateraren installerar v{{version}} inom en minut. Förloppet visas på den här sidan.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Installera uppdateringar av marknadsplatstillägg automatiskt",
-        "automaticExplained": "Nyare versioner av installerade marknadsplatstillägg installeras av sig själva, kontrolleras varje timme. En version som begär en ny behörighet väntar alltid på ditt godkännande under Tillägg.",
         "off": "Automatisk uppdatering av tillägg är av. Uppdatera tillägg från marknadsplatsen själv.",
         "notChecked": "Inte kontrollerat ännu. Den första kontrollen körs strax efter att plattformen startat, sedan varje timme.",
-        "current": "Kontrollerat {{at}}. Varje installerat tillägg har sin senaste marknadsplatsversion.",
-        "updated": "Kontrollerat {{at}}. Senast installerat {{when}}: {{plugins}}.",
-        "failed": "Kontrollerat {{at}}. Dessa kunde inte uppdateras: {{failed}}. Uppdatera dem från marknadsplatsen för att se hela felet.",
         "unreachable": "Kontrollerat {{at}}, men marknadsplatsen svarade inte: {{error}}. Nytt försök om en timme.",
-        "saveFailed": "Inställningen kunde inte sparas",
         "loadFailed": "Inställningen kunde inte läsas in"
+      },
+      "platformAndMarketplacePlugins": "Plattformen och tillägg från marknadsplatsen",
+      "status": {
+        "cannotInstall": "Uppdateringar kan inte installeras",
+        "installing": "Installerar version {{version}}",
+        "notInstalled": "Version {{version}} installerades inte",
+        "newVersion": "Ny version {{version}} finns",
+        "unknown": "Det är inte känt om det finns en ny version",
+        "nowRunning": "{{product}}, kör nu {{version}}",
+        "sitesWork": "Webbplatserna fungerar.",
+        "sitesStop": "Webbplatserna stannar en kort stund medan delarna byts ut.",
+        "canClose": "Du kan stänga sidan.",
+        "updatedRolling": "{{product}} {{version}}, uppdaterad {{when}} utan att stoppa webbplatserna",
+        "updated": "{{product}} {{version}}, uppdaterad {{when}}",
+        "todayAt": "i dag kl. {{time}}",
+        "whatsNew": "Nyheter",
+        "steps": {
+          "download": "Hämtning",
+          "replace": "Byte av delar",
+          "check": "Kontroll",
+          "finish": "Slutförande"
+        }
+      },
+      "waiting": {
+        "title": "Väntar på dig",
+        "asks": "Version {{version}} begär: {{entries}}"
+      },
+      "automatic": {
+        "title": "Automatisk uppdatering",
+        "platform": "Plattform",
+        "platformOn": "Nya versioner installeras av sig själva. En inkompatibel version väntar på dig.",
+        "platformOff": "Nya versioner väntar på att du installerar dem.",
+        "plugins": "Tillägg från marknadsplatsen",
+        "pluginsOn": "Kontroll varje timme, senast {{at}}. En ny behörighet väntar på dig."
       }
     },
     "components": {

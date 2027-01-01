@@ -2082,7 +2082,10 @@
       "nativeStatusServing": "lyite.js rulează tema și pluginurile acestui site. Pagini desenate nativ: {{native}}; de Node: {{node}}.",
       "nativeStatusCanRun": "lyite.js rulează tot ce folosesc tema și pluginurile acestui site.",
       "nativeStatusChecks": "Comparat cu Node din {{since}}: {{identical}} identice, {{different}} diferite, {{notRendered}} nedesenate nativ.",
-      "nativeStatusLastDifferent": "Ultima pagină diferită: {{path}}, în {{where}} ({{when}})."
+      "nativeStatusLastDifferent": "Ultima pagină diferită: {{path}}, în {{where}} ({{when}}).",
+      "usageReportAsk": "Putem număra această instalare?",
+      "usageReportShort": "Trimite versiunile, numărul de site-uri și pluginurile, fără adrese și persoane.",
+      "usageReportDetails": "Ce anume"
     },
     "appearance": {
       "appearance": "Aspect",
@@ -3342,30 +3345,16 @@
       "aSystemUpdateReplacesThe": "O actualizare de sistem înlocuiește framework-ul pe care rulează toate site-urile de pe această platformă, așa că doar un administrator al platformei poate căuta sau aplica actualizări. Nimic de aici nu este specific site-ului dvs.",
       "checkingTheUpdateRegistry": "Se verifică registrul de actualizări...",
       "systemUpdates": "Actualizări de sistem",
-      "frameworkCoreRegistrySynchronization": "Nucleul framework-ului și sincronizarea registrului",
-      "verifyingRegistry": "Se verifică registrul...",
       "checkForUpdates": "Caută actualizări",
-      "updateAvailable": "Actualizare disponibilă",
       "frameworkUpToDate": "Framework-ul este actualizat",
-      "theCoreEnginePowersAll": "Motorul de bază susține întreaga infrastructură API, de baze de date și de pluginuri. Menținerea lui la zi asigură cel mai înalt nivel de securitate, stabilitate și performanță pentru platforma dvs.",
-      "installedVersion": "Versiune instalată",
-      "latestRegistryVersion": "Cea mai recentă versiune din registru",
-      "unknown": "Necunoscut",
       "theRegistryDidNotReport": "Registrul nu a raportat o versiune recentă, așa că nu se știe dacă există o actualizare.",
       "applyingUpdate": "Se aplică actualizarea...",
       "applySystemUpdate": "Aplicați actualizarea de sistem?",
       "youAreAboutToUpdate": "Urmează să actualizați {{PRODUCT_NAME}} de la v{{installedVersion}} la v{{latestVersion}}. Înainte de a continua, se va crea automat un backup complet al sistemului. Acest proces va suprascrie fișierele de sistem și poate cauza o întrerupere temporară a serviciului în timp ce serverul repornește.",
       "youAreAboutToUpdateBesideRunning": "Urmează să actualizați {{PRODUCT_NAME}} de la v{{installedVersion}} la v{{latestVersion}}. Noua versiune pornește alături de cea care rulează; dacă nu pornește, versiunea anterioară continuă să funcționeze. Nu se creează automat nicio copie de rezervă — creați una înainte, dacă aveți nevoie.",
       "noNotesWereWrittenFor": "Nu au fost scrise note pentru această versiune.",
-      "recommendedUpdate": "v{{version}} Actualizare recomandată",
-      "installCore": "Instalează nucleul v{{version}}",
-      "lastRegistrySync": "Ultima sincronizare cu registrul: {{at}}",
-      "releasesSinceOne": "1 versiune lansată după aceasta",
-      "releasesSinceMany": "{{count}} versiuni lansate după aceasta",
       "selfUpdate": {
         "waitingPlugins": "v{{version}} așteaptă: se instalează pluginuri chiar acum. Actualizarea pornește singură imediat ce acestea sunt gata.",
-        "automatic": "Instalează actualizările automat",
-        "automaticExplained": "Versiunile noi sunt instalate pe măsură ce sunt lansate. O versiune marcată ca incompatibilă așteaptă întotdeauna apăsarea butonului Instalează.",
         "notRunning": "Serviciul de actualizare nu rulează pe această instalare, așa că actualizările nu pot fi instalate de aici. Porniți din nou stack-ul cu fișierele compose actuale pentru a-l adăuga.",
         "turnedOff": "Actualizările sunt dezactivate pentru această instalare în fișierul .env (FROMCODE_UPDATER=off): este actualizată în alt mod.",
         "updating": "Se actualizează la v{{to}}: {{step}}…",
@@ -3381,7 +3370,6 @@
         },
         "heldBreaking": "v{{version}} este marcată ca incompatibilă, așa că nu este instalată automat. Citiți notele, apoi apăsați butonul Instalează.",
         "succeeded": "Actualizat la v{{to}}.",
-        "ready": "Serviciul de actualizare rulează și caută versiuni noi în fiecare minut.",
         "saveFailed": "Setarea nu a putut fi salvată",
         "requestedTitle": "Actualizare solicitată",
         "requested": "Serviciul de actualizare instalează v{{version}} în cel mult un minut. Progresul este afișat pe această pagină.",
@@ -3399,16 +3387,44 @@
         }
       },
       "pluginAuto": {
-        "automatic": "Instalează automat actualizările pluginurilor din marketplace",
-        "automaticExplained": "Versiunile mai noi ale pluginurilor din marketplace instalate se instalează singure, verificare în fiecare oră. O versiune care cere o permisiune nouă așteaptă întotdeauna aprobarea ta în Pluginuri.",
         "off": "Actualizarea automată a pluginurilor este dezactivată. Actualizează pluginurile din marketplace manual.",
         "notChecked": "Încă neverificat. Prima verificare rulează la scurt timp după pornirea platformei, apoi în fiecare oră.",
-        "current": "Verificat {{at}}. Fiecare plugin instalat este la cea mai recentă versiune din marketplace.",
-        "updated": "Verificat {{at}}. Ultima instalare {{when}}: {{plugins}}.",
-        "failed": "Verificat {{at}}. Acestea nu au putut fi actualizate: {{failed}}. Actualizează-le din marketplace pentru a vedea eroarea completă.",
         "unreachable": "Verificat {{at}}, dar marketplace-ul nu a răspuns: {{error}}. Se va încerca din nou peste o oră.",
-        "saveFailed": "Setarea nu a putut fi salvată",
         "loadFailed": "Setarea nu a putut fi încărcată"
+      },
+      "platformAndMarketplacePlugins": "Platforma și pluginurile din marketplace",
+      "status": {
+        "cannotInstall": "Actualizările nu pot fi instalate",
+        "installing": "Se instalează versiunea {{version}}",
+        "notInstalled": "Versiunea {{version}} nu a fost instalată",
+        "newVersion": "Există o versiune nouă {{version}}",
+        "unknown": "Nu se știe dacă există o versiune nouă",
+        "nowRunning": "{{product}}, acum rulează {{version}}",
+        "sitesWork": "Site-urile funcționează.",
+        "sitesStop": "Site-urile se opresc puțin cât timp se înlocuiesc componentele.",
+        "canClose": "Puteți închide pagina.",
+        "updatedRolling": "{{product}} {{version}}, actualizată {{when}} fără oprirea site-urilor",
+        "updated": "{{product}} {{version}}, actualizată {{when}}",
+        "todayAt": "astăzi la {{time}}",
+        "whatsNew": "Ce este nou",
+        "steps": {
+          "download": "Descărcare",
+          "replace": "Înlocuirea componentelor",
+          "check": "Verificare",
+          "finish": "Finalizare"
+        }
+      },
+      "waiting": {
+        "title": "Vă așteaptă",
+        "asks": "Versiunea {{version}} cere: {{entries}}"
+      },
+      "automatic": {
+        "title": "Actualizare automată",
+        "platform": "Platformă",
+        "platformOn": "Versiunile noi se instalează singure. O versiune incompatibilă vă așteaptă.",
+        "platformOff": "Versiunile noi așteaptă să le instalați.",
+        "plugins": "Pluginurile din marketplace",
+        "pluginsOn": "Verificare la fiecare oră, ultima {{at}}. O permisiune nouă vă așteaptă."
       }
     },
     "components": {
