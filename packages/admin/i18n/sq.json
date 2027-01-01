@@ -700,7 +700,6 @@
       "switch": "Ndërro sajtin",
       "lockedShort": "Kjo konsolë është për një sajt.",
       "recent": "Hapur së fundi",
-      "all": "Të gjitha · {{count}}",
       "search": "Kërko sajt",
       "noMatches": "Nuk ka sajt të tillë",
       "everySite": "Vlen për të gjitha sajtet"

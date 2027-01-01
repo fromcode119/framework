@@ -700,7 +700,6 @@
       "switch": "Lumipat ng site",
       "lockedShort": "Ang console na ito ay para sa isang site.",
       "recent": "Kamakailang binuksan",
-      "all": "Lahat · {{count}}",
       "search": "Maghanap ng site",
       "noMatches": "Walang ganoong site",
       "everySite": "Para sa lahat ng site"

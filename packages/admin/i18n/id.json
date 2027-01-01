@@ -700,7 +700,6 @@
       "switch": "Ganti situs",
       "lockedShort": "Konsol ini untuk satu situs.",
       "recent": "Baru dibuka",
-      "all": "Semua · {{count}}",
       "search": "Cari situs",
       "noMatches": "Tidak ada situs seperti itu",
       "everySite": "Berlaku untuk semua situs"

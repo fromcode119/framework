@@ -700,7 +700,6 @@
       "switch": "Preklopi spletno mesto",
       "lockedShort": "Ta konzola je za eno spletno mesto.",
       "recent": "Nedavno odprta",
-      "all": "Vsa · {{count}}",
       "search": "Išči spletno mesto",
       "noMatches": "Takega spletnega mesta ni",
       "everySite": "Velja za vsa spletna mesta"

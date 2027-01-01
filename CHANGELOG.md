@@ -6,6 +6,14 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.980] - 2027-01-01
+
+### Changed
+
+- The console's site menu stays short however many sites there are: a search, the sites opened last, and "All sites",
+  which opens the full list in the same place. A site no longer stands in two groups at once. The search looks through
+  every site from either view, the ones at a path or a subdomain included.
+
 ## [0.2.979] - 2026-12-31
 
 ### Fixed

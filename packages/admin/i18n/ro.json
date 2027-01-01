@@ -700,7 +700,6 @@
       "switch": "Comutare site",
       "lockedShort": "Această consolă este pentru un singur site.",
       "recent": "Deschise recent",
-      "all": "Toate · {{count}}",
       "search": "Caută un site",
       "noMatches": "Nu există un astfel de site",
       "everySite": "Se aplică tuturor site-urilor"

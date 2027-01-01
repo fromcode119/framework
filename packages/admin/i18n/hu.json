@@ -700,7 +700,6 @@
       "switch": "Webhelyváltás",
       "lockedShort": "Ez a konzol egy webhelyhez tartozik.",
       "recent": "Legutóbb megnyitva",
-      "all": "Összes · {{count}}",
       "search": "Webhely keresése",
       "noMatches": "Nincs ilyen webhely",
       "everySite": "Minden webhelyre érvényes"

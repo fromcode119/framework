@@ -700,7 +700,6 @@
       "switch": "Promijeni mjesto",
       "lockedShort": "Ova konzola je za jednu web-stranicu.",
       "recent": "Nedavno otvoreno",
-      "all": "Sva · {{count}}",
       "search": "Traži web-mjesto",
       "noMatches": "Nema takvog web-mjesta",
       "everySite": "Vrijedi za sva web-mjesta"

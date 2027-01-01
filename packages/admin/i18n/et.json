@@ -700,7 +700,6 @@
       "switch": "Vaheta saiti",
       "lockedShort": "See konsool on ühe saidi jaoks.",
       "recent": "Viimati avatud",
-      "all": "Kõik · {{count}}",
       "search": "Otsi saiti",
       "noMatches": "Sellist saiti pole",
       "everySite": "Kehtib kõigile saitidele"
