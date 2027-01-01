@@ -1450,6 +1450,8 @@
     },
     "field-language": {
       "intro": "A text field with the language it is being written in, inside the field at its end. With one language, only the field is drawn.",
+      "en": "English",
+      "de": "Deutsch",
       "label": "Title",
       "text": "Summer collection",
       "untranslated": "Not translated yet: the English text is shown.",

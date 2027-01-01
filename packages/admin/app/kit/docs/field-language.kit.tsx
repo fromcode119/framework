@@ -1,6 +1,7 @@
 import { ReactNode } from 'react';
 import { KitCopy } from '@/app/kit/kit-copy';
 import { FieldLanguage } from '@/components/ui/view/field-language.client';
+import { IFieldLanguageOption } from '@/components/ui/interfaces/field-language-option.interface';
 import { Input } from '@/components/ui/view/input.client';
 import { TextArea } from '@/components/ui/view/text-area.client';
 import { KitPlay } from '@/app/kit/view/kit-play.client';
@@ -8,7 +9,9 @@ import { KitDoc } from '@/app/kit/kit-doc';
 
 /** FieldLanguage: the language a text is being written in, inside its field. */
 export class FieldLanguageKit {
-  private static readonly LANGUAGES = [{ code: 'en', label: 'English' }, { code: 'de', label: 'Deutsch' }];
+  private static get languages(): IFieldLanguageOption[] {
+    return ['en', 'de'].map((code) => ({ code, label: FieldLanguageKit.t(code) }));
+  }
 
   private static t(key: string): string {
     return KitCopy.t(`docs.field-language.${key}`);
@@ -21,7 +24,7 @@ export class FieldLanguageKit {
         const typed = (event: { target: { value: string } }) => set({ ...value, [value.active]: event.target.value });
         const shown = { value: value[value.active], onChange: typed, placeholder: value.en, 'aria-label': t('label') };
         return (
-          <FieldLanguage languages={FieldLanguageKit.LANGUAGES} active={value.active} onSelect={(active) => set({ ...value, active })} multiline={multiline} note={value[value.active] ? null : t('untranslated')}>
+          <FieldLanguage languages={FieldLanguageKit.languages} active={value.active} onSelect={(active) => set({ ...value, active })} multiline={multiline} note={value[value.active] ? null : t('untranslated')}>
             {multiline ? <TextArea {...shown} /> : <Input type="text" {...shown} />}
           </FieldLanguage>
         );
