@@ -700,7 +700,6 @@
       "switch": "Andere site",
       "lockedShort": "Deze console is voor één site.",
       "recent": "Onlangs geopend",
-      "all": "Alle · {{count}}",
       "search": "Site zoeken",
       "noMatches": "Geen site gevonden",
       "everySite": "Geldt voor alle sites"

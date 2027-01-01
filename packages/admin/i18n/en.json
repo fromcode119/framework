@@ -700,7 +700,6 @@
       "switch": "Switch site",
       "lockedShort": "This console is for one site.",
       "recent": "Recently opened",
-      "all": "All · {{count}}",
       "search": "Search sites",
       "noMatches": "No such site",
       "everySite": "Applies to all sites"

@@ -30,4 +30,12 @@ describe('SiteSwitcherRows', () => {
     expect(find('pages.')).toEqual(['book']);
     expect(find('nothing')).toEqual([]);
   });
+
+  it('finds a site that stands inside a main one, by the path it is shown at', () => {
+    const sites = TenantOption.fromList([
+      { id: '1', slug: 'main', primaryHost: 'main.example.test' },
+      { id: '2', slug: 'main-de', primaryHost: 'de.example.test', address: 'main.example.test/de', under: '1' },
+    ]);
+    expect(SiteSwitcherRows.matching(sites, 'test/de').map((site) => site.slug)).toEqual(['main-de']);
+  });
 });

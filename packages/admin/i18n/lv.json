@@ -700,7 +700,6 @@
       "switch": "Pārslēgt vietni",
       "lockedShort": "Šī konsole ir vienai vietnei.",
       "recent": "Nesen atvērtās",
-      "all": "Visas · {{count}}",
       "search": "Meklēt vietni",
       "noMatches": "Tādas vietnes nav",
       "everySite": "Attiecas uz visām vietnēm"

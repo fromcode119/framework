@@ -720,7 +720,7 @@
       "search": "Search",
       "settingsOpensUnderItsRow": "Settings and Platform open their pages under their own row; the sections above them stay where they are.",
       "theSites": "The sites",
-      "theSitesListed": "What the site’s name opens. With more than seven sites it starts with a search and the ones opened last.",
+      "theSitesListed": "What the site’s name opens. With more than seven sites it holds a search over all of them, the ones opened last, and one row that opens the rest.",
       "aRowThatOpensAList": "A row whose pages are one plain list under it, with a chevron saying it opens.",
       "somethingWaitsBehindTheRow": "Something behind the row waits: a dot while it is shut, and these words for a screen reader."
     },

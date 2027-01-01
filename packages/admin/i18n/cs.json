@@ -700,7 +700,6 @@
       "switch": "Přepnout web",
       "lockedShort": "Tato konzole je pro jeden web.",
       "recent": "Naposledy otevřené",
-      "all": "Všechny · {{count}}",
       "search": "Hledat web",
       "noMatches": "Žádný takový web",
       "everySite": "Platí pro všechny weby"

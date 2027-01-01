@@ -700,7 +700,6 @@
       "switch": "Przełącz witrynę",
       "lockedShort": "Ta konsola dotyczy jednej witryny.",
       "recent": "Ostatnio otwierane",
-      "all": "Wszystkie · {{count}}",
       "search": "Szukaj witryny",
       "noMatches": "Nie ma takiej witryny",
       "everySite": "Dotyczy wszystkich witryn"

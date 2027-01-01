@@ -700,7 +700,6 @@
       "switch": "Perjungti svetainę",
       "lockedShort": "Ši konsolė skirta vienai svetainei.",
       "recent": "Neseniai atidarytos",
-      "all": "Visos · {{count}}",
       "search": "Ieškoti svetainės",
       "noMatches": "Tokios svetainės nėra",
       "everySite": "Taikoma visoms svetainėms"

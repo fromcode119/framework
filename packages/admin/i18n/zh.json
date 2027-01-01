@@ -700,7 +700,6 @@
       "switch": "切换站点",
       "lockedShort": "此控制台仅用于一个站点。",
       "recent": "最近打开",
-      "all": "全部 · {{count}}",
       "search": "搜索站点",
       "noMatches": "没有匹配的站点",
       "everySite": "适用于所有站点"

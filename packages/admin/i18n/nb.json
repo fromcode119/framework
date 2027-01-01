@@ -700,7 +700,6 @@
       "switch": "Bytt nettsted",
       "lockedShort": "Denne konsollen er for ett nettsted.",
       "recent": "Nylig åpnet",
-      "all": "Alle · {{count}}",
       "search": "Søk etter nettsted",
       "noMatches": "Ingen slike nettsteder",
       "everySite": "Gjelder alle nettsteder"

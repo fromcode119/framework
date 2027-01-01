@@ -700,7 +700,6 @@
       "switch": "Website wechseln",
       "lockedShort": "Diese Konsole gilt für eine Website.",
       "recent": "Zuletzt geöffnet",
-      "all": "Alle · {{count}}",
       "search": "Website suchen",
       "noMatches": "Keine passende Website",
       "everySite": "Gilt für alle Websites"

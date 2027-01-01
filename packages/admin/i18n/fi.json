@@ -700,7 +700,6 @@
       "switch": "Vaihda sivustoa",
       "lockedShort": "Tämä konsoli on yhdelle sivustolle.",
       "recent": "Viimeksi avatut",
-      "all": "Kaikki · {{count}}",
       "search": "Hae sivustoa",
       "noMatches": "Sivustoa ei löydy",
       "everySite": "Koskee kaikkia sivustoja"

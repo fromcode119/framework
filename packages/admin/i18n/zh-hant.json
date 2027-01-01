@@ -700,7 +700,6 @@
       "switch": "切換網站",
       "lockedShort": "此主控台僅適用於一個網站。",
       "recent": "最近開啟",
-      "all": "全部 · {{count}}",
       "search": "搜尋網站",
       "noMatches": "沒有符合的網站",
       "everySite": "適用於所有網站"

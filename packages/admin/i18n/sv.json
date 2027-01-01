@@ -700,7 +700,6 @@
       "switch": "Byt webbplats",
       "lockedShort": "Den här konsolen gäller en webbplats.",
       "recent": "Senast öppnade",
-      "all": "Alla · {{count}}",
       "search": "Sök webbplats",
       "noMatches": "Ingen sådan webbplats",
       "everySite": "Gäller alla webbplatser"

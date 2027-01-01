@@ -700,7 +700,6 @@
       "switch": "사이트 전환",
       "lockedShort": "이 콘솔은 하나의 사이트용입니다.",
       "recent": "최근에 연 사이트",
-      "all": "전체 · {{count}}",
       "search": "사이트 검색",
       "noMatches": "해당하는 사이트가 없습니다",
       "everySite": "모든 사이트에 적용"

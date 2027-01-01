@@ -700,7 +700,6 @@
       "switch": "Site değiştir",
       "lockedShort": "Bu konsol tek bir site içindir.",
       "recent": "Son açılanlar",
-      "all": "Tümü · {{count}}",
       "search": "Site ara",
       "noMatches": "Böyle bir site yok",
       "everySite": "Tüm siteler için geçerlidir"

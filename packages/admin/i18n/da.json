@@ -700,7 +700,6 @@
       "switch": "Skift websted",
       "lockedShort": "Denne konsol er til ét websted.",
       "recent": "Senest åbnet",
-      "all": "Alle · {{count}}",
       "search": "Søg efter site",
       "noMatches": "Intet site matcher",
       "everySite": "Gælder for alle sites"
