@@ -4741,10 +4741,12 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 
 /* FieldLanguage: the language a text is being written in, inside its control at the end. */
 .fc-field-language__box { position: relative; }
-.fc-field-language__switch { position: absolute; inset-block-end: 10px; inset-inline-end: 8px; z-index: 20; }
-.fc-field-language--tall .fc-field-language__switch { inset-block: 8px auto; }
+.fc-field-language__switch { position: absolute; inset-block-end: 6px; inset-inline-end: 8px; z-index: 20; }
+.fc-field-language--tall .fc-field-language__switch { inset-block: 6px auto; }
 .fc-field-language__switch:has([role="menu"]) { z-index: 50; }
-.fc-field-language__box .fc-field { padding-inline-end: 72px; }
+.fc-field-language__box { --fc-locale-room: 76px; }
+.fc-field-language__box:has(.fc-locale-code--long) { --fc-locale-room: 112px; }
+.fc-field-language__box .fc-field { padding-inline-end: var(--fc-locale-room); }
 .fc-field-language__note { margin: 6px 0 0; font-size: 12px; line-height: 18px; color: var(--fc-text-muted); }
 
 /* ItemList, ItemRow, ItemHead: things of one kind, a short row each, and the line above an opened one. */
@@ -4755,6 +4757,7 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 .fc-item-row { position: relative; display: flex; align-items: center; gap: 4px; min-width: 0; min-height: 58px; padding: 0 6px 0 4px; }
 .fc-item-row + .fc-item-row { border-top: 1px solid var(--fc-border); }
 .fc-item-row:hover { background: var(--fc-surface-muted); }
+.fc-item-row > :not(.fc-item-row__open, .fc-item-row__control) { flex: none; }
 .fc-item-row:first-child { border-start-start-radius: inherit; border-start-end-radius: inherit; }
 .fc-item-row[data-dragging="true"] { opacity: 0.4; }
 .fc-item-row[data-drop]::after { content: ''; position: absolute; inset-inline: 0; height: 2px; background: var(--primary); }
