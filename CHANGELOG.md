@@ -6,6 +6,18 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.982] - 2027-01-01
+
+### Changed
+
+- A sign-in link sent by email signs in only an account whose owner has not chosen a password yet. Once there is a
+  password, the link leads to the sign-in page and from there on to the page it was for.
+- An account opened from an email address alone sets its first password without being asked for a current one.
+
+### Fixed
+
+- Starting a throwaway stack under a name already in use no longer removes the running stack.
+
 ## [0.2.981] - 2027-01-01
 
 ### Changed
