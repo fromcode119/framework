@@ -9,6 +9,12 @@
       "signOut": "Kirjaudu toisella tilillä"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Tämä kirjautumislinkki ei ole enää voimassa. Käytä uusinta lähettämäämme linkkiä tai pyydä uusi sivulta, jolla rekisteröidyit.",
+        "inactive": "Tämä tili ei ole käytössä.",
+        "twoFactor": "Tällä tilillä on kaksivaiheinen vahvistus. Kirjaudu sisään sähköpostilla ja salasanalla.",
+        "password": "Tällä tilillä on salasana. Kirjaudu sillä, niin pääset suoraan eteenpäin."
+      },
       "invalidEmail": "Anna toimiva sähköpostiosoite.",
       "passwordRequired": "Anna salasanasi.",
       "failed": "Väärä sähköposti tai salasana.",

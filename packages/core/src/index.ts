@@ -13,6 +13,7 @@ export { VersionChangeSummary } from '@core/collections/version-change-summary';
 export { ApiAccessGate } from '@core/plugin/context/api-access-gate';
 export { ApiPermissionRequirement } from '@core/plugin/context/api-permission-requirement';
 export { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
+export { LinkOnlyAccount } from '@core/security/link-only-account';
 export { LoadedPluginHydration } from '@core/plugin/services/runtime/loaded-plugin-hydration';
 export { EventDeliveryLedger } from '@core/plugin/events/event-delivery-ledger';
 export { EventListenerRegistry } from '@core/plugin/events/event-listener-registry';

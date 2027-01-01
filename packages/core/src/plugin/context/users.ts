@@ -12,6 +12,7 @@ import { StringUtils } from '@core/utils/string-utils';
 import { PluginAccountRoles } from '@core/plugin/context/plugin-account-roles';
 import { PluginPasswordSetup } from '@core/plugin/context/plugin-password-setup';
 import { PersonAccountLink } from '@core/plugin/services/people/person-account-link';
+import { LinkOnlyAccount } from '@core/security/link-only-account';
 import { PluginSignInLink } from '@core/plugin/context/plugin-sign-in-link';
 import { ContextSecurityProxy } from '@core/plugin/context/utils';
 
@@ -226,9 +227,7 @@ export class UsersContextProxy {
           await joinThisSite(existing.id);
           return { id: existing.id, created: false };
         }
-        const password = input?.password
-          ? String(input.password)
-          : await manager.auth.hashPassword(randomBytes(24).toString('hex'));
+        const password = input?.password ? String(input.password) : await manager.auth.hashPassword(randomBytes(24).toString('hex'));
         const row: any = await manager.db.insert(SystemConstants.TABLE.USERS, {
           email,
           password,
@@ -238,6 +237,7 @@ export class UsersContextProxy {
         });
         const created = Array.isArray(row) ? row[0] : row;
         if (created?.id == null) return null; // nothing was written
+        if (!input?.password) await LinkOnlyAccount.mark(manager.db, created.id, password);
         await joinThisSite(created.id);
         return { id: created.id, created: true };
       },

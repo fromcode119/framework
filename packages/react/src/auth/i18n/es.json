@@ -9,6 +9,12 @@
       "signOut": "Iniciar sesión con otra cuenta"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Este enlace de acceso ya no es válido. Usa el más reciente que te enviamos o pide uno nuevo en la página donde te registraste.",
+        "inactive": "Esta cuenta no está activa.",
+        "twoFactor": "Esta cuenta usa la verificación en dos pasos. Inicia sesión con tu correo y tu contraseña.",
+        "password": "Esta cuenta tiene contraseña. Inicia sesión con ella y seguirás directamente."
+      },
       "invalidEmail": "Introduce una dirección de correo electrónico válida.",
       "passwordRequired": "Introduce tu contraseña.",
       "failed": "Correo electrónico o contraseña incorrectos.",

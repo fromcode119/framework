@@ -1,6 +1,6 @@
 import { AuthErrorCode } from '@api/controllers/auth/enums/auth-error-code.enum';
 import { Response } from 'express';
-import { NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
+import { LinkOnlyAccount, NetworkAddressUtils, SystemConstants } from '@fromcode119/core';
 import { AuthControllerAppSession } from '@api/controllers/auth/auth-controller-app-session';
 import { CoercionUtils } from '@fromcode119/core';
 import { PersonalDataErasureService } from '@fromcode119/core';
@@ -114,14 +114,15 @@ export class AuthControllerAccount extends AuthControllerAppSession {
     if (!userId) return res.status(401).json({ error: 'Unauthorized' });
 
     const { currentPassword, newPassword, revokeOtherSessions } = req.body || {};
-    if (!currentPassword || !newPassword) {
+    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: userId });
+    if (!user) return res.status(404).json({ error: 'User not found' });
+    // Someone who came in by a link has no current password to give: this is their first.
+    const first = await LinkOnlyAccount.is(this.db, user);
+    if (!newPassword || (!currentPassword && !first)) {
       return res.status(400).json({ error: 'Current password and new password are required' });
     }
 
-    const user = await this.db.findOne(SystemConstants.TABLE.USERS, { id: userId });
-    if (!user) return res.status(404).json({ error: 'User not found' });
-
-    const currentMatches = await this.auth.comparePassword(String(currentPassword), String(user.password || ''));
+    const currentMatches = first || await this.auth.comparePassword(String(currentPassword), String(user.password || ''));
     if (!currentMatches) {
       return res.status(400).json(AuthErrorCode.CURRENT_PASSWORD_INVALID.body('Current password is invalid'));
     }

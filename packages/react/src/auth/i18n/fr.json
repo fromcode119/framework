@@ -9,6 +9,12 @@
       "signOut": "Se connecter avec un autre compte"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Ce lien de connexion n’est plus valable. Utilisez le plus récent que nous vous avons envoyé ou demandez-en un nouveau sur la page où vous vous êtes inscrit.",
+        "inactive": "Ce compte n’est pas actif.",
+        "twoFactor": "Ce compte utilise la vérification en deux étapes. Connectez-vous avec votre e-mail et votre mot de passe.",
+        "password": "Ce compte a un mot de passe. Connectez-vous avec et vous continuerez directement."
+      },
       "invalidEmail": "Veuillez saisir une adresse e-mail valide.",
       "passwordRequired": "Veuillez saisir votre mot de passe.",
       "failed": "E-mail ou mot de passe incorrect.",

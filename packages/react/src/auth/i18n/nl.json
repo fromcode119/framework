@@ -9,6 +9,12 @@
       "signOut": "Inloggen met een ander account"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Deze inloglink is niet meer geldig. Gebruik de nieuwste link die we je hebben gemaild of vraag een nieuwe aan op de pagina waar je je hebt aangemeld.",
+        "inactive": "Dit account is niet actief.",
+        "twoFactor": "Dit account gebruikt verificatie in twee stappen. Log in met je e-mailadres en wachtwoord.",
+        "password": "Dit account heeft een wachtwoord. Log daarmee in en je gaat direct verder."
+      },
       "invalidEmail": "Vul een geldig e-mailadres in.",
       "passwordRequired": "Vul je wachtwoord in.",
       "failed": "E-mail of wachtwoord klopt niet.",

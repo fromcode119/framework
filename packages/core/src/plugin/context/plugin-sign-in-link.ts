@@ -19,6 +19,9 @@ import { LocalPathUtils } from '@core/utils/local-path-utils';
  * before the person does, and a single-use link would be spent by the scanner. `ttlMinutes: 0` asks for a
  * link that never expires (`expiresAt: null`); it still stops working when a newer link is issued for the
  * account, so the plugin's "send me a new link" retires a forwarded one.
+ *
+ * It signs in only an account whose owner has not chosen a password yet ({@link LinkOnlyAccount}). From then
+ * on the same link leads to the sign-in page, and from there to the page the plugin named.
  */
 export class PluginSignInLink {
   static readonly OPERATION = 'context.users.issueSignInLink';

@@ -53,6 +53,7 @@ export class StackCommandService {
         let request: IStackRequest | null = null;
 
         try {
+          service.assertNameFree(name);
           const frontendServer = options.frontendServer ? String(options.frontendServer) : undefined;
           if (frontendServer && !['next', 'front'].includes(frontendServer)) throw new Error('--frontend-server must be next or front');
           if (frontendServer && options.builtStorefront !== true) throw new Error('--frontend-server needs --built-storefront');

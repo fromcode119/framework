@@ -9,6 +9,12 @@
       "signOut": "Logg inn med en annen konto"
     },
     "login": {
+      "linkErrors": {
+        "invalid": "Denne innloggingslenken er ikke lenger gyldig. Bruk den nyeste lenken vi sendte deg, eller be om en ny på siden der du registrerte deg.",
+        "inactive": "Denne kontoen er ikke aktiv.",
+        "twoFactor": "Denne kontoen bruker totrinnsbekreftelse. Logg inn med e-post og passord.",
+        "password": "Denne kontoen har et passord. Logg inn med det, så fortsetter du direkte."
+      },
       "invalidEmail": "Skriv en gyldig e-postadresse.",
       "passwordRequired": "Skriv passordet ditt.",
       "failed": "Feil e-post eller passord.",

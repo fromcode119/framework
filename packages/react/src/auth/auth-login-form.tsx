@@ -19,6 +19,7 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
   /** English defaults for each `?signInLinkError=` code the emailed sign-in link comes back with; a locale pack translates `auth.login.linkErrors.<code>`. */
   private static readonly LINK_ERRORS: Record<string, string> = {
     invalid: 'This sign-in link is no longer valid. Use the newest link we emailed you, or ask for a new one from the page you signed up on.',
+    password: 'This account has a password. Sign in with it and we will take you straight on.',
     inactive: 'This account is not active.',
     twoFactor: 'This account uses two-step verification. Please sign in with your email and password.',
   };
@@ -28,7 +29,10 @@ export class AuthLoginForm extends AuthFormBase<IAuthFormProps, IAuthLoginFormSt
     const code = this.browserState.readQueryParamFromWindow('signInLinkError');
     if (!code) return;
     const known = code in AuthLoginForm.LINK_ERRORS ? code : 'invalid';
-    this.setState({ error: this.tr(`auth.login.linkErrors.${known}`, AuthLoginForm.LINK_ERRORS[known]) });
+    const words = this.tr(`auth.login.linkErrors.${known}`, AuthLoginForm.LINK_ERRORS[known]);
+    // Having a password is how it should be, not a fault: the reader is only told to use it.
+    if (known === 'password') this.setState({ resendNotice: words });
+    else this.setState({ error: words });
   }
 
   private async handleSubmit(event?: FormEvent): Promise<void> {
