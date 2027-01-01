@@ -26,8 +26,18 @@ describe('AdminSearchService', () => {
         return table.startsWith('noise') ? [1, 2, 3, 4, 5].map((id) => ({ id, number: `raffle ${id}818${id}` })) : [];
       },
     };
-    const found = await new AdminSearchService({ registeredCollections: collections } as any, db as any).search('818');
+    const found = await new AdminSearchService({ registeredCollections: collections } as any, db as any).search('818', null);
     expect(found.results[0]).toMatchObject({ source: 'orders', id: 7 });
     expect(found.results).toHaveLength(30);
+  });
+
+  it('names people only to who may see them, and accounts only of the site asked from', async () => {
+    const asked: [string, any][] = [];
+    const db = { find: async (table: string, options: any) => { asked.push([table, options]); return [{ id: 7, email: 'maria@example.test' }]; } };
+    const service = new AdminSearchService({ registeredCollections: new Map() } as any, db as any);
+    expect((await service.search('maria', null)).results).toEqual([]);
+    expect(asked).toEqual([]);
+    expect((await service.search('maria', { ids: [7] } as any)).results).toHaveLength(2);
+    expect(asked[0]).toEqual(['users', expect.objectContaining({ where: { id: { in: [7] } } })]);
   });
 });

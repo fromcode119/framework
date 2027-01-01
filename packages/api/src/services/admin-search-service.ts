@@ -1,6 +1,7 @@
 import { PluginManager } from '@fromcode119/core';
 import { IDatabaseManager, PhysicalTableNameUtils } from '@fromcode119/database';
 import { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
+import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { AdminSearchRank } from '@api/services/admin-search-rank';
 import { IAdminSearchResult } from '@api/services/interfaces/admin-search-result.interface';
 
@@ -35,12 +36,13 @@ export class AdminSearchService {
     private readonly db: IDatabaseManager,
   ) {}
 
-  async search(rawQuery: unknown): Promise<IAdminSearchResponse> {
+  /** `accounts` is whose accounts the caller may see; without it the answer names nobody from the people lists. */
+  async search(rawQuery: unknown, accounts: TenantUserScope | null): Promise<IAdminSearchResponse> {
     const query = String(rawQuery ?? '').trim();
     if (query.length < AdminSearchService.MIN_QUERY_LENGTH) return { query, results: [] };
 
     const results: IAdminSearchResult[] = [];
-    await this.searchSystemPeople(query, results);
+    if (accounts) await this.searchSystemPeople(query, accounts, results);
     await this.searchCollections(query, results);
     // Ranked across every source, and only then cut: the first collections asked used to fill the list, so
     // an order looked up by its number stood under whatever happened to be registered before it.
@@ -51,9 +53,11 @@ export class AdminSearchService {
   }
 
   /** Framework identity tables — searched directly (this is a framework-owned service). */
-  private async searchSystemPeople(query: string, out: IAdminSearchResult[]): Promise<void> {
+  private async searchSystemPeople(query: string, accounts: TenantUserScope, out: IAdminSearchResult[]): Promise<void> {
     try {
-      const users = await this.db.find('users', {
+      const within = accounts.ids;
+      const users = within?.length === 0 ? [] : await this.db.find('users', {
+        ...(within ? { where: { id: { in: within } } } : {}),
         search: { columns: ['email', 'first_name', 'last_name'], value: query },
         limit: AdminSearchService.PER_SOURCE_LIMIT,
       });
