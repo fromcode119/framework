@@ -52,6 +52,7 @@ import { IPluginContextDocuments } from '@core/plugin/interfaces/plugin-context-
 import { IPluginContextGeo } from '@core/plugin/interfaces/plugin-context-geo.interface';
 import { IPluginContextMeta } from '@core/plugin/interfaces/plugin-context-meta.interface';
 import { IPluginContextMedia } from '@core/plugin/interfaces/plugin-context-media.interface';
+import { IPluginContextFeatures } from '@core/plugin/interfaces/plugin-context-features.interface';
 import { IPluginContextRedirects } from '@core/plugin/interfaces/plugin-context-redirects.interface';
 import { IPluginContextRecordVersions } from '@core/plugin/interfaces/plugin-context-record-versions.interface';
 import { IPluginContextRoles } from '@core/plugin/interfaces/plugin-context-roles.interface';
@@ -200,6 +201,8 @@ export class PluginContext {
   declare readonly media: IPluginContextMedia;
   /** Add rules to the site's redirect store — add-only, never overwrites an existing rule. */
   declare readonly redirects: IPluginContextRedirects;
+  /** The features this plugin declares, and whom the site opened them to. */
+  declare readonly features: IPluginContextFeatures;
 
   /**
    * Read-only access to framework-managed record versions (SystemTable.RECORD_VERSIONS).

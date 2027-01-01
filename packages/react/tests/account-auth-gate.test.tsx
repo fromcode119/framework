@@ -1,5 +1,6 @@
 import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, vi } from 'vitest';
+import { SystemConstants } from '@fromcode119/core/client';
 import { PluginRuntimeContext } from '@react/view/plugin-runtime-context.client';
 import { AccountAuthGate } from '@react/account/account-auth-gate';
 
@@ -37,7 +38,10 @@ describe('AccountAuthGate across the runtime remount', () => {
     rerender(inRuntime(api));
     await screen.findByText('Orders');
     await new Promise((resolve) => setTimeout(resolve, 20));
-    expect(api.get).toHaveBeenCalledTimes(1);
+    // Who is signed in is asked once, and what is open to them once.
+    const asked = (api.get.mock.calls as unknown as [string][]).map(([path]) => path);
+    expect(asked).toHaveLength(2);
+    expect(asked.filter((path) => path === SystemConstants.API_PATH.SYSTEM.FEATURES)).toHaveLength(1);
     expect(replace).not.toHaveBeenCalled();
   });
 

@@ -15,7 +15,7 @@ describe('SystemController.getAdminMetadata secondaryPanel propagation', () => {
       getFrontendMetadata: vi.fn().mockResolvedValue({}),
       getThemes: vi.fn().mockReturnValue([]),
     };
-    const restController: any = {};
+    const restController: any = { gateFeatures: () => undefined };
     const auth: any = { holdsPermission: vi.fn().mockResolvedValue(options.managesSettings === true) };
     return { controller: new SystemController(manager, themeManager, restController, auth), manager, auth };
   };
@@ -133,7 +133,7 @@ describe('SystemController.getFrontendMetadata public settings', () => {
       getThemes: vi.fn().mockReturnValue([]),
       getActiveThemeManifest: vi.fn().mockReturnValue(null),
     };
-    const restController: any = {};
+    const restController: any = { gateFeatures: () => undefined };
     const auth: any = {};
     const controller = new SystemController(manager, themeManager, restController, auth);
     const req: any = {};
@@ -158,7 +158,7 @@ describe('SystemController.getFrontendMetadata public settings', () => {
     // The per-plugin public-settings channel is forwarded verbatim — the fake must be exercised, not
     // merely present, or restoring the method would silently paper over the surface it guards.
     expect(manager.getPublicFrontendPluginSettings).toHaveBeenCalled();
-    expect(response.settings).toEqual({ ...pluginPublicSettings, _system: response.publicSettings });
+    expect(response.settings).toEqual({ ...pluginPublicSettings, _features: { open: [] }, _system: response.publicSettings });
 
     // Only ACTIVE plugins are advertised on the unauthenticated endpoint.
     expect(response.plugins.map((plugin: any) => plugin.slug)).toEqual(['demo']);

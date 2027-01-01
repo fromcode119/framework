@@ -8,6 +8,7 @@ import { ISecondaryPanelManifest } from '@core/interfaces/secondary-panel-manife
 import { IPublicRouteManifest } from '@core/interfaces/public-route-manifest.interface';
 import { IDashboardWidgetManifest } from '@core/interfaces/dashboard-widget-manifest.interface';
 import { IPluginNetworkDeclaration } from '@core/plugin/consent/interfaces/plugin-network-declaration.interface';
+import { IFeatureDeclaration } from '@core/features/interfaces/feature-declaration.interface';
 import { IPluginReadRoute } from '@core/plugin/interfaces/plugin-read-route.interface';
 import { IPluginPagePrefetchEntry } from '@core/plugin/interfaces/plugin-page-prefetch-entry.interface';
 
@@ -84,6 +85,8 @@ export interface IPluginManifest {
   shortPaths?: string[];
   /** Public GET routes the framework answers from the plugin's own records — see IPluginReadRoute. */
   readRoutes?: IPluginReadRoute[];
+  /** What a site may open to some people before everyone (Settings → Who sees what) — see IFeatureDeclaration. */
+  features?: IFeatureDeclaration[];
   
   // Hooks & Extensions
   hooks?: any;

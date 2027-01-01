@@ -22,6 +22,7 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
   protected declare controller: any;
   protected declare backupController: any;
   protected declare redirectsController: any;
+  protected declare featuresController: any;
   protected declare auditTableCatalogController: any;
   protected declare emailPreferencesController: any;
   protected declare emailPreferencesTokenController: any;
@@ -75,6 +76,13 @@ export abstract class SystemPlatformRoutes extends BaseRouter {
       (req: any, res: any) => this.redirectsController.update(req, res));
     this.delete(RouteConstants.SEGMENTS.ADMIN_REDIRECTS_ID, this.auth.requirePermission('system:manage'),
       (req: any, res: any) => this.redirectsController.remove(req, res));
+
+    // Who sees each feature of this site (Settings → Who sees what). It names people, so it takes both permissions.
+    this.get(RouteConstants.SEGMENTS.ADMIN_FEATURES, this.auth.requirePermission('system:manage'), this.auth.requirePermission('users:view'), (req: any, res: any) => this.featuresController.list(req, res));
+    this.get(RouteConstants.SEGMENTS.ADMIN_FEATURES_PEOPLE, this.auth.requirePermission('system:manage'), this.auth.requirePermission('users:view'), (req: any, res: any) => this.featuresController.people(req, res));
+    this.put(RouteConstants.SEGMENTS.ADMIN_FEATURES_ID, this.auth.requirePermission('system:manage'), this.auth.requirePermission('users:view'), (req: any, res: any) => this.featuresController.save(req, res));
+    this.delete(RouteConstants.SEGMENTS.ADMIN_FEATURES_ID, this.auth.requirePermission('system:manage'), this.auth.requirePermission('users:view'), (req: any, res: any) => this.featuresController.remove(req, res));
+    this.post(RouteConstants.SEGMENTS.ADMIN_FEATURES_ID_CHECK, this.auth.requirePermission('system:manage'), this.auth.requirePermission('users:view'), (req: any, res: any) => this.featuresController.check(req, res));
 
     // System settings
     this.get(RouteConstants.SEGMENTS.ADMIN_SETTINGS, this.auth.requirePermission('system:manage'),

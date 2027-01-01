@@ -84,6 +84,8 @@ export class TenantScopedTables {
     // other customer's people hold, or delete a role another site's staff sign in with. A site's roles
     // now live here, one site's rows invisible to every other; the platform's stay in `_system_roles`.
     String(SystemConstants.TABLE.SITE_ROLES).toLowerCase(),
+    // Who sees each feature is the site's own choice, and the people it names are the site's people.
+    String(SystemConstants.TABLE.FEATURE_RULES).toLowerCase(),
     String(SystemConstants.TABLE.WEBHOOKS).toLowerCase(),
     String(SystemConstants.TABLE.WEBHOOK_DELIVERIES).toLowerCase(),
     // A person's devices that accept this SITE's push messages. A subscription is made against one

@@ -1,6 +1,7 @@
-import { PluginManager } from '@fromcode119/core';
+import { PluginManager, SystemConstants } from '@fromcode119/core';
 import { IDatabaseManager, PhysicalTableNameUtils } from '@fromcode119/database';
 import { IAdminSearchResponse } from '@api/services/interfaces/admin-search-response.interface';
+import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { AdminSearchRank } from '@api/services/admin-search-rank';
 import { IAdminSearchResult } from '@api/services/interfaces/admin-search-result.interface';
 
@@ -24,6 +25,8 @@ export class AdminSearchService {
     'name', 'title', 'fullName', 'companyName', 'email', 'code', 'label', 'slug',
   ];
 
+  /** Registered as collections too, but answered only by `searchSystemPeople`, which knows who may see them. */
+  private static readonly PEOPLE_LISTS: ReadonlySet<string> = new Set([SystemConstants.TABLE.USERS, SystemConstants.TABLE.PEOPLE]);
   private static readonly PER_SOURCE_LIMIT = 5;
   /** Read from each collection before the best are kept: the database answers in no order of merit. */
   private static readonly PER_SOURCE_READ = 40;
@@ -35,12 +38,13 @@ export class AdminSearchService {
     private readonly db: IDatabaseManager,
   ) {}
 
-  async search(rawQuery: unknown): Promise<IAdminSearchResponse> {
+  /** `accounts` is whose accounts the caller may see; without it the answer names nobody from the people lists. */
+  async search(rawQuery: unknown, accounts: TenantUserScope | null): Promise<IAdminSearchResponse> {
     const query = String(rawQuery ?? '').trim();
     if (query.length < AdminSearchService.MIN_QUERY_LENGTH) return { query, results: [] };
 
     const results: IAdminSearchResult[] = [];
-    await this.searchSystemPeople(query, results);
+    if (accounts) await this.searchSystemPeople(query, accounts, results);
     await this.searchCollections(query, results);
     // Ranked across every source, and only then cut: the first collections asked used to fill the list, so
     // an order looked up by its number stood under whatever happened to be registered before it.
@@ -51,9 +55,11 @@ export class AdminSearchService {
   }
 
   /** Framework identity tables — searched directly (this is a framework-owned service). */
-  private async searchSystemPeople(query: string, out: IAdminSearchResult[]): Promise<void> {
+  private async searchSystemPeople(query: string, accounts: TenantUserScope, out: IAdminSearchResult[]): Promise<void> {
     try {
-      const users = await this.db.find('users', {
+      const within = accounts.ids;
+      const users = within?.length === 0 ? [] : await this.db.find('users', {
+        ...(within ? { where: { id: { in: within } } } : {}),
         search: { columns: ['email', 'first_name', 'last_name'], value: query },
         limit: AdminSearchService.PER_SOURCE_LIMIT,
       });
@@ -68,15 +74,15 @@ export class AdminSearchService {
     } catch { /* table shape drift must never break search */ }
     try {
       const people = await this.db.find('people', {
-        search: { columns: ['display_name', 'first_name', 'last_name', 'primary_email'], value: query },
+        search: { columns: ['display_name', 'first_name', 'last_name', 'email'], value: query },
         limit: AdminSearchService.PER_SOURCE_LIMIT,
       });
       for (const p of people || []) {
         out.push({
           group: 'People', source: 'people', pluginSlug: '',
           id: p.id,
-          label: String(p.display_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || p.primary_email || ''),
-          sublabel: String(p.primary_email || ''),
+          label: String(p.display_name || [p.first_name, p.last_name].filter(Boolean).join(' ') || p.email || ''),
+          sublabel: String(p.email || ''),
         });
       }
     } catch { /* ignore */ }
@@ -86,7 +92,7 @@ export class AdminSearchService {
   private async searchCollections(query: string, out: IAdminSearchResult[]): Promise<void> {
     for (const [, entry] of this.manager.registeredCollections) {
       const collection: any = entry.collection;
-      if (collection?.admin?.hidden) continue;
+      if (collection?.admin?.hidden || AdminSearchService.PEOPLE_LISTS.has(String(collection?.slug))) continue;
       const fieldNames = this.searchableFields(collection);
       if (!fieldNames.length) continue;
       try {

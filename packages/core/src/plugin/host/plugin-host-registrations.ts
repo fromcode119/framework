@@ -35,7 +35,7 @@ export class PluginHostRegistrations {
    * of the plugin — an upgrade, or the move to a newer extension-host — that declares the same route
    * differently updates it here; the platform gate and the response cache read it per request.
    */
-  private readonly descriptors = new Map<string, { access: AccessLevel | ApiPermissionRequirement | undefined; anonymousCache: boolean; platform: boolean; whilePrivate: boolean }>();
+  private readonly descriptors = new Map<string, { access: AccessLevel | ApiPermissionRequirement | undefined; anonymousCache: boolean; platform: boolean; whilePrivate: boolean; feature?: string }>();
   /** Declared routes a catch-all forwarder steps aside for (see PluginHostDeclaredRoutes). */
   private readonly declared: PluginHostDeclaredRoutes;
   private readonly hooks = new Map<string, { event: string; handler: (...args: any[]) => unknown }>();
@@ -122,11 +122,12 @@ export class PluginHostRegistrations {
     if (mounted) {
       mounted.access = access;
       mounted.anonymousCache = anonymousCache;
+      mounted.feature = registration.feature;
       return;
     }
     // `platform` is fixed by the path (PluginPlatformRoute), and `whilePrivate` by the first mount (the
     // gate's list is written then), so a redeclaration flips neither.
-    const descriptor = { access, anonymousCache, platform: registration.platform === true, whilePrivate: registration.whilePrivate === true };
+    const descriptor = { access, anonymousCache, platform: registration.platform === true, whilePrivate: registration.whilePrivate === true, feature: registration.feature };
     this.descriptors.set(key, descriptor);
     this.routes.add(key);
     this.declared.add(method, String(registration.path));

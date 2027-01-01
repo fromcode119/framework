@@ -29,6 +29,8 @@ export { ShellImplementation } from '@react/shell-implementation';
 export { ShellBoundary } from '@react/view/shell-boundary';
 export { Platform } from '@fromcode119/react-class-components';
 export { AccountShellDefault } from '@react/account/account-shell-default';
+export { OpenFeatures } from '@react/features/open-features';
+export { FeatureGate } from '@react/features/feature-gate';
 export { AccountSectionRegistry } from '@react/account/account-section-registry';
 export { AccountSection } from '@react/account/account-section';
 export { AccountSectionIcons } from '@react/account/account-section-icons';

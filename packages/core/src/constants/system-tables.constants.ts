@@ -80,6 +80,8 @@ export class SystemTables {
      */
     SITE_ROLES: '_system_site_roles',
     PERMISSIONS: '_system_permissions',
+    /** Who sees each feature on a site, where the site chose (Settings → Who sees what). */
+    FEATURE_RULES: '_system_feature_rules',
     PLUGINS: '_system_plugins',
     PLUGIN_SETTINGS: '_system_plugin_settings',
     THEMES: '_system_themes',

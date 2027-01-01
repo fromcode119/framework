@@ -1,3 +1,4 @@
+import { FeatureSettingsCard } from '@/components/features/view/feature-settings-card.client';
 import { RecordCard } from '@/components/ui/view/record-card.client';
 import { AdminFactGrid } from '@/components/ui/view/admin-fact-grid.client';
 import { StateBadge } from '@/components/ui/view/state-badge.client';
@@ -83,6 +84,7 @@ export class ThemeSettingsOverviewPanel extends PureReactor {
         main={<>
           {version ? this.updateBanner(version) : null}
           <RecordCard><Text size="base">{themeDetail.description || AdminI18n.t('themes.noDescriptionProvidedForThis')}</Text></RecordCard>
+          <FeatureSettingsCard ownerKind="theme" ownerSlug={themeDetail.slug} />
           <ThemeOverviewColours swatches={model.previewSwatches} theme={adminTheme} />
           <ThemeOverviewLayouts layouts={themeDetail.layouts ?? []} defaultLayout={defaultLayout} theme={adminTheme} />
           {model.integrationRequirements.length ? <ThemeOverviewIntegrations integrations={model.integrationRequirements} theme={adminTheme} /> : null}

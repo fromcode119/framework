@@ -209,10 +209,7 @@ export class ResolutionContractMatchService {
   }
 
   private resolveShellBaseSlug(contract: IResolvedPluginDefaultPageContract, matchingPattern: string): string | null {
-    const source = String(matchingPattern || contract.effectiveSlug || '').trim();
-    const segments = source.split('?')[0].split('#')[0].split('/').filter(Boolean);
-    const staticSegments = segments.filter((segment) => !segment.startsWith(':'));
-    return staticSegments.length ? staticSegments[staticSegments.length - 1] : null;
+    return ResolutionContractPathService.lastOwnSegment(matchingPattern || contract.effectiveSlug);
   }
 
   private resolveSingletonSlugValue(contract: IResolvedPluginDefaultPageContract): string | null {

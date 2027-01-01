@@ -16,6 +16,7 @@ import { PluginTenantAccess } from '@core/plugin/tenant/plugin-tenant-access';
 import { AsyncRouteGuard } from '@core/base/async-route-guard';
 import { ApiResponseCache } from '@core/plugin/context/api-response-cache';
 import { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
+import { FeatureRouteGate } from '@core/features/feature-route-gate';
 import { PluginOpenRoutes } from '@core/plugin/context/plugin-open-routes';
 
 export class ApiContextProxy {
@@ -62,6 +63,8 @@ export class ApiContextProxy {
         }
         PluginPlatformRoute.assertRegistration(plugin.manifest.slug, plugin.manifest.platform === true, cleanPath, descriptor, method);
 
+        FeatureRouteGate.assertDeclared(plugin, descriptor, cleanPath);
+
         const fullPath = `/${plugin.manifest.slug}/${cleanPath}`;
         PluginOpenRoutes.register(plugin.manifest.slug, fullPath, descriptor, method);
 
@@ -75,6 +78,7 @@ export class ApiContextProxy {
         // and Express invokes its layers itself, so a rejection inside a layer is never observed and
         // kills the process. Wrap the layers themselves. Handlers already guarded by BaseRouter are
         // marked and skipped, so this never double-wraps.
+        FeatureRouteGate.bindRouters(plugin, manager, handlers, cleanPath);
         handlers.forEach(handler => AsyncRouteGuard.wrapRouter(handler, plugin.manifest.slug));
 
         const wrappedHandlers = handlers.map(handler => async (req: any, res: any, next: any) => {
@@ -137,7 +141,9 @@ export class ApiContextProxy {
         const cache = method === 'get' && cached
           ? [ApiResponseCache.middleware(plugin, () => manager.plugins.get(plugin.manifest.slug), () => cached.anonymousCache === true)]
           : [];
-        manager.apiHost[method](fullPath, ...(gate ? [gate] : []), ...cache, ...wrappedHandlers);
+        // Every declared route carries it: a newer process of the plugin may put a mounted route in a feature.
+        const feature = cached ? [FeatureRouteGate.middleware(plugin.manifest.slug, manager, () => cached)] : [];
+        manager.apiHost[method](fullPath, ...(gate ? [gate] : []), ...feature, ...cache, ...wrappedHandlers);
       };
 
       return {

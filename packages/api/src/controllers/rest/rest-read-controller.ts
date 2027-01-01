@@ -55,7 +55,8 @@ export class RestReadController {
           ReadConstraintOperators.buildClause(this.runtime.db, table, rule.operators),
           options.where?.(this.runtime.db, table),
           CollectionListScopeClause.build(this.runtime.db, collection, table, viewKey),
-          CollectionArchiveReadClause.build(this.runtime.db, collection, table, archivedOnly)),
+          CollectionArchiveReadClause.build(this.runtime.db, collection, table, archivedOnly),
+          this.gated(req, partialReader) ? await this.runtime.featureGate?.readClause(collection, table, req?.user) : undefined),
         partialReader,
       );
       const orderBy = options.orderBy?.(this.runtime.db, table) ?? QueryHelper.buildOrderBy(this.runtime.db, collection, table, sort);
@@ -102,7 +103,7 @@ export class RestReadController {
         : shortPage ? offsetValue + rowsResult.length
         : await this.runtime.db.count(table, { where: whereClause });
       const result = {
-        docs: this.forReader(collection, req, partialReader,
+        docs: await this.forReader(collection, req, partialReader,
           this.runtime.processor.filterHiddenFields(collection, rowsResult, { localeContext, rawLocalized })),
         totalDocs: total,
         limit: limitValue,
@@ -216,8 +217,11 @@ export class RestReadController {
       }
 
       const partialReader = !(await this.runtime.accessPolicy.readsEverything(collection, req));
+      if (this.gated(req, partialReader) && await this.runtime.featureGate?.keepsBack(collection, result, req?.user)) {
+        return res ? res.status(404).json({ error: 'Not found' }) : null;
+      }
       const record = partialReader ? CollectionReadColumns.withoutOnRequest(collection, result) : result;
-      const filtered = this.forReader(collection, req, partialReader,
+      const filtered = await this.forReader(collection, req, partialReader,
         this.runtime.processor.filterHiddenFields(collection, record, { localeContext, rawLocalized }));
       if (!res) {
         return filtered;
@@ -245,9 +249,14 @@ export class RestReadController {
    * what is held back conditionally to the plugins' content gates, which know the visitor; it strips
    * the staff-only fields itself once they have run.
    */
-  private forReader<T>(collection: ICollection, req: any, partialReader: boolean, data: T): T {
-    if (!partialReader || req?.[CollectionReadRedaction.FOR_RESOLUTION] === true) return data;
-    return CollectionReadRedaction.redact(collection, data);
+  private async forReader(collection: ICollection, req: any, partialReader: boolean, data: any): Promise<any> {
+    if (!this.gated(req, partialReader)) return data;
+    const redacted = CollectionReadRedaction.redact(collection, data);
+    return this.runtime.featureGate ? this.runtime.featureGate.withoutClosedBlocks(redacted, req?.user) : redacted;
+  }
+
+  private gated(req: any, partialReader: boolean): boolean {
+    return partialReader && req?.[CollectionReadRedaction.FOR_RESOLUTION] !== true;
   }
 
   /**

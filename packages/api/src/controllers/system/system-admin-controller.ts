@@ -3,6 +3,7 @@ import { SystemControllerRuntime } from '@api/controllers/system/system-controll
 import { ApplicationUrlUtils, AttentionResolutionService, CoreServices, HostResourceService, InstallationChecklistService, RecentEditsService, SystemConstants, TenantMode, PluginTenantAccess, AdminScope } from '@fromcode119/core';
 import { SecretService } from '@fromcode119/core';
 import { EmailNamesService } from '@api/services/system/email-names-service';
+import { TenantUserScope } from '@api/services/request/tenant-user-scope';
 import { SystemSiteOverviewController } from '@api/controllers/system/system-site-overview-controller';
 
 export class SystemAdminController {
@@ -16,7 +17,8 @@ export class SystemAdminController {
   /** Global admin search — the command-palette data source. */
   async search(req: Request, res: Response) {
     try {
-      res.json(await this.runtime.search.search(req.query?.q));
+      const seesPeople = await this.runtime.auth.holdsPermission(req, ['users:view']);
+      res.json(await this.runtime.search.search(req.query?.q, seesPeople ? await TenantUserScope.of(req, this.runtime.db) : null));
     } catch (error: any) {
       res.status(500).json({ error: error.message });
     }

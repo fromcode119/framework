@@ -15,6 +15,7 @@ import { SystemUserEmailPreferencesController } from '@api/controllers/system/sy
 import { SystemPushController } from '@api/controllers/system/system-push-controller';
 import { SystemNotificationPreferencesController } from '@api/controllers/system/system-notification-preferences-controller';
 import { SystemStorefrontNoticeController } from '@api/controllers/system/system-storefront-notice-controller';
+import { SystemFeaturesController } from '@api/controllers/system/system-features-controller';
 import { SystemRedirectsController } from '@api/controllers/system/system-redirects-controller';
 import { AuditTableCatalogController } from '@api/controllers/system/audit-table-catalog-controller';
 import { SystemUsageReportController } from '@api/controllers/system/system-usage-report-controller';
@@ -76,6 +77,7 @@ export class SystemRouter extends SystemPlatformRoutes {
     // The redirect store service instance registered at boot is stateless beyond its db handle, so a
     // second instance over the same manager db is equivalent.
     this.redirectsController = new SystemRedirectsController(new SystemRedirectService((manager as any).db));
+    this.featuresController = new SystemFeaturesController(manager);
     this.auditTableCatalogController = new AuditTableCatalogController(manager);
     this.usageReportController = new SystemUsageReportController(manager);
     this.nativeRendererController = new SystemNativeRendererController();
@@ -94,6 +96,8 @@ export class SystemRouter extends SystemPlatformRoutes {
       (req: any, res: any) => this.emailPreferencesController.list(req, res));
     this.post(RouteConstants.SEGMENTS.EMAIL_PREFERENCES, this.auth.guard(),
       (req: any, res: any) => this.emailPreferencesController.update(req, res));
+    // What is open to whoever asks; without a session, what is open to everyone.
+    this.get(RouteConstants.SEGMENTS.FEATURES, (req: any, res: any) => this.featuresController.mine(req, res));
     // A person's own push devices. Self-service like the email streams: the person is the session's.
     this.get(RouteConstants.SEGMENTS.PUSH_KEY, this.auth.guard(), (req: any, res: any) => this.pushController.key(req, res));
     this.get(RouteConstants.SEGMENTS.PUSH_SUBSCRIPTIONS, this.auth.guard(), (req: any, res: any) => this.pushController.list(req, res));

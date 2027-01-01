@@ -15,6 +15,12 @@ export class ResolutionContractPathService {
     return null;
   }
 
+  /** The slug a page standing for this pattern has: its last segment that is not a parameter. */
+  static lastOwnSegment(pattern: string): string | null {
+    const own = ResolutionContractPathService.normalizePath(pattern).split('/').filter((segment) => segment && !segment.startsWith(':'));
+    return own[own.length - 1] ?? null;
+  }
+
   static hasPathParameters(pattern: string): boolean {
     return ResolutionContractPathService.normalizePath(pattern)
       .split('/')

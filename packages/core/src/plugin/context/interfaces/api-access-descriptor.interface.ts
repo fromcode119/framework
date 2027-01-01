@@ -25,4 +25,9 @@ export interface IApiAccessDescriptor {
    * shows none of the site's content. Only a GET, or a POST with a parameter in its path, declared `AccessLevel.PUBLIC` (PluginOpenRoutes).
    */
   whilePrivate?: boolean;
+  /**
+   * The feature this route belongs to (a key of the manifest's `features`): it answers only whoever the site
+   * opened the feature to, and is not found for anyone else.
+   */
+  feature?: string;
 }

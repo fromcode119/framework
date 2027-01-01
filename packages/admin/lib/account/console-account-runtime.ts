@@ -1,5 +1,5 @@
 import { ApiPathUtils, ApiScopeClient, ClientRuntimeConstants, FrontendAssetVersionUrlService, PluginFrontendRuntimeUtils, SystemApiPaths } from '@fromcode119/core/client';
-import { PluginRuntimeValue } from '@fromcode119/react';
+import { OpenFeatures, PluginRuntimeValue } from '@fromcode119/react';
 import { AdminConstants } from '@/lib/constants/admin.constants';
 
 /**
@@ -50,6 +50,7 @@ export class ConsoleAccountRuntime {
       api.get(SystemApiPaths.ALL.SYSTEM.FRONTEND),
       // The site's own words — its plugins' among them; the console loaded only its workspace's.
       api.get(`${SystemApiPaths.ALL.SYSTEM.I18N}?locale=${encodeURIComponent(locale)}`, { silent: true }).catch(() => null),
+      OpenFeatures.load(api),
     ]);
     const plugins: any[] = Array.isArray(config?.plugins) ? config.plugins : [];
     ConsoleAccountRuntime.mountCss(plugins);

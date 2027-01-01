@@ -10,6 +10,8 @@ import { IPluginGuestBoot } from '@core/plugin/host/interfaces/plugin-guest-boot
 import { IPluginGuestRegistration } from '@core/plugin/host/interfaces/plugin-guest-registration.interface';
 import { IPluginContextApi } from '@core/plugin/interfaces/plugin-context-api.interface';
 import { IMiddlewareConfig } from '@core/interfaces/middleware-config.interface';
+import { IPluginContextFeatures } from '@core/plugin/interfaces/plugin-context-features.interface';
+import { RouterFeatureGate } from '@core/features/router-feature-gate';
 import { PluginPlatformRoute } from '@core/plugin/context/plugin-platform-route';
 import { PluginGuestRegistrationKind } from '@core/plugin/host/enums/plugin-guest-registration-kind.enum';
 
@@ -29,6 +31,7 @@ export class PluginGuestApiFactory {
     private readonly handlers: PluginGuestHandlers,
     private readonly http: PluginGuestHttp,
     private readonly boot: IPluginGuestBoot,
+    private readonly features: () => IPluginContextFeatures,
   ) {}
 
   create(): IPluginContextApi {
@@ -51,11 +54,13 @@ export class PluginGuestApiFactory {
     let anonymousCache = false;
     let platform = false;
     let whilePrivate = false;
+    let feature: string | undefined;
     if (method !== 'use' && ApiAccessGate.isDescriptor(handlers[0])) {
       access = PluginGuestApiFactory.portableAccess(handlers[0].access);
       anonymousCache = handlers[0].anonymousCache === true;
       platform = handlers[0].platform === true;
       whilePrivate = handlers[0].whilePrivate === true;
+      feature = handlers[0].feature;
       handlers = handlers.slice(1);
     }
     if (path.includes('..')) throw new Error(`Security Violation: Plugin "${this.boot.slug}" attempted invalid API path: ${path}`);
@@ -67,9 +72,11 @@ export class PluginGuestApiFactory {
     // Checked here too so the plugin fails at the line that registered it; the HOST checks again
     // against the manifest it loaded, and that check is the one that holds.
     PluginPlatformRoute.assertRegistration(this.boot.slug, (this.boot.manifest as any)?.platform === true, cleanPath, platform ? { access: access as any, platform } : undefined, method);
+    // Asked of the host per request: who sees a feature is the site's choice, and the guest holds none of it.
+    for (const handler of handlers) RouterFeatureGate.bind(handler, (key, userId) => this.features().isOpen(key, userId as number | undefined));
     const fullPath = `/${this.boot.slug}/${cleanPath}`;
     (this.http.app as any)[method](fullPath, ...handlers);
-    const registration: IPluginGuestRegistration = { kind: method === 'use' ? 'use' : 'route', method, path: fullPath, access, anonymousCache, platform, whilePrivate };
+    const registration: IPluginGuestRegistration = { kind: method === 'use' ? 'use' : 'route', method, path: fullPath, access, anonymousCache, platform, whilePrivate, feature };
     void this.registrar.send(registration);
   }
 

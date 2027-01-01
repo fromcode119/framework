@@ -1709,6 +1709,8 @@ button.fc-nav-item:not(:hover, .fc-nav-item--active) { background: none; }
 .fc-sheet__close:hover { background: var(--fc-surface-muted); color: var(--fc-text); }
 /* `esc`, the way a key is written on screen: the quiet surface, a hairline, small letters. */
 .fc-sheet__esc { flex: none; }
+/* A phone has no such key. */
+@media (pointer: coarse), (max-width: 639px) { .fc-sheet__head .fc-sheet__esc { display: none; } }
 .fc-sheet__body {
   flex: 1 1 auto;
   min-height: 0;
@@ -2591,6 +2593,17 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
   line-height: 20px;
   color: var(--fc-text);
 }
+.fc-person-picker { display: flex; flex-direction: column; gap: 4px; }
+.fc-person-picker__list { max-height: 220px; overflow-y: auto; padding: 4px; border-radius: var(--fc-control-radius); background: var(--fc-surface); box-shadow: var(--fc-control-shadow); }
+.fc-person-picker__option { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; width: 100%; min-height: 36px; padding: 8px; border-radius: 6px; font-size: var(--fc-control-text); text-align: start; color: var(--fc-text); }
+.fc-person-picker__option:is(:hover, :focus-visible) { background: var(--fc-surface-muted); }
+.fc-person-picker__email, .fc-person-picker__none { font-size: 12px; color: var(--fc-text-muted); overflow-wrap: anywhere; }
+.fc-person-picker__none { padding: 8px; }
+.fc-feature-before, .fc-feature-choice { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; }
+.fc-feature-name { display: flex; flex-direction: column; gap: 2px; font-weight: 600; white-space: normal; }
+/* The name column gives way, so this heading keeps to one line in a narrow table too. */
+.fc-dt-th.fc-feature-who { white-space: nowrap; }
+.fc-feature-name small { font-size: 12px; font-weight: 400; color: var(--fc-text-muted); }
 .fc-chip--removable { display: inline-flex; align-items: center; gap: 4px; padding-inline-end: 3px; }
 .fc-chip__remove {
   display: inline-flex;
