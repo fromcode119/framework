@@ -415,6 +415,12 @@ export { PluginInstalledVersionService } from '@core/plugin/services/health/plug
 export { Feature } from '@core/features/feature';
 export { FeatureAccess } from '@core/features/feature-access';
 export { FeatureAudience } from '@core/features/feature-audience';
+export { FeatureComparison } from '@core/features/feature-comparison';
+export { FeatureComparisonMaths } from '@core/features/feature-comparison-maths';
+export { FeatureComparisonStore } from '@core/features/feature-comparison-store';
+export { FeatureGoals } from '@core/features/feature-goals';
+export { FeaturePerson } from '@core/features/feature-person';
+export { VisitorPass } from '@core/features/visitor-pass';
 export { FeatureRule } from '@core/features/feature-rule';
 export { AuditManager } from '@core/security/audit-manager';
 export { InternalServiceAuth } from '@core/security/internal-service-auth';

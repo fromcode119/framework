@@ -10,6 +10,8 @@ import { OpenFeatures } from '@react/features/open-features';
 export class FeatureGate extends PluginComponent {
   @prop declare feature: string;
   @prop declare children?: ReactNode;
+  /** What everybody else sees in its place: the other half of a comparison. Left out, they see nothing. */
+  @prop declare without?: ReactNode;
   @state asked = false;
   private mounted = false;
 
@@ -27,12 +29,12 @@ export class FeatureGate extends PluginComponent {
   }
 
   private async ask(): Promise<void> {
-    if (this.asked || !this.api || !OpenFeatures.isUnknown) return;
+    if (this.asked || !this.api || !OpenFeatures.isUnknown(this.globalSettings)) return;
     await OpenFeatures.load(this.api);
     if (this.mounted && !this.asked) this.asked = true;
   }
 
   render(): ReactNode {
-    return OpenFeatures.includes(this.feature, this.globalSettings) ? this.children : null;
+    return OpenFeatures.includes(this.feature, this.globalSettings) ? this.children : this.without ?? null;
   }
 }

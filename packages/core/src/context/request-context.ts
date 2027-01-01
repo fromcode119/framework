@@ -34,6 +34,11 @@ export class RequestContextUtils {
     return userId.length > 0 ? userId : undefined;
   }
 
+  /** The visitor pass this request's browser carries, or undefined — see {@link IRequestStore.visitorPass}. */
+  static getVisitorPass(): string | undefined {
+    return RequestContextUtils.storage.getStore()?.visitorPass || undefined;
+  }
+
   /** The user the current work is done for, or undefined — see {@link IRequestStore.user}. */
   static getUser(): Record<string, unknown> | undefined {
     return RequestContextUtils.storage.getStore()?.user;

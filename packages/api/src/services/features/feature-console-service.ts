@@ -1,5 +1,6 @@
 import { Request } from 'express';
 import { AuditOutcome, Feature, FeatureAccess, FeatureAudience, FeatureAudienceKind, FeatureRule, LocalizationUtils, PluginAccountRoles, PluginManager } from '@fromcode119/core';
+import { FeatureComparisonConsole } from '@api/services/features/feature-comparison-console';
 import { FeaturePeople } from '@api/services/features/feature-people';
 import { AdminConsoleLocale } from '@api/services/system/admin-console-locale';
 import { AdminSchemaLocalization } from '@api/services/system/admin-schema-localization';
@@ -15,7 +16,7 @@ export class FeatureConsoleService {
   readonly access: FeatureAccess;
   private readonly db: any;
 
-  constructor(private readonly manager: PluginManager) {
+  constructor(private readonly manager: PluginManager, private readonly comparisons: FeatureComparisonConsole) {
     this.db = (manager as any).db;
     this.access = new FeatureAccess(manager as any);
   }
@@ -29,7 +30,8 @@ export class FeatureConsoleService {
     const kept = [...rules.values()];
     const chosen = kept.flatMap((rule) => [...rule.people, ...[rule.audience, rule.previous].filter((audience) => audience.kind === FeatureAudienceKind.PEOPLE).flatMap((audience) => audience.members)]);
     return {
-      features: features.map((feature) => this.present(feature, rules.get(feature.id), locale)),
+      features: await Promise.all(features.map((feature) => this.present(feature, rules.get(feature.id), locale))),
+      counted: this.comparisons.available,
       unused: kept.filter((rule) => !known.has(rule.featureId)).map((rule) => ({
         id: rule.featureId, name: LocalizationUtils.resolveLabel(rule.name, locale) || rule.featureId, owner: rule.ownerName, audience: rule.audience.toRecord(), changedAt: rule.changedAt,
       })),
@@ -42,7 +44,8 @@ export class FeatureConsoleService {
   /** Saves a choice. Answers what is wrong with it, or null once it is saved. */
   async save(req: Request, feature: Feature, sent: unknown): Promise<string | null> {
     const kind = FeatureAudienceKind.of((sent as { kind?: unknown } | null)?.kind);
-    if (!kind) return 'audience_unknown';
+    // A comparison is started by itself (`compare`), with the goal it is judged by.
+    if (!kind || kind === FeatureAudienceKind.COMPARISON) return 'audience_unknown';
     const audience = FeatureAudience.from(sent);
     if (!audience.isComplete) return 'audience_incomplete';
     if (kind === FeatureAudienceKind.PEOPLE) {
@@ -58,9 +61,19 @@ export class FeatureConsoleService {
     return null;
   }
 
+  /** Starts a comparison of the site with and without the feature. One at a time: what it says is decided on first. */
+  async compare(req: Request, feature: Feature, goal: string, difference: number): Promise<string | null> {
+    if ((await this.access.audienceOf(feature)).kind === FeatureAudienceKind.COMPARISON) return 'comparison_running';
+    const started = await this.comparisons.start(req, feature, goal, difference);
+    if ('refused' in started) return started.refused;
+    await this.write(req, feature, FeatureAudience.comparison(started.id));
+    return null;
+  }
+
   async removeUnused(req: Request, id: string): Promise<boolean> {
     if (this.access.catalog.find(id) || !(await this.access.rules.current(id))) return false;
     await this.access.rules.remove(id);
+    await this.comparisons.end(id);
     this.audit(req, 'feature.audience.remove', id, {});
     return true;
   }
@@ -68,7 +81,7 @@ export class FeatureConsoleService {
   async check(req: Request, feature: Feature, personId: string, sent: unknown): Promise<Record<string, unknown> | null> {
     const [person] = await (await this.people(req)).byIds([personId]);
     if (!person) return null;
-    const answer = await this.access.explain(sent ? FeatureAudience.from(sent) : await this.access.audienceOf(feature), person.id);
+    const answer = await this.access.explain(sent ? FeatureAudience.from(sent) : await this.access.audienceOf(feature), person.id, feature.id);
     return { person, open: answer.open, reason: String(answer.reason.value) };
   }
 
@@ -80,8 +93,8 @@ export class FeatureConsoleService {
     return this.present(feature, await this.access.rules.current(feature.id) ?? undefined, await AdminConsoleLocale.resolve(this.manager, req));
   }
 
-  private present(feature: Feature, rule: FeatureRule | undefined, locale: string): Record<string, unknown> {
-    const { name, description, settingsTab } = feature.declaration;
+  private async present(feature: Feature, rule: FeatureRule | undefined, locale: string): Promise<Record<string, unknown>> {
+    const { name, description, settingsTab, variants } = feature.declaration;
     return {
       id: feature.id,
       name: LocalizationUtils.resolveLabel(name, locale),
@@ -89,7 +102,10 @@ export class FeatureConsoleService {
       settingsTab: String(settingsTab ?? ''),
       owner: { kind: String(feature.ownerKind.value), slug: feature.ownerSlug, name: this.ownerName(feature, locale) },
       audience: (rule?.audience ?? feature.start).toRecord(),
-      previous: rule && !rule.previous.equals(rule.audience) ? rule.previous.toRecord() : null,
+      // A comparison that ended is no choice to go back to; a new one is started instead.
+      previous: rule && !rule.previous.equals(rule.audience) && ![rule.previous.kind, rule.audience.kind].includes(FeatureAudienceKind.COMPARISON) ? rule.previous.toRecord() : null,
+      variants: { without: LocalizationUtils.resolveLabel(variants?.without, locale), with: LocalizationUtils.resolveLabel(variants?.with, locale) },
+      comparison: rule ? await this.comparisons.standing(rule.audience, rule.previous) : null,
       people: rule?.people ?? [],
       changedAt: rule?.changedAt ?? '',
     };
@@ -100,9 +116,10 @@ export class FeatureConsoleService {
   }
 
   private async write(req: Request, feature: Feature, audience: FeatureAudience): Promise<void> {
-    const from = (await this.access.audienceOf(feature)).toRecord();
+    const from = await this.access.audienceOf(feature);
     await this.access.rules.save(feature, audience);
-    this.audit(req, 'feature.audience.update', feature.id, { from, to: audience.toRecord() });
+    if (from.kind === FeatureAudienceKind.COMPARISON) await this.comparisons.end(feature.id);
+    this.audit(req, 'feature.audience.update', feature.id, { from: from.toRecord(), to: audience.toRecord() });
   }
 
   private audit(req: Request, action: string, id: string, details: Record<string, unknown>): void {

@@ -19,10 +19,11 @@ export class FrontendMetadataCachePolicy {
    * @param surface how the request was bound to its site (`req.tenantSurface`), or undefined when no
    *                site is bound — then the answer does not depend on the caller and may be shared.
    * @param closedSite a site that is not published: its answer changes the moment somebody publishes.
+   * @param personal the answer is this one visitor's: they are signed in, or a feature is open to a part of the people.
    */
-  static resolve(surface: string | undefined, closedSite: boolean): string {
+  static resolve(surface: string | undefined, closedSite: boolean, personal = false): string {
     if (closedSite) return FrontendMetadataCachePolicy.NEVER;
     if (surface && surface !== FrontendMetadataCachePolicy.STOREFRONT_SURFACE) return FrontendMetadataCachePolicy.PER_SESSION;
-    return FrontendMetadataCachePolicy.SHARED;
+    return personal ? FrontendMetadataCachePolicy.PER_SESSION : FrontendMetadataCachePolicy.SHARED;
   }
 }

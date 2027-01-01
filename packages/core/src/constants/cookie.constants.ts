@@ -38,6 +38,9 @@ export class CookieConstants {
    */
   static readonly SITE_PREVIEW = CookieConstants.cookie('site_preview');
 
+  /** What keeps a visitor who agreed on one side of a share or a comparison (`VisitorPass`). httpOnly; names nobody. */
+  static readonly VISITOR_PASS = CookieConstants.cookie('visitor_pass');
+
   /**
    * One social sign-in in flight: its `state`, PKCE verifier and return path, sealed by a signed grant.
    * httpOnly, SameSite=Lax (it must ride the provider's redirect back), ten minutes, scoped to the SSO path.

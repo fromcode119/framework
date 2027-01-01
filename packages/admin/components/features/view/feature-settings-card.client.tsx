@@ -64,7 +64,7 @@ export class FeatureSettingsCard extends PureReactor {
           {own.map((feature) => (
             <SettingRow key={feature.id} title={AdminI18n.t('settings.features.rowTitle', { feature: feature.name })} description={AdminI18n.t('settings.features.rowHelp')}>
               <div className="fc-feature-choice">
-                <StateBadge tone={FeatureAudienceText.tone(feature.audience)}>{FeatureAudienceText.of(feature.audience, overview)}</StateBadge>
+                <StateBadge tone={FeatureAudienceText.toneOf(feature)}>{FeatureAudienceText.ofFeature(feature, overview)}</StateBadge>
                 <Button type="button" variant={ButtonVariant.OUTLINE} onClick={() => this.open(feature)}>{AdminI18n.t('settings.features.change')}</Button>
               </div>
             </SettingRow>

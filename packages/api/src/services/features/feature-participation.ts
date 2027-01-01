@@ -1,0 +1,50 @@
+import { Request, Response } from 'express';
+import { FeatureAccess, FeatureComparisonStore, FeaturePerson, IOpenFeaturesSettings, Logger, PluginManager, RequestContextUtils, RequestSurfaceUtils, VisitorPass, VisitorPassState } from '@fromcode119/core';
+import { ApiUrlUtils } from '@api/utils/url';
+
+/** What a page is told about the features open to whoever asks for it, and their part in what is shown to only some. */
+export class FeatureParticipation {
+  private static readonly logger = new Logger({ namespace: 'features' });
+  private readonly access: FeatureAccess;
+  private readonly comparisons: FeatureComparisonStore;
+
+  constructor(manager: PluginManager) {
+    this.access = new FeatureAccess(manager as any);
+    this.comparisons = new FeatureComparisonStore((manager as any).db);
+  }
+
+  /** `personal` is true when the answer is for this one person, so nothing between may keep it. */
+  async settings(req: Request): Promise<{ features: IOpenFeaturesSettings; personal: boolean }> {
+    const userId = FeatureParticipation.userId(req);
+    const [open, used] = await Promise.all([this.access.openTo(userId), this.access.hasParts()]);
+    this.seen(req);
+    const pass = userId ? null : VisitorPassState.resolve(used, Boolean(RequestContextUtils.getVisitorPass()));
+    return { features: { open, ...(userId ? { own: true } : {}), ...(pass ? { pass: String(pass.value) } : {}) }, personal: used || Boolean(userId) || Boolean(pass) };
+  }
+
+  /**
+   * Counts whoever opened a page in the comparisons that run. The page does not wait for it: a count that fails is
+   * tried again with their next page. Whoever works in the console is not a visitor.
+   */
+  seen(req: Request): void {
+    if (RequestSurfaceUtils.isAdminRequestContext(req)) return;
+    this.comparisons.seen(FeaturePerson.of(FeatureParticipation.userId(req)))
+      .catch((error) => FeatureParticipation.logger.warn(`A visitor was not counted: ${error instanceof Error ? error.message : String(error)}`));
+  }
+
+  /** The visitor agreed to be counted, or took it back. A pass is given only while it is of use, and never to a console. */
+  async takePart(req: Request, res: Response, agreed: boolean): Promise<boolean> {
+    const held = Boolean(RequestContextUtils.getVisitorPass());
+    const gives = agreed && !RequestSurfaceUtils.isAdminRequestContext(req) && (await this.access.hasParts());
+    const options = {
+      httpOnly: true, sameSite: 'lax' as const, path: '/', secure: process.env.NODE_ENV === 'production' && ApiUrlUtils.isHttps(req), domain: ApiUrlUtils.getCookieDomain(req),
+    };
+    if (gives && !held) res.cookie(VisitorPass.COOKIE, VisitorPass.create(), { ...options, maxAge: VisitorPass.MAX_AGE_MS });
+    if (!gives && held) res.clearCookie(VisitorPass.COOKIE, options);
+    return gives;
+  }
+
+  private static userId(req: Request): unknown {
+    return (req as { user?: { id?: unknown } }).user?.id;
+  }
+}

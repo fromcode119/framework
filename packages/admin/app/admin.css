@@ -2603,6 +2603,7 @@ body:has(.fc-record-card--editing) .fc-edit-footer { display: none; }
 .fc-feature-name { display: flex; flex-direction: column; gap: 2px; font-weight: 600; white-space: normal; }
 /* The name column gives way, so this heading keeps to one line in a narrow table too. */
 .fc-dt-th.fc-feature-who { white-space: nowrap; }
+.fc-feature-actions { display: flex; flex-wrap: wrap; gap: 8px; }
 .fc-feature-name small { font-size: 12px; font-weight: 400; color: var(--fc-text-muted); }
 .fc-chip--removable { display: inline-flex; align-items: center; gap: 4px; padding-inline-end: 3px; }
 .fc-chip__remove {

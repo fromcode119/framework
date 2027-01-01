@@ -9,6 +9,8 @@ export interface IFeaturesOverview {
   unused: IUnusedFeature[];
   roles: IFeatureRole[];
   groups: Array<{ id: string; label: string }>;
+  /** Whether anything here counts goals, and whether signed-out visitors are ever asked to be counted. */
+  counted: { goals: boolean; visitors: boolean };
   /** The accounts named by the choices above. */
   people: IFeaturePerson[];
 }

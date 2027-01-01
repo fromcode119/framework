@@ -43,5 +43,11 @@ export interface IRequestStore {
    * by the same person who started it (a `context.platform` connection). Absent when nobody is signed in.
    */
   sessionUserId?: string;
+  /**
+   * The random number a browser was given once its visitor agreed to be counted (`VisitorPass`). It says
+   * nothing about the person; it only keeps them on the same side of a share or a comparison. Absent for
+   * everybody who did not agree, who is then shown the usual site.
+   */
+  visitorPass?: string;
   [key: string]: any;
 }

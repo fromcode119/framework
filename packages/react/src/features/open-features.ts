@@ -6,8 +6,9 @@ import { AccountPageRecords } from '@react/account/account-page-records';
  * Which features are open to the person looking at the page. The api decides and refuses; this only keeps the
  * page from offering what would be refused.
  *
- * What is open to everyone comes with the site's settings. What is open to this person beyond that comes inside
- * their account page, or is asked for once (`load`). Until it is known, a feature stays hidden.
+ * What is open to whoever asked for the page comes with the site's settings. A page kept for everybody knows nobody,
+ * so a signed-in person's own list comes inside their account page, or is asked for once (`load`). Until it is known,
+ * a feature stays hidden.
  */
 export class OpenFeatures {
   /** The account page's own record of it. */
@@ -27,8 +28,8 @@ export class OpenFeatures {
   }
 
   /** Whether this person's own list is still to be asked for: somebody is signed in and the page came without it. */
-  static get isUnknown(): boolean {
-    return Platform.isBrowser && !OpenFeatures.known() && Boolean(new BrowserStateClient().readCookie(CookieConstants.AUTH_CSRF));
+  static isUnknown(globalSettings: Record<string, any> | undefined): boolean {
+    return Platform.isBrowser && !OpenFeatures.known() && !globalSettings?.[SystemConstants.OPEN_FEATURES_NAMESPACE]?.own && Boolean(new BrowserStateClient().readCookie(CookieConstants.AUTH_CSRF));
   }
 
   /** Asks once per visit. An answer that does not come leaves what is open to everyone. */

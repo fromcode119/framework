@@ -98,6 +98,8 @@ export class SystemRouter extends SystemPlatformRoutes {
       (req: any, res: any) => this.emailPreferencesController.update(req, res));
     // What is open to whoever asks; without a session, what is open to everyone.
     this.get(RouteConstants.SEGMENTS.FEATURES, (req: any, res: any) => this.featuresController.mine(req, res));
+    // A visitor's yes or no to being counted. No guard: whoever has an account is known by it and needs no pass.
+    this.post(RouteConstants.SEGMENTS.FEATURES_TAKE_PART, (req: any, res: any) => this.featuresController.takePart(req, res));
     // A person's own push devices. Self-service like the email streams: the person is the session's.
     this.get(RouteConstants.SEGMENTS.PUSH_KEY, this.auth.guard(), (req: any, res: any) => this.pushController.key(req, res));
     this.get(RouteConstants.SEGMENTS.PUSH_SUBSCRIPTIONS, this.auth.guard(), (req: any, res: any) => this.pushController.list(req, res));

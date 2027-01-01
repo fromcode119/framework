@@ -4,7 +4,9 @@ import { FeatureAudienceKind } from '@core/features/enums/feature-audience-kind.
 import { Feature } from '@core/features/feature';
 import { FeatureAudience } from '@core/features/feature-audience';
 import { FeatureCatalog } from '@core/features/feature-catalog';
+import { FeatureComparison } from '@core/features/feature-comparison';
 import { FeatureGroups } from '@core/features/feature-groups';
+import { FeaturePerson } from '@core/features/feature-person';
 import { FeaturePersonRoles } from '@core/features/feature-person-roles';
 import { FeatureRuleStore } from '@core/features/feature-rule-store';
 import { IFeatureAccessAnswer } from '@core/features/interfaces/feature-access-answer.interface';
@@ -55,9 +57,16 @@ export class FeatureAccess {
     return (await this.rules.all()).get(feature.id)?.audience ?? feature.start;
   }
 
-  async explain(audience: FeatureAudience, userId: unknown): Promise<IFeatureAccessAnswer> {
+  /** Whether something on the site is shown to a random part of its people now: only then is a visitor pass of use. */
+  async hasParts(): Promise<boolean> {
+    const rules = await this.rules.all();
+    return this.catalog.list().some((feature) => [FeatureAudienceKind.SHARE, FeatureAudienceKind.COMPARISON].includes(rules.get(feature.id)?.audience.kind as FeatureAudienceKind));
+  }
+
+  async explain(audience: FeatureAudience, userId: unknown, featureId: string): Promise<IFeatureAccessAnswer> {
     if (audience.kind === FeatureAudienceKind.EVERYONE) return { open: true, reason: FeatureAccessReason.EVERYONE };
     if (audience.kind === FeatureAudienceKind.NOBODY) return { open: false, reason: FeatureAccessReason.NOBODY };
+    if (audience.kind === FeatureAudienceKind.SHARE || audience.kind === FeatureAudienceKind.COMPARISON) return FeatureAccess.part(audience, userId, featureId);
     const person = String(userId ?? '').trim();
     if (!person) return { open: false, reason: FeatureAccessReason.SIGNED_OUT };
     if (audience.kind === FeatureAudienceKind.PEOPLE) {
@@ -72,9 +81,20 @@ export class FeatureAccess {
     return included ? { open: true, reason: FeatureAccessReason.IN_GROUP } : { open: false, reason: FeatureAccessReason.NOT_IN_GROUP };
   }
 
+  /** Somebody who is neither signed in nor agreed to be counted is shown the usual site. */
+  private static part(audience: FeatureAudience, userId: unknown, featureId: string): IFeatureAccessAnswer {
+    const person = FeaturePerson.of(userId);
+    if (!person) return { open: false, reason: FeatureAccessReason.SIGNED_OUT };
+    if (!audience.isComplete) return { open: false, reason: FeatureAccessReason.NOBODY };
+    const open = audience.kind === FeatureAudienceKind.SHARE
+      ? FeaturePerson.position(featureId, person) < audience.percent
+      : FeatureComparison.sideOf(audience.members[0], person) === FeatureComparison.WITH;
+    return { open, reason: open ? FeatureAccessReason.IN_SHARE : FeatureAccessReason.NOT_IN_SHARE };
+  }
+
   private async answers(feature: Feature, userId: unknown): Promise<boolean> {
     try {
-      return (await this.explain(await this.audienceOf(feature), userId)).open;
+      return (await this.explain(await this.audienceOf(feature), userId, feature.id)).open;
     } catch (error) {
       FeatureAccess.logger.error(`"${feature.id}" stays closed: who sees it could not be read. ${error instanceof Error ? error.message : String(error)}`);
       return false;
