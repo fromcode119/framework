@@ -681,6 +681,20 @@
       "remove": "Bain",
       "addAll": "Cuir leis ({{count}})",
       "descriptionMany": "Dírigh an ceamara ar gach cód ina dhiaidh a chéile. Cuirtear gach cód a léitear leis an liosta."
+    },
+    "fileList": {
+      "drop": "Scaoil comhad anseo",
+      "choose": "Roghnaigh comhad",
+      "addLink": "Cuir nasc leis",
+      "replace": "Ionadaigh",
+      "wait": "Tá comhad fós á uaslódáil. Sábháil nuair a bheidh sé críochnaithe.",
+      "failed": "Níor uaslódáladh é.",
+      "tooLarge": "Tá an comhad os cionn {{size}}."
+    },
+    "limit": {
+      "none": "Gan teorainn",
+      "set": "Teoranta",
+      "missing": "clóscríobh uimhir nó roghnaigh “Gan teorainn”."
     }
   },
   "shell": {

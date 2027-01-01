@@ -681,6 +681,20 @@
       "remove": "Verwijderen",
       "addAll": "Toevoegen ({{count}})",
       "descriptionMany": "Richt de camera om de beurt op elke code. Elke gelezen code komt in de lijst."
+    },
+    "fileList": {
+      "drop": "Zet hier een bestand neer",
+      "choose": "Bestand kiezen",
+      "addLink": "Link toevoegen",
+      "replace": "Vervangen",
+      "wait": "Er wordt nog een bestand geüpload. Sla op als dat klaar is.",
+      "failed": "Niet geüpload.",
+      "tooLarge": "Het bestand is groter dan {{size}}."
+    },
+    "limit": {
+      "none": "Onbeperkt",
+      "set": "Beperkt",
+      "missing": "typ een getal of kies ‘Onbeperkt’."
     }
   },
   "shell": {

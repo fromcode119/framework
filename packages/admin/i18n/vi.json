@@ -681,6 +681,20 @@
       "remove": "Xóa",
       "addAll": "Thêm ({{count}})",
       "descriptionMany": "Lần lượt hướng camera vào từng mã. Mỗi mã đọc được sẽ thêm vào danh sách."
+    },
+    "fileList": {
+      "drop": "Thả tệp vào đây",
+      "choose": "Chọn tệp",
+      "addLink": "Thêm liên kết",
+      "replace": "Thay thế",
+      "wait": "Một tệp vẫn đang tải lên. Hãy lưu khi tải xong.",
+      "failed": "Chưa tải lên được.",
+      "tooLarge": "Tệp lớn hơn {{size}}."
+    },
+    "limit": {
+      "none": "Không giới hạn",
+      "set": "Có giới hạn",
+      "missing": "nhập một số hoặc chọn “Không giới hạn”."
     }
   },
   "shell": {

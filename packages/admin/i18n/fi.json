@@ -681,6 +681,20 @@
       "remove": "Poista",
       "addAll": "Lisää ({{count}})",
       "descriptionMany": "Osoita kameralla jokaista koodia vuorotellen. Jokainen luettu koodi lisätään luetteloon."
+    },
+    "fileList": {
+      "drop": "Pudota tiedosto tähän",
+      "choose": "Valitse tiedosto",
+      "addLink": "Lisää linkki",
+      "replace": "Korvaa",
+      "wait": "Tiedostoa ladataan vielä. Tallenna, kun se on valmis.",
+      "failed": "Ei ladattu.",
+      "tooLarge": "Tiedosto on yli {{size}}."
+    },
+    "limit": {
+      "none": "Ei rajaa",
+      "set": "Rajoitettu",
+      "missing": "kirjoita luku tai valitse ”Ei rajaa”."
     }
   },
   "shell": {

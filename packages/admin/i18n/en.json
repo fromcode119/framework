@@ -681,6 +681,20 @@
       "remove": "Remove",
       "addAll": "Add ({{count}})",
       "descriptionMany": "Point the camera at each code in turn. Every code read is added to the list."
+    },
+    "fileList": {
+      "drop": "Drop a file here",
+      "choose": "Choose file",
+      "addLink": "Add link",
+      "replace": "Replace",
+      "wait": "A file is still uploading. Save when it is done.",
+      "failed": "Not uploaded.",
+      "tooLarge": "The file is over {{size}}."
+    },
+    "limit": {
+      "none": "No limit",
+      "set": "Limited",
+      "missing": "type a number, or choose “No limit”."
     }
   },
   "shell": {

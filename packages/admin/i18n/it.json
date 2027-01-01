@@ -681,6 +681,20 @@
       "remove": "Rimuovi",
       "addAll": "Aggiungi ({{count}})",
       "descriptionMany": "Inquadra un codice alla volta. Ogni codice letto viene aggiunto all’elenco."
+    },
+    "fileList": {
+      "drop": "Trascina qui un file",
+      "choose": "Scegli file",
+      "addLink": "Aggiungi link",
+      "replace": "Sostituisci",
+      "wait": "Un file è ancora in caricamento. Salva quando ha finito.",
+      "failed": "Non caricato.",
+      "tooLarge": "Il file supera {{size}}."
+    },
+    "limit": {
+      "none": "Senza limite",
+      "set": "Limitato",
+      "missing": "scrivi un numero o scegli «Senza limite»."
     }
   },
   "shell": {

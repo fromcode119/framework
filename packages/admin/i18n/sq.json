@@ -681,6 +681,20 @@
       "remove": "Hiq",
       "addAll": "Shto ({{count}})",
       "descriptionMany": "Drejtojeni kamerën me radhë drejt çdo kodi. Çdo kod i lexuar shtohet në listë."
+    },
+    "fileList": {
+      "drop": "Lësho një skedar këtu",
+      "choose": "Zgjidh skedar",
+      "addLink": "Shto lidhje",
+      "replace": "Zëvendëso",
+      "wait": "Një skedar po ngarkohet ende. Ruaje kur të mbarojë.",
+      "failed": "Nuk u ngarkua.",
+      "tooLarge": "Skedari është mbi {{size}}."
+    },
+    "limit": {
+      "none": "Pa kufi",
+      "set": "I kufizuar",
+      "missing": "shkruaj një numër ose zgjidh “Pa kufi”."
     }
   },
   "shell": {

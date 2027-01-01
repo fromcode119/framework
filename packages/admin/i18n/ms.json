@@ -681,6 +681,20 @@
       "remove": "Buang",
       "addAll": "Tambah ({{count}})",
       "descriptionMany": "Halakan kamera ke setiap kod secara bergilir. Setiap kod yang dibaca ditambah ke senarai."
+    },
+    "fileList": {
+      "drop": "Lepaskan fail di sini",
+      "choose": "Pilih fail",
+      "addLink": "Tambah pautan",
+      "replace": "Ganti",
+      "wait": "Fail masih dimuat naik. Simpan apabila selesai.",
+      "failed": "Tidak dimuat naik.",
+      "tooLarge": "Fail melebihi {{size}}."
+    },
+    "limit": {
+      "none": "Tiada had",
+      "set": "Terhad",
+      "missing": "taip nombor atau pilih “Tiada had”."
     }
   },
   "shell": {

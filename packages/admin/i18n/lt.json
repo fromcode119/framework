@@ -681,6 +681,20 @@
       "remove": "Pašalinti",
       "addAll": "Pridėti ({{count}})",
       "descriptionMany": "Nukreipkite kamerą į kiekvieną kodą paeiliui. Kiekvienas nuskaitytas kodas įtraukiamas į sąrašą."
+    },
+    "fileList": {
+      "drop": "Numeskite failą čia",
+      "choose": "Pasirinkti failą",
+      "addLink": "Pridėti nuorodą",
+      "replace": "Pakeisti",
+      "wait": "Failas dar įkeliamas. Išsaugokite, kai bus baigta.",
+      "failed": "Neįkelta.",
+      "tooLarge": "Failas didesnis nei {{size}}."
+    },
+    "limit": {
+      "none": "Be apribojimo",
+      "set": "Ribojama",
+      "missing": "įrašykite skaičių arba pasirinkite „Be apribojimo“."
     }
   },
   "shell": {

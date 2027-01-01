@@ -221,11 +221,7 @@ export class Select extends Reactor {
         >
           <span className={`relative z-10 min-w-0 flex-1 truncate ${!selectedOption ? emptyLabelThemeClasses : ''}`}>
              <div className="flex flex-col leading-5">
-                {selectedOption ? (
-                  <span className="truncate">{selectedOption.label}</span>
-                ) : (
-                  <span className="truncate">{placeholder ?? ''}</span>
-                )}
+                <span className="truncate">{selectedOption ? selectedOption.label : placeholder ?? ''}</span>
              </div>
           </span>
 
@@ -284,6 +280,7 @@ export class Select extends Reactor {
             }}
             onSelect={(finalVal) => {
               this.clearSearch();
+              this.triggerRef.current?.querySelector('button')?.focus();
               onChange(finalVal);
               setIsOpen(false);
             }}

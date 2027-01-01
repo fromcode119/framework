@@ -6,6 +6,22 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.988] - 2027-01-01
+
+### Added
+
+- The kit has a file list: a row per file with its size and limit, "Replace", a menu for the rest, and a place to drop
+  new files or add a link. An upload shows how far it is, and says why when a file does not arrive.
+- The kit has a limit field: "No limit" or "Limited" with a number and its unit. A number field takes it with
+  `admin.component: 'LimitField'`, and states its unit and the stored value that means no limit.
+- A file in a buyer's account can carry a line of its own (how many downloads are left), and is listed without a button
+  when it cannot be opened. The list is asked again after a download.
+
+### Fixed
+
+- A file over the upload size is refused with its size limit, not with "An unexpected error occurred".
+- Choosing a row in a select gives the focus back to the field.
+
 ## [0.2.987] - 2027-01-01
 
 ### Added

@@ -4687,3 +4687,44 @@ textarea.fc-field.fc-pem-input { min-height: 140px; font-family: ui-monospace, S
 
 /* The versions dialog: one row per version, separated like every other admin list. */
 .fc-version-list > * + * { border-top: 1px solid var(--fc-border); }
+
+/* Files, one row each, and one place to add more. Only the name and the facts give way; the buttons never do. */
+.fc-file-list { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.fc-file-list__rows { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; border-radius: 8px; background: var(--fc-surface); box-shadow: var(--fc-control-shadow); }
+.fc-file-list__add { display: inline-flex; align-items: center; gap: 8px; }
+.fc-file-row { display: flex; align-items: center; gap: 12px; min-width: 0; min-height: 58px; padding: 8px 12px; }
+.fc-file-row + .fc-file-row { border-top: 1px solid var(--fc-border); }
+.fc-file-row__icon { display: grid; place-items: center; flex: none; width: 28px; height: 28px; border-radius: 6px; background: var(--fc-surface-muted); color: var(--fc-text-muted); }
+.fc-file-row__text { display: flex; flex: 1 1 auto; flex-direction: column; min-width: 0; }
+.fc-file-row__name { overflow: hidden; font-size: 13px; line-height: 20px; font-weight: 500; color: var(--fc-text); text-overflow: ellipsis; white-space: nowrap; }
+/* The first fact (the stored file's own name) is the long one: it is cut, the short ones after it stay whole. */
+.fc-file-row__facts { display: flex; min-width: 0; font-size: 12px; line-height: 20px; color: var(--fc-text-muted); white-space: nowrap; }
+.fc-file-row__facts > span { flex: none; }
+.fc-file-row__facts > span:first-child { flex: 0 1 auto; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.fc-file-row__facts > span + span::before { content: '·'; margin: 0 5px; }
+.fc-file-row__error { font-size: 12px; line-height: 18px; color: var(--fc-danger); overflow-wrap: anywhere; }
+.fc-file-row__sending { display: flex; align-items: center; gap: 10px; min-height: 20px; }
+.fc-file-row__sending > .fc-progress { flex: 1 1 auto; max-width: 260px; }
+.fc-file-row__percent { flex: none; min-width: 34px; font-size: 12px; font-variant-numeric: tabular-nums; color: var(--fc-text-muted); }
+.fc-file-row__actions { display: flex; flex: none; align-items: center; gap: 4px; }
+.fc-file-row__more { display: grid; place-items: center; width: 32px; height: 32px; padding: 0; border: 0; border-radius: 6px; background: transparent; color: var(--fc-text-muted); cursor: pointer; }
+.fc-file-row__more:hover, .fc-file-row__more:focus-visible { background: var(--fc-surface-muted); color: var(--fc-text); }
+@media (max-width: 639.98px) {
+  /* "Replace" is the first row of the menu here. */
+  .fc-file-row__replace { display: none; }
+  .fc-file-row__facts { flex-wrap: wrap; }
+  .fc-file-row__facts > span:first-child { max-width: 100%; }
+  /* The line may wrap here: the dot stays at the end of a line, never at the start of the next. */
+  .fc-file-row__facts > span + span::before { content: none; }
+  .fc-file-row__facts > span:not(:last-child)::after { content: '·'; margin: 0 5px; }
+  .fc-file-list__add { display: flex; width: 100%; }
+  .fc-file-list__add > * { flex: 1 1 0; }
+}
+
+/* "No limit", or "Limited" and how many, on one line. */
+.fc-limit { display: flex; align-items: flex-start; gap: 8px; min-width: 0; }
+.fc-limit > * { flex: 1 1 0; min-width: 0; }
+.fc-limit .fc-affix__part .fc-field-mark { position: static; margin-inline-end: 6px; }
+
+/* A control with nothing to offer on this site (`data-fc-field-absent`) takes its label with it. */
+[data-field]:has([data-fc-field-absent]) { display: none; }

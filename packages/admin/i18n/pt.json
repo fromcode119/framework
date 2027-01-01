@@ -681,6 +681,20 @@
       "remove": "Remover",
       "addAll": "Adicionar ({{count}})",
       "descriptionMany": "Aponte a câmara a cada código, um de cada vez. Cada código lido é adicionado à lista."
+    },
+    "fileList": {
+      "drop": "Largue um ficheiro aqui",
+      "choose": "Escolher ficheiro",
+      "addLink": "Adicionar ligação",
+      "replace": "Substituir",
+      "wait": "Ainda está a ser carregado um ficheiro. Guarde quando terminar.",
+      "failed": "Não carregado.",
+      "tooLarge": "O ficheiro tem mais de {{size}}."
+    },
+    "limit": {
+      "none": "Sem limite",
+      "set": "Limitado",
+      "missing": "escreva um número ou escolha “Sem limite”."
     }
   },
   "shell": {

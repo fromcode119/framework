@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { state, prop } from '@fromcode119/react-class-components';
+import { bound, state, prop } from '@fromcode119/react-class-components';
 import { PluginComponent } from '@react/view/plugin-component.client';
 import { AccountClass } from '@react/account/account-class';
 import { AccountFileSourceRegistry } from '@react/account/account-file-source-registry';
@@ -26,6 +26,8 @@ export class AccountFilesContent extends PluginComponent {
   @state blocks: IAccountFileBlock[] = [];
   /** Sources that threw. Named, because silently showing fewer files is how a person loses one. */
   @state failedKeys: string[] = [];
+
+  private static readonly COUNTED_AFTER_MS = 2500;
 
   private mounted = false;
   /** What the page came with, kept: the page's records are gone once something changes. */
@@ -73,6 +75,11 @@ export class AccountFilesContent extends PluginComponent {
   private async load(): Promise<void> {
     const { blocks, failedKeys } = await AccountFileSourceRegistry.loadAll(this.allContributors, this.sourceContext());
     if (this.mounted) this.setState({ blocks, failedKeys, loading: false });
+  }
+
+  /** A download may use up what is left of a file, and the page stays open behind it: ask again once it has been counted. */
+  @bound private onDownload(): void {
+    window.setTimeout(() => { if (this.mounted) void this.load(); }, AccountFilesContent.COUNTED_AFTER_MS);
   }
 
   /** Bytes for a human. Nothing for an unknown size — better blank than a made-up number. */
@@ -133,13 +140,14 @@ export class AccountFilesContent extends PluginComponent {
                   {this.formatSize(file.size) ? (
                     <p className={AccountClass.of('row-meta')}>{this.formatSize(file.size)}</p>
                   ) : null}
+                  {file.note ? <p className={AccountClass.of('row-meta')}>{file.note}</p> : null}
                 </div>
                 <div className={AccountClass.of('row-actions')}>
                   {headingRepeatsFile && group.badge ? (
                     <span className={AccountClass.of('badge')}>{group.badge.label}</span>
                   ) : null}
-                  {group.note ? null : (
-                    <a className={AccountClass.of('btn', 'link')} href={file.href} rel="noopener">
+                  {group.note || !file.href ? null : (
+                    <a className={AccountClass.of('btn', 'link')} href={file.href} rel="noopener" onClick={this.onDownload}>
                       {this.t('account.files.download')}
                     </a>
                   )}

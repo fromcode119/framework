@@ -29,6 +29,8 @@ import { PartsLineKit } from '@/app/kit/docs/parts-line.kit';
 import { RecordSummaryRowKit } from '@/app/kit/docs/record-summary-row.kit';
 import { QrCodeKit } from '@/app/kit/docs/qr-code.kit';
 import { ValueTimelineKit } from '@/app/kit/docs/value-timeline.kit';
+import { FileListKit } from '@/app/kit/docs/file-list.kit';
+import { LimitFieldKit } from '@/app/kit/docs/limit-field.kit';
 import { PeriodFieldKit } from '@/app/kit/docs/period-field.kit';
 import { ScanKit } from '@/app/kit/docs/scan.kit';
 import { LabelSheetKit } from '@/app/kit/docs/label-sheet.kit';
@@ -43,7 +45,7 @@ export class KitCatalog {
     if (!KitCatalog.cache) {
       KitCatalog.cache = [
         ButtonKit.doc(),
-        InputKit.doc(), TextAreaKit.doc(), SelectKit.doc(), CheckboxKit.doc(), SwitchKit.doc(), RadioGroupKit.doc(), SearchFieldKit.doc(), ...FieldsMoreKit.docs(), PeriodFieldKit.doc(),
+        InputKit.doc(), TextAreaKit.doc(), SelectKit.doc(), CheckboxKit.doc(), SwitchKit.doc(), RadioGroupKit.doc(), SearchFieldKit.doc(), ...FieldsMoreKit.docs(), PeriodFieldKit.doc(), LimitFieldKit.doc(), FileListKit.doc(),
         BadgeKit.doc(), AlertKit.doc(), StatusCardKit.doc(), TooltipKit.doc(), AvatarKit.doc(), ...SmallKit.docs(), PartsLineKit.doc(), RecordSummaryRowKit.doc(), ValueTimelineKit.doc(), QrCodeKit.doc(), ScanKit.doc(), LabelSheetKit.doc(),
         ...TabsKit.docs(), ...SurfacesKit.docs(), PageHeaderKit.doc(), PagePiecesKit.doc(), ...RecordPiecesKit.docs(), ...OverlaysKit.docs(),
         ...FieldsRichKit.docs(), ...ShellKit.docs(), ...PanelsKit.docs(), ...NewPiecesKit.docs(), ...ChatKit.docs(), MotionKit.doc(),

@@ -681,6 +681,20 @@
       "remove": "Ta bort",
       "addAll": "Lägg till ({{count}})",
       "descriptionMany": "Rikta kameran mot varje kod i tur och ordning. Varje läst kod läggs till i listan."
+    },
+    "fileList": {
+      "drop": "Släpp en fil här",
+      "choose": "Välj fil",
+      "addLink": "Lägg till länk",
+      "replace": "Ersätt",
+      "wait": "En fil laddas fortfarande upp. Spara när den är klar.",
+      "failed": "Inte uppladdad.",
+      "tooLarge": "Filen är större än {{size}}."
+    },
+    "limit": {
+      "none": "Ingen gräns",
+      "set": "Begränsat",
+      "missing": "skriv ett tal eller välj ”Ingen gräns”."
     }
   },
   "shell": {

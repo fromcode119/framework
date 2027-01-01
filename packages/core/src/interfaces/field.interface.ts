@@ -294,5 +294,7 @@ export interface IField {
      * usage limit. The list and the record read it instead of a bare "0", which reads as "none allowed".
      */
     zeroLabel?: string;
+    /** `LimitField`: what its number counts (`'days'`), translated like a label, and what "No limit" is stored as (empty when left out). */
+    unit?: string; noLimitValue?: number | null;
   };
 }

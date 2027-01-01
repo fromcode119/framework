@@ -681,6 +681,20 @@
       "remove": "Ukloni",
       "addAll": "Dodaj ({{count}})",
       "descriptionMany": "Usmjerite kameru redom na svaki kod. Svaki pročitani kod dodaje se na popis."
+    },
+    "fileList": {
+      "drop": "Ispustite datoteku ovdje",
+      "choose": "Odaberi datoteku",
+      "addLink": "Dodaj poveznicu",
+      "replace": "Zamijeni",
+      "wait": "Datoteka se još prenosi. Spremite kad završi.",
+      "failed": "Nije preneseno.",
+      "tooLarge": "Datoteka je veća od {{size}}."
+    },
+    "limit": {
+      "none": "Bez ograničenja",
+      "set": "Ograničeno",
+      "missing": "upišite broj ili odaberite „Bez ograničenja“."
     }
   },
   "shell": {

@@ -681,6 +681,20 @@
       "remove": "Entfernen",
       "addAll": "Hinzufügen ({{count}})",
       "descriptionMany": "Die Kamera nacheinander auf jeden Code richten. Jeder gelesene Code kommt in die Liste."
+    },
+    "fileList": {
+      "drop": "Datei hier ablegen",
+      "choose": "Datei wählen",
+      "addLink": "Link hinzufügen",
+      "replace": "Ersetzen",
+      "wait": "Eine Datei wird noch hochgeladen. Speichern Sie, wenn sie fertig ist.",
+      "failed": "Nicht hochgeladen.",
+      "tooLarge": "Die Datei ist größer als {{size}}."
+    },
+    "limit": {
+      "none": "Unbegrenzt",
+      "set": "Begrenzt",
+      "missing": "Zahl eingeben oder „Unbegrenzt“ wählen."
     }
   },
   "shell": {

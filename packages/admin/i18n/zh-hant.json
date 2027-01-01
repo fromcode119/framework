@@ -681,6 +681,20 @@
       "remove": "移除",
       "addAll": "新增（{{count}}）",
       "descriptionMany": "依序將相機對準每個代碼。每個讀取到的代碼都會加入清單。"
+    },
+    "fileList": {
+      "drop": "將檔案拖放到此處",
+      "choose": "選擇檔案",
+      "addLink": "新增連結",
+      "replace": "取代",
+      "wait": "仍有檔案正在上傳，請在完成後儲存。",
+      "failed": "未上傳。",
+      "tooLarge": "檔案超過 {{size}}。"
+    },
+    "limit": {
+      "none": "不限制",
+      "set": "限制",
+      "missing": "請輸入數字或選擇「不限制」。"
     }
   },
   "shell": {

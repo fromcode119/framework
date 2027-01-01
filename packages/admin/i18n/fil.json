@@ -681,6 +681,20 @@
       "remove": "Alisin",
       "addAll": "Idagdag ({{count}})",
       "descriptionMany": "Itutok ang camera sa bawat code nang isa-isa. Bawat nabasang code ay idinadagdag sa listahan."
+    },
+    "fileList": {
+      "drop": "I-drop ang file dito",
+      "choose": "Pumili ng file",
+      "addLink": "Magdagdag ng link",
+      "replace": "Palitan",
+      "wait": "May file na ina-upload pa. I-save kapag tapos na.",
+      "failed": "Hindi na-upload.",
+      "tooLarge": "Lampas sa {{size}} ang file."
+    },
+    "limit": {
+      "none": "Walang limitasyon",
+      "set": "May limitasyon",
+      "missing": "mag-type ng numero o piliin ang “Walang limitasyon”."
     }
   },
   "shell": {

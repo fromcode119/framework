@@ -189,6 +189,9 @@
 .fc-acct-row:has(> .fc-acct-switch) { flex-wrap: nowrap; }
 .fc-acct-row-title { font-size: 14px; font-weight: 600; }
 .fc-acct-row-meta { font-size: 12px; color: var(--fc-acct-muted); }
+/* A name and the line under it are one thing: a theme's paragraph margins must not pull them apart. */
+.fc-acct-rows .fc-acct-row-title { margin: 0; }
+.fc-acct-rows .fc-acct-row-meta { margin: 4px 0 0; }
 .fc-acct-row-actions { display: flex; align-items: center; gap: 12px; }
 .fc-acct-badge { font-size: 12px; font-weight: 600; color: #15803d; }
 .fc-acct-btn--small { padding: 6px 14px; font-size: 12px; white-space: nowrap; background: transparent; color: #dc2626; border: 1px solid #fecaca; }
@@ -283,6 +286,8 @@
    rendered as two near-identical boxes saying the same thing. */
 .fc-acct-group-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 12px; }
 .fc-acct-group-head .fc-acct-card-title { margin: 0; }
+/* Two orders, or two shares, under one heading: cards of their own, not one glued box. */
+.fc-acct-panel > section > .fc-acct-card + .fc-acct-card { margin-top: 16px; }
 .fc-acct-group-head .fc-acct-row-meta { margin: 4px 0 0; }
 .fc-acct-note { color: var(--fc-acct-muted); font-size: 13px; margin: 0; }
 

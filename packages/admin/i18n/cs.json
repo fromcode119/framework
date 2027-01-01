@@ -681,6 +681,20 @@
       "remove": "Odebrat",
       "addAll": "Přidat ({{count}})",
       "descriptionMany": "Mířte kamerou postupně na jednotlivé kódy. Každý načtený kód se přidá do seznamu."
+    },
+    "fileList": {
+      "drop": "Přetáhněte soubor sem",
+      "choose": "Vybrat soubor",
+      "addLink": "Přidat odkaz",
+      "replace": "Nahradit",
+      "wait": "Soubor se ještě nahrává. Uložte, až bude hotovo.",
+      "failed": "Nenahráno.",
+      "tooLarge": "Soubor je větší než {{size}}."
+    },
+    "limit": {
+      "none": "Bez omezení",
+      "set": "Omezeno",
+      "missing": "zadejte číslo nebo zvolte „Bez omezení“."
     }
   },
   "shell": {

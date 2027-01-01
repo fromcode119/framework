@@ -681,6 +681,20 @@
       "remove": "Quitar",
       "addAll": "Añadir ({{count}})",
       "descriptionMany": "Apunta la cámara a cada código por turnos. Cada código leído se añade a la lista."
+    },
+    "fileList": {
+      "drop": "Suelta un archivo aquí",
+      "choose": "Elegir archivo",
+      "addLink": "Añadir enlace",
+      "replace": "Reemplazar",
+      "wait": "Aún se está subiendo un archivo. Guarda cuando termine.",
+      "failed": "No se ha subido.",
+      "tooLarge": "El archivo supera los {{size}}."
+    },
+    "limit": {
+      "none": "Sin límite",
+      "set": "Limitado",
+      "missing": "escribe un número o elige «Sin límite»."
     }
   },
   "shell": {

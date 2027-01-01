@@ -1,5 +1,6 @@
 import { BaseRouter } from '@fromcode119/core';
 import multer from 'multer';
+import { NextFunction, Request, Response } from 'express';
 import { AuthManager } from '@fromcode119/auth';
 import { PluginManager } from '@fromcode119/core';
 import { MediaManager } from '@fromcode119/media';
@@ -48,6 +49,15 @@ export class MediaRouter extends BaseRouter {
     });
   }
 
+  /** One file, cut off at the most the library takes; over it, the answer says how much that is. */
+  private readonly receive = (req: Request, res: Response, next: NextFunction): void => {
+    this.upload.single('file')(req, res, (error: any) => {
+      if (error?.code !== 'LIMIT_FILE_SIZE') return next(error);
+      const maxBytes = MediaIngestService.UPLOAD_MAX_BYTES;
+      res.status(413).json({ error: 'file_too_large', message: `The file is over ${maxBytes / (1024 * 1024)} MB.`, maxBytes });
+    });
+  };
+
   protected registerRoutes(): void {
     // Public, as `/uploads` is: an image with an extension's overlay (a watermark), made once and cached.
     this.get(RouteConstants.SEGMENTS.MEDIA_OVERLAY, this.overlay.serve);
@@ -55,8 +65,7 @@ export class MediaRouter extends BaseRouter {
     this.get(RouteConstants.SEGMENTS.MEDIA_SIGNED, this.signed.serve);
 
     // File upload
-    this.post(RouteConstants.SEGMENTS.MEDIA_UPLOAD, this.auth.guard(['admin']), this.upload.single('file'), 
-      this.controller.upload);
+    this.post(RouteConstants.SEGMENTS.MEDIA_UPLOAD, this.auth.guard(['admin']), this.receive, this.controller.upload);
     
     // File listing and management
     this.get('/', this.auth.guard(['admin', 'user']), this.controller.listFiles);

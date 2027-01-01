@@ -681,6 +681,20 @@
       "remove": "Usuń",
       "addAll": "Dodaj ({{count}})",
       "descriptionMany": "Kieruj aparat kolejno na każdy kod. Każdy odczytany kod trafia na listę."
+    },
+    "fileList": {
+      "drop": "Upuść plik tutaj",
+      "choose": "Wybierz plik",
+      "addLink": "Dodaj link",
+      "replace": "Zamień",
+      "wait": "Plik jest jeszcze przesyłany. Zapisz, gdy się zakończy.",
+      "failed": "Nie przesłano.",
+      "tooLarge": "Plik jest większy niż {{size}}."
+    },
+    "limit": {
+      "none": "Bez limitu",
+      "set": "Z limitem",
+      "missing": "wpisz liczbę lub wybierz „Bez limitu”."
     }
   },
   "shell": {
