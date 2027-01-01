@@ -695,6 +695,19 @@
       "none": "Fără limită",
       "set": "Limitat",
       "missing": "scrieți un număr sau alegeți „Fără limită”."
+    },
+    "picture": {
+      "address": "Scrie o adresă",
+      "none": "Nimic ales",
+      "choose": "Alege",
+      "broken": "Acest fișier nu poate fi afișat."
+    },
+    "link": {
+      "empty": "Alegeți o pagină sau scrieți o adresă",
+      "search": "Căutați sau scrieți o adresă",
+      "none": "Nu s-a găsit nimic.",
+      "hint": "Aici puteți scrie și o adresă web, un e-mail sau un număr de telefon.",
+      "use": "Folosește „{{address}}”"
     }
   },
   "shell": {

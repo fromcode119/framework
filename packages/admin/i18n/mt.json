@@ -695,6 +695,19 @@
       "none": "Bla limitu",
       "set": "Limitat",
       "missing": "ikteb numru jew agħżel “Bla limitu”."
+    },
+    "picture": {
+      "address": "Ikteb indirizz",
+      "none": "Xejn magħżul",
+      "choose": "Agħżel",
+      "broken": "Dan il-fajl ma jistax jintwera."
+    },
+    "link": {
+      "empty": "Agħżel paġna jew ikteb indirizz",
+      "search": "Fittex jew ikteb indirizz",
+      "none": "Ma nstab xejn.",
+      "hint": "Hawn tista’ tikteb ukoll indirizz tal-web, email jew numru tat-telefon.",
+      "use": "Uża “{{address}}”"
     }
   },
   "shell": {

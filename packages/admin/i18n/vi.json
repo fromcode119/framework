@@ -695,6 +695,19 @@
       "none": "Không giới hạn",
       "set": "Có giới hạn",
       "missing": "nhập một số hoặc chọn “Không giới hạn”."
+    },
+    "picture": {
+      "address": "Nhập địa chỉ",
+      "none": "Chưa chọn gì",
+      "choose": "Chọn",
+      "broken": "Không thể hiển thị tệp này."
+    },
+    "link": {
+      "empty": "Chọn trang hoặc nhập địa chỉ",
+      "search": "Tìm hoặc nhập địa chỉ",
+      "none": "Không tìm thấy gì.",
+      "hint": "Cũng có thể nhập địa chỉ web, email hoặc số điện thoại tại đây.",
+      "use": "Dùng “{{address}}”"
     }
   },
   "shell": {

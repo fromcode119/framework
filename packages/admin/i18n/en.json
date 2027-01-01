@@ -695,6 +695,19 @@
       "none": "No limit",
       "set": "Limited",
       "missing": "type a number, or choose “No limit”."
+    },
+    "picture": {
+      "address": "Type an address",
+      "none": "Nothing chosen",
+      "choose": "Choose",
+      "broken": "This file cannot be shown."
+    },
+    "link": {
+      "empty": "Choose a page or type an address",
+      "search": "Search, or type an address",
+      "none": "Nothing found.",
+      "hint": "A web address, an email or a phone number can be typed here.",
+      "use": "Use “{{address}}”"
     }
   },
   "shell": {

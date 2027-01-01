@@ -695,6 +695,19 @@
       "none": "Ei rajaa",
       "set": "Rajoitettu",
       "missing": "kirjoita luku tai valitse ”Ei rajaa”."
+    },
+    "picture": {
+      "address": "Kirjoita osoite",
+      "none": "Mitään ei ole valittu",
+      "choose": "Valitse",
+      "broken": "Tiedostoa ei voi näyttää."
+    },
+    "link": {
+      "empty": "Valitse sivu tai kirjoita osoite",
+      "search": "Hae tai kirjoita osoite",
+      "none": "Mitään ei löytynyt.",
+      "hint": "Tähän voi kirjoittaa myös verkko-osoitteen, sähköpostin tai puhelinnumeron.",
+      "use": "Käytä ”{{address}}”"
     }
   },
   "shell": {

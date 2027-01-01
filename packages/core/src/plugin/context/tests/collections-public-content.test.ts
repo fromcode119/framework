@@ -1,5 +1,6 @@
 import { describe, expect, it, vi } from 'vitest';
 import { CollectionsContextProxy } from '@core/plugin/context/collections';
+import { PluginState } from '@core/plugin/services/enums/plugin-state.enum';
 
 const security = { hasCapability: () => true, handleViolation: vi.fn(), handleRateLimit: vi.fn() } as any;
 const logger = { info: vi.fn(), warn: vi.fn(), debug: vi.fn(), error: vi.fn() } as any;
@@ -82,5 +83,20 @@ describe('context.collections.extendPublicContent', () => {
 
     const fields = manager.registeredCollections.get('fcp_host_pages').collection.fields.filter((f: any) => f.name === 'seoTitle');
     expect(fields).toEqual([{ name: 'seoTitle', type: 'textarea' }]);
+  });
+});
+
+describe('context.collections.publicPages', () => {
+  it('answers title, address and kind only, once per address, and asks for no right to call plugins', async () => {
+    const manager = buildManager();
+    const refused = { hasCapability: (name: string) => name !== 'plugins:interact', handleViolation: vi.fn(), handleRateLimit: vi.fn() } as any;
+    const host = manager.plugins.get('host');
+    host.state = PluginState.ACTIVE;
+    host.publicAPI = { listPublicPages: async () => [{ id: 1, title: 'За нас', path: '/about', secret: 'x' }, { id: 2, name: 'Again', path: '/about' }, { id: 3, title: 'No address' }] };
+    proxy(manager, 'host').register({ slug: 'host-pages', publicContent: { list: 'listPublicPages' }, fields: [] } as any);
+    const caller = CollectionsContextProxy.createCollectionsProxy({ manifest: { slug: 'other' } } as any, manager, logger, refused);
+
+    expect(await caller.publicPages()).toEqual([{ title: 'Again', path: '/about', kind: 'Страници' }]);
+    expect(refused.handleViolation).not.toHaveBeenCalled();
   });
 });

@@ -695,6 +695,19 @@
       "none": "Brez omejitve",
       "set": "Omejeno",
       "missing": "vpišite število ali izberite »Brez omejitve«."
+    },
+    "picture": {
+      "address": "Vpiši naslov",
+      "none": "Nič ni izbrano",
+      "choose": "Izberi",
+      "broken": "Te datoteke ni mogoče prikazati."
+    },
+    "link": {
+      "empty": "Izberite stran ali vpišite naslov",
+      "search": "Iščite ali vpišite naslov",
+      "none": "Nič ni najdeno.",
+      "hint": "Sem lahko vpišete tudi spletni naslov, e-pošto ali telefonsko številko.",
+      "use": "Uporabi »{{address}}«"
     }
   },
   "shell": {

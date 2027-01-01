@@ -695,6 +695,19 @@
       "none": "Piiranguta",
       "set": "Piiratud",
       "missing": "sisesta arv või vali „Piiranguta“."
+    },
+    "picture": {
+      "address": "Kirjuta aadress",
+      "none": "Midagi pole valitud",
+      "choose": "Vali",
+      "broken": "Seda faili ei saa kuvada."
+    },
+    "link": {
+      "empty": "Vali leht või kirjuta aadress",
+      "search": "Otsi või kirjuta aadress",
+      "none": "Midagi ei leitud.",
+      "hint": "Siia võib kirjutada ka veebiaadressi, e-posti või telefoninumbri.",
+      "use": "Kasuta „{{address}}“"
     }
   },
   "shell": {

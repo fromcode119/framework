@@ -695,6 +695,19 @@
       "none": "Tanpa batas",
       "set": "Terbatas",
       "missing": "ketik angka atau pilih “Tanpa batas”."
+    },
+    "picture": {
+      "address": "Ketik alamat",
+      "none": "Belum ada yang dipilih",
+      "choose": "Pilih",
+      "broken": "File ini tidak dapat ditampilkan."
+    },
+    "link": {
+      "empty": "Pilih halaman atau ketik alamat",
+      "search": "Cari atau ketik alamat",
+      "none": "Tidak ada yang ditemukan.",
+      "hint": "Alamat web, email, atau nomor telepon juga bisa diketik di sini.",
+      "use": "Gunakan “{{address}}”"
     }
   },
   "shell": {

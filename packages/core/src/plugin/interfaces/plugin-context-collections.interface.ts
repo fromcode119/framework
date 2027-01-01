@@ -1,6 +1,7 @@
 import { ICollection } from '@core/collections/interfaces/collection.interface';
 import { ICollectionInput } from '@core/collections/interfaces/collection-input.interface';
 import { ICollectionPublicContentSource } from '@core/collections/interfaces/collection-public-content-source.interface';
+import { ICollectionPublicPage } from '@core/collections/interfaces/collection-public-page.interface';
 
 /**
  * The `context.collections` surface of {@link PluginContext}.
@@ -16,6 +17,11 @@ export interface IPluginContextCollections {
    * how a sitemap or search plugin finds public records without naming the plugins that hold them.
    */
   publicContent(): Promise<ICollectionPublicContentSource[]>;
+  /**
+   * The pages those declarations stand for: title, address and kind of everything a visitor can open —
+   * for choosing where a link leads. Needs no right to call other plugins.
+   */
+  publicPages(): Promise<ICollectionPublicPage[]>;
   /**
    * Add these fields to EVERY collection that declares `publicContent`, now and as later ones register
    * — the same merge as `extend`, for a plugin that serves all public content rather than one owner's.

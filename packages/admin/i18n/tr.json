@@ -695,6 +695,19 @@
       "none": "Sınırsız",
       "set": "Sınırlı",
       "missing": "bir sayı yazın veya “Sınırsız”ı seçin."
+    },
+    "picture": {
+      "address": "Adres yaz",
+      "none": "Hiçbir şey seçilmedi",
+      "choose": "Seç",
+      "broken": "Bu dosya gösterilemiyor."
+    },
+    "link": {
+      "empty": "Bir sayfa seçin veya adres yazın",
+      "search": "Arayın veya adres yazın",
+      "none": "Hiçbir şey bulunamadı.",
+      "hint": "Buraya web adresi, e-posta veya telefon numarası da yazabilirsiniz.",
+      "use": "“{{address}}” kullan"
     }
   },
   "shell": {

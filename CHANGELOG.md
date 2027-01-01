@@ -6,6 +6,17 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.991] - 2027-01-01
+
+### Added
+
+- The kit has an item list: a short row per item with its picture and words, moved by its handle, the arrow keys or the
+  menu. Pressing a row opens the item, under a line that leads back and to the items beside it.
+- The kit has a picture field: how the file looks, its name and where it comes from, and one button to change it.
+- The kit has a link field: a page is found by its name, and an address, an email or a phone number can be written.
+- The kit has a language button inside a text field, for text written in more than one language.
+- `context.collections.publicPages()` answers the title and address of every public page of the site.
+
 ## [0.2.990] - 2027-01-01
 
 ### Added

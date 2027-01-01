@@ -695,6 +695,19 @@
       "none": "Pa kufi",
       "set": "I kufizuar",
       "missing": "shkruaj një numër ose zgjidh “Pa kufi”."
+    },
+    "picture": {
+      "address": "Shkruaj një adresë",
+      "none": "Asgjë e zgjedhur",
+      "choose": "Zgjidh",
+      "broken": "Kjo skedë nuk mund të shfaqet."
+    },
+    "link": {
+      "empty": "Zgjidhni një faqe ose shkruani një adresë",
+      "search": "Kërkoni ose shkruani një adresë",
+      "none": "Nuk u gjet asgjë.",
+      "hint": "Këtu mund të shkruani edhe një adresë uebi, një email ose një numër telefoni.",
+      "use": "Përdor “{{address}}”"
     }
   },
   "shell": {

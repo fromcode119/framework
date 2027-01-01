@@ -695,6 +695,19 @@
       "none": "Bez ograničenja",
       "set": "Ograničeno",
       "missing": "upišite broj ili odaberite „Bez ograničenja“."
+    },
+    "picture": {
+      "address": "Upiši adresu",
+      "none": "Ništa nije odabrano",
+      "choose": "Odaberi",
+      "broken": "Ova se datoteka ne može prikazati."
+    },
+    "link": {
+      "empty": "Odaberite stranicu ili upišite adresu",
+      "search": "Tražite ili upišite adresu",
+      "none": "Ništa nije pronađeno.",
+      "hint": "Ovdje možete upisati i web-adresu, e-poštu ili broj telefona.",
+      "use": "Upotrijebi „{{address}}”"
     }
   },
   "shell": {

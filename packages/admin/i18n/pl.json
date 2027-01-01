@@ -695,6 +695,19 @@
       "none": "Bez limitu",
       "set": "Z limitem",
       "missing": "wpisz liczbę lub wybierz „Bez limitu”."
+    },
+    "picture": {
+      "address": "Wpisz adres",
+      "none": "Nic nie wybrano",
+      "choose": "Wybierz",
+      "broken": "Nie można pokazać tego pliku."
+    },
+    "link": {
+      "empty": "Wybierz stronę lub wpisz adres",
+      "search": "Szukaj lub wpisz adres",
+      "none": "Nic nie znaleziono.",
+      "hint": "Możesz tu też wpisać adres strony, e-mail lub numer telefonu.",
+      "use": "Użyj „{{address}}”"
     }
   },
   "shell": {

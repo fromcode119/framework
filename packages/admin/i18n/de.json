@@ -695,6 +695,19 @@
       "none": "Unbegrenzt",
       "set": "Begrenzt",
       "missing": "Zahl eingeben oder „Unbegrenzt“ wählen."
+    },
+    "picture": {
+      "address": "Adresse eingeben",
+      "none": "Nichts ausgewählt",
+      "choose": "Auswählen",
+      "broken": "Diese Datei kann nicht angezeigt werden."
+    },
+    "link": {
+      "empty": "Seite wählen oder Adresse eingeben",
+      "search": "Suchen oder Adresse eingeben",
+      "none": "Nichts gefunden.",
+      "hint": "Hier kann auch eine Webadresse, E-Mail-Adresse oder Telefonnummer stehen.",
+      "use": "„{{address}}“ verwenden"
     }
   },
   "shell": {

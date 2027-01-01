@@ -695,6 +695,19 @@
       "none": "Korlátlan",
       "set": "Korlátozott",
       "missing": "írjon be egy számot, vagy válassza a „Korlátlan” lehetőséget."
+    },
+    "picture": {
+      "address": "Cím beírása",
+      "none": "Nincs kiválasztva semmi",
+      "choose": "Kiválasztás",
+      "broken": "Ez a fájl nem jeleníthető meg."
+    },
+    "link": {
+      "empty": "Válasszon oldalt, vagy írjon be egy címet",
+      "search": "Keressen, vagy írjon be egy címet",
+      "none": "Nincs találat.",
+      "hint": "Ide webcím, e-mail-cím vagy telefonszám is írható.",
+      "use": "„{{address}}” használata"
     }
   },
   "shell": {

@@ -695,6 +695,19 @@
       "none": "Bez ierobežojuma",
       "set": "Ierobežots",
       "missing": "ierakstiet skaitli vai izvēlieties “Bez ierobežojuma”."
+    },
+    "picture": {
+      "address": "Ierakstīt adresi",
+      "none": "Nekas nav izvēlēts",
+      "choose": "Izvēlēties",
+      "broken": "Šo failu nevar parādīt."
+    },
+    "link": {
+      "empty": "Izvēlieties lapu vai ierakstiet adresi",
+      "search": "Meklējiet vai ierakstiet adresi",
+      "none": "Nekas nav atrasts.",
+      "hint": "Šeit var ierakstīt arī tīmekļa adresi, e-pastu vai tālruņa numuru.",
+      "use": "Izmantot “{{address}}”"
     }
   },
   "shell": {

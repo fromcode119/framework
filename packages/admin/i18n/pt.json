@@ -695,6 +695,19 @@
       "none": "Sem limite",
       "set": "Limitado",
       "missing": "escreva um número ou escolha “Sem limite”."
+    },
+    "picture": {
+      "address": "Escrever um endereço",
+      "none": "Nada escolhido",
+      "choose": "Escolher",
+      "broken": "Este ficheiro não pode ser mostrado."
+    },
+    "link": {
+      "empty": "Escolha uma página ou escreva um endereço",
+      "search": "Pesquise ou escreva um endereço",
+      "none": "Nada encontrado.",
+      "hint": "Aqui também pode escrever um endereço web, um e-mail ou um telefone.",
+      "use": "Usar “{{address}}”"
     }
   },
   "shell": {

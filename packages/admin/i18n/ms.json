@@ -695,6 +695,19 @@
       "none": "Tiada had",
       "set": "Terhad",
       "missing": "taip nombor atau pilih “Tiada had”."
+    },
+    "picture": {
+      "address": "Taip alamat",
+      "none": "Tiada yang dipilih",
+      "choose": "Pilih",
+      "broken": "Fail ini tidak dapat dipaparkan."
+    },
+    "link": {
+      "empty": "Pilih halaman atau taip alamat",
+      "search": "Cari atau taip alamat",
+      "none": "Tiada yang ditemui.",
+      "hint": "Alamat web, e-mel atau nombor telefon juga boleh ditaip di sini.",
+      "use": "Gunakan “{{address}}”"
     }
   },
   "shell": {

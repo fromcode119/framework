@@ -695,6 +695,19 @@
       "none": "Bez omezení",
       "set": "Omezeno",
       "missing": "zadejte číslo nebo zvolte „Bez omezení“."
+    },
+    "picture": {
+      "address": "Napsat adresu",
+      "none": "Nic nevybráno",
+      "choose": "Vybrat",
+      "broken": "Tento soubor nelze zobrazit."
+    },
+    "link": {
+      "empty": "Vyberte stránku nebo napište adresu",
+      "search": "Hledejte nebo napište adresu",
+      "none": "Nic nenalezeno.",
+      "hint": "Lze sem napsat i webovou adresu, e-mail nebo telefon.",
+      "use": "Použít „{{address}}“"
     }
   },
   "shell": {
