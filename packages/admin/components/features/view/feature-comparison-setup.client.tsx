@@ -24,7 +24,7 @@ export class FeatureComparisonSetup extends PureReactor {
   @prop declare goal: string;
   @prop declare difference: number;
   @prop declare onChange: (goal: string, difference: number) => void;
-  /** Whether it can be started as it stands. */
+  /** Whether there is anything to press Start for: with a goal still to choose, pressing says so. */
   @prop declare onReady: (ready: boolean) => void;
 
   @state private goals: readonly IConsoleFeatureGoal[] | null = null;
@@ -39,7 +39,7 @@ export class FeatureComparisonSetup extends PureReactor {
   }
 
   componentDidUpdate(): void {
-    this.onReady(Boolean(this.size?.people));
+    this.onReady(Boolean(this.goals?.length) && (!this.goal || Boolean(this.size?.people)));
   }
 
   private get size(): { people: number; days: number | null } | undefined {

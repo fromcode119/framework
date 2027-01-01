@@ -130,6 +130,7 @@ export class FeatureAudienceSheet extends AdminComponent {
     }
     if (this.audience.members.length) return '';
     if (this.kind === FeatureAudienceKind.PEOPLE.value) return AdminI18n.t('settings.features.choosePerson');
+    if (this.startsComparison && !this.plan.goal) return AdminI18n.t('settings.features.chooseGoal');
     return this.kind === FeatureAudienceKind.ROLE.value ? AdminI18n.t('settings.features.chooseRole') : '';
   }
 
@@ -140,8 +141,7 @@ export class FeatureAudienceSheet extends AdminComponent {
     try {
       const saved = await write();
       this.runtime?.notify?.addNotification?.({
-        title: AdminI18n.t('nav.panel.who-sees-what'), type: NotificationType.SUCCESS,
-        message: AdminI18n.t('settings.features.saved', { feature: saved.name, value: FeatureAudienceText.ofFeature(saved, this.overview) }),
+        title: AdminI18n.t('nav.panel.who-sees-what'), type: NotificationType.SUCCESS, message: FeatureAudienceText.saved(saved, this.overview),
       });
       this.onSaved(saved, this.people);
     } catch (error: any) {

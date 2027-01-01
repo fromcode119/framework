@@ -42,6 +42,12 @@ export class FeatureAudienceText {
     return AdminI18n.t(audience.kind === FeatureAudienceKind.EVERYONE.value ? 'settings.features.everyone' : 'settings.features.nobody');
   }
 
+  /** What is said once a choice is saved. A comparison just saved has only begun. */
+  static saved(feature: IConsoleFeature, overview: Pick<IFeaturesOverview, 'roles' | 'groups'>): string {
+    if (feature.comparison) return AdminI18n.t('settings.features.comparisonStarted', { feature: feature.name });
+    return AdminI18n.t('settings.features.saved', { feature: feature.name, value: FeatureAudienceText.of(feature.audience, overview) });
+  }
+
   static date(value: string): string {
     return value ? new Date(value).toLocaleString(AdminI18n.locale, { day: 'numeric', month: 'long', hour: '2-digit', minute: '2-digit' }) : '';
   }

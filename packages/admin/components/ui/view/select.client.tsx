@@ -116,8 +116,15 @@ export class Select extends Reactor {
 
   private layer = new OverlayLayer();
 
-  /** Escape with the focus still on the field, where a list without a search box leaves it. */
-  @bound private onKeyDown(event: KeyboardEvent): void { if (this.isOpen && this.layer.answers(event)) this.handleEscape(); }
+  /** Escape, or Down into the list, with the focus still on the field, where a list without a search box leaves it. */
+  @bound private onKeyDown(event: KeyboardEvent): void {
+    if (!this.isOpen) return;
+    if (this.layer.answers(event)) { this.handleEscape(); return; }
+    if (event.key !== 'ArrowDown' || !this.triggerRef.current?.querySelector('button')?.matches(':focus')) return;
+    event.preventDefault();
+    const rows = this.menuRef.current;
+    (rows?.querySelector<HTMLElement>('button.fc-menu-action[aria-current]') ?? rows?.querySelector<HTMLElement>('button.fc-menu-action'))?.focus();
+  }
 
   // Escape closes the list and gives the focus back to the field, as any console menu does.
   @bound handleEscape(): void { this.clearSearch(); this.isOpen = false; this.triggerRef.current?.querySelector('button')?.focus(); }

@@ -44,7 +44,7 @@ export class FeaturesListCard extends PureReactor {
       { header: AdminI18n.t('users.name'), id: 'name', className: 'fc-dt-fill', accessor: (feature: IConsoleFeature) => (
         <div className="fc-feature-name"><span>{feature.name}</span>{feature.description ? <small>{feature.description}</small> : null}</div>
       ) },
-      { header: AdminI18n.t('settings.features.partOf'), id: 'owner', accessor: (feature: IConsoleFeature) => feature.owner.name },
+      { header: AdminI18n.t('settings.features.partOf'), id: 'owner', className: 'fc-feature-count', accessor: (feature: IConsoleFeature) => feature.owner.name },
       { header: AdminI18n.t('settings.features.whoSees'), id: 'who', className: 'fc-feature-who', accessor: (feature: IConsoleFeature) => (
         <StateBadge tone={FeatureAudienceText.toneOf(feature)}>{FeatureAudienceText.ofFeature(feature, this.overview)}</StateBadge>
       ) },
