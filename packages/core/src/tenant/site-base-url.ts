@@ -121,16 +121,16 @@ export class SiteBaseUrl {
 
   /**
    * The absolute address of a short root path an extension claims (`/r/<code>`, ExtensionShortPaths) —
-   * on the same origin `apiUrlForCurrentSite` would use, because that is the host the gateway hands to
-   * the api for this site. '' when no api address is declared.
+   * on the site's own storefront domain. People read these addresses in the messages a site sends, so they
+   * carry the name the site is known by, never its `api.` host; the gateway answers a short address on every
+   * host of the site. With no site bound it is the platform's api origin; '' when none is declared.
    */
   static async shortUrlForCurrentSite(path: string): Promise<string> {
     const sold = await SiteBaseUrl.soldWorkspaceShortUrl(path);
     if (sold !== null) return sold;
-    const root = await SiteBaseUrl.apiUrlForCurrentSite('/');
-    const origin = SiteBaseUrl.originOf(root);
-    // A site shown under a path of another site has its short addresses under that path too.
-    return origin ? ApplicationUrlUtils.joinApiPath(`${origin}${new URL(root).pathname}`, path) : '';
+    const site = await SiteBaseUrl.forSite(String(RequestContextUtils.getTenantId() ?? '').trim(), ApplicationUrlUtils.FRONTEND_APP);
+    const base = site || SiteBaseUrl.originOf(await SiteBaseUrl.apiUrlForCurrentSite('/'));
+    return base ? ApplicationUrlUtils.joinApiPath(base, path) : '';
   }
 
   /**

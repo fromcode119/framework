@@ -402,9 +402,10 @@ describe('the short address of a workspace sold through a customers\' console', 
     expect(await inSite('ws-ana', () => SiteBaseUrl.shortUrlForCurrentSite('/r/AbCd1234'))).toBe(`https://product.example/r/${key}/AbCd1234`);
   });
 
-  it('stays on its own address for a workspace nobody sold, and for the seller itself', async () => {
+  it('is on its own address for a workspace nobody sold, and on the seller\'s domain, not its api host, for the seller itself', async () => {
     wireAll();
     expect(await inSite('ws-own', () => SiteBaseUrl.shortUrlForCurrentSite('/r'))).toBe('https://own.platform.example/r');
-    expect(await inSite('product', () => SiteBaseUrl.shortUrlForCurrentSite('/r'))).toBe('https://api.product.example/r');
+    expect(await inSite('product', () => SiteBaseUrl.shortUrlForCurrentSite('/r/AbCd1234'))).toBe('https://product.example/r/AbCd1234');
+    expect(await inSite('product', () => SiteBaseUrl.apiUrlForCurrentSite('/api/plugins/x/hook'))).toBe('https://api.product.example/plugins/x/hook');
   });
 });

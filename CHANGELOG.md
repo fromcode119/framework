@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.986] - 2027-01-01
+
+### Fixed
+
+- Short links in the messages a site sends (`/r/<code>`) are on the site's own domain. A site with an api host of its own
+  sent them as `https://api.example.com/r/<code>`. Links sent before keep working.
+
 ## [0.2.985] - 2027-01-01
 
 ### Fixed

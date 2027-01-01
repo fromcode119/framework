@@ -63,8 +63,8 @@ export interface IPluginContextTenants {
 
   /**
    * The absolute address of a short root path the plugin claims in its manifest's `shortPaths`
-   * (`shortUrl('/r/abc')` → `https://shop.com/r/abc`), on the host `apiUrl` uses. '' when no api
-   * address is declared. A workspace sold through its seller's customers' console has no address of its
+   * (`shortUrl('/r/abc')` → `https://shop.com/r/abc`), on the site's own domain and not its api
+   * host, because people read it in messages. '' when no address is declared. A workspace sold through its seller's customers' console has no address of its
    * own: its short addresses are on the seller's domain, with a key naming the workspace in front of
    * the rest (`https://seller.com/r/<key>/abc`); the plugin still receives `/r/abc`.
    */
