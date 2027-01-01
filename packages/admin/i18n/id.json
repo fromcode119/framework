@@ -681,6 +681,20 @@
       "remove": "Hapus",
       "addAll": "Tambahkan ({{count}})",
       "descriptionMany": "Arahkan kamera ke setiap kode bergantian. Setiap kode yang terbaca ditambahkan ke daftar."
+    },
+    "fileList": {
+      "drop": "Letakkan berkas di sini",
+      "choose": "Pilih berkas",
+      "addLink": "Tambah tautan",
+      "replace": "Ganti",
+      "wait": "Berkas masih diunggah. Simpan setelah selesai.",
+      "failed": "Tidak terunggah.",
+      "tooLarge": "Berkas lebih dari {{size}}."
+    },
+    "limit": {
+      "none": "Tanpa batas",
+      "set": "Terbatas",
+      "missing": "ketik angka atau pilih “Tanpa batas”."
     }
   },
   "shell": {

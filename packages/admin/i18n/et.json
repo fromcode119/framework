@@ -681,6 +681,20 @@
       "remove": "Eemalda",
       "addAll": "Lisa ({{count}})",
       "descriptionMany": "Suuna kaamera järjest igale koodile. Iga loetud kood lisatakse loendisse."
+    },
+    "fileList": {
+      "drop": "Lohista fail siia",
+      "choose": "Vali fail",
+      "addLink": "Lisa link",
+      "replace": "Asenda",
+      "wait": "Faili laaditakse veel üles. Salvesta, kui see on valmis.",
+      "failed": "Üles laadimata.",
+      "tooLarge": "Fail on suurem kui {{size}}."
+    },
+    "limit": {
+      "none": "Piiranguta",
+      "set": "Piiratud",
+      "missing": "sisesta arv või vali „Piiranguta“."
     }
   },
   "shell": {

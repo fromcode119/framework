@@ -681,6 +681,20 @@
       "remove": "Elimină",
       "addAll": "Adaugă ({{count}})",
       "descriptionMany": "Îndreptați camera pe rând spre fiecare cod. Fiecare cod citit se adaugă în listă."
+    },
+    "fileList": {
+      "drop": "Plasați un fișier aici",
+      "choose": "Alege fișier",
+      "addLink": "Adaugă link",
+      "replace": "Înlocuiește",
+      "wait": "Un fișier se încarcă încă. Salvați când este gata.",
+      "failed": "Neîncărcat.",
+      "tooLarge": "Fișierul depășește {{size}}."
+    },
+    "limit": {
+      "none": "Fără limită",
+      "set": "Limitat",
+      "missing": "scrieți un număr sau alegeți „Fără limită”."
     }
   },
   "shell": {

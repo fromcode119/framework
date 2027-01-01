@@ -681,6 +681,20 @@
       "remove": "Fjern",
       "addAll": "Legg til ({{count}})",
       "descriptionMany": "Rett kameraet mot hver kode etter tur. Hver kode som leses, legges til i listen."
+    },
+    "fileList": {
+      "drop": "Slipp en fil her",
+      "choose": "Velg fil",
+      "addLink": "Legg til lenke",
+      "replace": "Erstatt",
+      "wait": "En fil lastes fortsatt opp. Lagre når den er ferdig.",
+      "failed": "Ikke lastet opp.",
+      "tooLarge": "Filen er over {{size}}."
+    },
+    "limit": {
+      "none": "Ingen grense",
+      "set": "Begrenset",
+      "missing": "skriv et tall, eller velg «Ingen grense»."
     }
   },
   "shell": {

@@ -681,6 +681,20 @@
       "remove": "移除",
       "addAll": "添加（{{count}}）",
       "descriptionMany": "依次将相机对准每个代码。每个读取到的代码都会加入列表。"
+    },
+    "fileList": {
+      "drop": "将文件拖放到此处",
+      "choose": "选择文件",
+      "addLink": "添加链接",
+      "replace": "替换",
+      "wait": "仍有文件正在上传，请在完成后保存。",
+      "failed": "未上传。",
+      "tooLarge": "文件超过 {{size}}。"
+    },
+    "limit": {
+      "none": "不限制",
+      "set": "限制",
+      "missing": "请输入数字或选择“不限制”。"
     }
   },
   "shell": {

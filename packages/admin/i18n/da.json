@@ -681,6 +681,20 @@
       "remove": "Fjern",
       "addAll": "Tilføj ({{count}})",
       "descriptionMany": "Peg kameraet mod hver kode efter tur. Hver læst kode føjes til listen."
+    },
+    "fileList": {
+      "drop": "Slip en fil her",
+      "choose": "Vælg fil",
+      "addLink": "Tilføj link",
+      "replace": "Erstat",
+      "wait": "En fil uploades stadig. Gem, når den er færdig.",
+      "failed": "Ikke uploadet.",
+      "tooLarge": "Filen er over {{size}}."
+    },
+    "limit": {
+      "none": "Ingen grænse",
+      "set": "Begrænset",
+      "missing": "skriv et tal, eller vælg “Ingen grænse”."
     }
   },
   "shell": {

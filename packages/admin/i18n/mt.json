@@ -681,6 +681,20 @@
       "remove": "Neħħi",
       "addAll": "Żid ({{count}})",
       "descriptionMany": "Ipponta l-kamera lejn kull kodiċi wieħed wara l-ieħor. Kull kodiċi moqri jiżdied mal-lista."
+    },
+    "fileList": {
+      "drop": "Itlaq fajl hawn",
+      "choose": "Agħżel fajl",
+      "addLink": "Żid link",
+      "replace": "Ibdel",
+      "wait": "Fajl għadu qed jittella’. Issejvja meta jlesti.",
+      "failed": "Ma ttellax.",
+      "tooLarge": "Il-fajl huwa akbar minn {{size}}."
+    },
+    "limit": {
+      "none": "Bla limitu",
+      "set": "Limitat",
+      "missing": "ikteb numru jew agħżel “Bla limitu”."
     }
   },
   "shell": {

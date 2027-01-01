@@ -681,6 +681,20 @@
       "remove": "Kaldır",
       "addAll": "Ekle ({{count}})",
       "descriptionMany": "Kamerayı sırayla her koda tutun. Okunan her kod listeye eklenir."
+    },
+    "fileList": {
+      "drop": "Dosyayı buraya bırakın",
+      "choose": "Dosya seç",
+      "addLink": "Bağlantı ekle",
+      "replace": "Değiştir",
+      "wait": "Bir dosya hâlâ yükleniyor. Bitince kaydedin.",
+      "failed": "Yüklenmedi.",
+      "tooLarge": "Dosya {{size}} sınırını aşıyor."
+    },
+    "limit": {
+      "none": "Sınırsız",
+      "set": "Sınırlı",
+      "missing": "bir sayı yazın veya “Sınırsız”ı seçin."
     }
   },
   "shell": {

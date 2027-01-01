@@ -8,6 +8,7 @@ import { PersonFieldPicker } from '@/components/collection/fields/view/person-fi
 import { PersonField } from '@/components/collection/fields/view/person-field.client';
 import { HtmlEditorField } from '@/components/collection/fields/view/html-editor-field.client';
 import { MediaRelationField } from '@/components/collection/view/media-relation-field.client';
+import { LimitField } from '@/components/ui/view/limit-field.client';
 import { ChipInputField } from '@/components/ui/view/chip-input-field.client';
 
 /**
@@ -26,6 +27,8 @@ export class AdminFieldComponentBootstrapService {
     StructuredReadOnlyField,
     // Several short values in one box — sizes, tags, the labels of a choice.
     ChipInputField,
+    // "No limit", or a number of something (`admin.unit`).
+    LimitField,
     AddressField,
     PersonField,
     // One of the site's person fields, by key — where a question's answer is saved.

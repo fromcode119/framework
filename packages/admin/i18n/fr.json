@@ -681,6 +681,20 @@
       "remove": "Retirer",
       "addAll": "Ajouter ({{count}})",
       "descriptionMany": "Visez chaque code l’un après l’autre. Chaque code lu est ajouté à la liste."
+    },
+    "fileList": {
+      "drop": "Déposez un fichier ici",
+      "choose": "Choisir un fichier",
+      "addLink": "Ajouter un lien",
+      "replace": "Remplacer",
+      "wait": "Un fichier est encore en cours d’envoi. Enregistrez une fois l’envoi terminé.",
+      "failed": "Non envoyé.",
+      "tooLarge": "Le fichier dépasse {{size}}."
+    },
+    "limit": {
+      "none": "Sans limite",
+      "set": "Limité",
+      "missing": "saisissez un nombre ou choisissez « Sans limite »."
     }
   },
   "shell": {

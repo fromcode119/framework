@@ -13,7 +13,7 @@ import { AdminListViewLocalizer } from '@core/plugin/services/admin/admin-list-v
  *   admin.menu.<last-path-segment>                     a menu entry that is not a collection list (`overview` for the root)
  *   admin.collections.<collection>.label | description | createTitle   its name (also its menu entry), what fills it, the whole heading of a new record
  *   admin.collections.<collection>.tabs.<name>         admin tabs / sections (`.sections.<name>.label|description`)
- *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel
+ *   admin.collections.<collection>.fields.<field>.label | description | placeholder | patternNote | zeroLabel | unit
  *   admin.collections.<collection>.fields.<field>.options.<value>
  *   admin.collections.<collection>.fields.<field>.confirm.<value>         what choosing a status option does
  *   admin.collections.<collection>.fields.<field>.keyLabels.<key> | valueLabels.<value>   a field's key names and stored words, over `admin.keyLabels|valueLabels`
@@ -210,7 +210,7 @@ export class AdminSchemaLocalizer {
           // operator like a description, so it is translated like one; left in the schema's English it
           // was the one English sentence on a Bulgarian form, and only where something had gone wrong.
           ...(field.admin.patternNote ? { patternNote: this.text(pluginSlug, `${key}.patternNote`, field.admin.patternNote) } : {}),
-          ...(field.admin.zeroLabel ? { zeroLabel: this.text(pluginSlug, `${key}.zeroLabel`, field.admin.zeroLabel) } : {}),
+          ...(field.admin.zeroLabel ? { zeroLabel: this.text(pluginSlug, `${key}.zeroLabel`, field.admin.zeroLabel) } : {}), ...(field.admin.unit ? { unit: this.text(pluginSlug, `${key}.unit`, field.admin.unit) } : {}),
           ...(field.admin.fallback ? { fallback: this.fallback(pluginSlug, `${key}.emptyMeans`, field.admin.fallback) } : {}),
           ...(Array.isArray(field.admin.tableLayout) ? { tableLayout: field.admin.tableLayout.map((column: any) => (column?.empty
             ? { ...column, empty: this.text(pluginSlug, `${key}.tableEmpty.${column.key}`, column.empty) } : column)) } : {}),

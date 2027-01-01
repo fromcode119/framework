@@ -681,6 +681,20 @@
       "remove": "Noņemt",
       "addAll": "Pievienot ({{count}})",
       "descriptionMany": "Vērsiet kameru pret katru kodu pēc kārtas. Katrs nolasītais kods tiek pievienots sarakstam."
+    },
+    "fileList": {
+      "drop": "Nometiet failu šeit",
+      "choose": "Izvēlēties failu",
+      "addLink": "Pievienot saiti",
+      "replace": "Aizstāt",
+      "wait": "Fails vēl tiek augšupielādēts. Saglabājiet, kad tas pabeigts.",
+      "failed": "Nav augšupielādēts.",
+      "tooLarge": "Fails ir lielāks par {{size}}."
+    },
+    "limit": {
+      "none": "Bez ierobežojuma",
+      "set": "Ierobežots",
+      "missing": "ierakstiet skaitli vai izvēlieties “Bez ierobežojuma”."
     }
   },
   "shell": {

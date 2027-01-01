@@ -24,4 +24,12 @@ describe('Select by keyboard', () => {
     fireEvent.keyDown(document.activeElement as Element, { key: 'ArrowDown' });
     expect(document.activeElement?.textContent).toBe('Option 3');
   });
+
+  it('gives the focus back to the field once a row is chosen', () => {
+    render(<Select value="1" onChange={() => {}} options={['1', '2'].map((value) => ({ label: `Option ${value}`, value }))} />);
+    const field = screen.getByRole('button');
+    fireEvent.click(field);
+    fireEvent.click(screen.getByText('Option 2'));
+    expect(document.activeElement).toBe(field);
+  });
 });

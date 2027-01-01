@@ -681,6 +681,20 @@
       "remove": "Eltávolítás",
       "addAll": "Hozzáadás ({{count}})",
       "descriptionMany": "Irányítsa a kamerát sorban minden kódra. Minden beolvasott kód a listára kerül."
+    },
+    "fileList": {
+      "drop": "Húzzon ide egy fájlt",
+      "choose": "Fájl kiválasztása",
+      "addLink": "Hivatkozás hozzáadása",
+      "replace": "Csere",
+      "wait": "Egy fájl még feltöltés alatt áll. Mentsen, ha elkészült.",
+      "failed": "Nincs feltöltve.",
+      "tooLarge": "A fájl nagyobb, mint {{size}}."
+    },
+    "limit": {
+      "none": "Korlátlan",
+      "set": "Korlátozott",
+      "missing": "írjon be egy számot, vagy válassza a „Korlátlan” lehetőséget."
     }
   },
   "shell": {

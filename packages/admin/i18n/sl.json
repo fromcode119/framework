@@ -681,6 +681,20 @@
       "remove": "Odstrani",
       "addAll": "Dodaj ({{count}})",
       "descriptionMany": "Kamero usmerite po vrsti v vsako kodo. Vsaka prebrana koda se doda na seznam."
+    },
+    "fileList": {
+      "drop": "Spustite datoteko sem",
+      "choose": "Izberi datoteko",
+      "addLink": "Dodaj povezavo",
+      "replace": "Zamenjaj",
+      "wait": "Datoteka se še nalaga. Shranite, ko bo končano.",
+      "failed": "Ni naloženo.",
+      "tooLarge": "Datoteka je večja od {{size}}."
+    },
+    "limit": {
+      "none": "Brez omejitve",
+      "set": "Omejeno",
+      "missing": "vpišite število ali izberite »Brez omejitve«."
     }
   },
   "shell": {

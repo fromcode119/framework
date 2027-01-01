@@ -65,6 +65,11 @@ export * from '@/components/ui/view/list-shell-head.client';
 export * from '@/components/ui/view/list-card.client';
 export * from '@/components/ui/view/list-row.client';
 export * from '@/components/ui/view/drop-area.client';
+export * from '@/components/ui/view/file-list.client';
+// A row of a FileList's menu that removes something says so with this.
+export { DropdownItemVariant } from '@/components/ui/enums/dropdown-item-variant.enum';
+export * from '@/components/ui/view/file-list-row.client';
+export * from '@/components/ui/view/limit-field.client';
 export * from '@/components/ui/view/progress-tabs.client';
 export * from '@/components/ui/view/radio-group.client';
 export * from '@/components/ui/view/skeleton.client';
