@@ -48,6 +48,8 @@ const respond = () => {
 };
 
 const controller = (opts: { rows?: any[] } = {}) => {
+  // No settings row is stored, so the usage report is off and nobody has answered about it.
+  const settings = { findOne: async () => null, withPlatformAdmin: (work: () => Promise<unknown>) => work() };
   const runtime = {
     db: {
       count: vi.fn(async () => 9),
@@ -57,7 +59,7 @@ const controller = (opts: { rows?: any[] } = {}) => {
       findOne: vi.fn(async () => ({ value: '' })),
     },
     themeManager: { getThemes: () => [{}, {}, {}], getActiveThemeManifest: () => ({ name: 'x' }) },
-    manager: { getSecuritySummary: vi.fn(async () => SUMMARY), getPlugins: () => PLUGINS, integrations: { resolveMany: vi.fn(async () => []) } },
+    manager: { db: settings, getSecuritySummary: vi.fn(async () => SUMMARY), getPlugins: () => PLUGINS, integrations: { resolveMany: vi.fn(async () => []) } },
   };
   return new SystemAdminController(runtime as never);
 };
@@ -121,6 +123,16 @@ describe('installation stats', () => {
     // The member, not the string: `res.json` here captures the body before serialisation. That it
     // goes over the wire as "platform" is asserted in admin-scope.enum.test.ts.
     expect(out.body.scope).toBe(AdminScope.PLATFORM);
+  });
+
+  it('asks about the usage report in the platform scope only', async () => {
+    const platform = respond();
+    await controller().getInstallation({} as never, platform.res);
+    expect(platform.out.body.usageReportUnanswered).toBe(true);
+
+    const site = respond();
+    await controller().getInstallation({ tenantId: 'initech' } as never, site.res);
+    expect(site.out.body).not.toHaveProperty('usageReportUnanswered');
   });
 });
 

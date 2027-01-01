@@ -14,6 +14,7 @@ import { DashboardPageHeader } from '@/app/dashboard-page-header';
 import { DashboardGettingStarted } from '@/app/dashboard-getting-started.client';
 import { DashboardMissingConfig } from '@/app/dashboard-missing-config.client';
 import { DashboardUpdateAlert } from '@/app/dashboard-update-alert';
+import { DashboardUsageReportInvitation } from '@/app/dashboard-usage-report-invitation.client';
 import { DashboardFooter } from '@/app/dashboard-footer';
 import { DashboardWidgetBoard } from '@/app/dashboard-widget-board.client';
 import { DashboardSystemWidgets } from '@/app/dashboard-system-widgets';
@@ -140,6 +141,10 @@ export class AdminPage extends AdminComponent {
     return Boolean(plugins) && ConsoleMenus.reachesUpdates(plugins, this.auth?.user);
   }
 
+  @bound private usageReportAnswered(): void {
+    this.installation = { ...this.installation, usageReportUnanswered: false };
+  }
+
   /** The platform's page: over the open site where there is one, or this console's own without tenancy. */
   @bound private openUpdates(): void {
     if (this.runtime.plugins?.counterpart) window.location.assign(AdminPathUtils.toPlatformPath(AdminConstants.ROUTES.SETTINGS.UPDATES));
@@ -187,6 +192,8 @@ export class AdminPage extends AdminComponent {
               onViewDetails={this.openUpdates}
             />
           )}
+
+          {installation?.usageReportUnanswered && PlatformAccess.canManagePlatform(user) ? <DashboardUsageReportInvitation onAnswered={this.usageReportAnswered} /> : null}
 
           {/* An installation with no theme and no plugins has nothing to report on yet, so it gets the
               steps that change that above the widgets. */}

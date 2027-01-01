@@ -150,7 +150,7 @@ npm run dev:local:api
 | **Frontend** | `http://localhost:3000` |
 
 On a database with no users yet, the admin opens a first-run wizard: language, your administrator
-account, the platform name, and the domain the admin will answer on. It accepts setup for 15 minutes
+account, the platform name, whether to send the usage report, and the domain the admin will answer on. It accepts setup for 15 minutes
 after start, and only from whoever gets there first.
 
 > `dev:local` starts a lightweight proxy on port 3000 that routes `/api` to the API (port 4000), `/admin` to the Admin panel (port 3001), and everything else to the Frontend (port 3002).

@@ -32,6 +32,12 @@ export class UsageReportService {
     return PlatformSettingsService.readFlag(SystemConstants.META_KEY.USAGE_REPORT_ENABLED);
   }
 
+  /** Whether the dashboard should still ask: the report is off and nobody has answered yet. */
+  async unanswered(): Promise<boolean> {
+    if (await this.enabled()) return false;
+    return !(await this.readMeta(SystemConstants.META_KEY.USAGE_REPORT_ANSWERED));
+  }
+
   /** The address the operator set, or the declared default when they left it blank. */
   async address(): Promise<string> {
     return PlatformSettingsService.resolve(undefined, SystemConstants.META_KEY.USAGE_REPORT_URL, UsageReportDefaults.ADDRESS);

@@ -28,6 +28,12 @@ export class InitialSetupPreferences {
     const timezone = InitialSetupPreferences.readTimezone(body?.timezone);
     if (timezone) values.set(SystemConstants.META_KEY.TIMEZONE, timezone);
 
+    // Only an answer the wizard actually showed is stored: a setup posted without it leaves the report off.
+    if (typeof body?.usageReport === 'boolean') {
+      values.set(SystemConstants.META_KEY.USAGE_REPORT_ENABLED, String(body.usageReport));
+      values.set(SystemConstants.META_KEY.USAGE_REPORT_ANSWERED, 'true');
+    }
+
     return new InitialSetupPreferences(values);
   }
 

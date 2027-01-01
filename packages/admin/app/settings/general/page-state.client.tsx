@@ -43,6 +43,7 @@ export abstract class GeneralSettingsPageState extends AdminComponent {
     'sources_workspace_root',
     'sources_keep_builds',
     'usage_report_url',
+    'usage_report_answered',
     'sources_check_interval_minutes',
     'timezone',
     'time_format',

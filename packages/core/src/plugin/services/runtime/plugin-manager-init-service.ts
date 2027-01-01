@@ -108,7 +108,7 @@ export class PluginManagerInitService {
     await manager.scheduler.register(PlatformMonitorTask.NAME, PlatformMonitorTask.SCHEDULE, async () => {
       await PlatformMonitorTask.for(manager).run();
     }, { type: 'cron' });
-    // The usage report: sent only while the operator has turned it on (Settings → General), never by default.
+    // The usage report: sent only while its switch is on (shown in the setup wizard and Settings → General).
     await manager.scheduler.register(UsageReportTask.NAME, UsageReportTask.SCHEDULE, async () => {
       await new UsageReportService(manager).run();
     });

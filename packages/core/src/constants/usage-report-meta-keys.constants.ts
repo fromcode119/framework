@@ -4,8 +4,13 @@
  */
 export class UsageReportMetaKeys {
   static readonly ALL = {
-    /** The operator's switch. Off unless they turn it on: nothing is sent by default. */
+    /**
+     * The operator's switch. The first-run wizard shows it turned on and stores what was answered there. An
+     * installation set up before the wizard asked stays off until its operator turns it on.
+     */
     USAGE_REPORT_ENABLED: 'usage_report_enabled',
+    /** Set once the operator has answered, in the wizard, the dashboard or Settings: the dashboard then stops asking. */
+    USAGE_REPORT_ANSWERED: 'usage_report_answered',
     /** Where the report goes. Blank uses `UsageReportDefaults.ADDRESS`, which the admin states beside the field. */
     USAGE_REPORT_URL: 'usage_report_url',
     /** The random id the report carries, made the first time a report is built. Written by the api. */

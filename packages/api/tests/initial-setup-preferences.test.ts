@@ -23,6 +23,13 @@ describe('InitialSetupPreferences', () => {
     });
   });
 
+  it('stores the usage report answer either way, and nothing when the wizard did not ask', () => {
+    const { USAGE_REPORT_ENABLED, USAGE_REPORT_ANSWERED } = SystemConstants.META_KEY;
+    expect(keyed({ usageReport: true })).toEqual({ [USAGE_REPORT_ENABLED]: 'true', [USAGE_REPORT_ANSWERED]: 'true' });
+    expect(keyed({ usageReport: false })).toEqual({ [USAGE_REPORT_ENABLED]: 'false', [USAGE_REPORT_ANSWERED]: 'true' });
+    expect(keyed({ usageReport: 'yes' })).toEqual({});
+  });
+
   it('keeps a blank answer blank rather than inventing one', () => {
     expect(keyed({ locale: '', platformName: '   ', timezone: '' })).toEqual({});
   });
