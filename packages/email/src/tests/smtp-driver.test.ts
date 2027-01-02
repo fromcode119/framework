@@ -6,6 +6,9 @@ import { SMTPDriver } from '@email/drivers/smtp';
 class EnvelopeRecorder {
   readonly senders: string[] = [];
   connections = 0;
+  /** Answers the next this many MAIL FROM with 421 and hangs up, as a provider does with an idle connection. */
+  closing = 0;
+  private refusal = '421 4.7.0 Connection expired, try reconnecting';
 
   private server = net.createServer((socket) => {
     this.connections += 1;
@@ -19,6 +22,7 @@ class EnvelopeRecorder {
         }
         const command = line.toUpperCase();
         if (command.startsWith('EHLO') || command.startsWith('HELO')) socket.write('250 localhost\r\n');
+        else if (command.startsWith('MAIL FROM') && this.closing > 0) { this.closing -= 1; socket.end(`${this.refusal}\r\n`); }
         else if (command.startsWith('MAIL FROM')) { this.senders.push(line.slice(10).replace(/[<>]/g, '').split(' ')[0]); socket.write('250 OK\r\n'); }
         else if (command.startsWith('RCPT TO')) socket.write('250 OK\r\n');
         else if (command === 'DATA') { inData = true; socket.write('354 go\r\n'); }
@@ -31,6 +35,10 @@ class EnvelopeRecorder {
   async listen(): Promise<number> {
     await new Promise<void>((resolve) => this.server.listen(0, '127.0.0.1', resolve));
     return (this.server.address() as net.AddressInfo).port;
+  }
+
+  refuseWith(reply: string): void {
+    this.refusal = reply;
   }
 
   close(): void {
@@ -73,6 +81,42 @@ describe('SMTPDriver sender', () => {
     }
 
     expect(recorder.senders).toHaveLength(10);
+    expect(recorder.connections).toBe(1);
+  });
+
+  it('sends again on a new connection when the provider has closed the idle one', async () => {
+    recorder = new EnvelopeRecorder();
+    const port = await recorder.listen();
+    const driver = new SMTPDriver({ host: '127.0.0.1', port, secure: false, ignoreTLS: true, from: 'notifications@example.com' } as any);
+    await driver.send({ to: 'first@example.com', subject: 'First', text: 'x' });
+
+    recorder.closing = 1;
+    await driver.send({ to: 'second@example.com', subject: 'Second', text: 'x' });
+
+    expect(recorder.senders).toHaveLength(2);
+    expect(recorder.connections).toBe(2);
+  });
+
+  it('gives up when every new connection is closed too', async () => {
+    recorder = new EnvelopeRecorder();
+    const port = await recorder.listen();
+    const driver = new SMTPDriver({ host: '127.0.0.1', port, secure: false, ignoreTLS: true, from: 'notifications@example.com' } as any);
+
+    recorder.closing = 10;
+    await expect(driver.send({ to: 'reader@example.com', subject: 'x', text: 'x' })).rejects.toMatchObject({ responseCode: 421 });
+
+    expect(recorder.connections).toBe(3);
+  });
+
+  it('does not send again after any other refusal', async () => {
+    recorder = new EnvelopeRecorder();
+    const port = await recorder.listen();
+    const driver = new SMTPDriver({ host: '127.0.0.1', port, secure: false, ignoreTLS: true, from: 'notifications@example.com' } as any);
+
+    recorder.refuseWith('550 5.4.5 Daily sending limit exceeded');
+    recorder.closing = 1;
+    await expect(driver.send({ to: 'reader@example.com', subject: 'x', text: 'x' })).rejects.toMatchObject({ responseCode: 550 });
+
     expect(recorder.connections).toBe(1);
   });
 });

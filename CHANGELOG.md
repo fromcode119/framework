@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 the commits between two release tags (`npm run changelog:write`), and the build fails a release whose
 version has no section (`npm run check:changelog`). To say more about a change, say it in the PR title.
 
+## [0.2.992] - 2027-01-02
+
+### Fixed
+
+- An email is no longer lost when the mail provider has closed the connection it was about to leave on: it goes again
+  at once on a new one. Only a message the provider had not yet accepted is sent again, so nobody gets it twice.
+
 ## [0.2.991] - 2027-01-01
 
 ### Added
