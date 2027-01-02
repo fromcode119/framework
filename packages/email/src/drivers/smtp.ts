@@ -6,6 +6,9 @@ export class SMTPDriver implements IEmailDriver {
   private static readonly MAX_CONNECTIONS = 2;
   private static readonly MAX_MESSAGES_PER_CONNECTION = 100;
 
+  /** "Service not available, closing transmission channel". */
+  private static readonly CLOSING = 421;
+
   private transporter: Transporter;
 
   /**
@@ -44,7 +47,27 @@ export class SMTPDriver implements IEmailDriver {
     });
   }
 
+  /**
+   * A provider closes a connection that sat idle and says so only when the next message starts on it
+   * (421 to MAIL FROM). Nothing was accepted yet, so the message goes again at once on a new connection
+   * and cannot arrive twice. Every pooled connection may be that old, hence one more try for each.
+   */
   async send(options: IEmailOptions): Promise<any> {
+    for (let closed = 0; ; closed += 1) {
+      try {
+        return await this.deliver(options);
+      } catch (error) {
+        if (closed >= SMTPDriver.MAX_CONNECTIONS || !SMTPDriver.closedBeforeMessage(error)) throw error;
+      }
+    }
+  }
+
+  private static closedBeforeMessage(error: unknown): boolean {
+    const failure = (error ?? {}) as { command?: unknown; responseCode?: unknown };
+    return failure.command === 'MAIL FROM' && failure.responseCode === SMTPDriver.CLOSING;
+  }
+
+  private async deliver(options: IEmailOptions): Promise<any> {
     return this.transporter.sendMail({
       from: options.from || this.defaultFrom || undefined,
       to: options.to,
